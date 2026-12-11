@@ -1,0 +1,70 @@
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { ConversationContext } from '../api/conversation';
+import { SessionControllerApi } from '../api/session-controller.api';
+
+@Component({
+  selector: 'app-five-five-paper-patient-deposit-return',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule],
+  template: `
+    <form [formGroup]="form">
+      <!-- TODO(ui_text): component_library_not_modelled -->
+      <!-- TODO(ui_text): component_library_not_modelled -->
+      <label> /</label>
+      <label>Deposit Refund Receipt</label>
+      <label>MRN</label>
+      <label>:</label>
+      <label>Patient Name</label>
+      <label>:</label>
+      <label>Invoice No</label>
+      <label>:</label>
+      <label>Invoice Date</label>
+      <label>:</label>
+      <label>Contact No</label>
+      <label>:</label>
+      <label>Gender / Age</label>
+      <label>:</label>
+      <label>/</label>
+      <label>Payment</label>
+      <label>:</label>
+      <label>Mode</label>
+      <label>Amount</label>
+      <!-- TODO(widget): ui:repeat bound to cc.attrs.bill.billItems not emitted: repeat_source_unproven -->
+      <label>Total</label>
+      <label>Patient sign and date</label>
+      <label>-------------------------</label>
+      <span>{{ displayValues.currentDate }}</span>
+      <!-- TODO(widget): ui:repeat bound to cc.attrs.payments not emitted: repeat_source_unproven -->
+      <!-- TODO(widget): ui:repeat bound to cc.attrs.payments not emitted: repeat_source_unproven -->
+    </form>
+  `,
+})
+export class FiveFivePaperPatientDepositReturnComponent implements OnInit {
+  // TODO(display): values come from the legacy bean properties; not extracted yet
+  protected readonly displayValues: { currentDate: string } = { currentDate: '' };
+  protected readonly form = this.fb.nonNullable.group({
+  });
+
+
+  protected sessionController: { currentDate: string | null } = { currentDate: null };
+
+  constructor(
+    private readonly fb: FormBuilder,
+    protected readonly conversation: ConversationContext,
+    private readonly sessionControllerApi: SessionControllerApi,
+  ) {}
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  /** Loads what the page reads (the JSF page-load, again after a command). */
+  private load(): void {
+    this.sessionControllerApi.getCurrentDate().subscribe({
+      next: (value) => { this.sessionController.currentDate = value;  },
+      error: (error: unknown) => { console.error('sessionController.currentDate', error); },
+    });
+  }
+}

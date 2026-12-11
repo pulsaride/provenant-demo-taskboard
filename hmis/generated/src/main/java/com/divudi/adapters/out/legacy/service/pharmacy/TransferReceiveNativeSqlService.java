@@ -1,0 +1,887 @@
+package com.divudi.adapters.out.legacy.service.pharmacy;
+
+import jakarta.persistence.PersistenceContext;
+
+import com.divudi.domain.core.data.dto.StockAggregateResult;
+import com.divudi.domain.core.data.dto.TransferReceiveItemPrintDto;
+import com.divudi.domain.core.data.dto.TransferReceiveItemRowDto;
+import com.divudi.domain.core.data.dto.TransferReceivePrintDto;
+import com.divudi.core.entity.Bill;
+import com.divudi.core.entity.BillFinanceDetails;
+import com.divudi.core.entity.BillItem;
+import com.divudi.core.entity.BillItemFinanceDetails;
+import com.divudi.core.entity.Department;
+import com.divudi.core.entity.Institution;
+import com.divudi.core.entity.pharmacy.Stock;
+import com.divudi.core.entity.pharmacy.StockHistory;
+import jakarta.persistence.EntityManager;
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+// TODO(ejb_adapter: ejb_stateless_instance_state)
+public class TransferReceiveNativeSqlService {
+
+    private static final Logger LOGGER = Logger.getLogger(TransferReceiveNativeSqlService.class.getName());
+
+    @PersistenceContext
+    private EntityManager em;
+
+    private volatile String tStockHistory = null;
+
+    private volatile String tStock = null;
+
+    private volatile String tItemBatch = null;
+
+    private volatile String tDepartment = null;
+
+    private volatile String tBill = null;
+
+    private volatile String tBillItem = null;
+
+    private volatile String tPharmBillItem = null;
+
+    private volatile String tItem = null;
+
+    // TODO(annotation: TransactionAttribute, ejb_not_mapped)
+    public List<TransferReceiveItemRowDto> loadIssuedItemsForReceive(long issuedBillId, boolean byPurchaseRate, boolean byCostRate) {
+        // Query 1: Load all issued items with their batch and item data
+        // pbi.staffStock_ID is the transit stock incremented during issue (what receive deducts from).
+        // pbi.stock_ID is the Stores dept stock that was already deducted during issue (now empty).
+        // COALESCE(ib.dateOfExpire, pbi.doe): item-batch expiry is authoritative; pbi.doe is the
+        // fallback for when the batch column is null.
+        String sql1 = "SELECT"
+                + " bi.ID, bi.qty, bi.netValue, bi.rate, bi.netRate, bi.searialNo,"
+                + " pbi.staffStock_ID, pbi.itemBatch_ID, pbi.qty AS pbiQty,"
+                + " ib.batchNo, COALESCE(ib.dateOfExpire, pbi.doe) AS dateOfExpire, ib.purcahseRate, ib.retailsaleRate,"
+                + " ib.wholesaleRate, COALESCE(ib.costRate, 0) AS costRate,"
+                + " i.ID AS itemId, i.name AS itemName, COALESCE(i.code, '') AS itemCode,"
+                + " i.DTYPE AS itemDtype, COALESCE(i.dblValue, 1) AS dblValue,"
+                + " i.departmentType AS departmentType"
+                + " FROM " + billItemTable() + " bi"
+                + " JOIN " + pharmBillItemTable() + " pbi ON pbi.billItem_ID = bi.ID"
+                + " JOIN " + itemBatchTable() + " ib ON ib.ID = pbi.itemBatch_ID"
+                + " JOIN " + itemTable() + " i ON i.ID = ib.item_ID"
+                + " WHERE bi.bill_ID = ?"
+                + " AND (bi.retired IS NULL OR bi.retired = 0)"
+                + " ORDER BY bi.ID";
+
+        // Query 2: Total received units per issued bill item ID (all non-cancelled receive bills)
+        String sql2 = "SELECT rbi.referanceBillItem_ID, SUM(ABS(rpbi.qty))"
+                + " FROM " + billTable() + " rb"
+                + " JOIN " + billItemTable() + " rbi ON rbi.bill_ID = rb.ID"
+                + " JOIN " + pharmBillItemTable() + " rpbi ON rpbi.billItem_ID = rbi.ID"
+                + " WHERE rb.backwardReferenceBill_ID = ?"
+                + " AND rb.billType = 'PharmacyTransferReceive'"
+                + " AND rb.DTYPE != 'CancelledBill'"
+                + " AND (rbi.retired IS NULL OR rbi.retired = 0)"
+                + " GROUP BY rbi.referanceBillItem_ID";
+
+        @SuppressWarnings("unchecked")
+        List<Object[]> issuedRows = em.createNativeQuery(sql1)
+                .setParameter(1, issuedBillId)
+                .getResultList();
+
+        @SuppressWarnings("unchecked")
+        List<Object[]> receivedRows = em.createNativeQuery(sql2)
+                .setParameter(1, issuedBillId)
+                .getResultList();
+
+        // Build received map: issuedBillItemId -> totalReceivedUnits
+        Map<Long, Double> receivedMap = new HashMap<>();
+        for (Object[] r : receivedRows) {
+            if (r[0] != null && r[1] != null) {
+                receivedMap.put(((Number) r[0]).longValue(), ((Number) r[1]).doubleValue());
+            }
+        }
+
+        // Build DTO list
+        List<TransferReceiveItemRowDto> result = new ArrayList<>();
+        int serial = 1;
+
+        for (Object[] row : issuedRows) {
+            // row[0]=bi.ID, row[1]=bi.qty(packs), row[2]=bi.netValue, row[3]=bi.rate,
+            // row[4]=bi.netRate, row[5]=bi.searialNo,
+            // row[6]=pbi.staffStock_ID, row[7]=pbi.itemBatch_ID, row[8]=pbi.qty(units in stock),
+            // row[9]=ib.batchNo, row[10]=COALESCE(ib.dateOfExpire,pbi.doe), row[11]=ib.purcahseRate,
+            // row[12]=ib.retailsaleRate, row[13]=ib.wholesaleRate, row[14]=ib.costRate,
+            // row[15]=i.ID, row[16]=i.name, row[17]=i.code, row[18]=i.DTYPE, row[19]=i.dblValue,
+            // row[20]=i.departmentType
+
+            long biId = ((Number) row[0]).longValue();
+
+            // pbi.qty holds units as a negative value (issue direction); take abs
+            double issuedUnits = Math.abs(toDouble(row[8]));
+            double alreadyReceived = receivedMap.getOrDefault(biId, 0.0);
+            double remaining = issuedUnits - alreadyReceived;
+
+            if (remaining <= 0.001) {
+                continue; // fully received — skip
+            }
+
+            String dtype = row[18] != null ? row[18].toString() : "";
+            double dblValue = toDouble(row[19]);
+            // Ampp and Vmpp items have units per pack stored in dblValue
+            double unitsPerPack = (("Ampp".equals(dtype) || "Vmpp".equals(dtype)) && dblValue > 0)
+                    ? dblValue : 1.0;
+
+            double purchaseRate = toDouble(row[11]);
+            double retailRate = toDouble(row[12]);
+            double wholesaleRate = toDouble(row[13]);
+            double costRate = toDouble(row[14]);
+
+            BigDecimal grossRate;
+            if (byPurchaseRate) {
+                grossRate = BigDecimal.valueOf(purchaseRate);
+            } else if (byCostRate) {
+                grossRate = BigDecimal.valueOf(costRate);
+            } else {
+                grossRate = BigDecimal.valueOf(retailRate); // default: retail
+            }
+            // grossRate is per unit; scale to per pack for UI display and totals
+            grossRate = grossRate.multiply(BigDecimal.valueOf(unitsPerPack));
+
+            double remainingPacks = remaining / (unitsPerPack > 0 ? unitsPerPack : 1.0);
+            // rate/netRate displayed per pack
+            double ratePerPack = grossRate.doubleValue();
+
+            TransferReceiveItemRowDto dto = new TransferReceiveItemRowDto();
+            dto.setSerialNo(serial++);
+            dto.setIssuedBillItemId(biId);
+            dto.setStaffStockId(row[6] != null ? ((Number) row[6]).longValue() : null);
+            dto.setItemBatchId(((Number) row[7]).longValue());
+            dto.setItemId(((Number) row[15]).longValue());
+            dto.setAmpItemId(((Number) row[15]).longValue()); // may be refined by controller for Ampp items
+            dto.setItemName(row[16] != null ? row[16].toString() : "");
+            dto.setItemCode(row[17] != null ? row[17].toString() : "");
+            dto.setDepartmentType(row[20] != null ? row[20].toString() : null);
+            dto.setBatchNo(row[9] != null ? row[9].toString() : "");
+            dto.setDateOfExpire(toDate(row[10]));
+            dto.setUnitsPerPack(unitsPerPack);
+            dto.setPurchaseRate(purchaseRate);
+            dto.setRetailRate(retailRate);
+            dto.setWholesaleRate(wholesaleRate);
+            dto.setCostRate(costRate);
+            dto.setBatchRetailRate(retailRate);
+            dto.setBatchPurchaseRate(purchaseRate);
+            dto.setBatchWholesaleRate(wholesaleRate);
+            dto.setBatchCostRate(costRate > 0 ? costRate : null);
+            dto.setGrossRate(grossRate);
+            dto.setRate(ratePerPack);
+            dto.setNetRate(ratePerPack);
+            dto.setIssuedQty(issuedUnits);
+            dto.setRemainingUnits(remaining);
+            dto.setReceivingQty(BigDecimal.valueOf(remainingPacks));
+            // value = abs(grossRate × remainingPacks) — positive display value
+            dto.setValue(grossRate.multiply(BigDecimal.valueOf(remainingPacks)).abs().doubleValue());
+            result.add(dto);
+        }
+        return result;
+    }
+
+    // TODO(annotation: TransactionAttribute, ejb_not_mapped)
+    public void retirePreBill(long preBillId, long retirerId) {
+        em.createNativeQuery("UPDATE " + billTable()
+                + " SET retired=1, retiredAt=NOW(), retirer_ID=? WHERE ID=? AND retired=0")
+                .setParameter(1, retirerId)
+                .setParameter(2, preBillId)
+                .executeUpdate();
+    }
+
+    // TODO(annotation: TransactionAttribute, ejb_not_mapped)
+    public List<String> checkSourceStockSufficiency(List<TransferReceiveItemRowDto> items) {
+        List<String> errors = new ArrayList<>();
+        if (items == null || items.isEmpty()) {
+            return errors;
+        }
+
+        // Aggregate required units by source stock ID
+        // (same stock row could appear in multiple items if batches share a stock entry)
+        Map<Long, Double> requiredByStock = new HashMap<>();
+        Map<Long, String> labelByStock = new HashMap<>();
+        for (TransferReceiveItemRowDto item : items) {
+            if (item.getReceivingQty() == null
+                    || item.getReceivingQty().compareTo(BigDecimal.ZERO) <= 0) {
+                continue;
+            }
+            if (item.getStaffStockId() == null) {
+                errors.add(item.getItemName() + " (batch " + item.getBatchNo() + "): "
+                        + "was never actually transferred out by the issuing department "
+                        + "(no stock movement found for it), even though the transfer note "
+                        + "lists it. Please check the original Transfer Issue before retrying "
+                        + "this receive.");
+                continue;
+            }
+            double units = item.getReceivingQty().doubleValue() * item.getUnitsPerPack();
+            long sid = item.getStaffStockId();
+            requiredByStock.merge(sid, units, Double::sum);
+            labelByStock.putIfAbsent(sid, item.getItemName() + " (batch " + item.getBatchNo() + ")");
+        }
+
+        for (Map.Entry<Long, Double> entry : requiredByStock.entrySet()) {
+            long stockId = entry.getKey();
+            double required = entry.getValue();
+            double available = fetchStockQty(stockId);
+            if (available < required - 0.001) {
+                errors.add("Insufficient source stock — " + labelByStock.get(stockId)
+                        + ": needs " + required
+                        + " units, only " + available + " available in source stock");
+            }
+        }
+        return errors;
+    }
+
+    // TODO(body: retention_namespace_token)
+    // TODO(annotation: TransactionAttribute, ejb_not_mapped)
+    public TransferReceivePrintDto settle(Bill bill, List<TransferReceiveItemRowDto> items, long receivingDeptId, long receivingInstId) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settle — see lower::lir's module docs");
+    }
+
+    public List<TransferReceiveItemPrintDto> buildPrintItems(List<TransferReceiveItemRowDto> itemsToProcess) {
+        List<TransferReceiveItemPrintDto> printItems = new ArrayList<>();
+        for (int i = 0; i < itemsToProcess.size(); i++) {
+            TransferReceiveItemRowDto src = itemsToProcess.get(i);
+            TransferReceiveItemPrintDto pi = new TransferReceiveItemPrintDto();
+            pi.setSerialNo(src.getSerialNo());
+            pi.setItemName(src.getItemName());
+            pi.setItemCode(src.getItemCode());
+            pi.setBatchNo(src.getBatchNo());
+            pi.setDateOfExpire(src.getDateOfExpire());
+            double packs = src.getReceivingQty() != null ? src.getReceivingQty().doubleValue() : 0;
+            double units = packs * src.getUnitsPerPack();
+            pi.setQty(packs);
+            pi.setQtyInUnits(units);
+            pi.setIssuedQty(src.getIssuedQty());
+            BigDecimal grossRate = src.getGrossRate() != null ? src.getGrossRate() : BigDecimal.ZERO;
+            double ratePerPack = grossRate.doubleValue();
+            pi.setRate(ratePerPack);
+            pi.setNetRate(ratePerPack);
+            double lineNetValue = grossRate.multiply(BigDecimal.valueOf(packs)).doubleValue();
+            pi.setNetValue(lineNetValue);
+            pi.setPurchaseRate(src.getPurchaseRate());
+            pi.setRetailRate(src.getRetailRate());
+            pi.setCostRate(src.getCostRate());
+            BigDecimal qtyByUnits = BigDecimal.valueOf(units);
+            pi.setValueAtPurchaseRate(BigDecimal.valueOf(src.getPurchaseRate()).multiply(qtyByUnits));
+            pi.setValueAtRetailRate(BigDecimal.valueOf(src.getRetailRate()).multiply(qtyByUnits));
+            pi.setLineGrossTotal(grossRate.multiply(BigDecimal.valueOf(packs)));
+            printItems.add(pi);
+        }
+        return printItems;
+    }
+
+    // TODO(annotation: TransactionAttribute, ejb_not_mapped)
+    public TransferReceivePrintDto loadPrintDtoByBillId(long billId) {
+        Bill bill = em.find(Bill.class, billId);
+        if (bill == null) {
+            return null;
+        }
+
+        TransferReceivePrintDto dto = new TransferReceivePrintDto();
+        dto.setReceiveNo(safeStr(bill.getDeptId()));
+        dto.setReceivedAt(bill.getCreatedAt());
+        dto.setComments(safeStr(bill.getComments()));
+        dto.setNetTotal(Math.abs(bill.getNetTotal()));
+
+        Department dept = bill.getDepartment() != null ? bill.getDepartment() : bill.getToDepartment();
+        if (dept != null) {
+            dto.setToDepartmentName(safeStr(dept.getName()));
+            dto.setDepartmentPrintingName(dept.getPrintingName() != null
+                    ? dept.getPrintingName() : safeStr(dept.getName()));
+            dto.setDepartmentAddress(safeStr(dept.getAddress()));
+            dto.setDepartmentPhone1(safeStr(dept.getTelephone1()));
+            dto.setDepartmentPhone2(safeStr(dept.getTelephone2()));
+            dto.setDepartmentFax(safeStr(dept.getFax()));
+            dto.setDepartmentEmail(safeStr(dept.getEmail()));
+            String phones = safeStr(dept.getTelephone1());
+            String p2 = safeStr(dept.getTelephone2());
+            if (!p2.isEmpty()) phones += " / " + p2;
+            dto.setInstitutionPhone(phones);
+            Institution inst = dept.getInstitution();
+            if (inst != null) {
+                dto.setInstitutionName(safeStr(inst.getName()));
+                dto.setInstitutionAddress(safeStr(inst.getAddress()));
+                dto.setInstitutionFax(safeStr(inst.getFax()));
+                dto.setInstitutionEmail(safeStr(inst.getEmail()));
+            }
+        }
+
+        if (bill.getCreater() != null) {
+            dto.setReceivedByName(bill.getCreater().getWebUserPerson() != null
+                    ? safeStr(bill.getCreater().getWebUserPerson().getName()) : "");
+            dto.setReceivedByStaffCode(bill.getCreater().getStaff() != null
+                    ? safeStr(bill.getCreater().getStaff().getCode()) : "");
+        }
+
+        if (bill.getApproveUser() != null) {
+            dto.setApprovedByName(bill.getApproveUser().getWebUserPerson() != null
+                    ? safeStr(bill.getApproveUser().getWebUserPerson().getName()) : "");
+            dto.setApprovedAt(bill.getApproveAt());
+        }
+
+        Bill issueBill = bill.getBackwardReferenceBill();
+        if (issueBill != null) {
+            dto.setIssueNo(safeStr(issueBill.getDeptId()));
+            dto.setIssuedAt(issueBill.getCreatedAt());
+            dto.setIssuedNetTotal(Math.abs(issueBill.getNetTotal()));
+            Department fromDept = issueBill.getFromDepartment() != null
+                    ? issueBill.getFromDepartment() : issueBill.getDepartment();
+            if (fromDept != null) {
+                dto.setFromDepartmentName(safeStr(fromDept.getName()));
+            }
+            if (issueBill.getCreater() != null) {
+                dto.setIssuedByName(issueBill.getCreater().getWebUserPerson() != null
+                        ? safeStr(issueBill.getCreater().getWebUserPerson().getName()) : "");
+            }
+            if (issueBill.getToStaff() != null && issueBill.getToStaff().getPerson() != null) {
+                dto.setTransporterName(safeStr(issueBill.getToStaff().getPerson().getNameWithTitle()));
+            }
+        }
+
+        String sql = "SELECT COALESCE(bi.searialNo, 0), i.name, COALESCE(i.code, ''),"
+                + " ib.batchNo, COALESCE(ib.dateOfExpire, pbi.doe) AS dateOfExpire,"
+                + " ABS(bi.qty) AS qty, ABS(pbi.qty) AS qtyInUnits,"
+                + " ABS(bi.rate) AS rate, ABS(bi.netValue) AS netValue,"
+                + " COALESCE(ib.purcahseRate, 0), COALESCE(ib.retailsaleRate, 0),"
+                + " COALESCE(ib.costRate, 0)"
+                + " FROM " + billItemTable() + " bi"
+                + " JOIN " + pharmBillItemTable() + " pbi ON pbi.billItem_ID = bi.ID"
+                + " JOIN " + itemBatchTable() + " ib ON ib.ID = pbi.itemBatch_ID"
+                + " JOIN " + itemTable() + " i ON i.ID = bi.item_ID"
+                + " WHERE bi.bill_ID = ? AND (bi.retired IS NULL OR bi.retired = 0)"
+                + " ORDER BY COALESCE(bi.searialNo, 0), bi.ID";
+
+        @SuppressWarnings("unchecked")
+        List<Object[]> rows = em.createNativeQuery(sql)
+                .setParameter(1, billId)
+                .getResultList();
+
+        List<TransferReceiveItemPrintDto> items = new ArrayList<>();
+        int serial = 1;
+        for (Object[] row : rows) {
+            TransferReceiveItemPrintDto item = new TransferReceiveItemPrintDto();
+            item.setSerialNo(serial++);
+            item.setItemName(row[1] != null ? row[1].toString() : "");
+            item.setItemCode(row[2] != null ? row[2].toString() : "");
+            item.setBatchNo(row[3] != null ? row[3].toString() : "");
+            item.setDateOfExpire(toDate(row[4]));
+            double qty    = toDouble(row[5]);
+            double units  = toDouble(row[6]);
+            double rate   = toDouble(row[7]);
+            double net    = toDouble(row[8]);
+            double prRate = toDouble(row[9]);
+            double rrRate = toDouble(row[10]);
+            double crRate = toDouble(row[11]);
+            item.setQty(qty);
+            item.setQtyInUnits(units);
+            item.setRate(rate);
+            item.setNetRate(rate);
+            item.setNetValue(net);
+            item.setPurchaseRate(prRate);
+            item.setRetailRate(rrRate);
+            item.setCostRate(crRate);
+            BigDecimal unitsBd = BigDecimal.valueOf(units);
+            item.setValueAtPurchaseRate(BigDecimal.valueOf(prRate).multiply(unitsBd));
+            item.setValueAtRetailRate(BigDecimal.valueOf(rrRate).multiply(unitsBd));
+            item.setLineGrossTotal(BigDecimal.valueOf(rate).multiply(BigDecimal.valueOf(qty)));
+            items.add(item);
+        }
+        dto.setItems(items);
+        return dto;
+    }
+
+    private static String safeStr(String s) {
+        return s != null ? s : "";
+    }
+
+    // TODO(annotation: TransactionAttribute, ejb_not_mapped)
+    public boolean isAlreadyReceived(long issuedBillId) {
+        String sql = "SELECT"
+                + " COALESCE(SUM(ABS(pbi.qty)), 0) AS totalIssued,"
+                + " COALESCE((SELECT SUM(ABS(rpbi.qty))"
+                + "   FROM " + billTable() + " rb"
+                + "   JOIN " + billItemTable() + " rbi ON rbi.bill_ID = rb.ID"
+                + "   JOIN " + pharmBillItemTable() + " rpbi ON rpbi.billItem_ID = rbi.ID"
+                + "   WHERE rb.backwardReferenceBill_ID = ?"
+                + "   AND rb.billType = 'PharmacyTransferReceive'"
+                + "   AND rb.DTYPE != 'CancelledBill'"
+                + "   AND (rbi.retired IS NULL OR rbi.retired = 0)), 0) AS totalReceived"
+                + " FROM " + billItemTable() + " bi"
+                + " JOIN " + pharmBillItemTable() + " pbi ON pbi.billItem_ID = bi.ID"
+                + " WHERE bi.bill_ID = ? AND (bi.retired IS NULL OR bi.retired = 0)";
+
+        Object[] row = (Object[]) em.createNativeQuery(sql)
+                .setParameter(1, issuedBillId)
+                .setParameter(2, issuedBillId)
+                .getSingleResult();
+
+        double totalIssued = toDouble(row[0]);
+        double totalReceived = toDouble(row[1]);
+
+        if (totalIssued <= 0) {
+            return false;
+        }
+        return totalReceived >= totalIssued - 0.001;
+    }
+
+    private void updateFullyIssuedIfComplete(long issuedBillId, Long updaterId) {
+        String sql = "SELECT"
+                + " SUM(ABS(pbi.qty)) AS totalIssued,"
+                + " COALESCE((SELECT SUM(ABS(rpbi.qty))"
+                + "   FROM " + billTable() + " rb"
+                + "   JOIN " + billItemTable() + " rbi ON rbi.bill_ID = rb.ID"
+                + "   JOIN " + pharmBillItemTable() + " rpbi ON rpbi.billItem_ID = rbi.ID"
+                + "   WHERE rb.backwardReferenceBill_ID = ?"
+                + "   AND rb.billType = 'PharmacyTransferReceive'"
+                + "   AND rb.DTYPE != 'CancelledBill'"
+                + "   AND (rbi.retired IS NULL OR rbi.retired = 0)), 0) AS totalReceived"
+                + " FROM " + billItemTable() + " bi"
+                + " JOIN " + pharmBillItemTable() + " pbi ON pbi.billItem_ID = bi.ID"
+                + " WHERE bi.bill_ID = ?"
+                + " AND (bi.retired IS NULL OR bi.retired = 0)";
+
+        Object[] row = (Object[]) em.createNativeQuery(sql)
+                .setParameter(1, issuedBillId)
+                .setParameter(2, issuedBillId)
+                .getSingleResult();
+
+        double totalIssued = toDouble(row[0]);
+        double totalReceived = toDouble(row[1]);
+
+        if (totalIssued > 0 && totalReceived >= totalIssued - 0.001) {
+            String updateSql = "UPDATE " + billTable()
+                    + " SET fullyIssued=1, fullyIssuedAt=NOW()"
+                    + (updaterId != null ? ", fullyIssuedBy_ID=" + updaterId : "")
+                    + " WHERE ID=? AND (fullyIssued IS NULL OR fullyIssued=0)";
+            em.createNativeQuery(updateSql)
+                    .setParameter(1, issuedBillId)
+                    .executeUpdate();
+        }
+    }
+
+    private void deductStock(long stockId, double qty) {
+        int updated = em.createNativeQuery(
+                "UPDATE " + stockTable() + " SET stock=stock-? WHERE ID=? AND stock>=?")
+                .setParameter(1, qty)
+                .setParameter(2, stockId)
+                .setParameter(3, qty)
+                .executeUpdate();
+        if (updated == 0) {
+            throw new RuntimeException(
+                    "Insufficient stock for stock ID " + stockId + " (requested qty=" + qty + ")");
+        }
+    }
+
+    private long findOrCreateDeptStock(long deptId, long itemBatchId, double addQty) {
+        @SuppressWarnings("unchecked")
+        List<Object> found = em.createNativeQuery(
+                "SELECT ID FROM " + stockTable()
+                + " WHERE department_ID=? AND itemBatch_ID=?"
+                + " AND (retired IS NULL OR retired=0) LIMIT 1")
+                .setParameter(1, deptId)
+                .setParameter(2, itemBatchId)
+                .getResultList();
+
+        if (!found.isEmpty()) {
+            long stockId = ((Number) found.get(0)).longValue();
+            em.createNativeQuery("UPDATE " + stockTable() + " SET stock=stock+? WHERE ID=?")
+                    .setParameter(1, addQty)
+                    .setParameter(2, stockId)
+                    .executeUpdate();
+            return stockId;
+        } else {
+            em.createNativeQuery(
+                "INSERT INTO " + stockTable()
+                + " (department_ID, itemBatch_ID, stock, retired)"
+                + " VALUES (?,?,?,0)")
+                .setParameter(1, deptId)
+                .setParameter(2, itemBatchId)
+                .setParameter(3, addQty)
+                .executeUpdate();
+            return ((Number) em.createNativeQuery("SELECT LAST_INSERT_ID()").getSingleResult()).longValue();
+        }
+    }
+
+    private double fetchStockQty(long stockId) {
+        Object result = em.createNativeQuery(
+                "SELECT stock FROM " + stockTable() + " WHERE ID=?")
+                .setParameter(1, stockId)
+                .getSingleResult();
+        return result == null ? 0.0 : ((Number) result).doubleValue();
+    }
+
+    private StockAggregateResult computeAggregates(long itemId, long ampItemId, long itemBatchId, long departmentId, long institutionId, double postAddStockQty, double retailRate, double purchaseRate, double costRate) {
+        StockAggregateResult r = new StockAggregateResult();
+        r.setStockQty(postAddStockQty);
+
+        String batchSql =
+            "SELECT"
+            + "  SUM(CASE WHEN d.institution_ID = ? THEN s.stock ELSE 0 END) AS instBatchQty,"
+            + "  SUM(s.stock) AS totalBatchQty"
+            + " FROM " + stockTable() + " s"
+            + " JOIN " + departmentTable() + " d ON s.department_ID = d.ID"
+            + " WHERE s.itemBatch_ID = ?";
+
+        Object[] batchRow = (Object[]) em.createNativeQuery(batchSql)
+                .setParameter(1, institutionId)
+                .setParameter(2, itemBatchId)
+                .getSingleResult();
+
+        double instBatchQty  = batchRow[0] == null ? 0.0 : ((Number) batchRow[0]).doubleValue();
+        double totalBatchQty = batchRow[1] == null ? 0.0 : ((Number) batchRow[1]).doubleValue();
+
+        r.setInstitutionBatchQty(instBatchQty);
+        r.setTotalBatchQty(totalBatchQty);
+        r.setInstitutionBatchStockValueAtPurchaseRate(instBatchQty * purchaseRate);
+        r.setTotalBatchStockValueAtPurchaseRate(totalBatchQty * purchaseRate);
+        r.setInstitutionBatchStockValueAtSaleRate(instBatchQty * retailRate);
+        r.setTotalBatchStockValueAtSaleRate(totalBatchQty * retailRate);
+        r.setInstitutionBatchStockValueAtCostRate(instBatchQty * costRate);
+        r.setTotalBatchStockValueAtCostRate(totalBatchQty * costRate);
+
+        String itemSql =
+            "SELECT"
+            + "  SUM(CASE WHEN s.department_ID = ? THEN s.stock ELSE 0 END) AS deptItemQty,"
+            + "  SUM(CASE WHEN d.institution_ID = ? THEN s.stock ELSE 0 END) AS instItemQty,"
+            + "  SUM(s.stock) AS totalItemQty,"
+            + "  SUM(CASE WHEN s.department_ID = ? THEN COALESCE(ib.purcahseRate,0)*s.stock ELSE 0 END) AS deptItemPurchVal,"
+            + "  SUM(CASE WHEN d.institution_ID = ? THEN COALESCE(ib.purcahseRate,0)*s.stock ELSE 0 END) AS instItemPurchVal,"
+            + "  SUM(COALESCE(ib.purcahseRate,0)*s.stock) AS totalItemPurchVal,"
+            + "  SUM(CASE WHEN s.department_ID = ? THEN COALESCE(ib.costRate,0)*s.stock ELSE 0 END) AS deptItemCostVal,"
+            + "  SUM(CASE WHEN d.institution_ID = ? THEN COALESCE(ib.costRate,0)*s.stock ELSE 0 END) AS instItemCostVal,"
+            + "  SUM(COALESCE(ib.costRate,0)*s.stock) AS totalItemCostVal,"
+            + "  SUM(CASE WHEN s.department_ID = ? THEN COALESCE(ib.retailsaleRate,0)*s.stock ELSE 0 END) AS deptItemRetailVal,"
+            + "  SUM(CASE WHEN d.institution_ID = ? THEN COALESCE(ib.retailsaleRate,0)*s.stock ELSE 0 END) AS instItemRetailVal,"
+            + "  SUM(COALESCE(ib.retailsaleRate,0)*s.stock) AS totalItemRetailVal"
+            + " FROM " + stockTable() + " s"
+            + " JOIN " + itemBatchTable() + " ib ON s.itemBatch_ID = ib.ID"
+            + " JOIN " + departmentTable() + " d ON s.department_ID = d.ID"
+            + " WHERE ib.item_ID = ?";
+
+        Object[] itemRow = (Object[]) em.createNativeQuery(itemSql)
+                .setParameter(1, departmentId)
+                .setParameter(2, institutionId)
+                .setParameter(3, departmentId)
+                .setParameter(4, institutionId)
+                .setParameter(5, departmentId)
+                .setParameter(6, institutionId)
+                .setParameter(7, departmentId)
+                .setParameter(8, institutionId)
+                .setParameter(9, itemId)
+                .getSingleResult();
+
+        r.setDepartmentItemStock(toDouble(itemRow[0]));
+        r.setInstitutionItemStock(toDouble(itemRow[1]));
+        r.setTotalItemStock(toDouble(itemRow[2]));
+        r.setItemStockValueAtPurchaseRate(toDouble(itemRow[3]));
+        r.setInstitutionItemStockValueAtPurchaseRate(toDouble(itemRow[4]));
+        r.setTotalItemStockValueAtPurchaseRate(toDouble(itemRow[5]));
+        r.setItemStockValueAtCostRate(toDouble(itemRow[6]));
+        r.setInstitutionItemStockValueAtCostRate(toDouble(itemRow[7]));
+        r.setTotalItemStockValueAtCostRate(toDouble(itemRow[8]));
+        r.setItemStockValueAtSaleRate(toDouble(itemRow[9]));
+        r.setInstitutionItemStockValueAtSaleRate(toDouble(itemRow[10]));
+        r.setTotalItemStockValueAtSaleRate(toDouble(itemRow[11]));
+
+        return r;
+    }
+
+    private static double toDouble(Object o) {
+        return o == null ? 0.0 : ((Number) o).doubleValue();
+    }
+
+    private static Date toDate(Object o) {
+        if (o == null) {
+            return null;
+        }
+        if (o instanceof java.sql.Timestamp) {
+            return new Date(((java.sql.Timestamp) o).getTime());
+        }
+        if (o instanceof java.sql.Date) {
+            return new Date(((java.sql.Date) o).getTime());
+        }
+        if (o instanceof Date) {
+            return (Date) o;
+        }
+        if (o instanceof java.time.LocalDateTime) {
+            return Date.from(((java.time.LocalDateTime) o)
+                    .atZone(java.time.ZoneId.systemDefault()).toInstant());
+        }
+        if (o instanceof java.time.LocalDate) {
+            return Date.from(((java.time.LocalDate) o)
+                    .atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
+        }
+        return new Date();
+    }
+
+    private void insertStockHistory(long pbId, TransferReceiveItemRowDto item, StockAggregateResult agg, long ampItemId, long itemBatchId, long departmentId, long institutionId) {
+        Date now = new Date();
+        Calendar cal = Calendar.getInstance();
+
+        em.createNativeQuery(
+            "INSERT INTO " + stockHistoryTable()
+            + " (pbItem_ID, itemBatch_ID, institution_ID, department_ID, item_ID,"
+            + " retailRate, wholesaleRate, purchaseRate, costRate,"
+            + " stockAt, fromDate, createdAt,"
+            + " stockQty, instituionBatchQty, totalBatchQty,"
+            + " itemStock, institutionItemStock, totalItemStock,"
+            + " stockSaleValue, stockPurchaseValue, stockCostValue,"
+            + " institutionBatchStockValueAtSaleRate, totalBatchStockValueAtSaleRate,"
+            + " institutionBatchStockValueAtPurchaseRate, totalBatchStockValueAtPurchaseRate,"
+            + " institutionBatchStockValueAtCostRate, totalBatchStockValueAtCostRate,"
+            + " itemStockValueAtSaleRate, institutionItemStockValueAtSaleRate, totalItemStockValueAtSaleRate,"
+            + " itemStockValueAtPurchaseRate, institutionItemStockValueAtPurchaseRate, totalItemStockValueAtPurchaseRate,"
+            + " itemStockValueAtCostRate, institutionItemStockValueAtCostRate, totalItemStockValueAtCostRate,"
+            + " hxYear, hxMonth, hxDate, hxWeek,"
+            + " retired)"
+            + " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0)")
+            .setParameter(1, pbId)
+            .setParameter(2, itemBatchId)
+            .setParameter(3, institutionId)
+            .setParameter(4, departmentId)
+            .setParameter(5, ampItemId)
+            .setParameter(6, item.getBatchRetailRate())
+            .setParameter(7, item.getBatchWholesaleRate())
+            .setParameter(8, item.getBatchPurchaseRate())
+            .setParameter(9, item.getBatchCostRate() != null ? item.getBatchCostRate() : item.getBatchPurchaseRate())
+            .setParameter(10, new java.sql.Date(now.getTime()))
+            .setParameter(11, new Timestamp(now.getTime()))
+            .setParameter(12, new Timestamp(now.getTime()))
+            .setParameter(13, agg.getStockQty())
+            .setParameter(14, agg.getInstitutionBatchQty())
+            .setParameter(15, agg.getTotalBatchQty())
+            .setParameter(16, agg.getDepartmentItemStock())
+            .setParameter(17, agg.getInstitutionItemStock())
+            .setParameter(18, agg.getTotalItemStock())
+            .setParameter(19, agg.getStockQty() * item.getBatchRetailRate())
+            .setParameter(20, agg.getStockQty() * item.getBatchPurchaseRate())
+            .setParameter(21, agg.getStockQty() * (item.getBatchCostRate() != null
+                    ? item.getBatchCostRate() : item.getBatchPurchaseRate()))
+            .setParameter(22, agg.getInstitutionBatchStockValueAtSaleRate())
+            .setParameter(23, agg.getTotalBatchStockValueAtSaleRate())
+            .setParameter(24, agg.getInstitutionBatchStockValueAtPurchaseRate())
+            .setParameter(25, agg.getTotalBatchStockValueAtPurchaseRate())
+            .setParameter(26, agg.getInstitutionBatchStockValueAtCostRate())
+            .setParameter(27, agg.getTotalBatchStockValueAtCostRate())
+            .setParameter(28, agg.getItemStockValueAtSaleRate())
+            .setParameter(29, agg.getInstitutionItemStockValueAtSaleRate())
+            .setParameter(30, agg.getTotalItemStockValueAtSaleRate())
+            .setParameter(31, agg.getItemStockValueAtPurchaseRate())
+            .setParameter(32, agg.getInstitutionItemStockValueAtPurchaseRate())
+            .setParameter(33, agg.getTotalItemStockValueAtPurchaseRate())
+            .setParameter(34, agg.getItemStockValueAtCostRate())
+            .setParameter(35, agg.getInstitutionItemStockValueAtCostRate())
+            .setParameter(36, agg.getTotalItemStockValueAtCostRate())
+            .setParameter(37, cal.get(Calendar.YEAR))
+            .setParameter(38, cal.get(Calendar.MONTH))
+            .setParameter(39, cal.get(Calendar.DATE))
+            .setParameter(40, cal.get(Calendar.WEEK_OF_YEAR))
+            .executeUpdate();
+    }
+
+    private double[] insertFinanceDetails(long billId, long[] biIds, long[] pbIds, List<TransferReceiveItemRowDto> items) {
+        BigDecimal totalCostValue      = BigDecimal.ZERO;
+        BigDecimal totalPurchaseValue  = BigDecimal.ZERO;
+        BigDecimal totalRetailSaleValue = BigDecimal.ZERO;
+        BigDecimal totalWholesaleValue = BigDecimal.ZERO;
+        BigDecimal totalQuantity       = BigDecimal.ZERO;
+        BigDecimal billNetTotal        = BigDecimal.ZERO;
+
+        for (int i = 0; i < items.size(); i++) {
+            TransferReceiveItemRowDto item = items.get(i);
+
+            BigDecimal packs = item.getReceivingQty();
+            BigDecimal unitsPerPack = BigDecimal.valueOf(item.getUnitsPerPack() > 0 ? item.getUnitsPerPack() : 1.0);
+            BigDecimal qty = packs; // qty in packs stored in BillItem
+            BigDecimal qtyByUnits = packs.multiply(unitsPerPack);
+
+            BigDecimal grossRate = item.getGrossRate() != null ? item.getGrossRate() : BigDecimal.ZERO;
+            BigDecimal lineGrossTotal = grossRate.multiply(packs).negate(); // negative
+
+            BigDecimal batchRetail    = BigDecimal.valueOf(item.getBatchRetailRate());
+            BigDecimal batchPurchase  = BigDecimal.valueOf(item.getBatchPurchaseRate());
+            BigDecimal batchWholesale = BigDecimal.valueOf(item.getBatchWholesaleRate());
+            BigDecimal costRate       = (item.getBatchCostRate() != null && item.getBatchCostRate() > 0)
+                    ? BigDecimal.valueOf(item.getBatchCostRate())
+                    : batchPurchase;
+
+            BigDecimal itemCostValue      = costRate.multiply(qtyByUnits);
+            BigDecimal itemRetailValue    = batchRetail.multiply(qtyByUnits);
+            BigDecimal itemPurchaseValue  = batchPurchase.multiply(qtyByUnits);
+            BigDecimal itemWholesaleValue = batchWholesale.multiply(qtyByUnits);
+
+            BillItemFinanceDetails bifd = new BillItemFinanceDetails();
+            bifd.setBillItem(em.getReference(BillItem.class, biIds[i]));
+            bifd.setCreatedAt(new Date());
+
+            bifd.setLineNetRate(grossRate);
+            bifd.setGrossRate(grossRate);
+            bifd.setLineGrossRate(grossRate);
+            bifd.setBillCostRate(BigDecimal.ZERO);
+            bifd.setTotalCostRate(costRate);
+            bifd.setLineCostRate(costRate);
+            bifd.setCostRate(costRate);
+            bifd.setPurchaseRate(BigDecimal.valueOf(item.getPurchaseRate()));
+            bifd.setRetailSaleRate(BigDecimal.valueOf(item.getRetailRate()));
+            bifd.setWholesaleRate(BigDecimal.valueOf(item.getWholesaleRate()));
+
+            bifd.setLineGrossTotal(lineGrossTotal);
+            bifd.setGrossTotal(lineGrossTotal);
+            bifd.setLineNetTotal(lineGrossTotal);
+            bifd.setNetTotal(lineGrossTotal);
+
+            bifd.setLineCost(itemCostValue);
+            bifd.setBillCost(BigDecimal.ZERO);
+            bifd.setTotalCost(itemCostValue);
+
+            bifd.setValueAtCostRate(costRate.multiply(qtyByUnits));
+            bifd.setValueAtPurchaseRate(batchPurchase.multiply(qtyByUnits));
+            bifd.setValueAtRetailRate(batchRetail.multiply(qtyByUnits));
+            bifd.setValueAtWholesaleRate(batchWholesale.multiply(qtyByUnits));
+
+            bifd.setQuantity(qty);
+            bifd.setQuantityByUnits(qtyByUnits);
+            bifd.setTotalQuantity(qty);
+            bifd.setFreeQuantity(BigDecimal.ZERO);
+            bifd.setFreeQuantityByUnits(BigDecimal.ZERO);
+            bifd.setUnitsPerPack(unitsPerPack);
+
+            bifd.setLineDiscount(BigDecimal.ZERO);
+            bifd.setLineExpense(BigDecimal.ZERO);
+            bifd.setLineTax(BigDecimal.ZERO);
+            bifd.setTotalDiscount(BigDecimal.ZERO);
+            bifd.setTotalExpense(BigDecimal.ZERO);
+            bifd.setTotalTax(BigDecimal.ZERO);
+            bifd.setProfitMargin(BigDecimal.ZERO);
+
+            em.persist(bifd);
+            em.flush();
+
+            // Link BillItemFinanceDetails into BillItem
+            em.createNativeQuery("UPDATE " + billItemTable()
+                    + " SET BILLITEMFINANCEDETAILS_ID=? WHERE ID=?")
+                    .setParameter(1, bifd.getId())
+                    .setParameter(2, biIds[i])
+                    .executeUpdate();
+
+            // Update PharmaceuticalBillItem with computed rate values
+            em.createNativeQuery("UPDATE " + pharmBillItemTable()
+                    + " SET costRate=?, costValue=?, retailValue=?, purchaseValue=? WHERE ID=?")
+                    .setParameter(1, costRate.doubleValue())
+                    .setParameter(2, itemCostValue.doubleValue())
+                    .setParameter(3, itemRetailValue.doubleValue())
+                    .setParameter(4, itemPurchaseValue.doubleValue())
+                    .setParameter(5, pbIds[i])
+                    .executeUpdate();
+
+            totalCostValue       = totalCostValue.add(itemCostValue);
+            totalPurchaseValue   = totalPurchaseValue.add(itemPurchaseValue);
+            totalRetailSaleValue = totalRetailSaleValue.add(itemRetailValue);
+            totalWholesaleValue  = totalWholesaleValue.add(itemWholesaleValue);
+            totalQuantity        = totalQuantity.add(qty);
+            // billNetTotal accumulates the abs net value (grossRate * packs)
+            billNetTotal         = billNetTotal.add(grossRate.multiply(packs));
+        }
+
+        // BillFinanceDetails — one row per bill; netTotal stored as negative
+        Bill billRef = em.getReference(Bill.class, billId);
+        BillFinanceDetails bfd = new BillFinanceDetails();
+        bfd.setBill(billRef);
+        bfd.setCreatedAt(new Date());
+        bfd.setNetTotal(billNetTotal.negate());
+        bfd.setGrossTotal(billNetTotal.negate());
+        // Bill-level line totals, same sign as the item lines (#25387): the
+        // Transfer Receive Summary reads BillFinanceDetails.lineNetTotal.
+        bfd.setLineNetTotal(billNetTotal.negate());
+        bfd.setLineGrossTotal(billNetTotal.negate());
+        bfd.setTotalCostValue(totalCostValue);
+        bfd.setTotalPurchaseValue(totalPurchaseValue);
+        bfd.setTotalRetailSaleValue(totalRetailSaleValue);
+        bfd.setTotalWholesaleValue(totalWholesaleValue);
+        bfd.setTotalQuantity(totalQuantity);
+        bfd.setTotalFreeQuantity(BigDecimal.ZERO);
+        em.persist(bfd);
+        em.flush();
+
+        em.createNativeQuery("UPDATE " + billTable() + " SET BILLFINANCEDETAILS_ID=? WHERE ID=?")
+                .setParameter(1, bfd.getId())
+                .setParameter(2, billId)
+                .executeUpdate();
+
+        return new double[]{
+            billNetTotal.doubleValue(),        // [0] absNetTotal
+            totalCostValue.doubleValue(),      // [1] totalCostValue
+            totalPurchaseValue.doubleValue(),  // [2] totalPurchaseValue
+            totalRetailSaleValue.doubleValue(),// [3] totalRetailSaleValue
+            totalWholesaleValue.doubleValue()  // [4] totalWholesaleValue
+        };
+    }
+
+    private String resolveTable(String upperName) {
+        Object name = em.createNativeQuery("SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES" + " WHERE TABLE_SCHEMA = DATABASE() AND UPPER(TABLE_NAME) = ? LIMIT 1").setParameter(1, upperName).getSingleResult();
+        return name.toString();
+    }
+
+    private String stockHistoryTable() {
+        if (tStockHistory == null) {
+            tStockHistory = resolveTable("STOCKHISTORY");
+        }
+        return tStockHistory;
+    }
+
+    private String stockTable() {
+        if (tStock == null) {
+            tStock = resolveTable("STOCK");
+        }
+        return tStock;
+    }
+
+    private String itemBatchTable() {
+        if (tItemBatch == null) {
+            tItemBatch = resolveTable("ITEMBATCH");
+        }
+        return tItemBatch;
+    }
+
+    private String departmentTable() {
+        if (tDepartment == null) {
+            tDepartment = resolveTable("DEPARTMENT");
+        }
+        return tDepartment;
+    }
+
+    private String billTable() {
+        if (tBill == null) {
+            tBill = resolveTable("BILL");
+        }
+        return tBill;
+    }
+
+    private String billItemTable() {
+        if (tBillItem == null) {
+            tBillItem = resolveTable("BILLITEM");
+        }
+        return tBillItem;
+    }
+
+    private String pharmBillItemTable() {
+        if (tPharmBillItem == null) {
+            tPharmBillItem = resolveTable("PHARMACEUTICALBILLITEM");
+        }
+        return tPharmBillItem;
+    }
+
+    private String itemTable() {
+        if (tItem == null) {
+            tItem = resolveTable("ITEM");
+        }
+        return tItem;
+    }
+}

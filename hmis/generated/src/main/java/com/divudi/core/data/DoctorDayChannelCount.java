@@ -1,0 +1,74 @@
+package com.divudi.core.data;
+
+import com.divudi.core.entity.Staff;
+import java.util.Date;
+
+public class DoctorDayChannelCount {
+
+    public DoctorDayChannelCount() {
+    }
+
+    public DoctorDayChannelCount(Staff staff, Date appointmentDate, Long booked, Long cancelled, Long refunded) {
+        this.staff = staff;
+        this.appointmentDate = appointmentDate;
+        this.booked = booked;
+        this.cancelled = cancelled;
+        this.refunded = refunded;
+    }
+
+    public DoctorDayChannelCount(Staff staff, Date appointmentDate, Long booked) {
+        this.staff = staff;
+        this.appointmentDate = appointmentDate;
+        this.booked = booked;
+    }
+
+    private Staff staff;
+
+    private Date appointmentDate;
+
+    private Long booked;
+
+    private Long cancelled;
+
+    private Long refunded;
+
+    public Staff getStaff() {
+        return staff;
+    }
+
+    public void setStaff(Staff staff) {
+        this.staff = staff;
+    }
+
+    public Date getAppointmentDate() {
+        return appointmentDate;
+    }
+
+    public void setAppointmentDate(Date appointmentDate) {
+        this.appointmentDate = appointmentDate;
+    }
+
+    public Long getBooked() {
+        return booked;
+    }
+
+    public void setBooked(Long booked) {
+        this.booked = booked;
+    }
+
+    public Long getCancelled() {
+        return cancelled;
+    }
+
+    public void setCancelled(Long cancelled) {
+        this.cancelled = cancelled;
+    }
+
+    public Long getRefunded() {
+        return refunded;
+    }
+
+    public void setRefunded(Long refunded) {
+        this.refunded = refunded;
+    }
+}

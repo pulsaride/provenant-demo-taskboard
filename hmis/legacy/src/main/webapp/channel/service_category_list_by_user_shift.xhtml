@@ -1,0 +1,1302 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+
+        <ui:composition template="/channel/channel_reports.xhtml">
+
+            <ui:define name="subContent">
+                <h:form>
+
+                    <p:panel >
+                        <f:facet name="header">
+                            <i class="fa fa-money-bill-wave mt-2"/>
+                            <p:outputLabel value="Channel Service Category By User Shift" class="mx-2 mt-2"></p:outputLabel>
+
+
+                        </f:facet>
+                        <div class="row g-3 align-items-end mb-3">
+                            <div class="col-md-3">
+                                <p:outputLabel for="fromDate" class="d-block mb-1">
+                                    <i class="fa fa-calendar me-1"/> From
+                                </p:outputLabel>
+                                <p:calendar
+                                    class="w-100"
+                                    inputStyleClass="w-100"
+                                    id="fromDate"
+                                    value="#{channelReportController.fromDate}"
+                                    pattern="#{sessionController.applicationPreference.longDateTimeFormat}"
+                                    ></p:calendar>
+                            </div>
+
+                            <div class="col-md-3">
+                                <p:outputLabel for="toDate" class="d-block mb-1">
+                                    <i class="fa fa-calendar me-1"/> To
+                                </p:outputLabel>
+                                <p:calendar
+                                    class="w-100"
+                                    inputStyleClass="w-100"
+                                    id="toDate"
+                                    value="#{channelReportController.toDate}"
+                                    pattern="#{sessionController.applicationPreference.longDateTimeFormat}"
+                                    ></p:calendar>
+                            </div>
+
+                            <div class="col-md-3">
+                                <p:outputLabel for="cmbUser" class="d-block mb-1">
+                                    <i class="fas fa-user me-1"/> User
+                                </p:outputLabel>
+                                <p:autoComplete
+                                    class="w-100"
+                                    inputStyleClass="w-100"
+                                    id="cmbUser"
+                                    placeholder="All Users"
+                                    forceSelection="true"
+                                    completeMethod="#{webUserController.completeUser}"
+                                    var="w" itemLabel="#{w.webUserPerson.name}"
+                                    itemValue="#{w}"
+                                    value="#{channelReportController.webUser}" >
+                                </p:autoComplete>
+                            </div>
+
+                            <div class="col-md-3">
+                                <p:commandButton
+                                    id="btnProcess"
+                                    icon="fa-solid fa-cogs"
+                                    class="ui-button-warning"
+                                    value="Process"
+                                    title="List the selected user's shifts in this date range"
+                                    ajax="false"
+                                    action="#{channelReportController.listShiftStartBills()}" >
+                                </p:commandButton>
+                            </div>
+                        </div>
+
+
+
+                        <p:dataTable rendered="#{channelReportController.categorywiseDetailsWrapperDTO eq null and channelReportController.bookingsByShiftDto eq null}" value="#{channelReportController.shiftStartBills}" var="ssb" rowKey="#{ssb.id}">
+
+                            <p:column headerText="Date" width="10%" >
+                                <h:outputText value="#{ssb.billDate}" >
+                                    <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" ></f:convertDateTime>
+                                </h:outputText>
+
+                            </p:column>
+                            <p:column headerText="Start Time"  width="15%" >
+                                <h:outputText value="#{ssb.createdAt}" >
+                                    <f:convertDateTime pattern="#{sessionController.applicationPreference.longTimeFormat}" ></f:convertDateTime>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="End Time"  width="15%" >
+                                <h:outputText value="#{ssb.referenceBill ne null ? ssb.referenceBill.createdAt : 'Not Yet'}" >
+                                    <f:convertDateTime pattern="#{sessionController.applicationPreference.longTimeFormat}" ></f:convertDateTime>
+                                </h:outputText>
+                            </p:column>
+                            <p:column width="15%" style="text-align: center; font-weight: bold" headerText="User" filterMatchMode="contains" filterBy="#{ssb.creater.name}">
+                                #{ssb.creater.webUserPerson.nameWithTitle}
+                            </p:column>
+
+                            <p:column headerText="Shift End" style="text-align: center" rendered="true" width="25%" >
+                                <h:panelGroup rendered="#{ssb.referenceBill eq null}" class="text-danger">
+                                    <h:outputText value="NOT Ended" ></h:outputText>
+                                </h:panelGroup>
+                                <h:panelGroup rendered="#{ssb.referenceBill ne null}" class="text-success">
+                                    <h:outputText value="Ended at " ></h:outputText>
+                                    <h:outputText value="#{ssb.referenceBill.createdAt}" >
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}" ></f:convertDateTime>
+                                    </h:outputText>
+                                </h:panelGroup>
+                            </p:column>
+
+                            <p:column headerText="Actions" width="30%" style="text-align: center">
+                                <div class="d-flex flex-column gap-2">
+                                    <h:panelGroup rendered="#{ssb.referenceBill eq null}" >
+                                        <p:commandButton 
+                                            ajax="false"
+                                            class="ui-button-danger"
+                                            value="View Summary - Not Closed" 
+                                            action="#{channelReportController.generateChannelCategorywiseDetailsForShitEndFromChannelReportController(ssb.id)}"  
+                                            ></p:commandButton>
+                                    </h:panelGroup>
+                                    <h:panelGroup rendered="#{ssb.referenceBill ne null}" >
+                                        <p:commandButton 
+                                            ajax="false"
+                                            class="ui-button-success"
+                                            value="View Closed Summary" 
+                                            action="#{channelReportController.generateChannelCategorywiseDetailsForShitEndFromChannelReportController(ssb.id)}"  
+                                            ></p:commandButton>
+                                    </h:panelGroup>
+                                    <p:commandButton 
+                                        ajax="false"
+                                        class="ui-button-primary"
+                                        value="Summary Collection Report" 
+                                        action="#{channelReportController.generateChannelBookingBillsForShitEndFromChannelReportController(ssb.id)}" />
+                                </div>
+
+                            </p:column>
+
+                        </p:dataTable>
+                        <h:panelGroup rendered="#{channelReportController.categorywiseDetailsWrapperDTO ne null}">
+
+                            <div class="row my-4" style="font-weight: bold">
+                                <div class="col-4" >
+                                    <h:outputLabel value="Shift Start Date :" ></h:outputLabel>
+                                    <h:outputLabel class="mx-3" value="#{channelReportController.categorywiseDetailsWrapperDTO.billingStartDate}">
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}" ></f:convertDateTime>
+                                    </h:outputLabel>
+                                </div>
+                                <div class="col-4">
+                                    <h:outputLabel value="Shift End Date :" class="mx-3"></h:outputLabel>
+                                    <h:outputLabel value="#{channelReportController.categorywiseDetailsWrapperDTO.billingEndDate eq null ? 'Not End Yet':channelReportController.categorywiseDetailsWrapperDTO.billingEndDate}">
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}" ></f:convertDateTime>
+                                    </h:outputLabel>
+                                </div>
+                                <div class="col-4">
+                                    <h:outputLabel value="Cashier Name :" class="mx-3"></h:outputLabel>
+                                    <h:outputLabel value="#{channelReportController.categorywiseDetailsWrapperDTO.cashierUserName}"></h:outputLabel>
+                                </div>
+                            </div>
+
+                            <hr></hr>
+
+                            <p:outputLabel value="Channel Income for the Shift" style="display:block; text-align:center; font-weight:bold; font-size:22px;
+                                           border-bottom:2px solid black; padding-bottom:5px; width:fit-content; margin:20px auto;"></p:outputLabel>
+
+                            <p:dataTable  value="#{channelReportController.categorywiseDetailsWrapperDTO.dtoList}" var="wrapper" >
+
+                                <p:column headerText="Category" width="10em" >
+                                    <h:outputText value="#{wrapper.category}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                                <p:column headerText="Cash Total" width="10em" >
+                                    <h:outputText value="#{wrapper.cashTotal}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                                <p:column headerText="Card Total" width="10em" >
+                                    <h:outputText value="#{wrapper.cardTotal}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                                <p:column headerText="Agent Total" width="10em" >
+                                    <h:outputText value="#{wrapper.agentTotal}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                                <p:column headerText="Cancel Total" width="10em" >
+                                    <h:outputText value="#{wrapper.cancelTotal}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                                <p:column headerText="Refund Total" width="10em" >
+                                    <h:outputText value="#{wrapper.refundTotal}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                                <p:column headerText="Doctor Payment" width="10em" >
+                                    <h:outputText value="#{wrapper.totalDoctorPayment}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                                <p:column headerText="Hospital Payment" width="10em" >
+                                    <h:outputText value="#{wrapper.totalHospitalPayment}" > 
+                                    </h:outputText>
+
+                                </p:column>
+
+                            </p:dataTable>
+
+                            <hr></hr>
+                            
+                            <p:outputLabel value="OPD Income for the Shift" style="display:block; text-align:center; font-weight:bold; font-size:22px;
+                                           border-bottom:2px solid black; padding-bottom:5px; width:fit-content; margin:20px auto;"></p:outputLabel>
+
+
+                            <p:dataTable
+                                id="tblOpd"
+                                style="padding: 0px!important; margin: 0px!important;" 
+
+                                value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.rows}" var="row"
+                                paginator="true" 
+                                rows="#{opdReportController.rowsPerPageForScreen}" 
+                                rowsPerPageTemplate="#{opdReportController.rowsPerPageForScreen}, 5,10,15,50,100,500,1000,2000,5000,10000"
+                                paginatorPosition="bottom">
+                                <p:column headerText="Bill No" width="16em" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.bill.deptId}"  style="padding: 0px!important; margin: 0px!important;" />
+                                    <f:facet name="footer" >
+                                        <h:outputText value="Total Amounts" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+                                <p:column headerText="Patient"  style="padding: 0px!important; margin: 0px!important;" width="8em">
+                                    <h:outputText value="#{row.bill.patient.person.nameWithTitle}"  style="padding: 0px!important; margin: 0px!important;" />
+                                </p:column>
+                                <p:column headerText="Date"   width="10em" >
+                                    <h:outputText value="#{row.bill.createdAt}"  style="padding: 0px!important; margin: 0px!important;" >
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.shortDateTimeFormat}" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Net Total"  width="10em" class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.bill.netTotal}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.netTotal}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+                                <p:column headerText="Cash"   width="10em"  class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.cashValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.cashValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Card"   width="10em" class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.cardValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.cardValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Cheque" rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.chequeValue gt 0}"   width="10em"  class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.chequeValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.chequeValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Slip" rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.slipValue gt 0}"   width="10em"  class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.slipValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.slipValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Online" rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.onlineSettlementValue gt 0}"  width="10em"  class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.onlineSettlementValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.onlineSettlementValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Inpatient Credit" rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.inpatientCreditValue gt 0}"  width="10em" class="text-end light-grey-background"  style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.inpatientCreditValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.inpatientCreditValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Outpatient Credit" rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.opdCreditValue gt 0}"  width="10em"  class="text-end light-grey-background" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.opdCreditValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.opdCreditValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Staff Credit"  rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.staffValue gt 0}"  width="10em"  class="text-end light-grey-background"  style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.staffValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.staffValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Agent Credit" rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.agentValue gt 0}"  width="10em"  class="text-end light-grey-background"  style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.agentValue}">
+                                        <f:convertNumber pattern="#,##0.00" />
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.agentValue}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Total"    width="10em" class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.grossTotal}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.grossTotal}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+                                <p:column headerText="Discount"   width="10em"  class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.discount}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.discount}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Service Charge" rendered="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.serviceCharge gt 0}" width="10em"   class="text-end"  style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.serviceCharge}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.serviceCharge}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Actual Total"    width="10em" class="text-end" style="padding: 0px!important; margin: 0px!important;" >
+                                    <h:outputText value="#{row.netTotal}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.opdBundle.summaryRow.netTotal}" style="padding: 0px!important; margin: 0px!important; font-weight: bold" >
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputText>
+                                    </f:facet>
+
+                                </p:column>
+                                <p:column headerText="Actions" exportable="false" styleClass="alignTop" width="5em">
+                                    <p:commandLink 
+                                        value="View" 
+                                        style="font-size: #{opdReportController.fontSizeForScreen}!important;" 
+                                        class="mx-1"
+                                        action="#{billSearch.navigateToViewBillByAtomicBillType()}" 
+                                        ajax="false">
+                                        <f:setPropertyActionListener value="#{row.bill}" target="#{billSearch.bill}" />
+                                    </p:commandLink>
+                                    <p:commandLink 
+                                        value="Admin" 
+                                        style="font-size: #{opdReportController.fontSizeForScreen}!important;" 
+                                        class="mx-1"
+                                        action="#{billSearch.navigateToAdminBillByAtomicBillType()}" 
+                                        ajax="false" 
+                                        rendered="#{webUserController.hasPrivilege('Developers')}">
+                                        <f:setPropertyActionListener value="#{row.bill}" target="#{billSearch.bill}" />
+                                    </p:commandLink>
+                                </p:column>
+                            </p:dataTable>
+
+                            <hr></hr>
+                            
+                            <h:panelGroup rendered="#{configOptionApplicationController.getBooleanValueByKey('Show Pharmacy Income for the Shit in Channel Service Category by User', false)}">
+                                <p:outputLabel value="Pharmacy Income for the Shift" style="display:block; text-align:center; font-weight:bold; font-size:22px;
+                                           border-bottom:2px solid black; padding-bottom:5px; width:fit-content; margin:20px auto;"></p:outputLabel>
+
+                                <p:dataTable
+                                    id="tblPharmacy"
+                                    style="padding: 0px!important; margin: 0px!important;"
+
+                                    value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.rows}" var="row"
+                                    paginator="true"
+                                    rows="#{pharmacySummaryReportController.rowsPerPageForScreen}"
+                                    rowsPerPageTemplate="#{pharmacySummaryReportController.rowsPerPageForScreen}, 5,10,15,50,100,500,1000,2000,5000,10000"
+                                    paginatorPosition="bottom">
+                                    <!-- use for the add title for the excel-->
+                                    <p:column headerText="Bill No" width="16em"
+                                            style="padding: 0px!important; margin: 0px!important;">
+                                        <h:outputText value="#{row.bill.deptId}"
+                                                    style="padding: 0px!important; margin: 0px!important;"/>
+                                        <f:facet name="footer">
+                                            <h:outputText value="Total Amounts"
+                                                        style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Patient" width="10em" style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportPatientVisible}">
+                                        <h:outputText value="#{row.bill.patient.person.nameWithTitle}"
+                                                    style="padding: 0px!important; margin: 0px!important;"/>
+                                    </p:column>
+
+                                    <p:column headerText="Date" width="10em"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportDateVisible}">
+                                        <h:outputText value="#{row.bill.createdAt}"
+                                                    style="padding: 0px!important; margin: 0px!important;">
+                                            <f:convertDateTime
+                                                pattern="#{sessionController.applicationPreference.shortDateTimeFormat}"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column headerText="Net Total" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportNetTotalVisible}">
+                                        <h:outputText value="#{row.bill.netTotal}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.netTotal}"
+                                                        style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Cash" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportCashVisible}">
+                                        <h:outputText value="#{row.cashValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.cashValue}"
+                                                        style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Card" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportCardVisible and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.cardValue gt 0}">
+                                        <h:outputText value="#{row.cardValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.cardValue}"
+                                                        style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Cheque" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportChequeVisible and 
+                                                        channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.chequeValue gt 0}">
+                                        <h:outputText value="#{row.chequeValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.chequeValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Slip" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportSlipVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.slipValue gt 0}">
+                                        <h:outputText value="#{row.slipValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.slipValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Staff Welfare" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportStaffWelfareVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.staffWelfareValue gt 0}">
+                                        <h:outputText value="#{row.staffWelfareValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.staffWelfareValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="eWallet" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportEWalletVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.eWalletValue gt 0}">
+                                        <h:outputText value="#{row.eWalletValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.eWalletValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Voucher" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportVoucherVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.voucherValue gt 0}">
+                                        <h:outputText value="#{row.voucherValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.voucherValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="IOU" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportIouVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.iouValue gt 0}">
+                                        <h:outputText value="#{row.iouValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.iouValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Patient Deposit" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportPatientDepositVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.patientDepositValue gt 0}">
+                                        <h:outputText value="#{row.patientDepositValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.patientDepositValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Inpatient Credit" width="10em" class="text-end light-grey-background"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportInpatientCreditVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.inpatientCreditValue gt 0}">
+                                        <h:outputText value="#{row.inpatientCreditValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.inpatientCreditValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Outpatient Credit" width="10em" class="text-end light-grey-background"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportOutpatientCreditVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.opdCreditValue gt 0}">
+                                        <h:outputText value="#{row.opdCreditValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.opdCreditValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Staff Credit" width="10em" class="text-end light-grey-background"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportStaffCreditVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.staffValue gt 0}">
+                                        <h:outputText value="#{row.staffValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.staffValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Agent Credit" width="10em" class="text-end light-grey-background"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportAgentCreditVisible 
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.agentValue gt 0}">
+                                        <h:outputText value="#{row.agentValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.agentValue}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Total" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportTotalVisible}">
+                                        <h:outputText value="#{row.grossTotal}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.grossTotal}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Discount" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportDiscountVisible}">
+                                        <h:outputText value="#{commonFunctionsProxy.reverseSign(row.discount)}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{commonFunctionsProxy.reverseSign(channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.discount)}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Service Charge" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportServiceChargeVisible
+                                                        and channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.serviceCharge gt 0}">
+                                        <h:outputText value="#{row.serviceCharge}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText
+                                                value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.serviceCharge}"
+                                                style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Actual Total" width="10em" class="text-end"
+                                            style="padding: 0px!important; margin: 0px!important;"
+                                            rendered="#{userSettingsController.pharmacyIncomeReportActualTotalVisible}">
+                                        <h:outputText value="#{row.actualTotal}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.actualTotal}"
+                                                        style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Cost" width="10em" class="text-end"
+                                            rendered="#{configOptionApplicationController.getBooleanValueByKey('Display Cost Value in Pharmacy Reports', true)}"
+                                            style="padding: 0px!important; margin: 0px!important;">
+                                        <h:outputText value="#{row.bill.billFinanceDetails.totalCostValue}">
+                                            <f:convertNumber pattern="#,##0.00"/>
+                                        </h:outputText>
+                                        <f:facet name="footer">
+                                            <h:outputText value="#{channelReportController.categorywiseDetailsWrapperDTO.pharmacyBundle.summaryRow.totalCostValue}"
+                                                        style="padding: 0px!important; margin: 0px!important; font-weight: bold">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                    </p:column>
+                                    <p:column headerText="Actions" exportable="false" styleClass="alignTop" width="5em">
+                                        <p:commandLink
+                                            value="View"
+                                            style="font-size: #{pharmacySummaryReportController.fontSizeForScreen}!important;"
+                                            class="mx-1"
+                                            action="#{billSearch.navigateToViewBillByAtomicBillTypeByBillId(row.bill.id)}"
+                                            ajax="false">
+                                        </p:commandLink>
+                                    </p:column>
+                                </p:dataTable>
+                            </h:panelGroup>
+                        </h:panelGroup>
+
+                        <h:panelGroup rendered="#{channelReportController.bookingsByShiftDto ne null}">
+                            <p:panel >
+                                <div class="row g-3 align-items-end mb-3">
+                                    <div class="col-md-3">
+                                        <p:outputLabel for="supplierMenu" value="Category" class="d-block mb-1"/>
+                                        <p:selectCheckboxMenu value="#{channelReportController.categoryList}" label="All Categories"
+                                                            id="supplierMenu"
+                                                            filter="true"
+                                                            styleClass="w-100"
+                                                            converter="categoryConverter"
+                                                            filterMatchMode="contains">
+                                            <f:selectItems value="#{serviceCategoryController.items}" var="item"
+                                                        itemLabel="#{item.name}" itemValue="#{item}" />
+                                        </p:selectCheckboxMenu>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <p:outputLabel for="cmbPaymentMethod" value="Payment Method" class="d-block mb-1"/>
+                                        <p:selectCheckboxMenu value="#{channelReportController.paymentMethods}" label="All Payment Methods"
+                                                            id="cmbPaymentMethod"
+                                                            filter="true"
+                                                            styleClass="w-100"
+                                                            filterMatchMode="contains">
+                                            <f:selectItems value="#{enumController.paymentMethodsForChannelSettling}" var="method"
+                                                        itemLabel="#{method.label}" itemValue="#{method}" />
+                                        </p:selectCheckboxMenu>
+                                    </div>
+
+                                    <div class="col-md-6 d-flex flex-wrap gap-2 justify-content-md-end">
+                                        <p:commandButton
+                                            id="btnUpdate"
+                                            ajax="false"
+                                            icon="fas fa-filter"
+                                            class="ui-button-warning"
+                                            value="Apply Filters"
+                                            title="Reload this shift's report with the selected category and payment method filters"
+                                            action="#{channelReportController.updateChannelBookingBillsForShitEndFromChannelReportController()}"/>
+
+                                        <p:commandButton
+                                            id="btnExportExcel"
+                                            value="Export to Excel"
+                                            ajax="false"
+                                            icon="fas fa-file-excel"
+                                            title="Download this report as an Excel workbook"
+                                            class="ui-button-success">
+                                            <p:fileDownload value="#{channelReportController.channelSummaryCollectionReportAsExcel}" />
+                                        </p:commandButton>
+                                        <p:commandButton id="btnPrint" value="Print" icon="fas fa-print" class="ui-button-info" type="button"
+                                                         title="Print this report">
+                                            <p:printer target="reportPrint"/>
+                                        </p:commandButton>
+                                    </div>
+                                </div>
+
+                                <style>
+                                    @media print {
+                                        @page {
+                                            size: A4 landscape;
+                                            margin: 10mm 8mm 12mm 8mm;
+                                            @bottom-right {
+                                                content: "Page " counter(page) " of " counter(pages);
+                                                font-family: Arial, sans-serif;
+                                                font-size: 8pt;
+                                            }
+                                        }
+
+                                        body {
+                                            margin: 0 !important;
+                                            -webkit-print-color-adjust: exact;
+                                            print-color-adjust: exact;
+                                        }
+
+                                        .summary-collection-print {
+                                            width: 100% !important;
+                                            font-family: Arial, sans-serif;
+                                            font-size: 9pt;
+                                            color: #000;
+                                        }
+
+                                        .summary-collection-print .report-title {
+                                            font-size: 12pt !important;
+                                        }
+
+                                        .summary-collection-print hr {
+                                            margin: 4px 0;
+                                            border-top: 1px solid #000;
+                                        }
+
+                                        /* Keep the cashier / shift details on one line set; A4 width is below the Bootstrap md breakpoint */
+                                        .summary-collection-print .report-meta {
+                                            display: flex !important;
+                                            flex-wrap: wrap;
+                                            margin: 0 0 6px 0 !important;
+                                        }
+
+                                        .summary-collection-print .report-meta > div {
+                                            flex: 0 0 33.33% !important;
+                                            max-width: 33.33% !important;
+                                            padding: 1px 4px !important;
+                                            font-size: 8.5pt;
+                                        }
+
+                                        .summary-collection-print .ui-datatable {
+                                            margin-bottom: 8px !important;
+                                        }
+
+                                        .summary-collection-print .ui-datatable-tablewrapper {
+                                            overflow: visible !important;
+                                        }
+
+                                        .summary-collection-print .ui-datatable table {
+                                            /* Slightly under 100% so the collapsed outer border is not clipped at the page edge */
+                                            width: calc(100% - 2px) !important;
+                                            table-layout: auto !important;
+                                            border-collapse: collapse !important;
+                                            font-size: 8pt !important;
+                                        }
+
+                                        .summary-collection-print .ui-datatable-header {
+                                            width: calc(100% - 2px) !important;
+                                            box-sizing: border-box;
+                                            padding: 3px 4px !important;
+                                            font-size: 9pt !important;
+                                            text-align: left !important;
+                                            background: #e9ecef !important;
+                                            border: 1px solid #000 !important;
+                                            border-bottom: none !important;
+                                        }
+
+                                        .summary-collection-print .ui-datatable thead th,
+                                        .summary-collection-print .ui-datatable tbody td,
+                                        .summary-collection-print .ui-datatable tfoot td {
+                                            padding: 2px 3px !important;
+                                            border: 1px solid #000 !important;
+                                            min-width: 0 !important;
+                                            white-space: normal !important;
+                                            word-break: break-word;
+                                            line-height: 1.2;
+                                        }
+
+                                        .summary-collection-print .ui-datatable thead th {
+                                            background: #f2f2f2 !important;
+                                            font-weight: bold;
+                                        }
+
+                                        /* Theme header cells drop the right edge; draw it so the last column closes */
+                                        .summary-collection-print .ui-datatable .ui-datatable-tablewrapper > table > thead > tr > th,
+                                        .summary-collection-print .ui-datatable .ui-datatable-tablewrapper > table > thead > tr > th:last-child,
+                                        .summary-collection-print .ui-datatable .ui-datatable-tablewrapper > table > tbody > tr > td:last-child,
+                                        .summary-collection-print .ui-datatable .ui-datatable-tablewrapper > table > tfoot > tr > td:last-child {
+                                            border-right: 1px solid #000 !important;
+                                        }
+
+                                        .summary-collection-print .ui-datatable tfoot td {
+                                            font-weight: bold;
+                                        }
+
+                                        /* Repeat column headers on every page and never split a row */
+                                        .summary-collection-print .ui-datatable thead {
+                                            display: table-header-group;
+                                        }
+
+                                        .summary-collection-print .ui-datatable tfoot {
+                                            display: table-row-group;
+                                        }
+
+                                        .summary-collection-print .ui-datatable tr {
+                                            page-break-inside: avoid;
+                                            break-inside: avoid;
+                                        }
+
+                                        .summary-collection-print .collection-summary {
+                                            font-size: 9pt !important;
+                                            page-break-inside: avoid;
+                                            break-inside: avoid;
+                                        }
+
+                                        .summary-collection-print .collection-summary td {
+                                            border: 1px solid #000 !important;
+                                            padding: 3px 6px !important;
+                                        }
+
+                                        .summary-collection-print .signature-block {
+                                            display: flex !important;
+                                            margin-top: 40px !important;
+                                            page-break-inside: avoid;
+                                            break-inside: avoid;
+                                        }
+
+                                        .summary-collection-print .signature-block > div {
+                                            flex: 0 0 33.33% !important;
+                                            max-width: 33.33% !important;
+                                            padding: 0 10px !important;
+                                            font-size: 8.5pt;
+                                        }
+                                    }
+                                </style>
+
+                                <h:panelGroup id="reportPrint" layout="block" styleClass="summary-collection-print">
+                                    <!-- Report header -->
+                                    <div class="text-center fw-bold" style="font-weight: bold">
+                                        <h:outputText value="#{sessionController.institution.name}" styleClass="report-title" style="font-size: 1.1rem;"/>
+                                        <br/>
+                                        <h:outputText value="Summary Collection Report"/>
+                                    </div>
+                                    <hr/>
+                                    <div class="row mb-2 report-meta" style="font-weight: bold">
+                                        <div class="col-md-3">
+                                            <h:outputText value="Cashier : "/>
+                                            <h:outputText value="#{channelReportController.bookingsByShiftDto.cashierUserName}"/>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <h:outputText value="Shift Start : "/>
+                                            <h:outputText value="#{channelReportController.bookingsByShiftDto.shiftStartAt}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                            </h:outputText>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <h:outputText value="Shift End : "/>
+                                            <h:outputText value="#{channelReportController.bookingsByShiftDto.shiftEndAt}"
+                                                          rendered="#{channelReportController.bookingsByShiftDto.shiftEndAt ne null}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                            </h:outputText>
+                                            <h:outputText value="Not Ended"
+                                                          rendered="#{channelReportController.bookingsByShiftDto.shiftEndAt eq null}"/>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <h:outputText value="Processed By : "/>
+                                            <h:outputText value="#{channelReportController.bookingsByShiftDto.processedBy}"/>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <h:outputText value="Processed At : "/>
+                                            <h:outputText value="#{channelReportController.bookingsByShiftDto.processDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                            </h:outputText>
+                                        </div>
+                                    </div>
+
+                                    <!-- Empty result -->
+                                    <h:panelGroup layout="block" class="text-muted my-3"
+                                                  rendered="#{channelReportController.bookingsByShiftDto.isEmpty()}">
+                                        <h:outputText value="No bills match the selected filters for this shift."/>
+                                    </h:panelGroup>
+
+                                    <h:panelGroup layout="block" rendered="#{not channelReportController.bookingsByShiftDto.isEmpty()}">
+
+                                        <!-- One table per payment method section. No paginator: every row must be visible for reconciliation. -->
+                                        <ui:repeat value="#{channelReportController.bookingsByShiftDto.sections}" var="section">
+                                            <p:dataTable value="#{section.rows}" var="row" rowIndexVar="n"
+                                                         styleClass="mb-3 table-sm"
+                                                         rowKey="#{row.bsId}">
+                                                <f:facet name="header">
+                                                    <h:outputText value="#{section.label}"/>
+                                                    <h:outputText value=" (#{section.billCount} bills)" class="ml-2"/>
+                                                </f:facet>
+
+                                                <p:column headerText="Serial" style="text-align: center; width: 3rem;">
+                                                    <h:outputText value="#{n+1}"/>
+                                                </p:column>
+
+                                                <p:column headerText="Bill No" style="text-align: center; white-space: nowrap; min-width: 13em;">
+                                                    <h:outputText value="#{row.billDeptId}"/>
+                                                </p:column>
+
+                                                <p:column headerText="Appointment Date" style="text-align: center;">
+                                                    <h:outputText value="#{row.appoinmentDate}">
+                                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Created" style="text-align: center;">
+                                                    <h:outputText value="#{row.billedDate}">
+                                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                                    </h:outputText>
+                                                </p:column>
+
+                                                <p:column headerText="Doctor / Consultant">
+                                                    <h:outputText value="#{row.doctorName}"/>
+                                                </p:column>
+
+                                                <p:column headerText="Patient Name">
+                                                    <h:outputText value="#{row.patientName}"/>
+                                                </p:column>
+
+                                                <!-- Card section only -->
+                                                <p:column headerText="Card Ref No" rendered="#{section.paymentMethod eq 'Card'}">
+                                                    <h:outputText value="#{row.cardRefNo}"/>
+                                                </p:column>
+
+                                                <p:column headerText="Bank" rendered="#{section.paymentMethod eq 'Card'}">
+                                                    <h:outputText value="#{row.cardBank}"/>
+                                                </p:column>
+
+                                                <!-- Agent section only -->
+                                                <p:column headerText="Agent" rendered="#{section.paymentMethod eq 'Agent'}">
+                                                    <h:outputText value="#{row.agentName}"/>
+                                                </p:column>
+
+                                                <p:column headerText="Agent Ref No" rendered="#{section.paymentMethod eq 'Agent'}">
+                                                    <h:outputText value="#{row.agentRefNo}"/>
+                                                </p:column>
+
+                                                <!-- Multiple section only: one column per split payment method (empty list for other sections) -->
+                                                <p:columns value="#{section.splitMethods}" var="m"
+                                                           headerText="#{m eq 'Card' ? 'Card (Credit/Debit)' : m.label}"
+                                                           style="text-align: right;">
+                                                    <h:outputText value="#{row.getSplitValue(m)}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                    <f:facet name="footer">
+                                                        <h:outputText value="#{section.getSplitTotal(m)}">
+                                                            <f:convertNumber pattern="#,##0.00"/>
+                                                        </h:outputText>
+                                                    </f:facet>
+                                                </p:columns>
+
+                                                <p:column headerText="Collected" style="text-align: right;" rendered="#{section.multiple}">
+                                                    <h:outputText value="#{row.collectionValue}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                    <f:facet name="footer">
+                                                        <h:outputText value="#{section.collectionTotal}">
+                                                            <f:convertNumber pattern="#,##0.00"/>
+                                                        </h:outputText>
+                                                    </f:facet>
+                                                </p:column>
+
+                                                <p:column headerText="Hospital Fee" style="text-align: right;">
+                                                    <h:outputText value="#{row.hosFee}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                    <f:facet name="footer">
+                                                        <h:outputText value="#{section.hosFeeTotal}">
+                                                            <f:convertNumber pattern="#,##0.00"/>
+                                                        </h:outputText>
+                                                    </f:facet>
+                                                </p:column>
+
+                                                <p:column headerText="Doctor Fee" style="text-align: right;">
+                                                    <h:outputText value="#{row.doctorFee}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                    <f:facet name="footer">
+                                                        <h:outputText value="#{section.doctorFeeTotal}">
+                                                            <f:convertNumber pattern="#,##0.00"/>
+                                                        </h:outputText>
+                                                    </f:facet>
+                                                </p:column>
+
+                                                <p:column headerText="Total Fee" style="text-align: right; font-weight: bold;">
+                                                    <h:outputText value="#{row.totalAppoinmentFee}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                    <f:facet name="footer">
+                                                        <h:outputText value="#{section.totalAmount}">
+                                                            <f:convertNumber pattern="#,##0.00"/>
+                                                        </h:outputText>
+                                                    </f:facet>
+                                                </p:column>
+
+                                                <p:column headerText="Status" style="text-align: center;">
+                                                    <h:outputText value="#{row.status}"
+                                                                  styleClass="#{row.status eq 'Cancelled' or row.status eq 'Cancellation' or row.status eq 'Refund' or row.status eq 'Refunded' ? 'text-danger' : ''}"/>
+                                                </p:column>
+                                            </p:dataTable>
+                                        </ui:repeat>
+
+                                        <!-- Summary by appointment date -->
+                                        <p:dataTable value="#{channelReportController.bookingsByShiftDto.summeryDtos}" var="row" rowIndexVar="n"
+                                                     styleClass="mb-3 table-sm"
+                                                     rowKey="#{row.appoimentDate}">
+                                            <f:facet name="header">
+                                                <h:outputText value="Summary by Appointment Date"/>
+                                            </f:facet>
+
+                                            <p:column headerText="Serial" style="text-align: center; width: 3rem;">
+                                                <h:outputText value="#{n+1}"/>
+                                            </p:column>
+
+                                            <p:column headerText="Appointment Date" style="text-align: center;">
+                                                <h:outputText value="#{row.appoimentDate}">
+                                                    <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Total Appointments" style="text-align: right; font-weight: bold;">
+                                                <h:outputText value="#{row.totalActiveAppoinments}">
+                                                    <f:convertNumber pattern="#,##0"/>
+                                                </h:outputText>
+                                            </p:column>
+
+                                            <p:column headerText="Total Amount" style="text-align: right; font-weight: bold;">
+                                                <h:outputText value="#{row.totalAmount}">
+                                                    <f:convertNumber pattern="#,##0.00"/>
+                                                </h:outputText>
+                                                <f:facet name="footer">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.allTotalAmount}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                </f:facet>
+                                            </p:column>
+
+                                            <p:column headerText="Total Doc Fee" style="text-align: right;">
+                                                <h:outputText value="#{row.totalDocFee}">
+                                                    <f:convertNumber pattern="#,##0.00"/>
+                                                </h:outputText>
+                                                <f:facet name="footer">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.allDoctorFeeTotal}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                </f:facet>
+                                            </p:column>
+
+                                            <p:column headerText="Total Hospital Fee" style="text-align: right;">
+                                                <h:outputText value="#{row.totalHosFee}">
+                                                    <f:convertNumber pattern="#,##0.00"/>
+                                                </h:outputText>
+                                                <f:facet name="footer">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.allHosFeeTotal}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                </f:facet>
+                                            </p:column>
+
+                                            <!-- One column per payment method that has a collection; footer = collection amount -->
+                                            <p:columns value="#{channelReportController.bookingsByShiftDto.collections}" var="c"
+                                                       headerText="#{c.label}" style="text-align: right;">
+                                                <h:outputText value="#{row.getMethodTotal(c.paymentMethod)}">
+                                                    <f:convertNumber pattern="#,##0.00"/>
+                                                </h:outputText>
+                                                <f:facet name="footer">
+                                                    <h:outputText value="#{c.amount}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                </f:facet>
+                                            </p:columns>
+                                        </p:dataTable>
+
+                                        <!-- Shift End Collection Summary -->
+                                        <table class="collection-summary" style="width: 100%; border-collapse: collapse; font-weight: bold; font-size: 14px; text-align: left;">
+                                            <ui:repeat value="#{channelReportController.bookingsByShiftDto.collections}" var="c">
+                                                <tr>
+                                                    <td style="border: 2px solid #ccc; padding: 6px;">
+                                                        <h:outputText value="Total #{c.label} Collection"/>
+                                                    </td>
+                                                    <td style="border: 2px solid #ccc; padding: 6px; text-align: right;">
+                                                        <h:outputText value="#{c.amount}">
+                                                            <f:convertNumber pattern="#,##0.00"/>
+                                                        </h:outputText>
+                                                    </td>
+                                                </tr>
+                                            </ui:repeat>
+                                            <tr style="background-color: #f2f2f2;">
+                                                <td style="border: 2px solid #ccc; padding: 6px; font-weight: bold;">
+                                                    <h:outputText value="Grand Total Collection"/>
+                                                </td>
+                                                <td style="border: 2px solid #ccc; padding: 6px; text-align: right; font-weight: bold;">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.grandCollectionTotal}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid #ccc; padding: 6px;">
+                                                    <h:outputText value="Total Valid Appointments"/>
+                                                </td>
+                                                <td style="border: 2px solid #ccc; padding: 6px; text-align: right;">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.totalValidAppoinments}">
+                                                        <f:convertNumber pattern="#,##0"/>
+                                                    </h:outputText>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid #ccc; padding: 6px;">
+                                                    <h:outputText value="Cancel and Refund Collection"/>
+                                                </td>
+                                                <td style="border: 2px solid #ccc; padding: 6px; text-align: right;">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.allCancelTotal + channelReportController.bookingsByShiftDto.allRefundTotal}">
+                                                        <f:convertNumber pattern="#,##0.00"/>
+                                                    </h:outputText>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid #ccc; padding: 6px;">
+                                                    <h:outputText value="Total Cancel Appointments"/>
+                                                </td>
+                                                <td style="border: 2px solid #ccc; padding: 6px; text-align: right;">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.allCancelAppoinments}">
+                                                        <f:convertNumber pattern="#,##0"/>
+                                                    </h:outputText>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid #ccc; padding: 6px;">
+                                                    <h:outputText value="Total Refund Appointments"/>
+                                                </td>
+                                                <td style="border: 2px solid #ccc; padding: 6px; text-align: right;">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.allRefundAppoinments}">
+                                                        <f:convertNumber pattern="#,##0"/>
+                                                    </h:outputText>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border: 2px solid #ccc; padding: 6px;">
+                                                    <h:outputText value="Total Cancel And Refund Appointments"/>
+                                                </td>
+                                                <td style="border: 2px solid #ccc; padding: 6px; text-align: right;">
+                                                    <h:outputText value="#{channelReportController.bookingsByShiftDto.allCancelAppoinments + channelReportController.bookingsByShiftDto.allRefundAppoinments}">
+                                                        <f:convertNumber pattern="#,##0"/>
+                                                    </h:outputText>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Signature block -->
+                                        <div class="row signature-block" style="margin-top: 60px;">
+                                            <div class="col-4 text-center">
+                                                <div style="border-top: 1px solid #000; padding-top: 4px;">
+                                                    <h:outputText value="Cashier Signature"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <div style="border-top: 1px solid #000; padding-top: 4px;">
+                                                    <h:outputText value="Handover Date / Time"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <div style="border-top: 1px solid #000; padding-top: 4px;">
+                                                    <h:outputText value="Received By (Name &amp; Signature)"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </h:panelGroup>
+                                </h:panelGroup>
+
+                            </p:panel>
+                        </h:panelGroup>
+
+
+                    </p:panel>
+
+
+
+                </h:form>
+
+            </ui:define>
+        </ui:composition>
+
+    </h:body>
+</html>

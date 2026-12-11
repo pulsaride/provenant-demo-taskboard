@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+
+        <ui:composition template="/cashier/index.xhtml">
+
+            <ui:define name="subcontent">
+                <h:form id="depositForm">
+                    <p:panel class="m-1">
+                        <f:facet name="header">
+                            <i class="fas fa-piggy-bank mt-2"/>
+                            <p:outputLabel value="Deposit Funds" class="mx-2 mt-2"/>
+                        </f:facet>
+
+                        <div class="row">
+
+                            <!-- Left: input panels -->
+                            <div class="col-8">
+
+                                <!-- Cash Deposit -->
+                                <p:panel class="m-1 w-100">
+                                    <f:facet name="header">
+                                        <h:outputText value="Cash Deposit"/>
+                                        <p:commandButton
+                                            id="btnAddCash"
+                                            style="float: right;"
+                                            value="Add Cash"
+                                            icon="fa fa-plus"
+                                            class="ui-button-success float-end"
+                                            process="btnAddCash txtCashRefNo txtCashValue"
+                                            update="tblPayments txtTotalDepositValue txtCashRefNo txtCashValue"
+                                            action="#{financialTransactionController.addPaymentToFundDepositBill()}"/>
+                                    </f:facet>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p:outputLabel value="Reference"/>
+                                            <p:inputText
+                                                class="w-100"
+                                                id="txtCashRefNo"
+                                                onfocus="this.select()"
+                                                placeholder="Reference Number"
+                                                value="#{financialTransactionController.currentPayment.chequeRefNo}"/>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <p:outputLabel value="Value"/>
+                                            <p:inputText
+                                                class="w-100 text-end"
+                                                id="txtCashValue"
+                                                onfocus="this.select()"
+                                                value="#{financialTransactionController.currentPayment.paidValue}"/>
+                                        </div>
+                                    </div>
+                                </p:panel>
+
+                                <!-- Already-added deposits list -->
+                                <p:panel class="m-1 w-100">
+                                    <f:facet name="header">
+                                        <h:outputText value="Deposits to Submit"/>
+                                    </f:facet>
+
+                                    <p:dataTable
+                                        id="tblPayments"
+                                        value="#{financialTransactionController.currentBillPayments}"
+                                        var="bp"
+                                        emptyMessage="No Deposits Added Yet">
+                                        <p:column headerText="Payment Method">
+                                            <h:outputText value="#{bp.paymentMethod}"/>
+                                        </p:column>
+                                        <p:column headerText="Details">
+                                            <h:panelGroup rendered="#{bp.paymentMethod eq 'Cheque'}">
+                                                <div class="row">
+                                                    <h:outputLabel value="Bank : #{bp.bank.name}"/>
+                                                </div>
+                                                <div class="row">
+                                                    <h:outputLabel value="Cheque No : #{bp.referenceNo}"/>
+                                                </div>
+                                                <div class="row">
+                                                    <h:outputLabel value="Cheque Date : #{bp.chequeDate}">
+                                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}"/>
+                                                    </h:outputLabel>
+                                                </div>
+                                            </h:panelGroup>
+                                            <h:panelGroup rendered="#{bp.paymentMethod eq 'Cash'}">
+                                                <h:outputLabel value="Reference : #{bp.referenceNo}"/>
+                                            </h:panelGroup>
+                                            <h:panelGroup rendered="#{bp.paymentMethod eq 'Card'}">
+                                                <div class="row">
+                                                    <h:outputLabel value="Bank : #{bp.bank.name}"/>
+                                                </div>
+                                                <div class="row">
+                                                    <h:outputLabel value="Card Ref : #{bp.referenceNo}"/>
+                                                </div>
+                                            </h:panelGroup>
+                                            <h:panelGroup rendered="#{bp.referancePayment ne null}">
+                                                <span class="badge bg-info text-dark ms-1">Linked</span>
+                                            </h:panelGroup>
+                                        </p:column>
+                                        <p:column headerText="Value" class="text-end">
+                                            <h:outputText value="#{bp.paidValue}">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </p:column>
+                                        <p:column headerText="Action" class="text-center" width="7em">
+                                            <p:commandButton
+                                                class="ui-button-danger"
+                                                icon="fa-solid fa-trash"
+                                                id="btnRemove"
+                                                title="Remove"
+                                                process="@this"
+                                                update="tblPayments txtTotalDepositValue"
+                                                action="#{financialTransactionController.removeNonCashPaymentFromDepositBill(bp)}">
+                                            </p:commandButton>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:panel>
+
+                            </div>
+
+                            <!-- Right: deposit target and submit -->
+                            <div class="col-4">
+                                <p:panelGrid
+                                    columns="2"
+                                    class="w-100 m-1"
+                                    layout="tabular"
+                                    columnClasses="custom-col-28, custom-col-68">
+                                    <f:facet name="header">
+                                        <h:outputLabel value="Deposit To"/>
+                                        <p:commandButton
+                                            icon="fa-solid fa-check"
+                                            class="ui-button-success float-end"
+                                            style="float: right;"
+                                            value="Deposit"
+                                            ajax="false"
+                                            action="#{financialTransactionController.settleFundDepositBill()}"/>
+                                    </f:facet>
+                                    <p:outputLabel value="Cashbook"/>
+                                    <p:autoComplete
+                                        class="w-100"
+                                        inputStyleClass="w-100"
+                                        completeMethod="#{cashBookController.completeCashBook}"
+                                        value="#{financialTransactionController.depositCashBook}"
+                                        var="cb"
+                                        forceSelection="true"
+                                        itemLabel="#{cashBookController.getCashBookLabel(cb)}"
+                                        itemValue="#{cb}"
+                                        required="true"
+                                        requiredMessage="Please select a cashbook"/>
+
+                                    <p:outputLabel value="Deposit To"/>
+                                    <p:autoComplete
+                                        class="w-100"
+                                        inputStyleClass="w-100"
+                                        completeMethod="#{bankAccountController.completeBankAccount}"
+                                        value="#{financialTransactionController.currentBill.bankAccount}"
+                                        var="account"
+                                        forceSelection="true"
+                                        itemLabel="#{account.accountName}"
+                                        itemValue="#{account}"/>
+
+                                    <p:outputLabel value="Comments"/>
+                                    <p:inputTextarea
+                                        class="w-100"
+                                        rows="3"
+                                        value="#{financialTransactionController.currentBill.comments}"/>
+
+                                    <p:outputLabel value="Total Deposit Value"/>
+                                    <p:inputText
+                                        id="txtTotalDepositValue"
+                                        class="w-100 text-end"
+                                        readonly="true"
+                                        value="#{financialTransactionController.currentBill.netTotal}"/>
+                                </p:panelGrid>
+                            </div>
+
+                        </div>
+
+                    </p:panel>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+
+    </h:body>
+</html>

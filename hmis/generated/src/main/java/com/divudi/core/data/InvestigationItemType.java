@@ -1,0 +1,32 @@
+package com.divudi.core.data;
+
+public enum InvestigationItemType {
+    Label,
+    Value,
+    Calculation,
+    Flag,
+    DynamicLabel,
+    Css,
+    Barcode,
+    BarcodeVertical,
+    QrCode,
+    Investigation,
+    Template,
+    AntibioticList,
+    Antibiotic,
+    Image,
+    ExternalImage,
+    Html,
+    MeasurementUnit,
+    ReportImage,
+    WarningFlag,
+    OrganismComment,
+    List,
+    Speciality,
+    Staff,
+    Person,
+    User,
+    Patient,
+    ItemsCatetgory,
+    ;
+}

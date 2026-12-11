@@ -1,0 +1,393 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="/resources/template/template.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:au="http://xmlns.jcp.org/jsf/composite/autocomplete">
+
+    <ui:define name="content">
+
+        <style>
+            .laf-wrapper { padding: 8px 4px 24px 4px; }
+
+            .laf-toolbar {
+                display: flex;
+                gap: 16px;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                margin-bottom: 20px;
+            }
+            .laf-toolbar > .ui-panel { flex: 1 1 340px; min-width: 300px; }
+            .laf-toolbar > .ui-panel.laf-links { flex: 0 0 180px; min-width: 160px; }
+
+            .laf-field {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                margin-bottom: 10px;
+            }
+            .laf-field label {
+                font-weight: 600;
+                font-size: 12px;
+                color: #555;
+            }
+
+            .laf-actions {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid #e0e0e0;
+                align-items: center;
+            }
+            .laf-actions .ui-button { margin: 0; }
+
+            .laf-summary {
+                display: flex;
+                gap: 0;
+                margin-bottom: 10px;
+            }
+            .laf-summary .ui-panel { flex: 1; margin: 0 4px 0 0; }
+            .laf-summary .ui-panel:last-child { margin-right: 0; }
+            .laf-summary .ui-panel .ui-panel-content {
+                text-align: center;
+                padding: 8px 4px !important;
+            }
+            .laf-summary-label {
+                font-size: 11px;
+                font-weight: 600;
+                display: block;
+                margin-bottom: 2px;
+            }
+            .laf-summary-value {
+                font-size: 18px;
+                font-weight: 600;
+                display: block;
+            }
+
+            .laf-links-grid td { padding: 6px 4px !important; }
+
+            .laf-table-wrap {
+                margin-top: 16px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .laf-table-wrap .ui-datatable table {
+                min-width: 900px;
+                border-collapse: collapse;
+            }
+
+            .laf-shifts-wrap .ui-datatable table { min-width: unset; }
+        </style>
+
+        <div class="laf-wrapper">
+            <h:form id="form">
+
+                <div class="laf-toolbar">
+
+                    <!-- ═══ Leave Form Details ═══ -->
+                    <p:panel header="Leave Form Details">
+                        
+                        <p:messages id="messages"
+                            showDetail="true"
+                            closable="true"/>
+
+                        <div class="laf-field">
+                            <label>Form Number</label>
+                            <p:inputText value="#{staffLeaveApplicationFormController.currentLeaveForm.code}"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Staff</label>
+                            <au:completeStaff value="#{staffLeaveApplicationFormController.currentLeaveForm.staff}"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Leave Type</label>
+                            <p:selectOneMenu value="#{staffLeaveApplicationFormController.currentLeaveForm.leaveType}">
+                                <f:selectItem itemLabel="Select Leave Type"/>
+                                <f:selectItems value="#{enumController.leaveType}"/>
+                            </p:selectOneMenu>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>From Date</label>
+                            <p:calendar id="frmDate"
+                                        value="#{staffLeaveApplicationFormController.currentLeaveForm.fromDate}"
+                                        pattern="#{sessionController.applicationPreference.longDateFormat}"
+                                        showOn="button"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>To Date</label>
+                            <p:calendar id="toDate"
+                                        value="#{staffLeaveApplicationFormController.currentLeaveForm.toDate}"
+                                        pattern="#{sessionController.applicationPreference.longDateFormat}"
+                                        showOn="button"/>
+                        </div>
+
+                        <div class="laf-actions" style="margin-top:4px; padding-top:4px; border-top:none;">
+                            <p:commandButton value="Calculate Leave Count"
+                                             icon="ui-icon-calculator"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.calLeaveCount()}"/>
+                        </div>
+
+                        <div class="laf-summary" style="margin-top: 10px;">
+                            <p:panel header="Entitlement">
+                                <span class="laf-summary-value">
+                                    <h:outputLabel value="#{staffLeaveApplicationFormController.leaveEntitle}"/>
+                                </span>
+                            </p:panel>
+                            <p:panel header="Utilized">
+                                <span class="laf-summary-value">
+                                    <h:outputLabel value="#{staffLeaveApplicationFormController.leaved}"/>
+                                </span>
+                            </p:panel>
+                            <p:panel header="Balance">
+                                <span class="laf-summary-value">
+                                    <h:outputLabel value="#{staffLeaveApplicationFormController.leaveEntitle - staffLeaveApplicationFormController.leaved}"/>
+                                </span>
+                            </p:panel>
+                        </div>
+
+                        <div class="laf-actions" style="border-top:none; padding-top:0; margin-top:0;">
+                            <p:commandButton value="Process Shift"
+                                             icon="ui-icon-refresh"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.fetchStaffShift()}"/>
+                        </div>
+
+                        <div class="laf-shifts-wrap" style="margin-bottom: 10px;">
+                            <p:dataTable value="#{staffLeaveApplicationFormController.staffShifts}" var="l">
+                                <p:column headerText="Shift">
+                                    <h:outputLabel value="#{l.shift.name}"/>
+                                </p:column>
+                                <p:column headerText="Start">
+                                    <h:outputLabel value="#{l.shiftStartTime}"/>
+                                </p:column>
+                                <p:column headerText="End">
+                                    <h:outputLabel value="#{l.shiftEndTime}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+
+                        <div class="laf-actions" style="border-top:none; padding-top:0; margin-top:0; margin-bottom:10px;">
+                            <p:commandButton value="Process Lieu Shift"
+                                             icon="ui-icon-refresh"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.fetchStaffShiftLie()}"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Select Lieu Shift</label>
+                            <p:selectOneMenu id="s1"
+                                             var="t"
+                                             value="#{staffLeaveApplicationFormController.currentLeaveForm.staffShift}">
+                                <f:selectItem itemLabel="Select Staff Shift"/>
+                                <f:selectItems value="#{staffLeaveApplicationFormController.staffShiftsLie}"
+                                               var="itm" itemLabel="#{itm.shift.name}"
+                                               itemValue="#{itm}"/>
+                                <p:column headerText="Shift Date">
+                                    <h:outputLabel value="#{t.shiftDate}">
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}"/>
+                                    </h:outputLabel>
+                                </p:column>
+                                <p:column headerText="Shift Name">
+                                    <h:outputLabel value="#{t.shift.name}"/>
+                                </p:column>
+                            </p:selectOneMenu>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Requested Date</label>
+                            <p:calendar id="requestedDate"
+                                        value="#{staffLeaveApplicationFormController.currentLeaveForm.requestedDate}"
+                                        pattern="#{sessionController.applicationPreference.longDateFormat}"
+                                        showOn="button"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Approved By</label>
+                            <au:completeStaff value="#{staffLeaveApplicationFormController.currentLeaveForm.approvedStaff}"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Approved Date</label>
+                            <p:calendar id="approvedDate"
+                                        value="#{staffLeaveApplicationFormController.currentLeaveForm.approvedAt}"
+                                        pattern="#{sessionController.applicationPreference.longDateFormat}"
+                                        showOn="button"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Comment</label>
+                            <p:inputTextarea value="#{staffLeaveApplicationFormController.currentLeaveForm.comments}"
+                                             rows="3" style="width:100%;"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Cancel Reason</label>
+                            <p:inputText id="recomment"
+                                         value="#{staffLeaveApplicationFormController.currentLeaveForm.retireComments}"
+                                         style="width:100%;"/>
+                        </div>
+
+                        <div class="laf-actions">
+                            <p:commandButton id="btnAdd"
+                                             value="Save"
+                                             icon="ui-icon-disk"
+                                             styleClass="ui-button-success"
+                                             ajax="false"
+                                             disabled="#{staffLeaveApplicationFormController.currentLeaveForm.id ne null}"
+                                             action="#{staffLeaveApplicationFormController.saveLeaveform()}"/>
+                            <p:commandButton value="Clear"
+                                             icon="ui-icon-refresh"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.clear}"/>
+                            <p:commandButton value="Delete"
+                                             icon="ui-icon-trash"
+                                             styleClass="ui-button-danger"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.deleteLeaveForm()}"/>
+                        </div>
+                    </p:panel>
+
+                    <!-- ═══ Search Leave Forms ═══ -->
+                    <p:panel header="Search Leave Forms">
+
+                        <div class="laf-field">
+                            <label>From Date</label>
+                            <p:calendar id="srchFromDate"
+                                        value="#{staffLeaveApplicationFormController.fromDate}"
+                                        pattern="#{sessionController.applicationPreference.longDateFormat}"
+                                        showOn="button"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>To Date</label>
+                            <p:calendar id="srchToDate"
+                                        value="#{staffLeaveApplicationFormController.toDate}"
+                                        pattern="#{sessionController.applicationPreference.longDateFormat}"
+                                        showOn="button"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Staff</label>
+                            <au:completeStaff value="#{staffLeaveApplicationFormController.staff}"/>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Leave Type</label>
+                            <p:selectOneMenu id="srchLeaveType"
+                                             value="#{staffLeaveApplicationFormController.leaveType}">
+                                <f:selectItem itemLabel="Select Leave Type"/>
+                                <f:selectItems value="#{enumController.leaveType}"/>
+                            </p:selectOneMenu>
+                        </div>
+
+                        <div class="laf-field">
+                            <label>Approved By</label>
+                            <au:completeStaff value="#{staffLeaveApplicationFormController.approvedStaff}"/>
+                        </div>
+
+                        <div class="laf-field" style="flex-direction:row; align-items:center; gap:8px;">
+                            <p:selectBooleanCheckbox id="withoutCancel"
+                                                     value="#{staffLeaveApplicationFormController.withOutretRierd}"/>
+                            <label>Without Cancelled</label>
+                        </div>
+
+                        <div class="laf-actions">
+                            <p:commandButton value="Search by Created Date"
+                                             icon="ui-icon-search"
+                                             styleClass="ui-button-info"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.createleaveTable()}"/>
+                            <p:commandButton value="Search by Approved Date"
+                                             icon="ui-icon-search"
+                                             styleClass="ui-button-info"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.createleaveTableApprovedDate()}"/>
+                            <p:commandButton value="Search by Shift Date"
+                                             icon="ui-icon-search"
+                                             styleClass="ui-button-info"
+                                             ajax="false"
+                                             action="#{staffLeaveApplicationFormController.createleaveTableShiftDate()}"/>
+                            <p:commandButton value="Leave Entitlement"
+                                             icon="ui-icon-extlink"
+                                             ajax="false"
+                                             action="hr_staff_leave_entitle"/>
+                        </div>
+
+                        <div class="laf-table-wrap">
+                            <p:dataTable value="#{staffLeaveApplicationFormController.leaveForms}"
+                                         var="l"
+                                         rowStyleClass="#{l.retired eq true ? 'redText' : null}">
+
+                                <p:column headerText="Action" style="width:70px;">
+                                    <p:commandButton value="View"
+                                                     icon="ui-icon-search"
+                                                     ajax="false"
+                                                     disabled="#{l.retired}"
+                                                     action="#{staffLeaveApplicationFormController.viewLeaveForm(l)}"/>
+                                </p:column>
+                                <p:column headerText="ID" style="width:50px;">
+                                    <p:outputLabel value="#{l.id}"/>
+                                </p:column>
+                                <p:column headerText="Code" style="width:70px;">
+                                    <p:outputLabel value="#{l.code}"/>
+                                </p:column>
+                                <p:column headerText="Staff">
+                                    <p:outputLabel value="#{l.staff.person.nameWithTitle}"/>
+                                </p:column>
+                                <p:column headerText="From" style="width:150px;">
+                                    <p:outputLabel value="#{l.fromDate}">
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column headerText="To" style="width:150px;">
+                                    <p:outputLabel value="#{l.toDate}">
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column headerText="Approved By">
+                                    <p:outputLabel value="#{l.approvedStaff.person.nameWithTitle}"/>
+                                </p:column>
+                                <p:column headerText="Comment">
+                                    <p:outputLabel value="#{l.comments}"/>
+                                </p:column>
+                                <p:column headerText="Creator">
+                                    <p:outputLabel value="#{l.creater.webUserPerson.nameWithTitle}"/>
+                                    <h:outputLabel value="Deleted by #{l.retirer.webUserPerson.nameWithTitle}"
+                                                   rendered="#{l.retired}"
+                                                   style="color:#2c7be5; font-size:12px; display:block;"/>
+                                </p:column>
+                                <p:column headerText="Created At" style="width:150px;">
+                                    <p:outputLabel value="#{l.createdAt}">
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                    </p:outputLabel>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+                    </p:panel>
+
+                    <!-- ═══ Links ═══ -->
+                    <p:panel header="Links" styleClass="laf-links">
+                        <h:panelGrid columns="1" styleClass="laf-links-grid">
+                            <p:commandLink ajax="false" value="Fingerprint Analysis"
+                                           action="/hr/hr_shift_table_finger_print_by_staff"/>
+                        </h:panelGrid>
+                    </p:panel>
+
+                </div>
+
+            </h:form>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

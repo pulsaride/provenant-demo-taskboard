@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+
+        <ui:composition template="/resources/template/template.xhtml">
+
+            <ui:define name="content">
+
+                <p:panel id="panelQueue">
+
+                    <f:facet name="header">
+                        <h:outputText value="Clinical Queue" styleClass="fw-bold"/>
+                    </f:facet>
+
+                    <h:form id="filterForm">
+                        <p:growl id="msg" showDetail="true"/>
+
+                        <div class="row g-3 align-items-end">
+                            <div class="col-12 col-md-3">
+                                <p:outputLabel for="calSessionDate" value="Date" styleClass="form-label fw-bold"/>
+                                <p:calendar id="calSessionDate"
+                                            value="#{practiceBookingController.sessionDate}"
+                                            pattern="#{sessionController.applicationPreference.longDateFormat}"
+                                            navigator="true"
+                                            styleClass="w-100">
+                                    <f:ajax event="dateSelect"
+                                            execute="@this"
+                                            listener="#{practiceBookingController.listCompleteAndToCompleteBillSessions}"
+                                            render=":queueForm"/>
+                                </p:calendar>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <p:outputLabel for="acSpeciality" value="Speciality" styleClass="form-label fw-bold"/>
+                                <p:autoComplete id="acSpeciality"
+                                                value="#{practiceBookingController.speciality}"
+                                                completeMethod="#{specialityController.completeSpeciality}"
+                                                var="dsp" itemLabel="#{dsp.name}" itemValue="#{dsp}"
+                                                maxResults="20"
+                                                placeholder="Search speciality"
+                                                styleClass="w-100" inputStyleClass="w-100">
+                                    <f:ajax event="itemSelect" execute="acSpeciality" render="acStaff"/>
+                                </p:autoComplete>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <p:outputLabel for="acStaff" value="Doctor" styleClass="form-label fw-bold"/>
+                                <p:autoComplete id="acStaff"
+                                                value="#{practiceBookingController.doctor}"
+                                                completeMethod="#{practiceBookingController.completeDoctorsOfSelectedSpeciality}"
+                                                var="doc"
+                                                itemLabel="#{doc.person.nameWithTitle}" itemValue="#{doc}"
+                                                maxResults="20"
+                                                placeholder="Search doctor"
+                                                styleClass="w-100" inputStyleClass="w-100">
+                                    <f:ajax event="itemSelect" execute="@this"
+                                            listener="#{practiceBookingController.listCompleteAndToCompleteBillSessions}"
+                                            render=":queueForm"/>
+                                </p:autoComplete>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <p:commandButton id="btnProcess"
+                                                 value="Process"
+                                                 ajax="false"
+                                                 styleClass="ui-button-warning w-100"
+                                                 icon="fas fa-arrows-rotate"
+                                                 title="Load the queue for the selected date, speciality and doctor"
+                                                 action="#{practiceBookingController.listCompleteAndToCompleteBillSessions}"/>
+                            </div>
+                        </div>
+                    </h:form>
+
+                    <h:form id="queueForm">
+
+                        <p:tabView id="queueTabs" styleClass="mt-3">
+
+                            <p:tab id="bSession"
+                                   title="To Complete (#{empty practiceBookingController.toCompleteSessions ? 0 : practiceBookingController.toCompleteSessions.size()})">
+
+                                <p:dataTable id="bSessionToComplete"
+                                             widgetVar="tblToComplete"
+                                             value="#{practiceBookingController.toCompleteSessions}"
+                                             var="bs"
+                                             selectionMode="single" rowKey="#{bs.id}"
+                                             selection="#{practiceBookingController.selectedBillSession}"
+                                             paginator="true" rows="25"
+                                             paginatorPosition="bottom"
+                                             paginatorAlwaysVisible="false"
+                                             rowStyleClass="#{bs.absent ? 'table-warning' : ''}"
+                                             emptyMessage="No patients waiting for the selected date, speciality and doctor.">
+
+                                    <p:column headerText="No" style="width: 4rem; text-align: center;">
+                                        <h:outputText value="#{bs.serialNo}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Patient Name">
+                                        <h:outputText value="#{bs.bill.patient.person.nameWithTitle}" styleClass="fw-bold"/>
+                                    </p:column>
+
+                                    <p:column headerText="Age" style="width: 7rem;">
+                                        <h:outputText value="#{bs.bill.patient.person.ageAsString}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Phone" style="width: 9rem;">
+                                        <h:outputText value="#{bs.bill.patient.person.phone}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Status" style="width: 7rem; text-align: center;">
+                                        <h:panelGroup rendered="#{bs.absent}">
+                                            <span class="badge bg-danger">Absent</span>
+                                        </h:panelGroup>
+                                        <h:panelGroup rendered="#{!bs.absent}">
+                                            <span class="badge bg-info">Waiting</span>
+                                        </h:panelGroup>
+                                    </p:column>
+
+                                    <p:column headerText="Actions" style="width: 22rem;">
+                                        <p:commandButton id="btnVisit"
+                                                         value="Visit"
+                                                         icon="fas fa-stethoscope"
+                                                         styleClass="ui-button-success me-1"
+                                                         disabled="#{bs.absent}"
+                                                         title="Start visit for #{bs.bill.patient.person.nameWithTitle} - No #{bs.serialNo}"
+                                                         action="#{practiceBookingController.opdVisitFromQueue()}" ajax="false">
+                                            <f:setPropertyActionListener value="#{bs}"
+                                                                         target="#{practiceBookingController.billSession}"/>
+                                        </p:commandButton>
+
+                                        <p:commandButton id="btnMarkPresent"
+                                                         rendered="#{bs.absent}"
+                                                         value="Mark As Present"
+                                                         icon="fas fa-user-check"
+                                                         styleClass="ui-button-warning"
+                                                         title="Mark #{bs.bill.patient.person.nameWithTitle} as present - No #{bs.serialNo}"
+                                                         action="#{practiceBookingController.markAsPresent()}" ajax="false">
+                                            <f:setPropertyActionListener value="#{bs}"
+                                                                         target="#{practiceBookingController.billSession}"/>
+                                        </p:commandButton>
+
+                                        <p:commandButton id="btnMarkAbsent"
+                                                         rendered="#{!bs.absent}"
+                                                         value="Mark As Absent"
+                                                         icon="fas fa-user-slash"
+                                                         styleClass="ui-button-danger ui-button-outlined"
+                                                         title="Mark #{bs.bill.patient.person.nameWithTitle} as absent - No #{bs.serialNo}"
+                                                         action="#{practiceBookingController.markAsAbent()}" ajax="false">
+                                            <f:setPropertyActionListener value="#{bs}"
+                                                                         target="#{practiceBookingController.billSession}"/>
+                                        </p:commandButton>
+                                    </p:column>
+
+                                </p:dataTable>
+
+                            </p:tab>
+
+                            <p:tab id="bSessionCompletedTab"
+                                   title="Completed (#{empty practiceBookingController.completedSessions ? 0 : practiceBookingController.completedSessions.size()})">
+
+                                <p:dataTable id="bSessionCompleted"
+                                             widgetVar="tblCompleted"
+                                             value="#{practiceBookingController.completedSessions}"
+                                             var="bsc"
+                                             selectionMode="single" rowKey="#{bsc.id}"
+                                             selection="#{practiceBookingController.selectedBillSession}"
+                                             paginator="true" rows="25"
+                                             paginatorPosition="bottom"
+                                             paginatorAlwaysVisible="false"
+                                             emptyMessage="No completed visits for the selected date, speciality and doctor.">
+
+                                    <p:column headerText="No" style="width: 4rem; text-align: center;">
+                                        <h:outputText value="#{bsc.serialNo}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Patient Name">
+                                        <h:outputText value="#{bsc.bill.patient.person.nameWithTitle}" styleClass="fw-bold"/>
+                                    </p:column>
+
+                                    <p:column headerText="Details">
+                                        <h:outputText value="#{bsc.patientEncounter.comments}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Actions" style="width: 32rem;">
+                                        <p:commandButton id="btnEditVisit"
+                                                         value="Visit"
+                                                         icon="fas fa-user-pen"
+                                                         styleClass="ui-button-success me-1"
+                                                         disabled="#{bsc.absent}"
+                                                         title="Open visit of #{bsc.bill.patient.person.nameWithTitle} - No #{bsc.serialNo}"
+                                                         action="#{practiceBookingController.opdVisitFromQueue()}" ajax="false">
+                                            <f:setPropertyActionListener value="#{bsc}"
+                                                                         target="#{practiceBookingController.billSession}"/>
+                                        </p:commandButton>
+
+                                        <p:commandButton id="btnViewVisit"
+                                                         value="View Visit"
+                                                         icon="fas fa-eye"
+                                                         styleClass="ui-button-info ui-button-outlined me-1"
+                                                         disabled="#{bsc.absent}"
+                                                         title="View past visit of #{bsc.bill.patient.person.nameWithTitle} - No #{bsc.serialNo}"
+                                                         action="#{pastPatientEncounterController.navigateToViewPastEncounter()}" ajax="false">
+                                            <f:setPropertyActionListener value="#{bsc.patientEncounter}"
+                                                                         target="#{pastPatientEncounterController.current}"/>
+                                        </p:commandButton>
+
+                                        <p:commandButton id="btnOpdBill"
+                                                         value="OPD Bill"
+                                                         icon="fas fa-file-invoice-dollar"
+                                                         styleClass="ui-button-info me-1"
+                                                         ajax="false"
+                                                         title="Create OPD bill for #{bsc.bill.patient.person.nameWithTitle} - No #{bsc.serialNo}"
+                                                         onclick="if (!confirm('Create OPD bill for this patient?')) return false;"
+                                                         action="#{practiceBookingController.issueServices()}">
+                                            <f:setPropertyActionListener value="#{bsc}"
+                                                                         target="#{practiceBookingController.billSession}"/>
+                                        </p:commandButton>
+
+                                        <p:commandButton id="btnPharmacyBill"
+                                                         value="Pharmacy Bill"
+                                                         icon="fas fa-pills"
+                                                         styleClass="ui-button-info"
+                                                         ajax="false"
+                                                         title="Create pharmacy bill for #{bsc.bill.patient.person.nameWithTitle} - No #{bsc.serialNo}"
+                                                         onclick="if (!confirm('Create pharmacy bill for this patient?')) return false;"
+                                                         action="#{practiceBookingController.issuePharmacyBill()}"
+                                                         actionListener="#{pharmacySaleController.resetAll()}">
+                                            <f:setPropertyActionListener value="#{bsc}"
+                                                                         target="#{practiceBookingController.billSession}"/>
+                                            <f:setPropertyActionListener value="#{bsc.bill.patient}"
+                                                                         target="#{pharmacySaleController.patient}"/>
+                                        </p:commandButton>
+                                    </p:column>
+
+                                </p:dataTable>
+
+                            </p:tab>
+
+                        </p:tabView>
+
+                    </h:form>
+
+                </p:panel>
+
+            </ui:define>
+
+        </ui:composition>
+
+    </h:body>
+</html>

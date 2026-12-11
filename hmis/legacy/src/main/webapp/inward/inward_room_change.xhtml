@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="/resources/template/template.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:common="http://xmlns.jcp.org/jsf/composite/ezcomp/common"
+                xmlns:in="http://xmlns.jcp.org/jsf/composite/inward"
+                xmlns:admcc="http://xmlns.jcp.org/jsf/composite/ezcomp/inpatient">
+
+
+    <ui:define name="content">
+        <h:form id="frmRoomChange">
+            <div class="alert alert-warning d-flex align-items-center gap-2 my-3" role="alert">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h:outputText value="This page is deprecated. Please use Patient Room Details (from the Interim Bill or Admission Profile page) for room management going forward. This page is kept only as a fallback and will be removed later." />
+            </div>
+            <p:panel class="my-3" rendered="#{roomChangeController.current eq null}" styleClass="shadow-sm">
+                <f:facet name="header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-door-open fa-lg text-primary me-3"></i>
+                            <div>
+                                <h4 class="mb-1 text-primary">Patient Selection</h4>
+                                <p class="mb-0 text-muted small">Search and select an inpatient to change room</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <h:panelGroup rendered="#{webUserController.hasPrivilege('NursingWorkBench')}">
+                                <p:commandButton
+                                    value="Nursing WorkBench"
+                                    action="#{nursingWorkBenchController.navigateToBackNursingWorkBench()}"
+                                    ajax="false"
+                                    class="ui-button-operating-theatre"
+                                    icon="fa fa-arrow-left">
+                                </p:commandButton>
+                            </h:panelGroup>
+                        </div>
+                    </div>
+                </f:facet>
+
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10 col-xl-8">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body p-4">
+                                <div class="text-center mb-4">
+                                    <i class="fa-solid fa-search fa-3x text-info mb-3"></i>
+                                    <h5 class="text-dark mb-2">Find Inpatient</h5>
+                                    <p class="text-muted">Search by patient name, BHT number, or PHN to change room</p>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h:outputLabel for="insSelect" styleClass="form-label fw-bold text-dark mb-2">
+                                            <i class="fa-solid fa-hospital me-2 text-primary"></i>
+                                            Institution
+                                        </h:outputLabel>
+                                        <p:selectOneMenu id="insSelect"
+                                                         label="Institution"
+                                                         value="#{roomChangeController.institution}"
+                                                         style="width:100%">
+                                            <f:selectItem itemLabel="All Institutions" itemValue="#{null}" />
+                                            <f:selectItems value="#{sessionController.loggableInstitutions}"
+                                                           var="ins"
+                                                           itemLabel="#{ins.name}"
+                                                           itemValue="#{ins}" />
+                                            <p:ajax listener="#{roomChangeController.onInstitutionChange}" update="admissionSearch pnlPatientPreview btnSelect" />
+                                        </p:selectOneMenu>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h:outputLabel styleClass="form-label fw-bold text-dark mb-2">
+                                            <i class="fa-solid fa-user me-2 text-primary"></i>
+                                            Patient Search
+                                        </h:outputLabel>
+                                        <admcc:admission_search
+                                            id="admissionSearch"
+                                            widgetVar="aPt"
+                                            inputId="acPt"
+                                            value="#{roomChangeController.current}"
+                                            completeMethod="#{roomChangeController.completePatientByInstitution}"
+                                            continueClientId="frmRoomChange:btnSelect"
+                                            itemSelectUpdate=":frmRoomChange:pnlPatientPreview :frmRoomChange:btnSelect" />
+                                    </div>
+                                </div>
+
+                                <h:panelGroup id="pnlPatientPreview">
+                                    <h:panelGroup rendered="#{roomChangeController.current ne null}" layout="block">
+                                        <div class="card border-primary mt-3 mb-3">
+                                            <div class="card-header bg-primary text-white py-2">
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fa-solid fa-user-check me-2"></i>
+                                                    <strong>Selected Patient</strong>
+                                                </div>
+                                            </div>
+                                            <div class="card-body py-3">
+                                                <div class="row">
+                                                    <div class="col-md-3 mb-2">
+                                                        <small class="text-muted d-block">Patient Name</small>
+                                                        <strong>#{roomChangeController.current.patient.person.nameWithTitle}</strong>
+                                                    </div>
+                                                    <div class="col-md-2 mb-2">
+                                                        <small class="text-muted d-block">BHT No</small>
+                                                        <strong class="text-primary">#{roomChangeController.current.bhtNo}</strong>
+                                                    </div>
+                                                    <div class="col-md-2 mb-2">
+                                                        <small class="text-muted d-block">PHN</small>
+                                                        <strong>#{roomChangeController.current.patient.phn}</strong>
+                                                    </div>
+                                                    <div class="col-md-2 mb-2">
+                                                        <small class="text-muted d-block">Room</small>
+                                                        <h:panelGroup rendered="#{roomChangeController.current.currentPatientRoom ne null}">
+                                                            <strong>#{roomChangeController.current.currentPatientRoom.roomFacilityCharge.name}</strong>
+                                                        </h:panelGroup>
+                                                        <h:panelGroup rendered="#{roomChangeController.current.currentPatientRoom eq null}">
+                                                            <span class="text-muted">Not assigned</span>
+                                                        </h:panelGroup>
+                                                    </div>
+                                                    <div class="col-md-3 mb-2">
+                                                        <small class="text-muted d-block">Status</small>
+                                                        <p:badge value="Discharged" styleClass="ui-badge-danger" rendered="#{roomChangeController.current.discharged}" />
+                                                        <p:badge value="Active" styleClass="ui-badge-success" rendered="#{!roomChangeController.current.discharged}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </h:panelGroup>
+                                </h:panelGroup>
+
+                                <div class="row">
+                                    <div class="col-12 text-center">
+                                        <p:commandButton
+                                            id="btnSelect"
+                                            ajax="false"
+                                            value="Continue"
+                                            icon="fa-solid fa-arrow-right"
+                                            class="ui-button-success btn-lg"
+                                            style="min-width: 200px; height: 50px;"
+                                            title="Continue to change room" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p:panel>
+        </h:form>
+
+            <h:panelGroup rendered="#{roomChangeController.current ne null}">
+                <h:form id="frmRoomChangeDetail">
+                <p:panel>
+                    <f:facet name="header" >
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h:outputText styleClass="fa-solid fa-address-card fa-lg" /> 
+                                <p:outputLabel value="Admitted Patient Room" class="m-2"/>
+                            </div>
+                            <div>
+                                <h:panelGroup rendered="#{webUserController.hasPrivilege('InwardSearch')}">
+                                    <div class="d-flex gap-2" style="float: right">
+                                        <p:commandButton
+                                            ajax="false"
+                                            value="Patient Lookup"
+                                            icon="fa fa-search"
+                                            class="ui-button-warning" 
+                                            action="#{patientController.navigateToSearchPatients()}" 
+                                            >
+                                        </p:commandButton>
+                                        <p:commandButton
+                                            ajax="false"
+                                            icon="fa fa-user"
+                                            value="Patient Profile"
+                                            class="ui-button-success"
+                                            action="#{patientController.navigateToOpdPatientProfile()}"
+                                            >
+                                            <!-- This page's own search/selection flow only ever populates
+                                                 roomChangeController.current (bound directly on the
+                                                 admission_search composite) - bridge it into
+                                                 admissionController.current first, same as the
+                                                 "Inpatient Dashboard" button below, so the read of
+                                                 admissionController.current.patient isn't null/stale
+                                                 (issue #23491). Listener order matters: the bridge must
+                                                 run before the read. -->
+                                            <f:setPropertyActionListener value="#{roomChangeController.current}" target="#{admissionController.current}" />
+                                            <f:setPropertyActionListener
+                                                value="#{admissionController.current.patient}"
+                                                target="#{patientController.current}" ></f:setPropertyActionListener>
+                                        </p:commandButton>
+                                        <p:commandButton
+                                            ajax="false"
+                                            icon="fa-solid fa-address-card"
+                                            class="ui-button-secondary" 
+                                            value="Inpatient Dashboard"
+                                            action="#{admissionController.navigateToAdmissionProfilePage}" 
+                                            >
+                                            <f:setPropertyActionListener value="#{roomChangeController.current}" target="#{admissionController.current}" />
+                                        </p:commandButton>
+                                    </div>
+                                </h:panelGroup>
+
+                                <h:panelGroup rendered="#{webUserController.hasPrivilege('NursingWorkBench')}">
+                                    <p:commandButton 
+                                        value="Nursing WorkBench" 
+                                        action="#{nursingWorkBenchController.navigateToBackNursingWorkBench()}" 
+                                        ajax="false"
+                                        class="ui-button-operating-theatre"
+                                        icon="fa fa-arrow-left">
+                                    </p:commandButton>
+                                </h:panelGroup>
+                            </div>
+                        </div>
+                    </f:facet>
+
+                        <div class="row w-100 ">
+                            <div class="col-4">
+                                <p:panel>
+                                    <f:facet name="header" >
+                                        <h:outputText styleClass="fas fa-id-card-alt" />
+                                        <h:outputLabel value="Patient Details" class="mx-4"></h:outputLabel>
+                                    </f:facet>
+                                    <p:tabView >
+                                        <p:tab title="Patient Details">                            
+                                            <in:bhtDetail admission="#{roomChangeController.current}"/>
+                                        </p:tab>
+                                        <p:tab title="Guardian Details">
+
+                                            <div class="row">
+                                                <div class="col-md-3"><p:outputLabel value="Name"/></div>
+                                                <div class="col-md-1 justify-content-end d-flex"><p:outputLabel value=":"/></div>
+                                                <div class="col-md-8"><h:outputText value="#{roomChangeController.current.guardian.name}"  /></div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-3"><p:outputLabel value="Address"/></div>
+                                                <div class="col-md-1 justify-content-end d-flex"><p:outputLabel value=":"/></div>
+                                                <div class="col-md-8"><h:outputText  value="#{roomChangeController.current.guardian.address}"  /></div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-3"><p:outputLabel value="Phone No"/></div>
+                                                <div class="col-md-1 justify-content-end d-flex"><p:outputLabel value=":"/></div>
+                                                <div class="col-md-8"><h:outputText  value="#{roomChangeController.current.guardian.mobile}"  /></div>
+                                            </div>
+
+
+                                        </p:tab>
+
+                                        <p:tab title="Current Room Details">
+
+                                            <div class="row">
+                                                <div class="col-md-3"><p:outputLabel value="Room Name"/></div>
+                                                <div class="col-md-1 justify-content-end d-flex"><p:outputLabel value=":"/></div>
+                                                <div class="col-md-8"><h:outputText value=" #{roomChangeController.current.currentPatientRoom.roomFacilityCharge.name}"></h:outputText></div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-3"><p:outputLabel value="Admitted At"/></div>
+                                                <div class="col-md-1 justify-content-end d-flex"><p:outputLabel value=":"/></div>
+                                                <div class="col-md-8"><h:outputText  value="#{roomChangeController.current.currentPatientRoom.admittedAt}">
+                                                        <f:convertDateTime pattern="dd MMM yyyy HH:mm:ss" />
+                                                    </h:outputText>
+                                                </div>
+                                            </div>
+
+                                        </p:tab>
+                                    </p:tabView>
+                                </p:panel>
+                            </div>
+                            <div class="col-8">
+                                <p:panel>
+                                    <f:facet name="header" >
+                                        <h:outputText styleClass="fas fa-door-open" />
+                                        <h:outputLabel value="Room Details" class="mx-4"></h:outputLabel>
+                                    </f:facet>
+                                    <p:tabView class="mt-3" >
+                                        <p:tab title="New Room Details">
+                                            <h:panelGrid columns="4">
+                                                <h:outputLabel value="Type Room Number or Facility"/>
+                                                <p:autoComplete forceSelection="true"
+                                                                id="cmbDoc" value="#{roomChangeController.newRoomFacilityCharge}" 
+                                                                completeMethod="#{roomFacilityChargeController.completeRoom}"
+                                                                var="rf" itemLabel="#{rf.name}" itemValue="#{rf}" size="30"   
+                                                                class="my-2 mx-5" >
+                                                </p:autoComplete>
+
+                                                <p:commandButton  value="Change"  
+                                                                  icon="fas fa-arrow-right-arrow-left"
+                                                                  class="ui-button-success mx-3"
+                                                                  action="#{roomChangeController.change()}"
+                                                                  ajax="false" />
+
+                                                <p:commandButton  value="Add New Room"  
+                                                                  icon="fas fa-plus"
+                                                                  class="ui-button-warning"
+                                                                  action="#{roomChangeController.addNewRoom()}"
+                                                                  ajax="false"   disabled="#{roomChangeController.patientRoom.size() ne 0}"  />
+
+                                                <h:outputLabel value="Change At"/>                          
+                                                <p:datePicker  id="changeTimeStamp" 
+                                                               value="#{roomChangeController.changeAt}"
+                                                               showTime="true"
+                                                               showButtonBar="true"
+                                                               timeInput="true"
+                                                               size="30" 
+                                                               pattern="dd MMM yyyy HH:mm:ss" class="my-2 mx-5" >                                                               
+                                                </p:datePicker>
+
+                                            </h:panelGrid>                                    
+                                        </p:tab>
+
+                                        <p:tab title="Consultant Details">
+                                            <h:panelGrid columns="4" cellpadding="5" styleClass="mt-3">
+
+                                                <!-- Current Referring Consultant (Read-only display) -->
+                                                <h:outputLabel value="Current Consultant"/>
+                                                <h:panelGroup styleClass="my-2 mx-5" style="width: 250px; padding: 6px;">
+                                                    <h:outputText 
+                                                        value="#{roomChangeController.current.referringConsultant != null ? roomChangeController.current.referringConsultant.person.nameWithTitle : 'Not Set'}" 
+                                                        styleClass="form-control-static" />
+                                                </h:panelGroup>
+
+                                                <!-- New Consultant for Room Change -->
+                                                <h:outputLabel value="New Consultant"/>
+                                                <p:autoComplete 
+                                                    forceSelection="true" 
+                                                    value="#{roomChangeController.newConsultant}" 
+                                                    id="newConsultant"
+                                                    required="false" 
+                                                    completeMethod="#{consultantController.completeConsultant}" 
+                                                    var="mysp"
+                                                    itemLabel="#{mysp.person.nameWithTitle}" 
+                                                    itemValue="#{mysp}"
+                                                    styleClass="form-control"
+                                                    class="my-2 mx-5"
+                                                    style="width: 250px"
+                                                    placeholder="Select New Consultant"
+                                                    maxResults="15">
+                                                </p:autoComplete>
+
+                                                <!-- Prime Consultant for Room Change -->
+                                                <h:outputLabel value="Prime Consultant"/>
+                                                <p:autoComplete 
+                                                    forceSelection="true" 
+                                                    value="#{roomChangeController.newPrimeConsultant}" 
+                                                    id="newPrimeConsultant"
+                                                    required="false" 
+                                                    completeMethod="#{consultantController.completeConsultant}" 
+                                                    var="mysp"
+                                                    itemLabel="#{mysp.person.nameWithTitle}" 
+                                                    itemValue="#{mysp}"
+                                                    styleClass="form-control"
+                                                    class="my-2 mx-5"
+                                                    style="width: 250px"
+                                                    placeholder="Select Prime Consultant"
+                                                    maxResults="15">
+                                                </p:autoComplete>
+
+                                            </h:panelGrid>
+
+                                            <!-- note -->
+                                            <p:message for="newConsultant" />
+                                            <p:message for="newPrimeConsultant" />
+                                            <p:outputLabel value="Note: Consultant selections are optional and will be recorded with the room change." 
+                                                           style="font-style: italic; color: #666; font-size: 0.9em;"/>
+                                        </p:tab>
+                                        <p:tab title="Room Details">
+                                            <p:dataTable value="#{roomChangeController.patientRoom}" var="rm" >
+                                                <p:column headerText="Admitted At" width="200px;">                                          
+                                                    <p:calendar navigator="true"  
+                                                                id="admittedTimeStamp"
+                                                                value="#{rm.admittedAt}" 
+                                                                pattern="dd MMM yyyy HH:mm:ss" class="w-100" />     
+                                                </p:column>
+                                                <p:column headerText="Admitted By" width="100px;">
+                                                    <h:outputLabel value="#{rm.addmittedBy.webUserPerson.name}"  /><br/>
+                                                    <h:outputLabel value="Deleted By #{rm.retirer.webUserPerson.name} " style="color: red;" rendered="#{rm.retired eq true}" />
+                                                </p:column>
+                                                <p:column headerText="Discharged At" width="200px;" >                                            
+                                                    <p:calendar navigator="true"
+                                                                id="dischargedTimeStamp"
+                                                                value="#{rm.dischargedAt}" 
+                                                                pattern="dd MMM yyyy HH:mm:ss" class="w-100" />   
+                                                </p:column>
+                                                <p:column headerText="Discharge By" width="100px;">
+                                                    #{rm.dischargedBy.webUserPerson.name}
+                                                </p:column>
+                                                <p:column headerText="Room" width="150px;">
+                                                    <p:autoComplete 
+                                                        forceSelection="true"
+                                                        value="#{rm.roomFacilityCharge}" 
+                                                        completeMethod="#{roomFacilityChargeController.completeRoom}"
+                                                        var="rf" itemLabel="#{rf.name}" itemValue="#{rf}"  
+                                                        disabled="#{rm.retired eq true}"  >
+                                                    </p:autoComplete>                                        
+                                                </p:column>                          
+                                                <p:column class="text-center">
+                                                    <div class="d-flex">
+                                                        <p:commandButton class="ui-button-info" ajax="false" icon="fas fa-edit"  title="Update"  
+                                                                         action="#{roomChangeController.update(rm)}"
+                                                                         disabled="#{rm.retired eq true}"  />
+                                                        <p:commandButton class="ui-button-warning mx-1" ajax="false" icon="fas fa-user-slash" title="Discharge" onclick="if (!confirm('Are you sure you want to Discharge this record?'))
+                                                                    return false;" action="#{roomChangeController.discharge(rm)}"/>
+                                                        <p:commandButton class="ui-button-danger" ajax="false" icon="fas fa-trash" title="Remove" onclick="if (!confirm('Are you sure you want to delete this record?'))
+                                                                    return false;" action="#{roomChangeController.remove(rm)}"/>
+                                                    </div>
+                                                </p:column>                    
+                                            </p:dataTable>
+                                        </p:tab>
+
+                                        <p:tab title="Add Extra Charge Details">
+                                            <p:dataTable value="#{roomChangeController.patientRoom}" var="rm" >                        
+                                                <p:column headerText="Room" width="70px;">
+                                                    <h:outputLabel value="#{rm.roomFacilityCharge.name}" />                                                                 
+                                                </p:column>     
+                                                <p:column class="text-center">
+                                                    <p:commandButton ajax="false" class="ui-button-info" icon="fas fa-edit" title="Update" 
+                                                                     action="#{roomChangeController.update(rm)}"
+                                                                     disabled="#{rm.retired eq true}"  />
+                                                </p:column>
+
+                                                <p:column headerText="Administration Charge">
+                                                    <p:inputText autocomplete="off" value="#{rm.addedAdministrationCharge}"
+                                                                 disabled="#{rm.retired eq true}" class="w-100"/>                                            
+                                                </p:column>
+
+                                                <p:column headerText="Linen Charge">
+                                                    <p:inputText autocomplete="off" value="#{rm.addedLinenCharge}"
+                                                                 disabled="#{rm.retired eq true}" class="w-100"/>                                            
+                                                </p:column>
+
+                                                <p:column headerText="Maintain Charge">
+                                                    <p:inputText autocomplete="off" value="#{rm.addedMaintainCharge}"
+                                                                 disabled="#{rm.retired eq true}" class="w-100"/>                                            
+                                                </p:column>
+                                                <p:column headerText="MO Charge">
+                                                    <p:inputText autocomplete="off" value="#{rm.addedMoCharge}"
+                                                                 disabled="#{rm.retired eq true}" class="w-100"/>                                            
+                                                </p:column>
+                                                <p:column headerText="Medical Care">
+                                                    <p:inputText autocomplete="off" value="#{rm.addedMedicalCareCharge}"
+                                                                 disabled="#{rm.retired eq true}" class="w-100"/>                                            
+                                                </p:column>
+
+                                                <p:column headerText="Nursing Charge">
+                                                    <p:inputText autocomplete="off" value="#{rm.addedNursingCharge}"
+                                                                 disabled="#{rm.retired eq true}" class="w-100"/>                                            
+                                                </p:column>
+
+                                                <p:column headerText="Room Charge">
+                                                    <p:inputText autocomplete="off" value="#{rm.addedRoomCharge}"
+                                                                 disabled="#{rm.retired eq true}" class="w-100"/>                                            
+                                                </p:column>
+                                            </p:dataTable>
+                                        </p:tab>
+                                    </p:tabView>
+                                </p:panel>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+
+                            <h:panelGrid columns="2" rendered="true" styleClass="opdPanel" class="w-100" >
+
+
+                            </h:panelGrid>
+                        </div>
+                </p:panel>
+                </h:form>
+            </h:panelGroup>
+
+
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!-- DEAD CODE — unreachable via any in-app link: nothing navigates here anymore.
+     Its backing controller methods (generateStockCountBillAsync/checkGenerationProgress/
+     getGenerationProgress/completeGeneration in PharmacyStockTakeController) were
+     commented out per the CodeRabbit finding on PR #23601. This is a plain HTML
+     meta-refresh (no JSF bean interaction) so a stray bookmark/direct link
+     degrades to a redirect instead of hitting the removed EL bindings.
+     TODO: delete this page along with that chain, StockCountGenerationService
+     and StockCountGenerationTracker. -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <meta http-equiv="refresh" content="0; url=pharmacy_stock_take.xhtml" />
+    </head>
+    <body>
+        Redirecting to Stock Take...
+    </body>
+</html>

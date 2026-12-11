@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:cc="http://xmlns.jcp.org/jsf/composite"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ez="http://xmlns.jcp.org/jsf/composite/ezcomp">
+
+    <!-- INTERFACE -->
+    <cc:interface>
+    </cc:interface>
+
+    <!-- IMPLEMENTATION -->
+    <cc:implementation>
+        <h:outputStylesheet library="css" name="login.css" ></h:outputStylesheet>
+
+        <!-- Fixed to the viewport so the body's bottom padding (kept for the watermarks) adds no page scroll bar;
+             a tall screen (e.g. authenticator setup on a small window) scrolls inside this box instead -->
+        <div style="background-color: lightgray; position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow-y: auto;">
+            <section class="h-100 gradient-form">
+                <div class="container py-5 h-100" >
+                    <div class="row d-flex justify-content-center align-items-center h-100" >
+                        <div class="col-xl-10" >
+                            <div class="card rounded-3 text-black" style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);">
+                                <div class="row g-0" >
+                                    <div class="col-lg-6" >
+                                        <div class="card-body p-md-5 mx-md-4">
+                                            <!-- Logo only on the username/password form, not on the authenticator code or locked screens -->
+                                            <h:panelGroup layout="block" class="text-center"
+                                                          rendered="#{not twoFactorAuthController.pending and not twoFactorAuthController.accountLockedNotice}">
+                                                <h:graphicImage
+                                                    rendered="#{not empty sessionController.applicationPreference.logoUrl}"
+                                                    value="#{sessionController.applicationPreference.logoUrl}"
+                                                    style="width: 185px;"
+                                                    alt="logo"
+                                                    />
+                                                <h:graphicImage
+                                                    rendered="#{empty sessionController.applicationPreference.logoUrl}"
+                                                    library="image"
+                                                    name="logo.jpg"
+                                                    style="width: 185px;"
+                                                    alt="logo"
+                                                    />
+
+                                            </h:panelGroup>
+                                            <h:panelGroup layout="block" class="alert alert-warning" rendered="#{twoFactorAuthController.loginTimedOutNotice and not twoFactorAuthController.pending}">
+                                                <h:outputText value="The sign-in took too long. Please sign in again." />
+                                            </h:panelGroup>
+                                            <h:panelGroup rendered="#{twoFactorAuthController.accountLockedNotice and not twoFactorAuthController.pending}">
+                                                <ez:two_factor_locked/>
+                                            </h:panelGroup>
+                                            <h:panelGroup rendered="#{twoFactorAuthController.pending}">
+                                                <ez:two_factor_challenge/>
+                                            </h:panelGroup>
+                                            <h:form rendered="#{not twoFactorAuthController.pending and not twoFactorAuthController.accountLockedNotice}">
+                                                <div class="form-outline mb-4">
+                                                    <label class="form-label m-1" for="txtUserName">User Name</label>
+                                                    <p:inputText id="txtUserName"
+                                                                 required="true" 
+                                                                 styleClass="w-100"
+                                                                 requiredMessage="Enter a Username"
+                                                                 autocomplete="off" value="#{sessionController.userName}" 
+                                                                 class="form-control w-100">
+                                                    </p:inputText>
+                                                </div>
+                                                <div class="form-outline mb-4">   
+                                                    <label class="form-label m-1" for="pwd">Password</label>
+
+                                                    <p:password id="pwd"  size="100"     
+                                                                toggleMask="true"
+                                                                value="#{sessionController.password}" 
+                                                                class="form-control w-100"
+                                                                required="true"
+                                                                requiredMessage="Please enter a password"
+                                                                >
+                                                    </p:password>
+                                                </div>
+
+
+                                                <div class="text-center pt-1 mb-5 pb-1">
+                                                    <p:commandButton 
+                                                        class="btn m-1 w-75 btn shadow-sm"
+                                                        value="Login"
+                                                        ajax="false"
+                                                        action="#{sessionController.loginActionWithoutDepartment()}" >
+                                                    </p:commandButton>    
+                                                </div>
+
+
+
+
+
+                                            </h:form>
+
+
+
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 d-flex align-items-center gradient-custom-2" >
+                                        <div class="text-white px-3 py-4 p-md-5 mx-md-4" >
+
+                                            <h4 class="mb-4">
+                                                <h:outputText
+                                                    rendered="#{not empty sessionController.applicationPreference.loggingHeader}"
+                                                    value="#{sessionController.applicationPreference.loggingHeader}" class="text-white" ></h:outputText>
+                                                <h:outputText
+                                                    rendered="#{empty sessionController.applicationPreference.loggingHeader}"
+                                                    value="#{bundle.hims}" class="text-white" ></h:outputText>
+                                            </h4>
+
+                                            <!-- Modified by Dr M H B Ariyaratne with assistance from ChatGPT from OpenAI -->
+                                            <h:outputText class="small mb-0 text-start"
+                                                          rendered="#{not empty sessionController.applicationPreference.loggingText}"
+                                                          value ="#{sessionController.applicationPreference.loggingText}"
+                                                          escape="false">
+                                            </h:outputText>
+                                            <h:outputText class="small mb-0 text-start"
+                                                          rendered="#{empty sessionController.applicationPreference.loggingText}"
+                                                          value ="#{bundle.hims_tagline_contents}"
+                                                          escape="false">
+                                            </h:outputText>
+
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </cc:implementation>
+</html>

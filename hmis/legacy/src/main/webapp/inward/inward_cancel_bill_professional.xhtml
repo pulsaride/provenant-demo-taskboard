@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:bi="http://xmlns.jcp.org/jsf/composite/bill/Inward"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="/resources/template/template.xhtml">
+            <ui:define name="content">
+                <h:form>
+                    <h:inputHidden id="expectedBillId" value="#{inwardSearch.expectedBillId}"/>
+                    <p:confirmDialog
+                        global="true"
+                        responsive="true"
+                        width="780"
+                        showEffect="fade"
+                        hideEffect="fade">
+                        <p:commandButton
+                            style="width: 150px;"
+                            value="Yes"
+                            type="button"
+                            styleClass="ui-confirmdialog-yes ui-button-danger"
+                            onclick="PF('cancelProfessionalBillLoadingDlg').show();"
+                            icon="fa fa-check"/>
+                        <p:commandButton
+                            style="width: 150px;"
+                            value="No"
+                            type="button"
+                            styleClass="ui-confirmdialog-no ui-button-secondary ui-button-outlined"
+                            icon="fa fa-times"/>
+                    </p:confirmDialog>
+                    <h:panelGroup rendered="#{!inwardSearch.printPreview}" styleClass="alignTop" >
+                        <p:panel  header="Professional Cancellation">                           
+                            <f:facet name="header">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h:outputLabel value="Professional Cancellation" />
+                                    </div>
+                                    <div class="d-flex align-items-center" style="width: 50%">
+                                        <p:inputText class="w-100" placeholder="Enter a Reason to Cancel" style="width: 100%" value="#{inwardSearch.comment}"/>
+                                        <p:spacer width="20%"></p:spacer>
+                                        <p:commandButton class="ui-button-danger mx-1" ajax="false" icon="fas fa-cancel" value="Cancel" disabled="#{inwardSearch.billACancellationBill}" action="#{inwardSearch.cancelProfessional()}" >
+                                            <p:confirm header="Confirm Professional Fee Cancellation"
+                                                       message="Cancel this professional fee bill? This action cannot be undone."
+                                                       icon="fa fa-exclamation-triangle"/>
+                                        </p:commandButton>
+                                        <p:commandButton
+                                            id="btnInpatientDashboard"
+                                            ajax="false"
+                                            immediate="true"
+                                            value="Inpatient Dashboard"
+                                            icon="fas fa-id-card"
+                                            styleClass="ui-button-info ui-button-outlined"
+                                            title="Open the Inpatient Dashboard for this admission"
+                                            rendered="#{inwardSearch.bill.patientEncounter ne null}"
+                                            action="#{admissionController.navigateToAdmissionProfilePage()}">
+                                            <f:setPropertyActionListener
+                                                value="#{inwardSearch.bill.patientEncounter}"
+                                                target="#{admissionController.current}"/>
+                                        </p:commandButton>
+                                    </div>
+                                </div>
+                            </f:facet>                           
+                        </p:panel>
+                        <p:panelGrid columns="2" style="width: 100%;">
+                            <p:panel header="Patient Detail">
+                                <h:panelGrid columns="3" class="w-100" style="font-size: 12pt">
+                                    <h:outputLabel value="Patient ​Name" ></h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.patient.person.nameWithTitle}" ></h:outputLabel>
+                                    <h:outputLabel value="BHT No" ></h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.patientEncounter.bhtNo}" ></h:outputLabel>
+                                    <h:outputLabel value="Age" />
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.patient.age}"  />
+                                    <h:outputLabel value="Sex" >
+                                    </h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.patient.person.sex}" >
+                                    </h:outputLabel>
+                                    <h:outputLabel value="Phone" >
+                                    </h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.patient.person.phone}" >
+                                    </h:outputLabel>
+                                </h:panelGrid>
+                            </p:panel>
+                            <p:panel header="Bill Detail">
+                                <h:panelGrid columns="3" class="w-100" style="font-size: 12pt">
+                                    <h:outputLabel value="Bill No" ></h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.deptId}" ></h:outputLabel>
+                                    <h:outputLabel value="Total" ></h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.total}" ></h:outputLabel>
+                                    <h:outputLabel value="Discount" ></h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.discount}" ></h:outputLabel>
+                                    <h:outputLabel value="Net Total" ></h:outputLabel>
+                                    <h:outputLabel value=":" ></h:outputLabel>
+                                    <h:outputLabel value="#{inwardSearch.bill.netTotal}" ></h:outputLabel>
+                                    <h:outputLabel value="" ></h:outputLabel>
+                                    <h:outputLabel value="" ></h:outputLabel>
+                                    <h:outputLabel value="" ></h:outputLabel>
+                                </h:panelGrid>
+                            </p:panel>
+                        </p:panelGrid>
+                        <p:panel header="Payment Detail" class="my-2">
+                            <!-- One row per fee: a theatre bill holds several professionals' fees on one bill item. -->
+                            <p:dataTable id="tblProfessionalFees" widgetVar="tblProfessionalFees"
+                                         rowIndexVar="rowIndex" value="#{inwardSearch.billFees}" var="bf" rowKey="#{bf.id}" >
+                                <p:column>
+                                    <f:facet name="header">No</f:facet>
+                                    <h:outputLabel value="#{rowIndex+1}"/>
+                                </p:column>
+                                <p:column headerText="Speciality">
+                                    <h:outputLabel value="#{bf.staff.speciality.name}"/>
+                                </p:column>
+                                <p:column headerText="Name">
+                                    <h:outputLabel value="#{bf.staff.person.nameWithTitle}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">Fee</f:facet>
+                                    <h:outputLabel value="#{bf.feeValue}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                    </h:panelGroup>
+
+
+                    <p:panel rendered="#{inwardSearch.printPreview}" >
+                        <f:facet name="header">
+                            <div class="d-flex justify-content-between">
+                                <p:outputLabel value="Professional Fee Cancel Receipt" class="mt-2"></p:outputLabel>
+                                <div class="d-flex gap-2">
+                                <p:commandButton 
+                                value="Back to List" 
+                                ajax="false" 
+                                action="#{inwardSearch.navigateToProfessionalFeeList()}"
+                                icon="fa fa-arrow-left"
+                                class="m-1 ui-button-warning">
+                            </p:commandButton>
+                                <p:commandButton
+                                    id="btnInpatientDashboardAfterCancel"
+                                    ajax="false"
+                                    immediate="true"
+                                    value="Inpatient Dashboard"
+                                    icon="fas fa-id-card"
+                                    styleClass="ui-button-info ui-button-outlined"
+                                    title="Open the Inpatient Dashboard for this admission"
+                                    rendered="#{inwardSearch.bill.patientEncounter ne null}"
+                                    action="#{admissionController.navigateToAdmissionProfilePage()}">
+                                    <f:setPropertyActionListener
+                                        value="#{inwardSearch.bill.patientEncounter}"
+                                        target="#{admissionController.current}"/>
+                                </p:commandButton>
+                                </div>
+                            </div>
+                        </f:facet>
+
+                        <div class="d-flex justify-content-end m-2">
+                            <p:commandButton 
+                                value="Print" 
+                                ajax="false" 
+                                action="#" 
+                                icon="fa fa-print"
+                                class="m-1 ui-button-info">
+                                <p:printer target="gpBillPreview" ></p:printer>
+                            </p:commandButton>
+                        </div>
+
+                        <h:panelGroup id="gpBillPreview" >
+                            <bi:cancel_professional_fee_5x5 bill="#{inwardSearch.bill}" />
+                        </h:panelGroup>
+
+                    </p:panel>
+
+
+                    <p:dialog widgetVar="cancelProfessionalBillLoadingDlg"
+                              modal="true"
+                              closable="false"
+                              showHeader="true"
+                              header="Processing - Please Wait"
+                              style="min-width: 320px; text-align: center;">
+                        <div style="padding: 20px;">
+                            <i class="pi pi-spin pi-spinner" style="font-size: 3rem; color: #4CAF50;"></i>
+                            <p style="margin-top: 15px; font-size: 1rem;">Cancelling the professional fee bill, please wait...</p>
+                            <p style="color: #888; font-size: 0.85rem;">Do not refresh or close this page.</p>
+                        </div>
+                    </p:dialog>
+                </h:form>                
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

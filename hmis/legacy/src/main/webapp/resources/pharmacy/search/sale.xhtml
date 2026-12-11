@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:cc="http://xmlns.jcp.org/jsf/composite"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!-- INTERFACE -->
+    <cc:interface>
+    </cc:interface>
+
+    <!-- IMPLEMENTATION -->
+    <!--
+        DTO-based sale bill search composite (issue #21005 / #20299).
+        Binds to pharmacyBillSearch.saleBillDtos (List<PharmacySaleSearchDTO>)
+        populated by SearchController.createTableByBillType() when
+        billType == PharmacySale.  Only scalar columns are fetched;
+        COALESCE prevents nullable LEFT JOINs from silently dropping rows.
+    -->
+    <cc:implementation>
+        <p:panel styleClass="pharma-search-results">
+            <f:facet name="header">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                    <span>SALE BILL SEARCH</span>
+                    <p:commandButton ajax="false" value="Download" icon="fa fa-download"
+                                     styleClass="ui-button-success ui-button-sm">
+                        <p:dataExporter target="tblSale" type="xlsx" fileName="sale_bill_list"/>
+                    </p:commandButton>
+                </div>
+            </f:facet>
+
+            <h:panelGrid columns="3" styleClass="mb-2">
+                <h:outputLabel value="Bill No"/>
+                <h:outputLabel value="Net Total"/>
+                <h:outputLabel value="Patient Name"/>
+                <p:inputText autocomplete="off" value="#{searchController.searchKeyword.billNo}" />
+                <p:inputText autocomplete="off" value="#{searchController.searchKeyword.netTotal}"/>
+                <p:inputText autocomplete="off" value="#{searchController.searchKeyword.patientName}"/>
+            </h:panelGrid>
+
+            <div class="pharma-search-wrapper">
+                <p:dataTable rowIndexVar="i"
+                             id="tblSale"
+                             widgetVar="tblSale"
+                             value="#{pharmacyBillSearch.saleBillDtos}"
+                             var="dto"
+                             paginator="true"
+                             rows="25"
+                             paginatorPosition="bottom"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="25,50,100,200"
+                             stickyHeader="true"
+                             styleClass="p-datatable-sm"
+                             emptyMessage="No Bills Found">
+
+                    <p:column headerText="Bill No"
+                              sortBy="#{dto.deptId}"
+                              filterBy="#{dto.deptId}"
+                              filterMatchMode="contains">
+                        <h:outputLabel value="#{dto.deptId}"/>
+                    </p:column>
+
+                    <p:column headerText="Billed At" sortBy="#{dto.createdAt}">
+                        <h:outputLabel value="#{dto.createdAt}">
+                            <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                        </h:outputLabel>
+                    </p:column>
+
+                    <p:column headerText="Billed By"
+                              sortBy="#{dto.creatorName}"
+                              filterBy="#{dto.creatorName}"
+                              filterMatchMode="contains">
+                        <h:outputLabel value="#{dto.creatorName}"/>
+                    </p:column>
+
+                    <p:column headerText="Patient"
+                              sortBy="#{dto.patientName}"
+                              filterBy="#{dto.patientName}"
+                              filterMatchMode="contains">
+                        <h:outputLabel value="#{dto.patientName}"/>
+                    </p:column>
+
+                    <p:column headerText="Payment Method"
+                              sortBy="#{dto.paymentMethod}"
+                              filterBy="#{dto.paymentMethod}"
+                              filterMatchMode="exact">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tblSale').filter()" styleClass="custom-filter">
+                                <f:selectItem itemLabel="All" itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItems value="#{enumController.paymentMethods}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputLabel value="#{dto.paymentMethod}"/>
+                    </p:column>
+
+                    <p:column headerText="Discount Scheme"
+                              sortBy="#{dto.paymentSchemeName}"
+                              filterBy="#{dto.paymentSchemeName}"
+                              filterMatchMode="contains">
+                        <h:outputLabel value="#{dto.paymentSchemeName}"/>
+                    </p:column>
+
+                    <p:column headerText="Net Value"
+                              style="text-align:right;"
+                              sortBy="#{dto.netTotal}">
+                        <h:outputLabel value="#{dto.netTotal}">
+                            <f:convertNumber pattern="#,##0.00"/>
+                        </h:outputLabel>
+                    </p:column>
+
+                    <p:column headerText="Status" exportable="false">
+                        <p:badge value="Cancelled" severity="danger"  rendered="#{dto.cancelled}"/>
+                        <p:badge value="Refunded"  severity="warning" rendered="#{dto.refunded}"/>
+                    </p:column>
+
+                    <!-- Actions (last column, not exported) -->
+                    <p:column headerText="Actions" exportable="false" style="white-space:nowrap;">
+                        <p:commandButton
+                            ajax="false"
+                            icon="fa fa-file-invoice"
+                            styleClass="ui-button-info ui-button-sm"
+                            title="View / Manage Bill"
+                            action="#{pharmacyBillSearch.navigatePharmacyReprintRetailBill()}">
+                            <f:setPropertyActionListener value="#{dto.id}" target="#{pharmacyBillSearch.billId}"/>
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+            </div>
+        </p:panel>
+    </cc:implementation>
+</html>

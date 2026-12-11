@@ -1,0 +1,251 @@
+# Application Options
+
+This document lists the configuration options used in the application and their purpose.
+
+## Changing existing options
+
+Every hospital already has a stored value for each existing key (the row is created with the code default the first time the key is read). So:
+
+- **Never change what an existing key means.** Do not add or remove a `!` / `not` around its read, change its default, or move it into the opposite branch. The same stored value would then do the opposite at every hospital. If behaviour must change, create a **new key** and stop reading the old one.
+- **Name a key after what `true` does**, including the condition, so the safe value is obvious, e.g. "Block cancellation and refund of OPD, package and collecting centre bills once the laboratory has accepted a sample". Avoid vague names like "Enable the Special Privilege of ...".
+- **Use one default everywhere** a key is read.
+
+The CI workflow `config-semantics-guard` (`.github/scripts/check_config_semantics.py`) fails a pull request that flips the negation or default of an existing key, or reads a key with conflicting defaults. If a change of meaning is truly intended, add the PR label `config-meaning-change` and explain in the PR description how each hospital is affected.
+
+## Reading and writing keys from a settings dialog
+
+`ConfigOptionController` and `ConfigOptionApplicationController` store a key differently:
+
+- `ConfigOptionApplicationController` reads and writes the plain key, for the whole application.
+- `ConfigOptionController` reads and writes `"<current department name> - <key>"` first and falls back to the plain key when no department row exists.
+
+A print or settings dialog must use the **same** controller as the page or template that reads the key. If a dialog saves through `ConfigOptionController` but the template reads through `ConfigOptionApplicationController`, the saved department-prefixed row is never read and the checkbox appears to do nothing. Check how the template reads the key before binding a dialog checkbox to it. Keys that other pages also read with a different default (for example the `Pharmacy Disbursement Reports - Display ...` keys, which transfer issue reports treat as true when unset) should be written only when the user changes them.
+
+## Pharmacy Transfer Issue
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Stock Transaction - Show Rate and Value`                          | Boolean   | `false` | Controls visibility of rate and value in stock transactions.                                            |
+| `Pharmacy Transfer Issue Bill is PosHeaderPaper`                 | Boolean   | `true`  | Controls visibility of the main print button.                                                           |
+| `Pharmacy Transfer Issue Bill is POS Paper without details`        | Boolean   | `false` | Renders the POS paper bill without details.                                                             |
+| `Pharmacy Transfer Issue Bill is POS Paper with details`         | Boolean   | `false` | Renders the POS paper bill with details.                                                                |
+| `Pharmacy Transfer Issue Bill is POS Paper with header`          | Boolean   | `false` | Renders the POS paper bill with a header.                                                               |
+| `Pharmacy Transfer Issue Bill is Template`                       | Boolean   | `false` | Renders the bill using a template.                                                                      |
+| `Pharmacy Transfer is by Purchase Rate`                          | Boolean   | `false` | Determines if the transfer rate is based on the purchase rate.                                            |
+| `Pharmacy Transfer is by Cost Rate`                              | Boolean   | `false` | Determines if the transfer rate is based on the cost rate.                                                |
+| `Pharmacy Transfer is by Retail Rate`                            | Boolean   | `true`  | Determines if the transfer rate is based on the retail rate.                                              |
+| `DepNumGenFromToDepartment`                                      | Boolean   | `false` | Determines how the department bill number is generated.                                                   |
+| `Display Colours for Stock Autocomplete Items`                   | Boolean   | `true`  | Controls whether to display colors for stock autocomplete items based on expiry dates.                    |
+| `Report Font Size of Item List in Pharmacy Disbursement Reports` | String    | `10pt`  | Sets the font size for the item list in the report.                                                       |
+| `Pharmacy Disbursement Reports - Display Serial Number`          | Boolean   | `true`  | Controls the visibility of the serial number column.                                                      |
+| `Pharmacy Disbursement Reports - Display Code`                   | Boolean   | `true`  | Controls the visibility of the item code column.                                                          |
+| `Pharmacy Disbursement Reports - Display Batch Number`           | Boolean   | `false` | Controls the visibility of the batch number column.                                                       |
+| `Pharmacy Disbursement Reports - Display Date of Expiary`        | Boolean   | `true`  | Controls the visibility of the expiry date column.                                                        |
+| `Pharmacy Disbursement Reports - Display Purchase Rate`          | Boolean   | `true`  | Controls the visibility of the purchase rate column.                                                      |
+| `Pharmacy Disbursement Reports - Display Purchase Value`         | Boolean   | `false` | Controls the visibility of the purchase value column.                                                     |
+| `Pharmacy Disbursement Reports - Display Retail Sale Rate`       | Boolean   | `false` | Controls the visibility of the retail sale rate column.                                                     |
+| `Pharmacy Disbursement Reports - Display Retail Sale Value`      | Boolean   | `false` | Controls the visibility of the retail sale value column.                                                    |
+| `Pharmacy Disbursement Reports - Display Transfer Rate`          | Boolean   | `false` | Controls the visibility of the transfer rate column.                                                      |
+| `Pharmacy Disbursement Reports - Display Transfer Value`         | Boolean   | `false` | Controls the visibility of the transfer value column.                                                     |
+| `Pharmacy Transfer Issue - Show Rate and Value`                  | Boolean   | `false` | Used in combination with `PharmacyTransferViewRates` to control visibility of rate and value columns. |
+| `Pharmacy Transfer Issue Bill Footer CSS`                        | String    | `''`    | CSS for the footer of the transfer issue bill.                                                            |
+| `Pharmacy Transfer Issue Bill Footer Text`                       | String    | `''`    | Text for the footer of the transfer issue bill.                                                             |
+
+## Pharmacy GRN Return
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `GRN Return - Prefill Returning Quantities on Create`            | Boolean   | `true`  | When `true`, a GRN Return created from a GRN opens with Returning Qty / Returning Free Qty / Returning Total Qty filled with the remaining-to-return quantity of each item. When `false`, those columns start at 0 and the user enters the quantities to return. Lines left at 0 are dropped on finalize. The Remaining Qty columns are shown either way. See issue #24402. |
+
+## Pharmacy Retail Sale
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Show alternative medicines available during retail sale`        | Boolean   | `true`  | Gates the on-demand "Alternatives" (substitute medicines) UI on the Retail Sale, Fast Sale and Sale for Cashier pages. When `true`, each bill-item row shows a Substitute button that opens a dialog listing in-stock, non-expired substitute stocks in the current department (FEFO order) and lets the cashier swap one in. When `false`, no Substitute control appears and no alternatives query runs. See issue #21697. |
+
+## OPD Billing
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `OPD Billing - Clear Referring Doctor on New Bill`              | Boolean   | `true`  | When true, clears the referring doctor and referring institution when starting a new OPD bill. When false, the values are preserved across consecutive bills. |
+| `Show Mark Foreigner and Mark Local Buttons in Billing`         | Boolean   | `true`  | Controls visibility of the Mark Foreigner / Mark Local buttons across OPD Billing, Channel Booking, Clinic Sessions, and Inward Service Bill screens. Independent of `Save the Patient with Patient Status` (which only controls the read-only status badge/toggle shown during patient registration). See issue #22311. |
+
+## Inward Discharge
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Inward Administrative Discharge - Require Nursing Discharge`   | Boolean   | `true`  | Controls whether `BhtSummeryController.checkDischargeTime()` requires `PatientEncounter.isNursingDischarged()` before allowing administrative discharge (the "Discharge" action on the Interim Bill) for room-charged admissions. Some hospitals do not use the nursing discharge workflow; setting this to `false` for those institutions lets administrative discharge proceed without it. See issue #22607. |
+
+## Inward Professional Fees
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Inward Professional Fee - Allow Fee Collected By Doctor` | Boolean | `false` | Controls whether the inward professional fee add page offers a "Collected by Doctor" switch beside FOC, that is, whether NEW fees can be marked. A fee added with it on is saved with `BillFee.collectedByDoctorAtBilling` and is not payable by the hospital: it is left out of the patient bill total, due and claimable amount (final and interim) and out of the payment due lists, makes no Payment/drawer/cashbook entry, and patient bills print only the note "Fees Collected by the Doctor" outside the net total. `paidValue` and `settleValue` stay 0 (the fee is not recorded as paid), so the bill can still be cancelled. Turning the option off only stops new fees being marked; fees already marked keep the saved flag, stay excluded and still print the note. Fees flagged on the surgery payment page (`feeCollectedByDoctor`) behave as before, with the key on or off. See issue #17490. |
+
+## OPD Billing Fees
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `OPD Billing - Allow Fee Collected By Doctor` | Boolean | `false` | When true, the OPD billing page (Fees tab) shows a "Collected by Doctor" tick on each doctor fee, so NEW fees can be marked. A marked fee (`BillFee.collectedByDoctorAtBilling`) is left out of the bill net total and the amount paid at the cashier, is left out of the OPD doctor payment due lists, and the printed bill shows the note "Fees Collected by the Doctor". Turning it off later does not change fees already marked (the flag is read from the saved fee). Same flag as the inward key above (#25731). |
+
+## Inward Appointment
+
+| Key | Type | Default | Description |
+| --- | ---- | ------- | ----------- |
+| `Inward Appointment - Allow Saving Without Payment` | Boolean | `false` | Inpatient > Appointment > Add Appointment. When on, any appointment type (room, procedure, consultant, department and their combinations) saves with no payment method and no amount: the appointment bill carries no value, and no payment, cashier drawer, cashbook or patient balance entry is written. If a payment method is chosen, the normal payment flow runs unchanged. Manage Appointment shows a Paid / Not paid column; an unpaid appointment has no deposit, so the appointment-to-admission deposit conversion skips it. Off keeps payment compulsory (#17371). See issues #25706, #17487. |
+| `Inward Appointment - Allow Appointment Without Referring Doctor` | Boolean | `false` | When on, the Referring Doctor is not required to save an inward appointment. See issue #17487. |
+
+## Inward Final Bill
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Inward Final Bill - Discount Comment Required` | Boolean (application scope) | `false` | When `true`, a discounted inpatient bill cannot be saved without a Discount Comment. On the Inward Final Bill page, **Save Final Bill** stops when the bill has any discount (item, charge type or bill level). On the Edit Provisional Bill page, **Save Bill** and **Settle Bill** stop when the Discount box is above zero. When `false` the comment is optional. The comment prints under the discount on the final bill. See issue #25699. |
+
+## Inpatient Reports
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Inpatient Reports - Show Gross Value, Discount and Service Charge` | Boolean | `true` | Shows the Gross Value, Discount and Service Charge columns on the Inpatient Pharmacy Issue Summary and Inpatient Pharmacy Net Summary. Does not affect the Inpatient Invoice Journal. See issue #22689. |
+| `Inpatient Invoice Journal - Show Gross Total, Discount and Service Charge Columns` | Boolean | `true` | Shows the Discount, Charge Type Discount, Bill Level Discount, Service Charge and Gross Total columns on the Inpatient Invoice Journal (screen and export). Net Total always includes them; with this off, the charge columns don't add up to Net Total. The two final-bill discount columns appear only when a row has a non-zero value. See issues #24935 and #24937. |
+
+## Theatre
+
+The theatre surgery service bill (`theater/inward_bill_surgery_service.xhtml`) chooses its item
+list from three booleans rather than one setting, matching the multi-boolean mode idiom used
+elsewhere (e.g. `Pharmacy Transfer is by Cost Rate` / `by Purchase Rate` / `by Retail Rate`).
+
+They are read in a **fixed precedence, most restrictive first**, by
+`ItemController.completeTheatreItems`, so a hospital that ticks more than one still gets a defined
+result:
+
+1. `Theatre Surgery Bill - List Services Mapped to the Logged Department`
+2. `Theatre Surgery Bill - List All Services and Investigations`
+3. `Theatre Surgery Bill - List All Services`
+4. `Theatre Surgery Bill - List Theatre Services Only` — the default mode
+
+`List Theatre Services Only` is a **declarative marker for the default mode, not a live switch**.
+It names what the final branch does, but since that branch is the default, unticking it does not
+change the item list — the bill still falls back to theatre services only. It is read alongside the
+others, with an all-disabled guard, so the key is not silently ignored.
+`TransferIssueController`'s three transfer-rate booleans have the same shape.
+
+All four resolve **department-scoped key first, then application-wide**, via
+`ConfigOptionController.getBooleanValueByKeyReadOnly`. To override for one department only, set
+`<Department Name> - <key>`, e.g. `Operation Theatre - Theatre Surgery Bill - List All Services`.
+The read-only accessor is deliberate: this runs on every autocomplete keystroke and must not
+persist a ConfigOption row just because someone typed.
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Theatre Surgery Bill - List Services Mapped to the Logged Department` | Boolean | `false` | Lists only items mapped to the logged department via `ItemMapping`. Highest precedence. Use when the theatre needs a curated subset. Create the mappings under Administration → Manage Items → Item Mapping, or in bulk with `POST /api/item-mappings/bulk` (see `developer_docs/api/using-apis/API_ITEM_MAPPINGS.md`). Items created later must be mapped too, or they will not appear. |
+| `Theatre Surgery Bill - List All Services and Investigations`    | Boolean   | `false` | Lists every `Service`, `InwardService`, `TheatreService` and `Investigation`. Use when theatre staff bill both services and investigations; unlike the mapped mode, it needs no per-item mappings and picks up newly created items automatically. |
+| `Theatre Surgery Bill - List All Services`                       | Boolean   | `false` | Lists `Service`, `InwardService` and `TheatreService` (one polymorphic query — the latter two extend `Service`). Use when the hospital bills theatre consumables from its ordinary service master rather than a dedicated Theatre Service master. |
+| `Theatre Surgery Bill - List Theatre Services Only`              | Boolean   | `true`  | The default mode: only items whose DTYPE is `TheatreService`. This was the hardcoded behaviour before the setting existed, so a hospital that changes nothing sees no change. Note that most deployments have an **empty** Theatre Service master, in which case this mode lists nothing — see issue #23743. |
+
+Inactive items are excluded in all four modes.
+
+## Pharmacy Procurement
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Pharmacy - Allow Cross-Department PO Receiving`                | Boolean   | `false` | Institution-wide toggle. When `true`, the Purchase Orders for Receiving list (and its wholesale/with-approval/DTO variants) drops the same-department restriction, so a PO created in one department (e.g. Pharmacy) can be received/GRN'd from any other department in the same institution (e.g. Store). Institution isolation is unaffected — POs from a different institution never appear. Added for RMH Hambantota, which creates POs in Pharmacy but receives into Store. See issue #21848. |
+| `Pharmacy - PO Item Search for GRN Shows Only POs with the Item Not Fully Received` | Boolean | `false` | Affects the *Item Name* filter on *Approved POs to Create GRN (Optimized)* (`pharmacy_purchase_order_list_for_recieve_dto.xhtml`). When `false`, every PO containing the item is listed. When `true`, a PO is listed only while approved, non-cancelled GRNs (normal or wholesale) have not yet received the item's full ordered qty or free qty. Saved or finalized but unapproved GRNs (`PHARMACY_GRN_PRE`) do not count. Implemented in `SearchController.createPoTablePharmacyDto()`. |
+| `Pharmacy - List Packs (AMPPs) in Item Selection`               | Boolean   | `true`  | When `false`, Packs (AMPPs) are excluded from every pharmacy item autocomplete that offers them — Purchase Order Request (JPA and native), Direct Purchase, Purchase, Donation, Batch Create and Transfer Request — so only AMPs (plus VMPs/VMPPs on Transfer Request) can be chosen. On the Purchase Order page the supplier-item dropdown and the *Add All Supplier Items* / *Below ROL* buttons also drop AMPPs from the supplier's item list (`ItemController.removeAmppsIfNotListed()`). GRN, Issue and Transfer Issue have no AMPP picker of their own (they take items from the PO, the request or stock), so they follow automatically. Bills that already contain AMPPs are unaffected. Implemented in `ItemController.isAmppListedInItemSelection()`. See issue #24164. |
+| `Print Profit % in GRN Bill`                                    | Boolean   | `true`  | Prints the profit column on GRN prints: Profit % on *A4 Paper Format Two* (`grn_with_costing_new`, shown after Finalize/Approve and on the costing reprint) and GP Profit% on `grn.xhtml` (no-costing layout, used by GRN reprint) and `grn_wholesale.xhtml`. Set `false` to leave the column out (e.g. when the GRN print goes to the supplier). Independent of `Show Profit Percentage in GRN`, which controls the column on the GRN entry screen. See issue #24357. |
+| `Allow Entering Total Purchase Value to Calculate the Purchase Rate in Direct Purchase and GRN Costing` | Boolean | `false` | When `true`, the Purchase Value box on Direct Purchase becomes editable, and the native GRN costing page (`pharmacy_grn_costing_native.xhtml`) gets an editable Purchase Value column. The user enters quantity and total purchase value (paid quantity only, before line discount) and the purchase rate is derived as value / quantity at full precision (per pack for a pack item), shown with 2 decimals; the value stays exactly as typed and the line discount still applies after. Changing the quantity afterwards recomputes the rate from the typed value; typing a different rate makes the rate win again. Quantity 0 shows a message and derives nothing; clearing the value box goes back to rate entry. Switching the option from `true` to `false` reloads saved unfinalised lines from their stored rate, so a value-derived line can move by a fraction of a cent. When `false` nothing changes. See issue #22864. |
+
+### GRN Item Table Columns (native GRN page)
+
+Columns of the added-items table on `pharmacy/pharmacy_grn_costing_native.xhtml` (Pharmacy → Procurement → Create GRN from PO). Every option defaults to `true`, so hospitals that set nothing see every column. Hiding a column only stops it rendering; the line keeps the value it was created with (see each row) and nothing else about saving changes. Item Name, Receiving Qty, Purchase Rate, Retail Rate, Date Of Expiry, Batch No and Actions are always shown because a GRN cannot be completed correctly without them. See issue #24171.
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Medicine Identification Codes Used`                            | Boolean   | `true`  | Shows the Code column (shared with other pharmacy pages). |
+| `GRN - Show Ordered Qty Column`                                 | Boolean   | `true`  | Shows the Ordered Qty column. |
+| `GRN - Show Ordered Free Qty Column`                            | Boolean   | `true`  | Shows the Ordered Free Qty column. |
+| `GRN - Show Received Free Qty Column`                           | Boolean   | `true`  | Shows the Received Free Qty input. When hidden, the line receives the free quantity still outstanding on the PO. |
+| `GRN - Show Discount Rate Column`                               | Boolean   | `true`  | Shows the Discount Rate input. When hidden, no line discount is applied (a GRN line starts at 0). |
+| `GRN - Show Wholesale Rate Column`                              | Boolean   | `true`  | Shows the Wholesale Rate input. When hidden, the wholesale rate stays 0 (a GRN line starts at 0). |
+| `GRN - Show Line Net Total Column`                              | Boolean   | `true`  | Shows the Line Net Total column. |
+| `GRN - Show Comments Column`                                    | Boolean   | `true`  | Shows the Comments input. |
+| `Show Profit Percentage in GRN`                                 | Boolean   | `true`  | Shows the Profit % column. |
+
+## Inventory Reports
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ---------------------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Cost of Goods Sold Report - Display Stock Correction Section`  | Boolean   | `true`  | Controls whether the Stock Correction section is displayed and calculated in the Cost of Goods Sold report. |
+
+## Collecting Centre
+
+| Key                                                              | Type      | Default | Description                                                                                             |
+| ----------------------------------------------------------------  | --------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `Collecting Centre Agent Payment - Skip Payment Record`         | Boolean   | `true`  | When true, `CollectingCentrePaymentController.createPayment()` does not create a `Payment` record for Collecting Centre Agent Payment / Cancellation bills (`CC_AGENT_PAYMENT`, `CC_AGENT_PAYMENT_CANCELLATION`). These are agent/collecting-centre commission payouts, not cashier cash collections, and should not appear in cashier reports (All Cashier Summary, Cashier Summary, Cashier Details). The `Bill` itself is still created for agent-balance history and printing. See issue #21840. |
+
+
+## Laboratory Sample Lock
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Block cancellation and refund of OPD, package and collecting centre bills once the laboratory has accepted a sample` | Boolean (application scope) | `true` | When true, `LabSampleLockService` blocks cancel, refund and return of OPD (individual, batch, package) and Collecting Centre bills once the laboratory has accepted a sample of any investigation on the bill (received at the lab or processed further; a sample that is only collected or sent does not lock; rejected samples do not count). No privilege overrides it; the lab must first revert the sample collection. The older keys `Enable the Special Privilege of Canceling OPD Bills` and `Enable the Special Privilege of Canceling CC Bills` are no longer read by these paths. |
+
+## Inward Admission: Guardian and NIC Checks
+
+All rules live in `AdmissionGuardianRules` (`com.divudi.service.inward`) and return the list of missing-field messages. Callers decide whether to apply them and show the messages: `AdmissionController.errorCheck()` (admit; Provisional Emergency exempt), `AdmissionController.markRapidTempAdmissionComplete()` ("Mark as Verified"), and `BhtEditController.saveCurrent()` (Edit Admission Details; Provisional Emergency exempt). Per-field keys (`Guardian ... is Required in Patient Admission`) are only read when `Guardian Details Required in Patient Admission` is on. `PatientEncounter.getGuardian()` never returns null (it creates a `Person`). See issue #25032.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Inward Admission - Require Patient NIC or Guardian NIC` | Boolean | `false` | Blocks when both the patient NIC and the guardian NIC are blank (always trimmed). Independent of the guardian master switch. Applies to baby admissions; skipped for Provisional Emergency at admit time. With `Guardian NIC is Required in Patient Admission` on, the guardian NIC is still always demanded, so hospitals wanting "either one" turn that key off. |
+| `Inward Admission - Enforce Guardian Checks When Marking Provisional Emergency Complete` | Boolean | `false` | Runs the guardian checks and the NIC rule in `markRapidTempAdmissionComplete()` before the flag is cleared. |
+| `Inward Admission - Enforce Guardian Checks in Edit Admission Details` | Boolean | `false` | Runs the guardian checks and the NIC rule in `BhtEditController.saveCurrent()` before anything is saved. Skipped when the admission is still Provisional Emergency. A new key rather than the existing guardian keys, because those hospitals hold old admissions with blank guardians. |
+| `Inward Admission - Guardian Checks Treat Whitespace-Only Values as Missing` | Boolean | `false` | Uses `trim()` for guardian name, NIC, address, mobile and home phone in every place the guardian checks run. Off keeps the original `isEmpty()` behaviour (a single space passes). |
+
+**Shared database, two servers:** each server caches config in memory, so a key changed through one server reaches the other only after **Reload Config** (Application Options page) or its next cache reload. A key with no stored row is created with the default of whichever server reads it first; `Guardian Home Phone Number is Required in Patient Admission` defaulted to `true` in older deployed code and is `false` in current `development`. Before enabling the guardian check at a hospital, save every per-field row explicitly.
+
+## Inward Admission: BHT Number Series
+
+BHT counters are `AdmissionNumber` rows, drawn by `BillNumberGenerator` (`fetchNextAdmissionNumber`, `peekNextAdmissionNumber`, `resetAdmissionNumber`, `returnAdmissionNumber`). The text of the number is built in `InwardBeanController.formatBhtText`. See issue #22142.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Generate Separate BHT Number Series for Each Institution` | Boolean | `false` | Existing key, unchanged. One counter per institution, with the institution code as a prefix. |
+| `BHT Number Series Is Shared Across Admission Types` | Boolean | `false` | When true, every admission type draws from one counter (per institution when the key above is on). The shared counter is the `AdmissionNumber` row with no admission type and no enum. When it does not exist yet it starts from the highest existing counter in the same scope (so numbers never go lower), or the admission count if there is none. The per-type rows are left in place and unused while the key is on. Turning it off returns to the per-type rows, which stay at their old values. |
+| `Reset BHT Number Series Every Year` | Boolean | `false` | When true, the counter key includes the current calendar year (`AdmissionNumber.counterYear`, nullable; null is the single never-resetting series). **Applies only when the year is in the BHT text**: the existing Bht Number With Year preference (`bhtNumberWithYear`) is on, or `BHT Number Shows Only Year And Number` is on. Otherwise the key is ignored and a warning is logged, because the series would restart in January and repeat printed numbers. A year with no counter row starts from the higher of the admissions already created that year (0 in a new year) and, when the text keeps its old prefix (type code or BHT, then year), the lifetime counter of the same scope, so a key switched on mid-year does not climb back into numbers already printed this year. Turning the key off and on again within one year can reissue numbers already printed that year (the counters are not reconciled); avoid doing so. The first yearly counter can continue from the lifetime counter (e.g. start at 501 after 500); a later year with no admissions starts at 1. The lifetime counter is used only for the first yearly row of the scope; once a yearly row exists, a new year starts from its admission count. In the year-and-number format only the admission count is used (the text prefix is new). The admission type's addition to count is not applied. Cancelling an admission returns its number to that admission's own year. |
+| `BHT Number Shows Only Year And Number` | Boolean | `false` | When true, the text is `YYYY/NNNN` (e.g. `2026/0001`): no admission type code and no `BHT`. The institution code is still added in front when `Generate Separate BHT Number Series for Each Institution` is on, because each institution then has its own series. Because the text cannot tell admission types apart, the series is always shared across admission types while this key is on, whatever the shared key says. Ignores `Bht Number With Year` and `Bht Number Without Admission Type`. For a series that restarts each year, also turn on `Reset BHT Number Series Every Year`; without it the number carries on across years under a new year prefix. |
+| `BHT Number Minimum Digits` | Integer | `0` | Pads the running number with leading zeros to at least this many digits (4 gives `0001`). 0 means no padding, the old behaviour. Applies to every text format; it changes only how the number is printed, not the counter. Numbers wider than the setting print in full. The setting is clamped to 0..12 in code, so a bad value cannot overflow the BHT column. |
+
+The shared and yearly keys combine: shared plus yearly gives one series per year for all admission types. Both are read on every draw, so a change takes effect after the config cache reloads. The `counterYear` column is a nullable schema addition, added by Add Missing Fields; no data migration script is needed.
+
+**Warning: switching the shared series back off.** With `Bht Number Without Admission Type` on (text `BHT/<year>/<n>`, no type code), the per-type counters resume at their old values, which are below numbers the shared series has already issued, so numbers repeat. While the text omits the admission type, keep the shared key on; do not switch it off, because even per-type counters reset above the shared maximum can issue the same number to two types. To switch it off, first restore distinct type prefixes in the text and reconcile the counters (BHT Number Management page). The same applies to `BHT Number Shows Only Year And Number`, which keeps the series shared while it is on.
+
+**Deploy order.** `AdmissionNumber.counterYear` is mapped on the entity, so every BHT number read fails until the column exists, even with all keys off. Add it **before** the WAR containing it is deployed: a nullable integer column `counterYear` on the admission number table (check that table's name case on the target database; the build being replaced cannot add it). Add Missing Fields in the new build also adds it, but only after the deploy, when BHT reads already fail.
+
+## Inward Final Bill - Custom Bill 3 Claimable / Not Claimable copies
+
+Issue #17566. Both keys are application-wide Booleans, default `false` (existing "Custom Bill 3" and "Custom Bill 3 (Duplicate)" buttons are unchanged when both are off). Set either or both.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Inward Final Bill - Custom Bill 3 - Show Claimable Copies` | Boolean | `false` | Adds Claimable Patient, Hospital and Duplicate copy buttons (Custom Bill 3 layout, professional fees included) to the inward Final Bill page. |
+| `Inward Final Bill - Custom Bill 3 - Show Not Claimable Copies` | Boolean | `false` | Adds Not Claimable Patient, Hospital and Duplicate copy buttons (Custom Bill 3 layout, without professional fees) and a Professional Fees copy button. |
+
+## Inward VAT per charge type
+
+Issue #17491. One application-wide Double key per inward charge type, default `0` (VAT off). With every rate at 0 an inward bill is exactly as before.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Inward VAT Percentage - <InwardChargeType name()>` (e.g. `Inward VAT Percentage - RoomCharges`) | Double | `0` | VAT rate in percent for that charge type. The interim bill and the final bill get one extra "VAT" row (charge type `ComputedVAT`) equal to the sum, over charge types with a rate above 0, of the type's net after item and charge-type discounts × rate ÷ 100, each rounded to 2 decimals. The row counts in the total, net total and due, splits between credit company and patient like any charge, and on the final bill becomes a bill item with `BillItem.vat` set. The VAT row is already part of the bill totals; the bill-header fields `Bill.vat` and `Bill.vatPlusNetTotal` are left unchanged and are not an additional VAT amount. Charge types covered by an inpatient package's fixed price are not taxed. The key uses the enum name, not the label, so renaming a label never loses the rate. A blank, negative, malformed, non-finite or above-100 stored value counts as 0. The settings page rejects a rate above 100 with an error and keeps the stored rate. |
+
+Set the rate at: Administration → Manage Inpatient Services → tab Charge Type Labels → Manage Charge Type Labels → column "VAT %" (Save or Save All). The `ComputedVAT` row has no rate of its own. The existing `VAT` and `RoomChargesVAT` charge types keep their old meaning (manual services) and are not touched.
+
+
+## From CLAUDE.md (moved detail)
+
+never change the meaning of an existing config key (no added/removed `!`, no new default). Hospitals store a value per key; create a new key whose name says what `true` does. CI `config-semantics-guard` fails PRs that do this.
+
+## Two-factor login
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Refuse API logins of accounts not ticked as Service account while two-factor login is required for all users` | Boolean | `false` | When `true`, and both `Enable authenticator app two-factor login` and `Require authenticator app two-factor login for all users` are on, name-and-password logins (lab analysers, middleware, channelling API) are accepted only for accounts ticked as Service account on Manage User. When `false`, the "all users" switch does not affect those logins. See `developer_docs/deployment/two-factor-login-server-setup.md`. |

@@ -1,0 +1,462 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:body>
+        <ui:composition template="/admin/institutions/admin_institutions_index.xhtml">
+            <ui:define name="admin">
+                <h:form id="optionsForm">
+                    <p:panel styleClass="panel-header-right">
+                        <f:facet name="header">
+                            <h:outputText value="Application Options" style="float: left;"/>
+                            <!-- Add New Option button -->
+                            <p:commandButton value="Add New Option" icon="pi pi-plus"
+                                             styleClass="ui-button-primary"
+                                             actionListener="#{configOptionController.prepareNewOption()}"
+                                             oncomplete="PF('addOptionDialog').show()"
+                                             update=":addOptionForm"
+                                             style="float: right; margin-right: 0.5em;" />
+                            <!-- Import button -->
+                            <p:commandButton value="Import" icon="pi pi-upload"
+                                             styleClass="ui-button-info"
+                                             onclick="PF('importDialog').show();"
+                                             style="float: right; margin-right: 0.5em;" />
+                            <!-- Export Selected button -->
+                            <p:commandButton value="Export Selected" icon="pi pi-download" 
+                                             ajax="false"
+                                             styleClass="ui-button-success"
+                                             style="float: right; margin-right: 0.5em;">
+                                <p:fileDownload value="#{configOptionController.exportSelectedOptions()}" />
+                            </p:commandButton>
+                            <!-- Bulk delete button -->
+                            <p:commandButton value="Delete Selected" 
+                                             icon="pi pi-trash" 
+                                             styleClass="ui-button-danger"
+                                             ajax="false"
+                                             action="#{configOptionController.bulkDeleteSelectedOptions}"
+                                             style="float: right; margin-right: 0.5em;"
+                                             onclick="if (!confirm('Are you sure you want to delete the selected options?'))
+                                                         return false;" />
+                            <!-- Reload Config button -->
+                            <p:commandButton value="Reload Config"
+                                             icon="pi pi-refresh"
+                                             styleClass="ui-button-warning"
+                                             action="#{configOptionApplicationController.loadApplicationOptions}"
+                                             update="optionsTable"
+                                             style="float: right; margin-right: 0.5em;"
+                                             title="Reload configuration options to reflect changes" />
+                            <!-- Button to List Application Options, with an icon and aligned to the right -->
+                            <p:commandButton value="List Application Options" icon="pi pi-list" action="#{configOptionController.listApplicationOptions}"
+                                             update="optionsTable" style="float: right; margin-right: 0.5em;" />
+                            <!-- Excel export button -->
+                            <p:commandButton ajax="false" icon="pi pi-file-excel" title="Export to Excel" style="float: right; margin-right: 0.5em;">
+                                <p:dataExporter type="xlsx" target="optionsTable" fileName="application_options" />
+                            </p:commandButton>
+                            <p:commandButton
+                                ajax="false"
+                                action="#{configOptionController.navigateToDuplicateOptions()}"
+                                icon="pi pi-copy"
+                                title="Navigate to Duplicates"
+                                style="float: right; margin-right: 0.5em;">
+                            </p:commandButton>
+                        </f:facet>
+                        <!-- Data Table for Options -->
+                        <p:dataTable 
+                            var="option" 
+                            rowKey="#{option.id}"
+                            value="#{configOptionController.options}" 
+                            id="optionsTable"
+                            paginator="true"
+                            selectionMode="multiple"
+                            rows="15" 
+                            paginatorPosition="bottom"
+                            paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                            rowsPerPageTemplate="15,50,100"
+                            selection="#{configOptionController.selectedOptions}"
+                            filteredValue="#{configOptionController.filteredOptions}">
+
+                            <p:column selectionBox="true" style="width:16px;text-align:center"/>
+
+                            <p:column
+                                style="padding: 7px;"
+                                headerText="Key"
+                                sortBy="#{option.optionKey}"
+                                filterBy="#{option.optionKey}"
+                                filterFunction="#{configOptionController.filterByCustom}">
+                                <h:outputText value="#{option.optionKey}"/>
+                                <f:facet name="exportable">
+                                    <h:outputText value="#{option.optionKey}"/>
+                                </f:facet>
+                            </p:column>
+
+                            <p:column
+                                rendered="#{webUserController.hasPrivilege('Developers')}"
+                                headerText="Type"
+                                width="10em"
+                                sortBy="#{option.valueType}"
+                                filterBy="#{option.valueType}"
+                                filterFunction="#{configOptionController.filterByCustom}"
+                                style="padding: 7px;">
+                                <h:outputText value="#{option.valueType}"/>
+                                <f:facet name="exportable">
+                                    <h:outputText value="#{option.valueType}"/>
+                                </f:facet>
+                            </p:column>
+
+                            <p:column
+                                headerText="Value" 
+                                class="text-center"
+                                sortBy="#{option.optionValue}" 
+                                filterBy="#{option.optionValue}"
+                                style="padding: 7px;"
+                                >
+
+                                <h:panelGroup>
+                                    <h:panelGroup rendered="#{option.optionValue eq 'true'}" >
+                                        <i class="fa fa-check text-success m-1" ></i>
+                                        <h:outputText value="Yes" class="text-success"/>
+                                    </h:panelGroup>
+                                    <h:panelGroup rendered="#{option.optionValue eq 'false'}">
+                                        <i class="fa fa-times text-danger m-1" ></i>
+                                        <h:outputText value="No" class="text-danger"/>
+                                    </h:panelGroup>
+                                    <h:panelGroup rendered="#{option.optionValue ne 'true' and option.optionValue ne 'false'}">
+                                        <h:outputText value="#{option.optionValue}" />
+                                    </h:panelGroup>
+                                </h:panelGroup>
+                                <f:facet name="exportable">
+                                    <h:outputText value="#{option.optionValue eq 'true' ? 'Yes' : (option.optionValue eq 'false' ? 'No' : option.optionValue)}" />
+                                </f:facet>
+
+                            </p:column>
+
+                            <p:column width="14em" style="padding: 7px;" >
+                                <h:panelGroup layout="block" styleClass="text-center w-100" rendered="#{!configOptionController.isInwardChargeTypeLabelKey(option.optionKey)}">
+                                    <p:commandButton
+                                        icon="pi pi-pencil"
+                                        styleClass="ui-button-success mx-1"
+                                        oncomplete="PF('optionEditDialog').show()"
+                                        update=":editForm"
+                                        title="Edit Option">
+                                        <f:setPropertyActionListener value="#{option}" target="#{configOptionController.option}" ></f:setPropertyActionListener>
+                                    </p:commandButton>
+                                    <p:commandButton
+                                        icon="pi pi-trash"
+                                        styleClass="ui-button-danger mx-1"
+                                        ajax="false"
+                                        onclick="if (!confirm('Are you Sure you want to Delete this Option?'))
+                                                    return false;"
+                                        action="#{configOptionController.deleteOption(option)}"
+                                        title="Delete Option">
+                                    </p:commandButton>
+                                </h:panelGroup>
+                                <h:panelGroup styleClass="text-center w-100 d-block text-muted" rendered="#{configOptionController.isInwardChargeTypeLabelKey(option.optionKey)}"
+                                              title="Edit this label from Inward &gt; Inward Charge Type Labels instead">
+                                    <i class="pi pi-lock" style="font-size: 0.9em;"></i>
+                                    <h:outputText value=" Managed on Inward Charge Type Labels page" style="font-size: 0.8em;"/>
+                                </h:panelGroup>
+                                <f:facet name="exportable">
+                                    <h:outputText value="" />
+                                </f:facet>
+
+                            </p:column>
+
+                        </p:dataTable>
+
+                    </p:panel>
+
+
+
+
+                </h:form>
+                <p:dialog 
+                    header="Edit Option" widgetVar="optionEditDialog" modal="true" 
+                    style="min-width: 60%; min-height: 400px;">
+                    <h:form id="editForm" class="w-100" >
+                        <p:panel
+                            class="w-100">
+                            <f:facet name="header">
+                                <p:outputPanel styleClass="header-style">Option Details</p:outputPanel>
+                            </f:facet>
+
+                            <div class="d-flex">
+                                <div class="col-3">
+                                    <p:outputLabel for="keyInput" value="Option Key"  class="w-100" />
+                                </div>
+                                <div class="col-9">
+                                    <h:outputText class="w-100" id="keyInput" value="#{configOptionController.option.optionKey}"/>
+                                </div>
+                            </div>
+
+                            <hr/>
+
+                            <div class="d-flex mt-3">
+                                <div class="col-3">
+                                    <p:outputLabel value="Key Value" />
+                                </div>
+                                <div class="col-9">
+                                    <!-- For SHORT_TEXT -->
+                                    <p:inputText 
+                                        class="w-100" 
+                                        id="valueInputShortText" value="#{configOptionController.option.optionValue}"
+                                        rendered="#{configOptionController.option.valueType eq 'SHORT_TEXT'}" />
+
+                                    <!-- For Long -->
+                                    <p:inputText 
+                                        class="w-100" 
+                                        id="valueInputLong" 
+                                        value="#{configOptionController.option.optionValue}"
+                                        rendered="#{configOptionController.option.valueType eq 'LONG'}" />
+
+                                    <!-- For LONG_TEXT -->
+                                    <p:inputTextarea 
+                                        class="w-100" 
+                                        rows="5"
+                                        id="valueInputLongText" value="#{configOptionController.option.optionValue}"
+                                        rendered="#{configOptionController.option.valueType eq 'LONG_TEXT'}" 
+                                        autoResize="false"/>
+
+                                    <!-- For DOUBLE -->
+                                    <p:inputText 
+                                        class="w-100" 
+                                        id="valueInputDouble" value="#{configOptionController.option.optionValue}"
+                                        rendered="#{configOptionController.option.valueType eq 'DOUBLE'}" />
+
+                                    <!-- For COLOR -->
+                                    <p:colorPicker 
+                                        id="color" 
+                                        mode="inline" 
+                                        rendered="#{configOptionController.option.valueType eq 'COLOR'}"
+                                        value="#{configOptionController.option.optionValue}"
+                                        formatToggle="true" 
+                                        theme="large">
+                                    </p:colorPicker>
+                                    
+                                    <!-- For INTEGER -->
+                                    <p:inputText 
+                                        class="w-100" 
+                                        id="valueInputInteger" 
+                                        value="#{configOptionController.option.optionValue}"
+                                        rendered="#{configOptionController.option.valueType eq 'INTEGER'}" >
+                                    </p:inputText>
+
+                                    <p:selectOneMenu 
+                                        id="enumValueSelector"
+                                        filter="true"
+                                        filterMatchMode="contains"
+                                        value="#{configOptionController.option.optionValue}" 
+                                        rendered="#{configOptionController.option.valueType eq 'ENUM'}">
+                                        <f:selectItem itemLabel="Select" ></f:selectItem>
+                                        <f:selectItems 
+                                            value="#{enumController.getEnumValues(configOptionController.option.enumType)}"
+                                            var="enumVal"
+                                            itemLabel="#{enumVal}"
+                                            itemValue="#{enumVal}" />
+                                    </p:selectOneMenu>
+
+                                    <p:toggleSwitch 
+                                        value="#{configOptionController.option.optionValue}" 
+                                        onIcon="pi pi-check" 
+                                        offIcon="pi pi-times" 
+                                        rendered="#{configOptionController.option.valueType eq 'BOOLEAN'}">
+                                    </p:toggleSwitch>
+
+                                </div>
+                            </div>
+
+                            <hr/>
+
+                            <div class="d-flex mt-4">
+                                <div class="col-3"></div>
+                                <div class="col-9">
+                                    <p:commandButton 
+                                        icon="pi pi-save"
+                                        value="Save" 
+                                        style="width: 250px; background-color: #da8545; float: right;"
+                                        action="#{configOptionController.saveOption(configOptionController.option)}" 
+                                        process="@this @form"
+                                        oncomplete="PF('optionEditDialog').hide();" update=":optionsForm:optionsTable :growl" >
+                                    </p:commandButton>
+                                </div>
+                            </div>
+                        </p:panel>
+
+                    </h:form>
+                </p:dialog>
+
+                <!-- Add New Option Dialog -->
+                <p:dialog
+                    header="Add New Option" widgetVar="addOptionDialog" modal="true"
+                    style="min-width: 60%; min-height: 300px;">
+                    <h:form id="addOptionForm" class="w-100">
+                        <p:panel class="w-100">
+                            <f:facet name="header">
+                                <p:outputPanel styleClass="header-style">New Option Details</p:outputPanel>
+                            </f:facet>
+
+                            <div class="d-flex">
+                                <div class="col-3">
+                                    <p:outputLabel for="newOptionKeyInput" value="Option Key" class="w-100" />
+                                </div>
+                                <div class="col-9">
+                                    <p:inputText
+                                        class="w-100"
+                                        id="newOptionKeyInput"
+                                        value="#{configOptionController.newOptionKeySuffix}"
+                                        placeholder="e.g. My Feature - Enable Something" />
+                                </div>
+                            </div>
+
+                            <hr/>
+
+                            <div class="d-flex mt-3">
+                                <div class="col-3">
+                                    <p:outputLabel value="Value Type" />
+                                </div>
+                                <div class="col-9">
+                                    <p:selectOneMenu
+                                        class="w-100"
+                                        value="#{configOptionController.optionValueType}">
+                                        <f:selectItem itemLabel="Select Value Type" noSelectionOption="true" />
+                                        <f:selectItems
+                                            value="#{configOptionController.newOptionValueTypes}"
+                                            var="t"
+                                            itemLabel="#{t}"
+                                            itemValue="#{t}" />
+                                        <p:ajax update=":addOptionForm:newOptionInitialValue" />
+                                    </p:selectOneMenu>
+                                </div>
+                            </div>
+
+                            <hr/>
+
+                            <div class="d-flex mt-3">
+                                <div class="col-3">
+                                    <p:outputLabel value="Initial Value" />
+                                </div>
+                                <h:panelGroup layout="block" styleClass="col-9" id="newOptionInitialValue">
+                                    <!-- For SHORT_TEXT / LONG -->
+                                    <p:inputText
+                                        class="w-100"
+                                        value="#{configOptionController.value}"
+                                        rendered="#{configOptionController.optionValueType eq 'SHORT_TEXT' or configOptionController.optionValueType eq 'LONG'}" />
+
+                                    <!-- For LONG_TEXT -->
+                                    <p:inputTextarea
+                                        class="w-100"
+                                        rows="5"
+                                        value="#{configOptionController.value}"
+                                        rendered="#{configOptionController.optionValueType eq 'LONG_TEXT'}"
+                                        autoResize="false"/>
+
+                                    <!-- For DOUBLE -->
+                                    <p:inputText
+                                        class="w-100"
+                                        value="#{configOptionController.value}"
+                                        rendered="#{configOptionController.optionValueType eq 'DOUBLE'}" />
+
+                                    <!-- For BOOLEAN -->
+                                    <p:toggleSwitch
+                                        value="#{configOptionController.value}"
+                                        onIcon="pi pi-check"
+                                        offIcon="pi pi-times"
+                                        rendered="#{configOptionController.optionValueType eq 'BOOLEAN'}">
+                                    </p:toggleSwitch>
+
+                                    <h:outputText
+                                        value="Select a Value Type above to enter an initial value."
+                                        class="text-muted"
+                                        rendered="#{configOptionController.optionValueType eq null}" />
+                                </h:panelGroup>
+                            </div>
+
+                            <hr/>
+
+                            <div class="d-flex mt-4">
+                                <div class="col-3"></div>
+                                <div class="col-9">
+                                    <p:commandButton
+                                        icon="pi pi-save"
+                                        value="Create"
+                                        style="width: 250px; background-color: #da8545; float: right;"
+                                        action="#{configOptionController.saveNewOption(null)}"
+                                        process="@this @form"
+                                        oncomplete="if (args &amp;&amp; args.newOptionSaved) { PF('addOptionDialog').hide(); }"
+                                        update=":optionsForm:optionsTable :addOptionForm">
+                                    </p:commandButton>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </h:form>
+                </p:dialog>
+
+                <!-- Import Dialog -->
+                <p:dialog header="Import Configuration Options" widgetVar="importDialog" modal="true" 
+                          style="min-width: 50%; min-height: 300px;">
+                    <h:form id="importForm" enctype="multipart/form-data">
+                        <p:panel class="w-100">
+                            <f:facet name="header">
+                                <p:outputPanel styleClass="header-style">Import Options from CSV</p:outputPanel>
+                            </f:facet>
+
+                            <div class="mb-3">
+                                <p>Upload a CSV file with the following format:</p>
+                                <p><strong>Option Key, Option Value, Value Type, Enum Type</strong></p>
+                                <div class="text-info">
+                                    <p><strong>Import Modes:</strong></p>
+                                    <ul>
+                                        <li><strong>Import and Replace:</strong> Updates existing options and creates new ones</li>
+                                        <li><strong>Import Missing Only:</strong> Only creates new options, skips existing ones</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <p:fileUpload 
+                                    value="#{configOptionController.uploadedFile}"
+                                    mode="simple" 
+                                    allowTypes="/(\.|\/)(csv)$/"
+                                    sizeLimit="1000000"
+                                    label="Choose CSV File" />
+                            </div>
+
+                            <div class="mb-3">
+                                <p:commandButton
+                                    value="Import and Replace"
+                                    icon="pi pi-upload"
+                                    ajax="false"
+                                    action="#{configOptionController.importAndReplaceOptionsFromCsv}"
+                                    styleClass="ui-button-success mr-2"
+                                    title="Updates existing options and creates new ones" />
+                                <p:commandButton
+                                    value="Import Missing Only"
+                                    icon="pi pi-plus"
+                                    ajax="false"
+                                    action="#{configOptionController.importMissingOnlyOptionsFromCsv}"
+                                    styleClass="ui-button-warning mr-2"
+                                    title="Only creates new options, skips existing ones" />
+                                <p:commandButton
+                                    value="Cancel"
+                                    icon="pi pi-times"
+                                    onclick="PF('importDialog').hide();"
+                                    styleClass="ui-button-secondary" />
+                            </div>
+
+                            <div class="mt-3">
+                                <p class="text-info">
+                                    <i class="pi pi-info-circle"></i>
+                                    Supported Value Types: SHORT_TEXT, LONG_TEXT, BOOLEAN, LONG, DOUBLE, ENUM, COLOR
+                                </p>
+                            </div>
+                        </p:panel>
+                    </h:form>
+                </p:dialog>
+
+            </ui:define>
+        </ui:composition>
+
+    </h:body>
+</html>

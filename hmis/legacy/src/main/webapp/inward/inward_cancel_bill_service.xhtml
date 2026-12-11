@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:print="http://xmlns.jcp.org/jsf/composite/ezcomp/prints"
+      xmlns:bi="http://xmlns.jcp.org/jsf/composite/bill">
+
+    <h:body>
+        <ui:composition template="/resources/template/template.xhtml">
+            <ui:define name="content">
+                <h:form id="inwardCancelBillServiceForm">
+                    <h:inputHidden id="expectedBillId" value="#{inwardSearch.expectedBillId}"/>
+
+                    <p:growl id="growl" life="4000"/>
+
+                    <p:confirmDialog
+                        global="true"
+                        responsive="true"
+                        width="780"
+                        showEffect="fade"
+                        hideEffect="fade">
+                        <p:commandButton
+                            style="width: 150px;"
+                            value="Yes"
+                            type="button"
+                            styleClass="ui-confirmdialog-yes ui-button-danger"
+                            onclick="PF('cancelServiceBillLoadingDlg').show();"
+                            icon="fa fa-check"/>
+                        <p:commandButton
+                            style="width: 150px;"
+                            value="No"
+                            type="button"
+                            styleClass="ui-confirmdialog-no ui-button-secondary ui-button-outlined"
+                            icon="fa fa-times"/>
+                    </p:confirmDialog>
+
+                    <h:panelGroup rendered="#{!inwardSearch.printPreview}" styleClass="alignTop">
+                        <p:panel>
+                            <f:facet name="header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p:outputLabel value="Service Cancellation"
+                                                   styleClass="fs-5 fw-semibold m-0"/>
+                                    <div class="d-flex gap-2">
+                                        <p:commandButton
+                                            ajax="false"
+                                            value="Back to List"
+                                            icon="fa fa-long-arrow-left"
+                                            action="/lab/inward_search_service?faces-redirect=true"
+                                            title="Return to the inward bill search list"
+                                            styleClass="ui-button-warning"/>
+                        <p:commandButton
+                            id="btnInpatientDashboard"
+                            ajax="false"
+                            immediate="true"
+                            value="Inpatient Dashboard"
+                            icon="fas fa-id-card"
+                            styleClass="ui-button-info ui-button-outlined"
+                            title="Open the Inpatient Dashboard for this admission"
+                            rendered="#{inwardSearch.bill.patientEncounter ne null}"
+                            action="#{admissionController.navigateToAdmissionProfilePage()}">
+                            <f:setPropertyActionListener
+                                value="#{inwardSearch.bill.patientEncounter}"
+                                target="#{admissionController.current}"/>
+                        </p:commandButton>
+                                    </div>
+                                </div>
+                            </f:facet>
+
+                            <!-- Reason + Cancel row -->
+                            <div class="d-flex justify-content-end">
+                                <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                                    <p:outputLabel for="cancelReason"
+                                                   value="Reason for Cancellation"
+                                                   styleClass="fw-semibold m-0"/>
+                                    <p:inputText id="cancelReason"
+                                                 disabled="#{inwardSearch.bill.currentRequest ne null}"
+                                                 placeholder="Enter a reason to cancel"
+                                                 value="#{inwardSearch.comment}"
+                                                 style="width: 450px;"
+                                                 title="Reason for cancellation"/>
+                                    <p:commandButton
+                                        ajax="false"
+                                        value="Cancel Service Bill"
+                                        icon="fas fa-ban"
+                                        styleClass="ui-button-danger"
+                                        title="Cancel this inward service bill"
+                                        disabled="#{inwardSearch.billACancellationBill}"
+                                        action="#{inwardSearch.cancelBillService()}">
+                                        <p:confirm header="Confirm Service Bill Cancellation"
+                                                   message="Cancel this inward service bill? This action cannot be undone."
+                                                   icon="fa fa-exclamation-triangle"/>
+                                    </p:commandButton>
+                                </div>
+                            </div>
+
+                            <!-- Patient Details and Bill Details Panels -->
+                            <div class="row g-3">
+                                <div class="col-12 col-lg-6">
+                                    <p:panel styleClass="h-100">
+                                        <f:facet name="header">
+                                            <h:outputText styleClass="fas fa-id-card-alt me-2"/>
+                                            <h:outputText value="Patient Details" styleClass="fw-semibold"/>
+                                        </f:facet>
+                                        <p:panelGrid columns="2" layout="tabular" styleClass="w-100"
+                                                     columnClasses="fw-semibold,text-end">
+                                            <h:outputLabel value="Patient Name"/>
+                                            <h:outputText value="#{inwardSearch.bill.patient.person.nameWithTitle}"
+                                                          style="display:block; text-align:right;"/>
+
+                                            <h:outputLabel value="BHT No"/>
+                                            <h:outputText value="#{inwardSearch.bill.patientEncounter.bhtNo}"
+                                                          style="display:block; text-align:right;"/>
+
+                                            <h:outputLabel value="Age"/>
+                                            <h:outputText value="#{inwardSearch.bill.patient.age}"
+                                                          style="display:block; text-align:right;"/>
+
+                                            <h:outputLabel value="Sex"/>
+                                            <h:outputText value="#{inwardSearch.bill.patient.person.sex}"
+                                                          style="display:block; text-align:right;"/>
+
+                                            <h:outputLabel value="Phone"/>
+                                            <h:outputText value="#{inwardSearch.bill.patient.person.phone}"
+                                                          style="display:block; text-align:right;"/>
+                                        </p:panelGrid>
+                                    </p:panel>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <p:panel styleClass="h-100">
+                                        <f:facet name="header">
+                                            <h:outputText styleClass="fas fa-file-invoice me-2"/>
+                                            <h:outputText value="Bill Details" styleClass="fw-semibold"/>
+                                        </f:facet>
+                                        <p:panelGrid columns="2" layout="tabular" styleClass="w-100"
+                                                     columnClasses="fw-semibold,text-end">
+                                            <h:outputLabel value="Bill No"/>
+                                            <h:outputText value="#{inwardSearch.bill.deptId}"
+                                                          style="display:block; text-align:right;"/>
+
+                                            <h:outputLabel value="Total"/>
+                                            <h:outputText value="#{inwardSearch.bill.netTotal}"
+                                                          style="display:block; text-align:right;">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+
+                                            <h:outputLabel value="Discount"/>
+                                            <h:outputText value="#{inwardSearch.bill.discount}"
+                                                          style="display:block; text-align:right;">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+
+                                            <h:outputLabel value="Net Total"/>
+                                            <h:outputText value="#{inwardSearch.bill.netTotal}"
+                                                          style="display:block; text-align:right; font-weight:600;">
+                                                <f:convertNumber pattern="#,##0.00"/>
+                                            </h:outputText>
+                                        </p:panelGrid>
+                                    </p:panel>
+                                </div>
+                            </div>
+
+                            <!-- Bill Item Details -->
+                            <div class="row g-3 mt-1">
+                                <div class="col-12">
+                                    <p:panel>
+                                        <f:facet name="header">
+                                            <h:outputText styleClass="fas fa-list-alt me-2"/>
+                                            <h:outputText value="Bill Item Details" styleClass="fw-semibold"/>
+                                        </f:facet>
+                                        <p:dataTable id="billItemsTable"
+                                                     rowIndexVar="rowIndex"
+                                                     value="#{inwardSearch.billItems}"
+                                                     var="bip"
+                                                     emptyMessage="No bill items available."
+                                                     styleClass="w-100"
+                                                     stripedRows="true">
+                                            <p:column headerText="#"
+                                                      style="width: 4rem; text-align:center;">
+                                                <h:outputText value="#{rowIndex + 1}"/>
+                                            </p:column>
+                                            <p:column headerText="Item">
+                                                <h:outputText value="#{bip.item.name}"/>
+                                            </p:column>
+                                            <p:column headerText="Fee"
+                                                      style="text-align:right; width: 12rem;">
+                                                <h:outputText value="#{bip.netValue}">
+                                                    <f:convertNumber pattern="#,##0.00"/>
+                                                </h:outputText>
+                                            </p:column>
+                                        </p:dataTable>
+                                    </p:panel>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </h:panelGroup>
+
+
+                    <!-- Print Preview Panel -->
+                    <h:panelGroup rendered="#{inwardSearch.printPreview}">
+                        <p:panel>
+                            <f:facet name="header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p:outputLabel value="Service Cancellation Bill"
+                                                   styleClass="fs-5 fw-semibold m-0"/>
+                                    <div class="d-flex gap-2">
+                                        <p:commandButton
+                                            ajax="false"
+                                            value="Print"
+                                            icon="pi pi-print"
+                                            styleClass="ui-button-info"
+                                            title="Print this service cancellation bill">
+                                            <p:printer target="gpBillPreview"/>
+                                        </p:commandButton>
+                                        <p:commandButton
+                                            ajax="false"
+                                            value="Back to List"
+                                            icon="fa fa-long-arrow-left"
+                                            action="/lab/inward_search_service?faces-redirect=true"
+                                            title="Return to the inward bill search list"
+                                            styleClass="ui-button-warning"/>
+                                            <p:commandButton
+                                                id="btnInpatientDashboardAfterCancel"
+                                                ajax="false"
+                                                immediate="true"
+                                                value="Inpatient Dashboard"
+                                                icon="fas fa-id-card"
+                                                styleClass="ui-button-info ui-button-outlined"
+                                                title="Open the Inpatient Dashboard for this admission"
+                                                rendered="#{inwardSearch.bill.patientEncounter ne null}"
+                                                action="#{admissionController.navigateToAdmissionProfilePage()}">
+                                                <f:setPropertyActionListener
+                                                    value="#{inwardSearch.bill.patientEncounter}"
+                                                    target="#{admissionController.current}"/>
+                                            </p:commandButton>
+                                    </div>
+                                </div>
+                            </f:facet>
+
+                            <div class="d-flex justify-content-center">
+                                <h:panelGroup id="gpBillPreview">
+
+                                    <h:panelGroup rendered="#{configOptionApplicationController.getBooleanValueByKey('Inward Servise Bill size is POS Paper')}">
+                                        <ui:repeat value="#{inwardSearch.bill.cancelledBill}" var="bill">
+                                            <bi:inwardBillPrintPos bill="#{bill}" duplicate="false" cancelled="true"/>
+                                        </ui:repeat>
+                                    </h:panelGroup>
+
+                                    <h:panelGroup rendered="#{configOptionApplicationController.getBooleanValueByKey('Inward Servise Bill size is FiveFive paper',true)}">
+                                        <ui:repeat value="#{inwardSearch.bill.cancelledBill}" var="ffb">
+                                            <div style="page-break-after: always;">
+                                                <print:five_five_paper_with_headings_inward_service bill="#{ffb}" cancelled="true"/>
+                                            </div>
+                                            <br/>
+                                        </ui:repeat>
+                                    </h:panelGroup>
+
+                                    <h:panelGroup rendered="#{configOptionApplicationController.getBooleanValueByKey('Inward Servise Bill size is FiveFiveCustom3 Paper')}">
+                                        <ui:repeat value="#{inwardSearch.bill.cancelledBill}" var="pp">
+                                            <print:five_five_custom_3_inward bill="#{pp}" duplicate="false" payments="#{inwardSearch.bill.cancelledBill.size()}" cancelled="true"/>
+                                            <br/>
+                                        </ui:repeat>
+                                    </h:panelGroup>
+
+                                    <h:panelGroup rendered="#{configOptionApplicationController.getBooleanValueByKey('Inward Servise Bill size is 5x8 inch Paper')}">
+                                        <ui:repeat value="#{inwardSearch.bill.cancelledBill}" var="pp">
+                                            <print:five_eight_opd_bill_inward bill="#{pp}" duplicate="false" payments="#{inwardSearch.bill.cancelledBill.size()}"/>
+                                            <br/>
+                                        </ui:repeat>
+                                    </h:panelGroup>
+
+                                </h:panelGroup>
+                            </div>
+                        </p:panel>
+                    </h:panelGroup>
+
+                    <p:dialog widgetVar="cancelServiceBillLoadingDlg"
+                              modal="true"
+                              closable="false"
+                              showHeader="true"
+                              header="Processing - Please Wait"
+                              style="min-width: 320px; text-align: center;">
+                        <div style="padding: 20px;">
+                            <i class="pi pi-spin pi-spinner" style="font-size: 3rem; color: #4CAF50;"></i>
+                            <p style="margin-top: 15px; font-size: 1rem;">Cancelling the service bill, please wait...</p>
+                            <p style="color: #888; font-size: 0.85rem;">Do not refresh or close this page.</p>
+                        </div>
+                    </p:dialog>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

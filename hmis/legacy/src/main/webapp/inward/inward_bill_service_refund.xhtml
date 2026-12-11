@@ -1,0 +1,420 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:print="http://xmlns.jcp.org/jsf/composite/ezcomp/prints"
+      xmlns:common="http://xmlns.jcp.org/jsf/composite/ezcomp/common"
+      xmlns:bi="http://xmlns.jcp.org/jsf/composite/bill">
+
+    <h:body>
+        <ui:composition template="/resources/template/template.xhtml">
+            <ui:define name="content">
+                <h:panelGroup >
+
+                    <h:form id="refundForm">
+                        <h:panelGroup rendered="#{!inwardServiceRefundController.printPreview}" styleClass="alignTop" >
+                            <p:panel  header="Refund">
+                                <f:facet name="header">
+                                    <h:outputText value="Refund"/>
+                                    <h:panelGroup style="float: right">
+                                        <p:commandButton
+                                            id="btnBackToProfile"
+                                            ajax="false"
+                                            value="Inpatient Profile"
+                                            icon="fa fa-arrow-circle-left"
+                                            class="ui-button-secondary m-1"
+                                            action="#{inwardServiceRefundController.navigateBackToInpatientProfile()}" />
+                                        <p:commandButton
+                                            id="btnBackToReprint"
+                                            ajax="false"
+                                            value="Bill"
+                                            icon="fa fa-file-invoice"
+                                            class="ui-button-secondary m-1"
+                                            action="#{inwardServiceRefundController.navigateBackToReprint()}" />
+                                        <p:commandButton
+                                            id="btnToSearch"
+                                            ajax="false"
+                                            value="Search"
+                                            icon="fa fa-search"
+                                            class="ui-button-secondary m-1"
+                                            action="#{inwardServiceRefundController.navigateToInwardServiceSearch()}" />
+                                        <p:inputText id="txtRefundComment"
+                                                     placeholder="Enter Comments to Refund Bill"
+                                                     value="#{inwardServiceRefundController.comment}"
+                                                     class="p-2 m-1"
+                                                     style="width: 20em;"
+                                                     onkeydown="if (event.key === 'Enter') { event.preventDefault(); return false; }"/>
+
+                                        <p:commandButton
+                                            id="btnRefundBill"
+                                            ajax="false"
+                                            value="Refund Bill"
+                                            icon="fa fa-money-bill-wave"
+                                            class="ui-button-warning m-1"
+                                            action="#{inwardServiceRefundController.refundInwardServiceBill()}"
+                                            onclick="if (!confirm('Are you sure you want to Refund This Bill ?'))
+                                                        return false;" >
+                                        </p:commandButton>
+                                    </h:panelGroup>
+                                </f:facet>
+                            </p:panel>
+                            <div class="row my-2">
+                                <div class="col-6">
+                                    <p:panel>
+                                        <f:facet name="header">
+                                            <h:outputText styleClass="fas fa-id-card-alt"></h:outputText>
+                                            <h:outputLabel value="Patient Details" class="mx-2"></h:outputLabel>
+                                        </f:facet>
+                                        <common:patient patient="#{inwardServiceRefundController.bill.patient}" class="w-100"/>
+                                    </p:panel>
+                                </div>
+                                <div class="col-6">
+                                    <p:panel header="Bill Detail">
+                                        <p:panelGrid columns="2">
+                                            <h:outputLabel value="Bill No :" ></h:outputLabel>
+                                            <h:outputLabel value="#{inwardServiceRefundController.bill.deptId}" ></h:outputLabel>
+                                            <h:outputLabel value="Total :" ></h:outputLabel>
+                                            <h:outputLabel value="#{inwardServiceRefundController.bill.total}" ></h:outputLabel>
+                                            <h:outputLabel value="Discount :" ></h:outputLabel>
+                                            <h:outputLabel value="#{inwardServiceRefundController.bill.discount}" ></h:outputLabel>
+                                            <h:outputLabel value="Net Total :" ></h:outputLabel>
+                                            <h:outputLabel value="#{inwardServiceRefundController.bill.netTotal}" ></h:outputLabel>
+                                            <h:outputLabel style="font-weight: bold;" value="Total Refund" >
+                                            </h:outputLabel>
+                                            <h:outputLabel id="txtTotal" style="font-weight: bold;" value="#{inwardServiceRefundController.refundAmount}" >
+                                            </h:outputLabel>
+                                        </p:panelGrid>
+                                    </p:panel>
+                                </div>
+                            </div>
+
+
+                            <p:panel header="Bill Item Detail">
+                                <p:dataTable id="dtF" rowIndexVar="rowIndex" value="#{inwardSearch.billItems}" var="b"
+                                             selectionMode="multiple"
+                                             rowKey="#{b.id}"
+                                             selection="#{inwardServiceRefundController.refundingItems}" >
+
+                                    <p:ajax event="rowSelectCheckbox" listener="#{inwardServiceRefundController.calculateRefundTotal()}"
+                                            update=":refundForm:txtTotal" process="colSelect dtF" />
+                                    <p:ajax event="rowUnselectCheckbox" listener="#{inwardServiceRefundController.calculateRefundTotal()}"
+                                            update=":refundForm:txtTotal" process="colSelect dtF" />
+                                    <p:ajax event="toggleSelect" listener="#{inwardServiceRefundController.calculateRefundTotal()}"
+                                            update=":refundForm:txtTotal" process="colSelect dtF" />
+
+                                    <p:column selectionBox="true" id="colSelect" style="width: 3em; text-align: center;" disabledSelection="#{b.refunded}" />
+
+                                    <p:column headerText="Item Name">
+                                        <h:outputLabel value="#{b.item.name}"/>
+                                    </p:column>
+                                    <p:column headerText="Fee Value" style="text-align: right;">
+                                        <h:outputLabel value="#{b.netValue}">
+                                            <f:convertNumber pattern="#,##0.00" />
+                                        </h:outputLabel>
+                                    </p:column>
+                                    <p:column headerText="Returned">
+                                        <h:outputLabel rendered="#{b.refunded}" value="Returned" style="color: red;" />
+                                    </p:column>
+                                </p:dataTable>
+                            </p:panel>
+
+                        </h:panelGroup>
+
+                        <h:panelGroup rendered="#{inwardServiceRefundController.printPreview}" >
+                            <div id="centrewrabillSearch.biller">
+                                <div id="centrecell">
+                                    <div class="centrecontent">
+                                        <div class="d-flex m-2 my-2">
+                                            <p:outputLabel value="Paper Type" class="m-2"></p:outputLabel>
+                                            <p:selectOneMenu value="#{sessionController.departmentPreference.inwardServiceBillPaperType}" class="m-1" style="width: 13em;">
+                                                <f:selectItem itemLabel="Please Select Paper Type" />
+                                                <f:selectItems value="#{enumController.paperTypes}" />
+                                            </p:selectOneMenu>
+                                            <p:commandButton ajax="false" icon="fa fa-sync-alt" class="ui-button m-1" title="Redraw Bill"></p:commandButton>
+                                            <p:commandButton value="Print" ajax="false" action="#" class="ui-button-info mx-2 m-1" icon="fas fa-print">
+                                                <p:printer target="gpBillPreview" ></p:printer>
+                                            </p:commandButton>
+                                            <p:commandButton
+                                                id="btnPrintFormatSettings"
+                                                value="Settings"
+                                                icon="fas fa-cog"
+                                                class="ui-button-secondary mx-1 m-1"
+                                                type="button"
+                                                title="Choose which print formats this refund bill produces"
+                                                disabled="#{!webUserController.hasPrivilege('ChangeReceiptPrintingPaperTypes')}"
+                                                onclick="PF('inwardServiceRefundPrintConfigDialog').show();" />
+                                            <p:commandButton value="Inpatient Profile" ajax="false" action="#{inwardServiceRefundController.navigateBackToInpatientProfile()}" class="ui-button-secondary mx-1 m-1" icon="fa fa-arrow-circle-left">
+                                            </p:commandButton>
+                                            <p:commandButton value="Bill" ajax="false" action="#{inwardServiceRefundController.navigateBackToReprint()}" class="ui-button-secondary mx-1 m-1" icon="fa fa-file-invoice">
+                                            </p:commandButton>
+                                            <p:commandButton value="Search" ajax="false" action="#{inwardServiceRefundController.navigateToInwardServiceSearch()}" class="ui-button-secondary mx-1 m-1" icon="fas fa-search">
+                                            </p:commandButton>
+                                        </div>
+
+
+                                        <h:panelGroup id="gpBillPreview" >
+
+<!--                                        <ui:repeat value="#{billBhtController.bills}" var="b" >
+                                            <bi:inwardBillPrintFiveFive bill="#{b}" dup="false"/>   
+                                        </ui:repeat>-->
+
+                                            <h:panelGroup rendered="#{sessionController.departmentPreference.inwardServiceBillPaperType eq 'FiveFivePaper'
+                                                          or configOptionController.getBooleanValueByKeyReadOnly('Inward Service Bill Refund - Show 5x5 Format', false)}" >
+
+                                                <print:five_five_paper_with_headings_inward_service bill="#{inwardServiceRefundController.bill.refundedBill}"/>
+
+                                            </h:panelGroup>
+
+                                            <h:panelGroup rendered="#{sessionController.departmentPreference.inwardServiceBillPaperType eq 'FiveFivePrintedPaper'
+                                                          or configOptionController.getBooleanValueByKeyReadOnly('Inward Service Bill Refund - Show 5x5 Pre-printed Format', false)}" >
+
+                                                <print:five_five_paper_without_headings_inward_service bill="#{inwardServiceRefundController.bill.refundedBill}" dup="false"/>
+
+                                            </h:panelGroup>
+
+                                            <h:panelGroup rendered="#{sessionController.departmentPreference.inwardServiceBillPaperType eq 'PosPaper'
+                                                          or configOptionController.getBooleanValueByKeyReadOnly('Inward Service Bill Refund - Show POS Format', false)}" >
+
+                                                <print:posOpdBill_inward_service bill="#{inwardServiceRefundController.bill.refundedBill}" duplicate="false"/>
+
+                                            </h:panelGroup>
+
+                                            <h:panelGroup rendered="#{sessionController.departmentPreference.inwardServiceBillPaperType eq 'A4Paper'
+                                                          or configOptionController.getBooleanValueByKeyReadOnly('Inward Service Bill Refund - Show A4 Format', false)}" >
+
+                                                <print:A4_paper_with_headings bill="#{inwardServiceRefundController.bill.refundedBill}" duplicate="false"/>
+
+                                            </h:panelGroup>
+
+                                            <h:panelGroup rendered="#{sessionController.departmentPreference.inwardServiceBillPaperType eq 'A4PrintedPaper'
+                                                          or configOptionController.getBooleanValueByKeyReadOnly('Inward Service Bill Refund - Show A4 Pre-printed Format', false)}" >
+
+                                                <print:A4_paper_without_headings bill="#{inwardServiceRefundController.bill.refundedBill}" duplicate="false"/>
+
+                                            </h:panelGroup>
+                                            
+                                            <h:panelGroup rendered="#{sessionController.departmentPreference.inwardServiceBillPaperType eq 'FiveFivePaperCoustom1'
+                                                          or configOptionController.getBooleanValueByKeyReadOnly('Inward Service Bill Refund - Show Custom 1 Format', false)}" >
+                                                <print:five_five_paper_coustom_1_inward_service_refund bill="#{inwardServiceRefundController.bill.refundedBill}" duplicate="false"/>
+                                            </h:panelGroup>
+
+                                        </h:panelGroup>
+
+
+                                        <!--                                        <h:outputStylesheet library="css" name="printing.css"></h:outputStylesheet>
+                                        
+                                                                                <div style="border: 1px solid;" >
+                                                                                    <h:panelGroup id="gpBillPreview" >
+                                        
+                                                                                        <div  class="fiveinchbill">
+                                        
+                                        
+                                                                                            <div  class="receiptnoPrinting">
+                                        
+                                                                                                <h:outputLabel value="#{billSearch.bill.refundedBill.deptId} **Refunded" /> 
+                                        
+                                                                                            </div>
+                                        
+                                                                                            <div  class="billdatePrinting">
+                                        
+                                                                                                <h:outputLabel value="#{billSearch.bill.refundedBill.billDate}">
+                                                                                                    <f:convertDateTime pattern="#{sessionController.abillSearch.billlicationPreference.shortDateFormat}"/>
+                                                                                                </h:outputLabel>
+                                        
+                                                                                            </div>
+                                        
+                                                                                            <div class="paymentPrinting">                                                     
+                                                                                                <h:outputLabel value="#{billSearch.bill.refundedBill.paymentMethod}" />
+                                        
+                                                                                            </div>
+                                        
+                                                                                            <div class="billtimePrinting">                                                      
+                                                                                                <h:outputLabel value="#{billSearch.bill.refundedBill.billTime}" >
+                                                                                                    <f:convertDateTime pattern="#{sessionController.abillSearch.billlicationPreference.longTimeFormat}"/>
+                                                                                                </h:outputLabel>
+                                        
+                                                                                            </div>
+                                        
+                                                                                            <h:outputLabel value="#{billSearch.bill.refundedBill.patient.person.nameWithTitle}" styleClass="ptnamePrinting" />
+                                        
+                                                                                            <h:outputLabel value="#{billSearch.bill.refundedBill.patient.person.phone}" styleClass="phonePrinting" />
+                                        
+                                        
+                                        
+                                                                                            <h:dataTable value="#{billSearch.refundingItems}" var="bip" styleClass="itemsPrinting">
+                                                                                                <h:column >
+                                                                                                    <h:outputLabel value="#{bip.item.printName}" style="margin: 4px; font-size: 11px;" />
+                                                                                                </h:column>
+                                                                                            </h:dataTable>
+                                        
+                                                                                            <div class="ratesPrinting" >
+                                                                                                <h:dataTable value="#{billSearch.refundingItems}" var="bip1"  >
+                                                                                                    <h:column>
+                                                                                                        <h:outputLabel value="#{bip1.netValue}"  style="margin: 4px; font-size: 11px;" >
+                                                                                                            <f:convertNumber pattern="#,##0.00" />
+                                                                                                        </h:outputLabel>
+                                                                                                    </h:column>
+                                                                                                </h:dataTable>
+                                                                                            </div>
+                                        
+                                                                                            <div class="totalsPrinting">
+                                                                                                <table>
+                                                                                                    <tr>
+                                                                                                        <td>
+                                                                                                            <br/>
+                                                                                                            <br/>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <br/>
+                                                                                                            <br/>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                    <tr>
+                                                                                                        <td style="text-align: left; min-width: 3cm;">
+                                                                                                            <h:outputLabel value="TOTAL" style="  text-align: right!important;  font-size: 15px!important; font-weight: bold;   "/>
+                                                                                                        </td>
+                                                                                                        <td style="text-align: right!important; ">
+                                                                                                            <h:outputLabel value="#{billSearch.bill.refundedBill.total}"  style=" font-weight: bold ; text-align: right!important; font-size: 15px!important;    ">
+                                                                                                                <f:convertNumber pattern="#,##0.00" />
+                                                                                                            </h:outputLabel>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                    <tr>
+                                                                                                        <td style="text-align: left;">
+                                                                                                            <h:outputLabel  style=" text-align: right!important;  font-size: 15px!important;   "  value="Discount"/>
+                                                                                                        </td>
+                                                                                                        <td style="text-align: right!important; ">
+                                                                                                            <h:outputLabel value="#{billSearch.bill.refundedBill.discount}" 
+                                                                                                                           style=" text-align: right!important;  font-size: 15px!important;   ">
+                                                                                                                <f:convertNumber pattern="#,##0.00" />
+                                                                                                            </h:outputLabel>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                    <tr>
+                                                                                                        <td style="text-align: left;">
+                                                                                                            <h:outputLabel  value="Net Total" style=" text-align: right!important;  font-size: 15px!important;   "/>
+                                                                                                        </td>
+                                                                                                        <td style="text-align: right!important; ">
+                                                                                                            <h:outputLabel  value="#{billSearch.bill.refundedBill.netTotal}"  
+                                                                                                                            style="font-weight: bold ; text-align: right!important; font-size: 15px!important;    ">
+                                                                                                                <f:convertNumber pattern="#,##0.00" />
+                                                                                                            </h:outputLabel>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                        
+                                        
+                                                                                                </table>
+                                                                                            </div>
+                                        
+                                                                                            <div class="cashierPrinting" >                                                        
+                                                                                                <h:outputLabel value="Cashier : #{billSearch.bill.refundedBill.creater.code}" />
+                                        
+                                        
+                                        
+                                                                                            </div>
+                                        
+                                        
+                                        
+                                                                                        </div>
+                                        
+                                        
+                                        
+                                                                                    </h:panelGroup>
+                                                                                </div>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </h:panelGroup>
+
+                    </h:form>
+
+                    <!--
+                        Print format settings for this page. Lets a department switch
+                        print formats on/off here instead of going to Config Options.
+                        See developer_docs/configuration/printer-configuration-system.md.
+                        Kept outside refundForm - JSF forbids nested forms.
+                    -->
+                    <p:dialog id="inwardServiceRefundPrintConfigDialog"
+                              header="Inward Service Bill Refund - Print Format Settings"
+                              widgetVar="inwardServiceRefundPrintConfigDialog"
+                              modal="true"
+                              width="620"
+                              resizable="true"
+                              closeOnEscape="true">
+
+                        <p:ajax event="open"
+                                listener="#{inwardServiceRefundController.loadPrintConfig}"
+                                update="inwardServiceRefundPrintConfigForm" />
+
+                        <h:form id="inwardServiceRefundPrintConfigForm"
+                                rendered="#{webUserController.hasPrivilege('ChangeReceiptPrintingPaperTypes')}">
+                            <div class="card-body">
+                                <h:outputText value="Which formats print" styleClass="fw-bold d-block mb-2" />
+                                <small class="form-text text-muted d-block mb-3">
+                                    Every format switched on here is printed, in addition to
+                                    the format chosen in the Paper Type list on the page.
+                                    Settings apply to this department only.
+                                </small>
+
+                                <div class="mb-3">
+                                    <h:selectBooleanCheckbox id="printFormatCustom1"
+                                                             value="#{inwardServiceRefundController.printFormatCustom1}" />
+                                    <h:outputLabel for="printFormatCustom1" value="5x5 Custom 1" class="ms-2" />
+                                </div>
+                                <div class="mb-3">
+                                    <h:selectBooleanCheckbox id="printFormatFiveFive"
+                                                             value="#{inwardServiceRefundController.printFormatFiveFive}" />
+                                    <h:outputLabel for="printFormatFiveFive" value="5x5 With Headings" class="ms-2" />
+                                </div>
+                                <div class="mb-3">
+                                    <h:selectBooleanCheckbox id="printFormatFiveFivePrinted"
+                                                             value="#{inwardServiceRefundController.printFormatFiveFivePrinted}" />
+                                    <h:outputLabel for="printFormatFiveFivePrinted" value="5x5 Pre-printed Paper" class="ms-2" />
+                                </div>
+                                <div class="mb-3">
+                                    <h:selectBooleanCheckbox id="printFormatPos"
+                                                             value="#{inwardServiceRefundController.printFormatPos}" />
+                                    <h:outputLabel for="printFormatPos" value="POS Paper" class="ms-2" />
+                                </div>
+                                <div class="mb-3">
+                                    <h:selectBooleanCheckbox id="printFormatA4"
+                                                             value="#{inwardServiceRefundController.printFormatA4}" />
+                                    <h:outputLabel for="printFormatA4" value="A4 Paper" class="ms-2" />
+                                </div>
+                                <div class="mb-3">
+                                    <h:selectBooleanCheckbox id="printFormatA4Printed"
+                                                             value="#{inwardServiceRefundController.printFormatA4Printed}" />
+                                    <h:outputLabel for="printFormatA4Printed" value="A4 Pre-printed Paper" class="ms-2" />
+                                </div>
+
+                                <p:messages id="inwardServiceRefundPrintConfigMessages" showDetail="true" closable="true" />
+
+                                <div class="d-flex gap-2">
+                                    <p:commandButton
+                                        value="Apply &amp; Close"
+                                        icon="fas fa-save"
+                                        class="ui-button-success"
+                                        ajax="false"
+                                        action="#{inwardServiceRefundController.savePrintConfig}" />
+                                    <p:commandButton
+                                        value="Cancel"
+                                        icon="fas fa-times"
+                                        class="ui-button-secondary"
+                                        type="button"
+                                        onclick="PF('inwardServiceRefundPrintConfigDialog').hide();
+                                                return false;" />
+                                </div>
+                            </div>
+                        </h:form>
+                    </p:dialog>
+                </h:panelGroup>   
+
+            </ui:define>
+
+        </ui:composition>
+
+    </h:body>
+</html>

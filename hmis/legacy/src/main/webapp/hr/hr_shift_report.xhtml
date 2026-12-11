@@ -1,0 +1,297 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="/resources/template/template.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:define name="content">
+
+        <h:form styleClass="shift-entered-form">
+
+            <h:outputStylesheet>
+                .shift-entered-form {
+                    padding: 2rem 1.75rem;
+                }
+
+                .page-header {
+                    margin-bottom: 1.75rem;
+                }
+
+                .page-title {
+                    font-size: 18px;
+                    font-weight: 600;
+                    margin: 0 0 4px 0;
+                }
+
+                .page-subtitle {
+                    font-size: 13px;
+                    color: #888;
+                    margin: 0;
+                }
+
+                .controls-panel .ui-panel-content {
+                    padding: 1.5rem 1.75rem !important;
+                }
+
+                .controls-grid {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1.25rem;
+                }
+
+                .field-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                }
+
+                .field-label {
+                    font-size: 11.5px !important;
+                    font-weight: 600 !important;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                    color: #888 !important;
+                }
+
+                .controls-actions {
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    flex-wrap: wrap;
+                }
+
+                .controls-actions-secondary {
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    padding-top: 0.75rem;
+                    border-top: 1px solid #e8e8e8;
+                }
+
+                .btn-action {
+                    height: 36px !important;
+                    padding: 0 18px !important;
+                    font-size: 13px !important;
+                }
+
+                .report-panel {
+                    margin-top: 1.5rem;
+                }
+
+                .report-panel .ui-panel-content {
+                    padding: 0 !important;
+                }
+
+                .report-header-wrap {
+                    text-align: center;
+                    padding: 1.5rem 1.5rem 1rem;
+                    border-bottom: 1px solid #e8e8e8;
+                }
+
+                .report-title-label {
+                    font-size: 13px;
+                    color: #666;
+                    display: block;
+                    margin-bottom: 2px;
+                }
+
+                .report-meta {
+                    font-size: 13px;
+                    color: #555;
+                    margin-top: 4px;
+                }
+
+                .shift-table .ui-datatable-tablewrapper {
+                    overflow-x: auto !important;
+                    width: 100% !important;
+                }
+
+                .shift-table table {
+                    width: auto !important;
+                    table-layout: auto !important;
+                }
+
+                .shift-table .ui-datatable-data td,
+                .shift-table .ui-datatable-thead th {
+                    padding: 10px 14px !important;
+                    white-space: nowrap;
+                    font-size: 13px !important;
+                    width: auto !important;
+                }
+
+                .shift-table .ui-datatable-thead th {
+                    font-size: 12px !important;
+                    font-weight: 600 !important;
+                    text-transform: uppercase;
+                    letter-spacing: 0.03em;
+                    color: #888 !important;
+                    background: #f9f9f9 !important;
+                    border-bottom: 1px solid #e8e8e8 !important;
+                }
+
+                .shift-table .ui-datatable-data tr:hover td {
+                    background: #f5f7ff !important;
+                }
+
+                .shift-table .col-text {
+                    text-align: left !important;
+                }
+
+                .shift-table .col-num {
+                    text-align: right !important;
+                }
+
+                .shift-table tfoot td {
+                    background: #f9f9f9 !important;
+                    font-weight: 600 !important;
+                    font-size: 13px !important;
+                    border-top: 2px solid #e0e0e0 !important;
+                    padding: 10px 14px !important;
+                }
+
+                .report-table-footer {
+                    display: flex;
+                    justify-content: flex-end;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 0.85rem 1.5rem;
+                    border-top: 1px solid #e8e8e8;
+                    font-size: 12px;
+                    color: #999;
+                }
+            </h:outputStylesheet>
+
+            <div class="page-header">
+                <p class="page-title"><h:outputText value="Entered Shift Report" /></p>
+                <p class="page-subtitle"><h:outputText value="Search and review all entered shifts" /></p>
+            </div>
+
+            <p:panel styleClass="controls-panel">
+                <div class="controls-grid">
+
+                    <div class="field-group">
+                        <p:outputLabel for="chkHide" value="Show only without hide-shift" styleClass="field-label" />
+                        <p:selectBooleanCheckbox id="chkHide"
+                                                 value="#{shiftController.checked}" />
+                    </div>
+
+                    <div class="controls-actions">
+                        <p:commandButton id="btnSearch"
+                                         value="Search"
+                                         ajax="false"
+                                         action="#{shiftController.createShiftListReport()}"
+                                         icon="pi pi-search"
+                                         styleClass="btn-action" />
+                    </div>
+
+                    <div class="controls-actions-secondary">
+                        <p:commandButton value="Print"
+                                         type="button"
+                                         icon="pi pi-print"
+                                         styleClass="btn-action">
+                            <p:printer target="datatable" />
+                        </p:commandButton>
+                        <p:commandButton value="Export Excel"
+                                         ajax="false"
+                                         actionListener="#{shiftController.createShiftListReport()}"
+                                         icon="pi pi-file-excel"
+                                         styleClass="btn-action noPrintButton">
+                            <p:dataExporter type="xlsx" target="tbl1" fileName="Shift_entered_report" />
+                        </p:commandButton>
+                    </div>
+
+                </div>
+            </p:panel>
+
+            <p:panel id="datatable" styleClass="report-panel noBorder summeryBorder">
+
+                <f:facet name="header">
+                    <div class="report-header-wrap">
+                        <span class="report-title-label">
+                            <h:outputText value="#{sessionController.loggedUser.institution.name}" />
+                        </span>
+                        <span class="report-title-label">
+                            <h:outputText value="Entered Shift Report" />
+                        </span>
+                    </div>
+                </f:facet>
+
+                <p:dataTable id="tbl1"
+                             value="#{shiftController.shiftList}"
+                             var="p"
+                             styleClass="shift-table">
+
+                    <p:column headerText="Roster" styleClass="col-text"
+                              filterBy="#{p.roster.name}" sortBy="#{p.roster.name}">
+                        <h:outputLabel value="#{p.roster.name}" />
+                    </p:column>
+
+                    <p:column headerText="Shift name" styleClass="col-text"
+                              filterBy="#{p.name}" sortBy="#{p.name}">
+                        <h:outputLabel value="#{p.name}" />
+                    </p:column>
+
+                    <p:column headerText="Day type" styleClass="col-text">
+                        <h:outputLabel value="#{p.dayType}" />
+                    </p:column>
+
+                    <p:column headerText="Start time" styleClass="col-text">
+                        <h:outputLabel value="#{p.startingTime}">
+                            <f:convertDateTime timeZone="Asia/Colombo"
+                                               pattern="#{sessionController.applicationPreference.shortTimeFormat}" />
+                        </h:outputLabel>
+                    </p:column>
+
+                    <p:column headerText="End time" styleClass="col-text">
+                        <h:outputLabel value="#{p.endingTime}">
+                            <f:convertDateTime timeZone="Asia/Colombo"
+                                               pattern="#{sessionController.applicationPreference.shortTimeFormat}" />
+                        </h:outputLabel>
+                    </p:column>
+
+                    <p:column headerText="Leave hrs full" styleClass="col-num">
+                        <h:outputLabel value="#{p.leaveHourFull}" />
+                    </p:column>
+
+                    <p:column headerText="Leave hrs half" styleClass="col-num">
+                        <h:outputLabel value="#{p.leaveHourHalf}" />
+                    </p:column>
+
+                    <p:column headerText="Duration (hrs)" styleClass="col-num">
+                        <h:outputLabel value="#{p.durationHour}" />
+                    </p:column>
+
+                    <p:column headerText="Previous shift" styleClass="col-text">
+                        <h:outputLabel value="#{p.previousShift.name}" />
+                    </p:column>
+
+                    <p:column headerText="Next shift" styleClass="col-text">
+                        <h:outputLabel value="#{p.nextShift.name}" />
+                    </p:column>
+
+                    <p:column headerText="First / last" styleClass="col-text">
+                        <h:outputLabel rendered="#{p.firstShift}" value="First" />
+                        <h:outputLabel rendered="#{p.lastShift}"  value="Last"  />
+                    </p:column>
+
+                    <f:facet name="footer">
+                        <div class="report-table-footer">
+                            <p:outputLabel value="Print by: #{sessionController.loggedUser.webUserPerson.name}" />
+                            <span>·</span>
+                            <p:outputLabel value="#{commonFunctionsProxy.currentDateTime}">
+                                <f:convertDateTime pattern="yyyy MMMM dd hh:mm:ss a" />
+                            </p:outputLabel>
+                        </div>
+                    </f:facet>
+
+                </p:dataTable>
+
+            </p:panel>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>

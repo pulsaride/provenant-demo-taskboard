@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "C:\\Development\\hmis.wiki"
+    ],
+    "allow": [
+      "Bash(git stash*)",
+      "Bash(git fetch *)",
+      "Bash(git checkout development*)",
+      "Bash(git branch *)",
+      "Bash(git reset --hard origin/development*)",
+      "Bash(gh pr list *)",
+      "Bash(mysql *)",
+      "Bash(curl -s *)",
+      "Bash(curl -sS *)",
+      "Bash(ping -c *)",
+      "Bash(ss -tnlp*)",
+      "Bash(/home/buddhika/payara/bin/asadmin list*)",
+      "Bash(/home/buddhika/payara/bin/asadmin ping-connection-pool*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null 2>&1 && exec python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/public-guard.py\" || exec python \"$CLAUDE_PROJECT_DIR/.claude/hooks/public-guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "andrej-karpathy-skills@karpathy-skills": false,
+    "claude-code-setup@claude-plugins-official": false
+  }
+}

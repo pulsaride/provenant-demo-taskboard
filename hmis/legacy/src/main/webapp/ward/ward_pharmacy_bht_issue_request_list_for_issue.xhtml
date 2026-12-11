@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="/resources/template/template.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:define name="content">
+        <h:form>
+            <p:panel class="w-100">
+                <f:facet name="header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h:outputText styleClass="fa-solid fa-prescription-bottle-medical"/>
+                            <p:outputLabel value="Select Request For Department : #{sessionController.department.name}" class="mx-4"/>
+                        </div>
+                        <div>
+                            <p:commandButton
+                                value="Inpatient Dashboard"
+                                icon="fa fa-id-card"
+                                ajax="false"
+                                class="ui-button-secondary"
+                                rendered="#{admissionController.current ne null and admissionController.current.id ne null}"
+                                action="#{admissionController.navigateToAdmissionProfilePage}"/>
+                        </div>
+                    </div>
+                </f:facet>
+                <div class="row">
+                    <div class="col-md-2">
+
+                        <h:outputLabel value="From Date"/>
+                        <p:datePicker
+                            styleClass="dateTimePicker" 
+                            id="fromDate" 
+                            value="#{searchController.fromDate}" 
+                            showTime="true"                                            
+                            showButtonBar="true"                                            
+                            timeInput="true" 
+                            class="w-100"
+                            inputStyleClass="form-control"
+                            pattern="#{sessionController.applicationPreference.longDateTimeFormat}" >      
+                        </p:datePicker>
+                        <h:outputLabel value="To Date"/>
+                        <p:datePicker
+                            id="toDate" 
+                            class="w-100"
+                            inputStyleClass="form-control"
+                            value="#{searchController.toDate}" 
+                            showTime="true"                                            
+                            showButtonBar="true"                                            
+                            timeInput="true" 
+                            pattern="#{sessionController.applicationPreference.longDateTimeFormat}" >                                                                              
+                        </p:datePicker>
+                        <p:commandButton
+                            id="btnSearch1"
+                            ajax="false"
+                            value="Search All"
+                            class="w-100 ui-button-secondary mt-3"
+                            icon="fas fa-list"
+                            action="#{searchController.createInwardBHTForIssueTableAll}" />
+                        <p:commandButton
+                            id="btnSearch2"
+                            ajax="false"
+                            value="Search Not Issued"
+                            class="w-100  ui-button-warning my-2"
+                            icon="fas fa-clock"
+                            action="#{searchController.createInwardBHTForNotIssueTable}" />
+                        <p:commandButton
+                            id="btnSearch3"
+                            class="w-100 ui-button-success mb-2"
+                            icon="fas fa-check-circle"
+                            ajax="false"
+                            value="Search Issued Only"
+                            action="#{searchController.createInwardBHTForIssueOnlyTable}" />
+                        <p:spacer height="10"/>
+
+                        <h:outputLabel value="Request No"/>  
+                        <p:inputText 
+                            autocomplete="off"  
+                            value="#{searchController.searchKeyword.billNo}" 
+                            class="w-100"/> 
+                        <h:outputLabel value="BHT No"/>
+
+                        <p:inputText
+                            class="w-100"
+                            autocomplete="off"
+                            value="#{searchController.searchKeyword.bhtNo}" />
+                        <h:outputLabel value="MRN / PHN No"/>
+
+                        <p:inputText
+                            class="w-100"
+                            autocomplete="off"
+                            value="#{searchController.searchKeyword.number}" />
+                        <h:outputLabel/><h:outputLabel/>
+
+                    </div>
+                    <div class="col-md-10">
+                        <p:dataTable
+                            value="#{searchController.bhtIssueRequestRows}"
+                            var="p"
+                            rows="10"
+                            paginator="true"
+                            paginatorPosition="bottom"
+                            paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                            rowsPerPageTemplate="5,10,15"
+                            class="w-100"
+                            >
+                            <p:column headerText="Bill No" >
+                                <h:outputText value="#{p.deptId}" />
+                            </p:column>
+
+                            <p:column headerText="Requested Department" >
+                                <h:outputLabel value="#{p.departmentName}"/>
+                            </p:column>
+                            <p:column headerText="BHT No" >
+                                <h:outputLabel value="#{p.bhtNo}"/>
+                            </p:column>
+                            <p:column headerText="Name" >
+                                <h:outputLabel value="#{p.patientName}"/>
+                            </p:column>
+                            <p:column headerText="Room" >
+                                <h:outputLabel value="#{p.roomName}"/>
+                            </p:column>
+                            <p:column headerText="Requested At"  >
+                                <h:outputLabel value="#{p.requestedAt}" >
+                                    <f:convertDateTime  timeZone="Asia/Colombo" pattern="#{sessionController.applicationPreference.longDateTimeFormat}" />
+                                </h:outputLabel>
+                                <br/>
+                                <h:panelGroup rendered="#{p.cancelled}" >
+                                    <h:outputLabel style="color: red;" value="Cancelled At " />
+                                    <h:outputLabel style="color: red;" rendered="#{p.cancelled}"
+                                                   value="#{p.cancelledAt}" >
+                                        <f:convertDateTime  timeZone="Asia/Colombo" pattern="#{sessionController.applicationPreference.longDateTimeFormat}" />
+                                    </h:outputLabel>
+                                </h:panelGroup>
+
+                            </p:column>
+                            <p:column headerText="Requested By"  >
+
+                                <h:outputLabel value="#{p.requestedByName}" >
+                                </h:outputLabel>
+                                <br/>
+                                <h:panelGroup rendered="#{p.cancelled}" >
+                                    <h:outputLabel style="color: red;" value="Cancelled By " />
+                                    <h:outputLabel style="color: red;" rendered="#{p.cancelled}" value="#{p.cancelledByName}" >
+                                    </h:outputLabel>
+                                </h:panelGroup>
+                            </p:column>
+                            <p:column headerText="Actions" >
+                                <p:commandButton 
+                                    id="btnViewRequest"
+                                    title="View Request"
+                                    class="ui-button-primary m-1"
+                                    ajax="false" 
+                                    icon="fa fa-eye"
+                                    action="ward_pharmacy_reprint_bht_issue_request?faces-redirect=true">
+                                    <f:setPropertyActionListener value="#{p.bill}" target="#{pharmacyBillSearch.bill}"/>
+                                    <f:setPropertyActionListener value="/ward/ward_pharmacy_bht_issue_request_list_for_issue?faces-redirect=true" target="#{pharmacyBillSearch.returnPage}"/>
+                                </p:commandButton>
+
+                                <p:commandButton
+                                    id="btnNavigtateToIssueMedicine"
+                                    title="Issue Medicines"
+                                    class="ui-button-success m-1"
+                                    ajax="false"
+                                    icon="fa fa-prescription-bottle-alt"
+                                    onclick="PF('issueMedicinesProcessingDialog').show();"
+                                    action="#{pharmacySaleBhtController.navigateToIssueMedicinesDirectlyForBhtRequest()}"
+                                    disabled="#{p.cancelled eq true}">
+                                    <f:setPropertyActionListener value="#{p.bill}" target="#{pharmacySaleBhtController.bhtRequestBill}" />
+                                </p:commandButton>
+                            </p:column>
+
+
+                            <p:column headerText="Issued" style="width: 30%;">                   
+                                <p:dataTable var="b" value="#{p.listOfBill}">                           
+                                    <p:column style="width: 20%;" >                                                               
+                                        <h:outputLabel  value="#{b.deptId}"/>                                   
+                                    </p:column>
+                                    <p:column >
+                                        <h:outputLabel value="#{b.createdAt}" >
+                                            <f:convertDateTime  timeZone="Asia/Colombo" pattern="#{sessionController.applicationPreference.longDateTimeFormat}" />
+                                        </h:outputLabel>
+                                        <br/>
+                                        <h:panelGroup rendered="#{b.cancelled}" >
+                                            <h:outputLabel style="color: red;" value="Cancelled At " />
+                                            <h:outputLabel style="color: red;" rendered="#{b.cancelled}"
+                                                           value="#{b.cancelledAt}" >
+                                                <f:convertDateTime  timeZone="Asia/Colombo" pattern="#{sessionController.applicationPreference.longDateTimeFormat}" />
+                                            </h:outputLabel>
+                                        </h:panelGroup>
+                                    </p:column>
+                                    <p:column width="15%">
+                                        <h:outputLabel value="#{b.issuedByName}"/>
+                                        <br/>
+                                        <h:panelGroup rendered="#{b.cancelled}" >
+                                            <h:outputLabel style="color: red;" value="Cancelled By " />
+                                            <h:outputLabel style="color: red;" rendered="#{b.cancelled}" value="#{b.cancelledByName}" >
+                                            </h:outputLabel>
+                                        </h:panelGroup>
+                                    </p:column>
+                                    <p:column width="15%">
+                                        <h:outputLabel value="#{b.toStaffName}" />
+                                    </p:column>
+                                    <p:column style="width: 12%;">
+                                        <p:commandButton ajax="false" value="View Bill" action="/ward/ward_pharmacy_reprint_bht_issue_bill_reprint?faces-redirect=true" >
+                                            <f:setPropertyActionListener target="#{pharmacyBillSearch.bill}" value="#{b.bill}"/>
+                                        </p:commandButton>
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </div>
+
+            </p:panel>
+
+            <p:dialog widgetVar="issueMedicinesProcessingDialog"
+                      modal="true"
+                      closable="false"
+                      resizable="false"
+                      draggable="false"
+                      header="Please Wait"
+                      width="320">
+                <div class="d-flex align-items-center gap-2 py-2">
+                    <i class="fa fa-spinner fa-spin fa-2x"/>
+                    <span>Loading medicines for this request, please wait...</span>
+                </div>
+            </p:dialog>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

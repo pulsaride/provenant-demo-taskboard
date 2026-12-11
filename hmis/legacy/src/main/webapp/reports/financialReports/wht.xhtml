@@ -1,0 +1,709 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:body class="w-100 border">
+        <ui:composition template="/reports/index.xhtml" class="w-100 border">
+            <ui:define name="subcontent">
+                <h:outputStylesheet library="css" name="eight_col_filter_panel.css" />
+                <h:form class="w-100">
+                    <p:panel header="Withholding Tax Report" class="w-100">
+
+                        <h:panelGrid 
+                            columns="8" 
+                            class="ui-fluid"
+                            style="table-layout: fixed; width: 100%;" 
+                            columnClasses="fp-col-label1,fp-col-input1,fp-col-space1,
+                                        fp-col-extraWidth-label2,fp-col-input2,fp-col-space2,
+                                        fp-col-label3,fp-col-input3">
+
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf073;" styleClass="fa" /> <!-- FontAwesome calendar icon -->
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="From" for="fromDate"/>
+                                </div>
+                            </h:panelGroup>
+                            <p:calendar 
+                                styleClass="w-100" 
+                                inputStyleClass="w-100 form-control" 
+                                id="fromDate" 
+                                value="#{searchController.fromDate}" 
+                                pattern="#{sessionController.applicationPreference.longDateTimeFormat}" 
+                                />
+
+                            <p:spacer width="50" ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf073;" styleClass="fa"/> <!-- FontAwesome calendar icon -->
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="To" for="toDate"/>
+                                </div>
+                            </h:panelGroup>
+                            <p:calendar 
+                                styleClass="w-100" 
+                                inputStyleClass="w-100 form-control" 
+                                id="toDate" 
+                                value="#{searchController.toDate}" 
+                                navigator="false" 
+                                pattern="#{sessionController.applicationPreference.longDateTimeFormat}" 
+                                />
+
+                            <p:spacer width="50" ></p:spacer>
+
+                            <p:spacer width="50" ></p:spacer>
+                            <p:spacer width="50" ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf19c;" styleClass="fa" /> <!-- FontAwesome building icon -->
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Institution" for="cmbIns" />
+                                </div>
+                            </h:panelGroup>
+                            <p:selectOneMenu
+                                id="cmbIns"
+                                styleClass="w-100 form-control" 
+                                value="#{searchController.institution}" 
+                                filter="true">
+                                <f:selectItem itemLabel="All Institutions" />
+                                <f:selectItems value="#{institutionController.companies}" var="ins" itemLabel="#{ins.name}" itemValue="#{ins}" />
+                                <p:ajax process="cmbIns" update="cmbDept" />
+                            </p:selectOneMenu>
+
+                            <p:spacer ></p:spacer>
+
+
+
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf3c5;" styleClass="fa" /> <!-- FontAwesome map marker icon -->
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Site" for="siteMenu"/>
+                                </div>
+                            </h:panelGroup>
+                            <p:selectOneMenu
+                                id="siteMenu"
+                                styleClass="w-100 form-control"  
+                                value="#{searchController.site}" 
+                                filter="true">
+                                <f:selectItem itemLabel="All Sites" />
+                                <f:selectItems value="#{institutionController.sites}" var="site" itemLabel="#{site.name}" itemValue="#{site}" />
+                                <p:ajax process="siteMenu" update="cmbDept" />
+                            </p:selectOneMenu>
+
+
+                            <p:spacer ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf0e8;" styleClass="fa" /> <!-- FontAwesome sitemap icon -->
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Department" for="cmbDept"/>
+                                </div>
+                            </h:panelGroup>
+                            <p:selectOneMenu
+                                id="cmbDept"
+                                styleClass="w-100 form-control"  
+                                value="#{searchController.department}" 
+                                filter="true">
+                                <f:selectItem itemLabel="All Departments" />
+                                <f:selectItems value="#{departmentController.getDepartmentsOfInstitutionAndSite(searchController.institution, searchController.site)}" var="d" itemLabel="#{d.name}" itemValue="#{d}" />
+                            </p:selectOneMenu>
+
+                            <!-- New Speciality Field with Icon -->
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf2b9;" styleClass="fa" /> <!-- FontAwesome user-md icon for Speciality -->
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Speciality" for="acSpeciality" />
+                                </div>
+                            </h:panelGroup>
+                            <p:autoComplete id="acSpeciality" 
+                                            value="#{searchController.speciality}" 
+                                            completeMethod="#{specialityController.completeSpeciality}" 
+                                            var="speciality" 
+                                            itemLabel="#{speciality.name}" 
+                                            itemValue="#{speciality}"
+                                            inputStyleClass="w-100"
+                                            styleClass="w-100">
+                                <p:ajax event="itemSelect" process="acSpeciality" update="scStaff" />
+                                <p:ajax event="blur" process="acSpeciality" update="scStaff" />
+                            </p:autoComplete>
+
+                            <p:spacer ></p:spacer>
+
+                            <!-- New Doctor Field with Icon -->
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf0f0;" styleClass="fa" /> 
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Doctor" for="scStaff" />
+                                </div>
+                            </h:panelGroup>
+                            <h:panelGroup id="scStaff">
+                                <p:autoComplete  
+                                    forceSelection="true" id="acStaff"
+                                    value="#{searchController.staff}" 
+                                    rendered="#{searchController.speciality eq null}"
+                                    completeMethod="#{staffController.completeStaff}" 
+                                    var="mys" class="w-100" inputStyleClass="w-100"
+                                    itemLabel="#{mys.person.nameWithTitle}" 
+                                    itemValue="#{mys}"
+                                    >
+                                </p:autoComplete>
+
+                                <p:selectOneMenu  
+                                    value="#{searchController.staff}" 
+                                    filter="true" 
+                                    rendered="#{searchController.speciality ne null}"
+                                    filterMatchMode="contains" 
+                                    styleClass="w-100 form-control">
+                                    <f:selectItem itemLabel="Please Select" noSelectionOption="true" />
+                                    <f:selectItems
+                                        value="#{staffController.getSpecialityStaff(searchController.speciality)}" 
+                                        var="staff" 
+                                        itemLabel="#{staff.person.nameWithTitle}" 
+                                        itemValue="#{staff}" />
+                                </p:selectOneMenu>
+                            </h:panelGroup>
+
+                            <p:spacer ></p:spacer>
+                            <p:spacer ></p:spacer>
+                            <p:spacer ></p:spacer>
+
+
+
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf007;" styleClass="fa" /> 
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Visit Type" for="cmbVisitType"/>
+                                </div>
+                            </h:panelGroup>
+                            <p:selectOneMenu value="#{searchController.searchType}" filter="true"  class="w-100 " >
+                                <f:selectItem itemLabel="All" ></f:selectItem>
+                                <f:selectItem
+                                    itemLabel="Outpatients"
+                                    itemValue="op"
+                                    ></f:selectItem>
+                                <f:selectItem
+                                    itemLabel="In Patients"
+                                    itemValue="ip"
+                                    ></f:selectItem>
+                                <f:selectItem
+                                    itemLabel="Channelling"
+                                    itemValue="ch"
+                                    ></f:selectItem>
+                            </p:selectOneMenu>
+
+                            <p:spacer width="50" ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group fp-label">
+                                <h:outputText value="&#xf007;" styleClass="fa" /> 
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Report Type" for="cmbReportType"/>
+                                </div>
+                            </h:panelGroup>
+                            <p:selectOneMenu
+                                id="cmbReportType"
+                                value="#{searchController.reportType}" 
+                                class="w-100" required="true" >
+                                <f:selectItem
+                                    itemLabel="Individual Receipts"
+                                    itemValue="individualReceipts"
+                                    ></f:selectItem>
+                                <f:selectItem
+                                    itemLabel="Monthly Summary"
+                                    itemValue="monthlySummary"
+                                    ></f:selectItem>
+                                <f:selectItem
+                                    itemLabel="Consultant Summary"
+                                    itemValue="consultantSummary"
+                                    ></f:selectItem>
+                            </p:selectOneMenu>
+
+                        </h:panelGrid> 
+
+                        <div class="d-flex align-items-center my-3">
+                            <p:commandButton 
+                                id="btnSearch" 
+                                class="m-1 ui-button-warning"
+                                icon="fas fa-list"
+                                ajax="false" 
+                                value="Process Report"
+                                action="#{searchController.processWhtReport()}"/>
+
+                            <p:commandButton 
+                                    class="ui-button-primary mx-1"
+                                    icon="fas fa-print"
+                                    ajax="false"
+                                    action="wht_print?faces-redirect=true"
+                                    value="To Print">
+                            </p:commandButton>
+                            
+                            <p:commandButton 
+                                value="Download" 
+                                ajax="false" 
+                                icon="fas fa-file-excel"
+                                class="ui-button-success mx-1" >
+                                <p:fileDownload value="#{searchController.whtReportAsExcel}" />
+                            </p:commandButton>
+
+                            <p:commandButton 
+                                value="PDF" 
+                                ajax="false" 
+                                icon="fas fa-file-pdf"
+                                class="ui-button-danger mx-1">
+                                <p:fileDownload value="#{searchController.whtReportAsPdf}" />
+                            </p:commandButton>
+
+                        </div>
+                        
+                        <p:panel 
+                            id="gpIndividualReceipts"
+                            header="Individual Receipts Wise WHT Report " 
+                            rendered="#{searchController.reportType eq 'individualReceipts'}">
+                            <p:dataTable 
+                                rowIndexVar="i" 
+                                id="tblIndividualReceipts" 
+                                value="#{searchController.bundle.reportTemplateRows}" 
+                                var="row" 
+                                class="w-100 mt-2"
+                                rows="20"
+                                paginator="true" 
+                                paginatorPosition="bottom"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} records"
+                                rowsPerPageTemplate="20,50,{ShowAll|'All'}"
+                                scrollable="true"
+                                scrollWidth="100%"
+                                tableStyle="table-layout: fixed;">
+
+                                <f:facet name="header">
+                                    <div class="row w-100" style="flex-wrap: wrap;">
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">From Date:</h:outputLabel>
+                                            <h:outputLabel value="#{reportController.fromDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" />
+                                            </h:outputLabel>
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">To Date:</h:outputLabel>
+                                            <h:outputLabel value="#{reportController.toDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" />
+                                            </h:outputLabel>
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Institution:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.institution != null ? searchController.institution.name : 'All Institutions'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Site:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.site != null ? searchController.site.name : 'All Sites'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Department:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.department != null ? searchController.department.name : 'All Departments'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Speciality:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.staff.speciality != null ? searchController.staff.speciality.name : 'All Specialities'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Consultant:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.staff.person != null ? searchController.staff.person.nameWithTitle : 'All Consultants'}" />
+                                        </div>
+                                    </div>
+                                </f:facet>
+
+
+                                <p:column rendered="#{webUserController.hasPrivilege('Developers')}" headerText="ID" width="5em" sortBy="#{row.bill.deptId}" filterBy="#{row.bill.deptId}">
+                                    <p:outputLabel value="#{row.bill.id}" />
+                                </p:column>
+
+                                <p:column headerText="Type" width="10em"   rendered="#{webUserController.hasPrivilege('Developers')}" style="word-break: break-word; white-space: normal;">
+                                    <p:outputLabel value="#{row.bill.billTypeAtomic}" >
+                                    </p:outputLabel>
+                                </p:column>
+
+                                <p:column headerText="Date" width="6em" style="text-align: center;" sortBy="#{row.bill.billDate}" >
+                                    <p:outputLabel value="#{row.bill.billDate}" >
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" ></f:convertDateTime>
+                                    </p:outputLabel>
+                                </p:column>
+
+
+
+                                <p:column headerText="Time" width="4em" style="text-align: center;" sortBy="#{row.bill.billTime}">
+                                    <p:outputLabel value="#{row.bill.billTime}" >
+                                        <f:convertDateTime pattern="#{sessionController.applicationPreference.shortTimeFormat}" ></f:convertDateTime>
+                                    </p:outputLabel>
+                                </p:column>
+
+                                <p:column headerText="Receipt No" width="10em" style="text-align: left;" sortBy="#{row.bill.deptId}" filterBy="#{row.bill.deptId}">
+                                    <p:outputLabel value="#{row.bill.deptId}" /><br/>
+                                    <p:commandLink 
+                                        ajax="false"
+                                        class="m-1"
+                                        action="#{billSearch.navigateToViewBillByAtomicBillType()}">
+                                        <i class="pi pi-eye" style="font-size:14px;" title="View Bill"></i> 
+                                        <f:setPropertyActionListener 
+                                            value="#{row.bill}" 
+                                            target="#{billSearch.bill}" />
+                                    </p:commandLink>
+                                    <p:commandLink 
+                                        ajax="false"
+                                        class="m-1"
+                                        action="#{billSearch.navigateToManageBillByAtomicBillType()}">
+                                        <i class="pi pi-pencil" style="font-size:14px;" title="Manage Bill"></i> 
+                                        <f:setPropertyActionListener 
+                                            value="#{row.bill}" 
+                                            target="#{billSearch.bill}" />
+                                    </p:commandLink>
+                                    <p:badge value="Cancelled" rendered="#{row.bill.cancelled}" styleClass="ui-badge-danger"></p:badge>
+                                    <p:badge value="Refunded" rendered="#{row.bill.refunded}" styleClass="ui-badge-secondary"></p:badge>
+                                </p:column>
+
+
+                                <p:column headerText="Cashier" width="9em" style="text-align: left;" 
+                                          sortBy="#{row.bill.creater.webUserPerson.name}" 
+                                          filterBy="#{row.bill.creater.webUserPerson.name}">
+                                    <p:outputLabel value="#{row.bill.creater.webUserPerson.name}" />
+                                    <p:outputLabel value="&nbsp;(#{row.bill.creater.name})" />
+                                </p:column>
+
+                                <p:column headerText="Date" width="10em" style="text-align: left;" rendered="false">
+                                    <p:commandLink id="insNo" ajax="false" value="#{row.bill.deptId}" action="#{searchController.viewOPD(bill)}">
+                                        <f:setPropertyActionListener value="#{bill}" target="#{billSearch.billSearch}"/>
+                                    </p:commandLink>
+                                </p:column>
+
+
+                                <p:column 
+                                    headerText="Speciality" 
+                                    sortBy="#{row.bill.toStaff.speciality.name}"
+                                    filterBy="#{row.bill.toStaff.speciality.name}"
+                                    filterMatchMode="contains"
+                                    style="text-align: left;"
+                                    width="8em">
+                                    <h:outputLabel value="#{row.bill.toStaff.speciality.name}" />
+                                </p:column>
+
+                                <p:column 
+                                    headerText="Staff" 
+                                    sortBy="#{row.bill.staff.person.name}"
+                                    filterBy="#{row.bill.staff.person.name}"
+                                    filterMatchMode="contains"
+                                    style="text-align: left;"
+                                    width="9em">
+                                    <h:outputLabel value="#{row.bill.toStaff.person.name}" />
+                                </p:column>
+
+                                <p:column 
+                                    style="text-align: right;" 
+                                    headerText="Gross" 
+                                    width="8em" 
+                                    sortBy="#{row.bill.total}" 
+                                    filterBy="#{row.bill.total}" >                              
+                                    <h:outputLabel value="#{row.bill.total}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputLabel>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.grossTotal}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+
+                                <p:column 
+                                    style="text-align: right;" 
+                                    headerText="WHT" 
+                                    sortBy="#{row.bill.tax}" 
+                                    filterBy="#{row.bill.tax}"
+                                    width="8em">                              
+                                    <h:outputLabel value="#{row.bill.tax}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputLabel>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.tax}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+
+                                <p:column 
+                                    style="text-align: right;" 
+                                    headerText="Value" 
+                                    sortBy="#{row.bill.netTotal}" 
+                                    filterBy="#{row.bill.netTotal}"
+                                    width="8em">                              
+                                    <h:outputLabel value="#{row.bill.netTotal}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputLabel>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.total}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+
+
+
+
+                                <p:column 
+                                    headerText="Status"
+                                    rendered="false">
+
+                                    <f:facet name="header">
+                                        <h:outputLabel value="Status" class="w-100 d-flex justify-content-center" />
+                                    </f:facet>
+                                    <div class="d-flex justify-content-center">
+                                        <h:panelGroup rendered="#{row.bill.cancelled}" class="d-flex gap-2">
+                                            <p:badge value="Cancelled" severity="danger" styleClass="mr-2"></p:badge>
+                                            <h:outputLabel value="By " />
+                                            <h:outputLabel 
+                                                style="color: red;"
+                                                value="#{row.bill.cancelledBill.creater.webUserPerson.name}" >                                       
+                                            </h:outputLabel>
+                                            <h:outputLabel value="At " />
+                                            <h:outputLabel 
+                                                style="color: red;"
+                                                value="#{row.bill.cancelledBill.createdAt}" >
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.shortDateTimeFormat}" />
+                                            </h:outputLabel>
+                                        </h:panelGroup>
+                                        <h:panelGroup 
+                                            rendered="#{row.bill.refunded}" 
+                                            class="d-flex gap-2">
+                                            <p:badge value="Refunded" severity="warning" styleClass="mr-2"></p:badge>
+                                            <h:outputLabel value="By " />
+                                            <h:outputLabel 
+                                                style="color: orange;"
+                                                value="#{row.bill.refundedBill.creater.webUserPerson.name}" >
+                                            </h:outputLabel>
+                                            <h:outputLabel value="At " />
+                                            <h:outputLabel 
+                                                style="color: orange;"
+                                                value="#{row.bill.refundedBill.createdAt}" >
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.shortDateTimeFormat}" />
+                                            </h:outputLabel>
+                                        </h:panelGroup>
+                                    </div>
+                                </p:column>
+
+                                <p:column 
+                                    title="Actions" 
+                                    rendered="#{webUserController.hasPrivilege('Developers')}"
+                                    width="7em">
+                                    <p:commandButton 
+                                        value="Admin" 
+                                        icon="fa fa-shield-alt" 
+                                        class="m-1 ui-button-danger" 
+                                        style="width: 100px;"
+                                        action="#{billSearch.navigateToAdminBillByAtomicBillType()}" 
+                                        ajax="false" 
+                                        >
+                                        <f:setPropertyActionListener value="#{row.bill}" target="#{billSearch.bill}" />
+                                    </p:commandButton>
+                                </p:column>
+
+                            </p:dataTable>
+                        </p:panel>
+
+
+                        <p:panel 
+                            id="gpMonthlySummary" 
+                            header="Monthly Vice Sumary report" 
+                            rendered="#{searchController.reportType eq 'monthlySummary'}">
+                            <p:dataTable 
+                                rowIndexVar="i" 
+                                id="tblMonthlySummary"
+                                value="#{searchController.bundle.reportTemplateRows}" 
+                                var="row" 
+                                class="w-100 mt-2"
+                                rows="20"
+                                paginator="true" 
+                                paginatorPosition="bottom"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} records"
+                                rowsPerPageTemplate="20,50,{ShowAll|'All'}"
+                                scrollable="true"
+                                scrollWidth="100%">
+
+                                <f:facet name="header">
+                                    <div class="row w-100" style="flex-wrap: wrap;">
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">From Date:</h:outputLabel>
+                                            <h:outputLabel value="#{reportController.fromDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" />
+                                            </h:outputLabel>
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">To Date:</h:outputLabel>
+                                            <h:outputLabel value="#{reportController.toDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" />
+                                            </h:outputLabel>
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Institution:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.institution != null ? searchController.institution.name : 'All Institutions'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Site:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.site != null ? searchController.site.name : 'All Sites'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Department:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.department != null ? searchController.department.name : 'All Departments'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Speciality:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.staff.speciality != null ? searchController.staff.speciality.name : 'All Specialities'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Consultant:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.staff.person != null ? searchController.staff.person.nameWithTitle : 'All Consultants'}" />
+                                        </div>
+                                    </div>
+                                </f:facet>
+
+                                <p:column headerText="Month">
+                                    <p:outputLabel value="#{row.date}">
+                                        <f:convertDateTime pattern="yyyy MMMMM" ></f:convertDateTime>
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column headerText="Total Amount" style="text-align: right;" >
+                                    <h:outputText value="#{row.grossTotal}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.grossTotal}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+                                <p:column headerText="Holding Tax"  style="text-align: right;" >
+                                    <h:outputText value="#{row.tax}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.tax}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+                                <p:column headerText="Net Amount"  style="text-align: right;" >
+                                    <h:outputText value="#{row.total}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.total}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>                       
+                            </p:dataTable>
+                        </p:panel>
+
+
+
+
+                        <p:panel 
+                            id="gpConsultantSummary" 
+                            header="Consultant Vice Sumary report" 
+                            rendered="#{searchController.reportType eq 'consultantSummary'}">
+                            <p:dataTable 
+                                rowIndexVar="i" 
+                                id="tblConsultantSummary"
+                                value="#{searchController.bundle.reportTemplateRows}" 
+                                var="row" 
+                                class="w-100 mt-2"
+                                rows="20"
+                                paginator="true" 
+                                paginatorPosition="bottom"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} records"
+                                rowsPerPageTemplate="20,50,{ShowAll|'All'}"
+                                scrollable="true"
+                                scrollWidth="100%">
+
+                                <f:facet name="header">
+                                    <div class="row w-100" style="flex-wrap: wrap;">
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">From Date:</h:outputLabel>
+                                            <h:outputLabel value="#{reportController.fromDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" />
+                                            </h:outputLabel>
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">To Date:</h:outputLabel>
+                                            <h:outputLabel value="#{reportController.toDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateFormat}" />
+                                            </h:outputLabel>
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Institution:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.institution != null ? searchController.institution.name : 'All Institutions'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Site:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.site != null ? searchController.site.name : 'All Sites'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Department:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.department != null ? searchController.department.name : 'All Departments'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Speciality:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.staff.speciality != null ? searchController.staff.speciality.name : 'All Specialities'}" />
+                                        </div>
+                                        <div style="flex: 0 0 auto; margin-right: 20px;">
+                                            <h:outputLabel style="font-weight:bold">Consultant:</h:outputLabel>
+                                            <h:outputLabel value="#{searchController.staff.person != null ? searchController.staff.person.nameWithTitle : 'All Consultants'}" />
+                                        </div>
+                                    </div>
+                                </f:facet>
+
+
+                                <p:column headerText="Consultant Name">                        
+                                    <h:outputText value="#{row.staff.person.nameWithTitle}" ></h:outputText>    
+                                </p:column>
+                                <p:column headerText="Total Amount"  style="text-align: right;" >
+                                    <h:outputText value="#{row.grossTotal}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.grossTotal}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+                                <p:column headerText="Holding Tax"  style="text-align: right;" >
+                                    <h:outputText value="#{row.tax}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.tax}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>
+                                <p:column headerText="Net Amount"  style="text-align: right;" >
+                                    <h:outputText value="#{row.total}" >
+                                        <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                    </h:outputText>
+                                    <f:facet name="footer" >
+                                        <h:outputText value="#{searchController.bundle.total}" >
+                                            <f:convertNumber pattern="#,##0.00" ></f:convertNumber>
+                                        </h:outputText>
+                                    </f:facet>
+                                </p:column>                          
+                            </p:dataTable>
+                        </p:panel>
+
+
+
+                    </p:panel>
+                </h:form>              
+            </ui:define>
+        </ui:composition>
+
+    </h:body>
+</html>

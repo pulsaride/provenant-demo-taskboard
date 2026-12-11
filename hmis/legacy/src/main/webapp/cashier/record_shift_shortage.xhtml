@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <h:body>
+        <ui:composition template="/cashier/index.xhtml">
+            <ui:define name="subcontent">
+                <h:form>
+                    <p:panel>
+                        <f:facet name="header">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <i class="fa fa-minus-circle me-2"/>
+                                    <h:outputText value="Record Shift Shortage"/>
+                                </div>
+                                <h:panelGroup rendered="#{webUserController.hasPrivilege('Admin')}">
+                                    <p:commandButton
+                                        value="Config"
+                                        icon="fa fa-cog"
+                                        title="Page Configuration Management"
+                                        action="#{pageAdminController.navigateToPageAdmin('cashier/record_shift_shortage')}"
+                                        ajax="false"
+                                        styleClass="ui-button-secondary"/>
+                                </h:panelGroup>
+                            </div>
+                        </f:facet>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <p:outputLabel for="txtShortageAmount" value="Shortage Amount (Cash)" styleClass="fw-medium mb-1 d-block"/>
+                                <p:inputText
+                                    id="txtShortageAmount"
+                                    styleClass="w-100 text-end"
+                                    onfocus="this.select();"
+                                    value="#{financialTransactionController.currentPayment.paidValue}"/>
+                            </div>
+                            <div class="col-md-6">
+                                <p:outputLabel for="txtShortageComments" value="Comments" styleClass="fw-medium mb-1 d-block"/>
+                                <p:inputTextarea
+                                    id="txtShortageComments"
+                                    styleClass="w-100"
+                                    rows="3"
+                                    value="#{financialTransactionController.currentBill.comments}"/>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            <p:commandButton
+                                icon="fa fa-save"
+                                styleClass="ui-button-success"
+                                value="Record Shortage"
+                                ajax="false"
+                                action="#{financialTransactionController.recordAndSettleShiftShortage()}"/>
+                        </div>
+                    </p:panel>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>
