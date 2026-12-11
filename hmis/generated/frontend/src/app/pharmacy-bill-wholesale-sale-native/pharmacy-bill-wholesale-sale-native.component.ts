@@ -1,0 +1,503 @@
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { GateOutcomes } from '../gates/gate-outcomes.service';
+import { AdminChangePasswordComponent } from '../admin-change-password/admin-change-password.component';
+import { EzcompLoginComponent } from '../ezcomp-login/ezcomp-login.component';
+import { FirstLoginComponent } from '../first-login/first-login.component';
+import { MenuComponent } from '../menu/menu.component';
+import { MyAuthenticatorComponent } from '../my-authenticator/my-authenticator.component';
+import { SelectDepartmentComponent } from '../select-department/select-department.component';
+import { EnumControllerApi } from '../api/enum-controller.api';
+import { OpdBillControllerApi } from '../api/opd-bill-controller.api';
+import { PatientControllerApi } from '../api/patient-controller.api';
+import { PaymentSchemeControllerApi } from '../api/payment-scheme-controller.api';
+import { SearchControllerApi } from '../api/search-controller.api';
+import { WholesaleSaleNativeSqlControllerApi } from '../api/wholesale-sale-native-sql-controller.api';
+import { PaymentMethod, WholesaleSaleNativeSqlControllerBillItemDataListView, WholesaleSaleNativeSqlControllerBillItemView, WholesaleSaleNativeSqlControllerItemDataForSubstitutionView } from '../api/models';
+
+@Component({
+  selector: 'app-pharmacy-bill-wholesale-sale-native',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule, RouterLink, AdminChangePasswordComponent, EzcompLoginComponent, FirstLoginComponent, MenuComponent, MyAuthenticatorComponent, SelectDepartmentComponent],
+  template: `
+    <form [formGroup]="form" data-legacy-body>
+      <!-- TODO(call): enter_default_command_not_proven: several commands, Enter runs none -->
+      <!-- TODO(ui_text): head_not_carried:meta -->
+      <!-- TODO(ui_text): html_element_not_carried:script -->
+      <!-- TODO(ui_text): html_element_not_carried:script -->
+      <!-- TODO(ui_text): head_not_carried:title -->
+      <!-- TODO(ui_text): script_not_carried -->
+      <!-- TODO(ui_text): conditional_rendering:expression_not_modelled -->
+      <!-- TODO(ui_text): html_element_not_carried:style -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <div class="d-flex justify-content-center align-items-center"><!-- TODO(ui_text): conditional_rendering:expression_not_modelled --></div>
+      <br>
+      <br>
+      <br>
+      <br>
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g59') && gates.gate('g1')) {
+        <app-ezcomp-login></app-ezcomp-login>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1517') && gates.gate('g1514') && gates.gate('g61')) {
+        <app-menu></app-menu>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1517') && gates.gate('g1514') && gates.gate('g60')) {
+        <app-admin-change-password></app-admin-change-password>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1517') && gates.gate('g1514') && gates.gate('g1521')) {
+        <app-my-authenticator></app-my-authenticator>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1518')) {
+        <app-select-department></app-select-department>
+      }
+      @if (gates.gate('g66') && gates.gate('g1515')) {
+        <app-first-login></app-first-login>
+      }
+      <!-- TODO(ui_text): define_inserted_in_range_not_carried:content -->
+      <!-- TODO(widget): call bound to pageAdminController.navigateToPageAdmin not emitted: endpoint_not_available -->
+      <button type="button" (click)="makeListNull()" [disabled]="submitting()">Search Sale Bills</button>
+      <button type="button" (click)="settleBillWithPay()" [disabled]="submitting()">Settle</button>
+      <button type="button" (click)="resetAll()" [disabled]="submitting()">New Bill</button>
+      <!-- TODO(widget): p:autoComplete bound to stockDto not emitted: entity_converter_not_proven:source_shape (accesskey, converter, maxResults, queryDelay) -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="intQty" type="text" formControlName="intQty" (blur)="ajax_intQty_blur()" (keyup)="ajax_intQty_keyup()" class="w-100" />
+      <!-- TODO(widget-attributes): attributes bound to intQty not reproduced: accesskey, autocomplete -->
+      <label class="w-100">&#160;</label>
+      <button type="button" (click)="addBillItem()" [disabled]="submitting()">Add</button>
+      <!-- TODO(widget): p:inputText bound to netRate not emitted: converter_number_unsupported (child:f:convertNumber) -->
+      <!-- TODO(widget): p:dataTable bound to wholesaleSaleNativeSqlController.billItemDataList not emitted: table_attributes_unsupported (ajax, editable) -->
+      <dialog id="dlg_substituteDialog">
+        <header>Alternatives</header>
+        <span>{{ wholesaleSaleNativeSqlController.itemDataForSubstitution?.itemName }}</span>
+      <!-- TODO(widget): p:dataTable bound to wholesaleSaleNativeSqlController.substituteStocks not emitted: endpoint_not_available -->
+        <button type="button" (click)="hide_substituteDialog()">&times;</button>
+      </dialog>
+      <!-- TODO(p:dialog) bound to p:dialog: dialog_attribute_noted:appendTo -->
+      <!-- TODO(p:dialog) bound to p:dialog: dialog_attribute_noted:fitViewport -->
+      <!-- TODO(p:dialog) bound to p:dialog: dialog_attribute_noted:id -->
+      <!-- TODO(p:dialog) bound to p:dialog: dialog_attribute_noted:position -->
+      <!-- TODO(p:dialog) bound to p:dialog: dialog_attribute_noted:width -->
+      <!-- TODO(widget): p:selectBooleanButton bound to patientDetailsEditable not emitted: widget_attributes_unsupported (offIcon, onIcon) -->
+      <!-- TODO(widget): call bound to patientController.saveSelected not emitted: endpoint_not_available -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="quickSearchPhoneNumber" type="text" formControlName="quickSearchPhoneNumber" class="form-control-sm mx-1" placeholder="Phone Number" />
+      <!-- TODO(widget-attributes): attributes bound to quickSearchPhoneNumber not reproduced: autocomplete, onfocus -->
+      <!-- TODO(widget): call bound to patientController.quickSearchPatientLongPhoneNumber not emitted: endpoint_not_available -->
+      <!-- TODO(widget): call bound to patientController.quickSearchNewPatient not emitted: endpoint_not_available -->
+      <!-- TODO(widget): p:dataTable bound to patientController.quickSearchPatientList not emitted: endpoint_not_available -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <select id="title" formControlName="title">
+        <option [ngValue]="null">Select Title</option>
+        @for (item of titleOptions(); track $index) {
+          <option [ngValue]="item.value">{{ item.label }}</option>
+        }
+      </select>
+      <!-- TODO(widget-attributes): attributes bound to title not reproduced: class -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="name" type="text" formControlName="name" class="form-control" placeholder="Patient Name" />
+      <!-- TODO(widget-attributes): attributes bound to name not reproduced: autocomplete -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <select id="sex" formControlName="sex">
+        <option [ngValue]="null">Select Gender</option>
+        @for (item of sexOptions(); track $index) {
+          <option [ngValue]="item.value">{{ item.label }}</option>
+        }
+      </select>
+      <!-- TODO(widget-attributes): attributes bound to sex not reproduced: class -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="ageYearsComponent" type="text" formControlName="ageYearsComponent" (keyup)="ajax_ageYearsComponent_keyup()" class="form-control" placeholder="Years" />
+      <!-- TODO(widget-attributes): attributes bound to ageYearsComponent not reproduced: autocomplete -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="ageMonthsComponent" type="text" formControlName="ageMonthsComponent" (keyup)="ajax_ageMonthsComponent_keyup()" class="form-control" placeholder="Months" />
+      <!-- TODO(widget-attributes): attributes bound to ageMonthsComponent not reproduced: autocomplete -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="ageDaysComponent" type="text" formControlName="ageDaysComponent" (keyup)="ajax_ageDaysComponent_keyup()" class="form-control" placeholder="Days" />
+      <!-- TODO(widget-attributes): attributes bound to ageDaysComponent not reproduced: autocomplete -->
+      <!-- TODO(widget): p:datePicker bound to dob not emitted: widget_type_unproven (inputStyleClass, monthNavigator, placeholder, yearNavigator) -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="mobileNumberStringTransient" type="text" formControlName="mobileNumberStringTransient" class="form-control" placeholder="Mobile Number" />
+      <!-- TODO(widget-attributes): attributes bound to mobileNumberStringTransient not reproduced: autocomplete -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="phoneNumberStringTransient" type="text" formControlName="phoneNumberStringTransient" class="form-control" placeholder="Phone Number" />
+      <!-- TODO(widget-attributes): attributes bound to phoneNumberStringTransient not reproduced: autocomplete -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="email" type="text" formControlName="email" class="form-control" placeholder="Email" />
+      <!-- TODO(widget-attributes): attributes bound to email not reproduced: autocomplete -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="nic" type="text" formControlName="nic" class="form-control" placeholder="National ID Number" />
+      <!-- TODO(widget-attributes): attributes bound to nic not reproduced: autocomplete -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="address" type="text" formControlName="address" class="form-control" placeholder="Address" />
+      <!-- TODO(widget-attributes): attributes bound to address not reproduced: autocomplete -->
+      <!-- TODO(widget): p:autoComplete bound to area not emitted: widget_attributes_unsupported (maxResults) -->
+      <label class="mx-3">Name</label>
+      <label class="mx-3"> : </label>
+      <!-- TODO(widget): output bound to wholesaleSaleNativeSqlController.patient.person.nameWithTitle not emitted: endpoint_not_available -->
+      <label class="mx-3">Gender</label>
+      <label class="mx-3"> : </label>
+      <!-- TODO(widget): output bound to wholesaleSaleNativeSqlController.patient.person.sex not emitted: endpoint_not_available -->
+      <label class="mx-3">Mobile No.</label>
+      <label class="mx-3"> : </label>
+      <!-- TODO(widget): output bound to wholesaleSaleNativeSqlController.patient.person.mobile not emitted: endpoint_not_available -->
+      <label class="mx-3">Phone No.</label>
+      <label class="mx-3"> : </label>
+      <!-- TODO(widget): output bound to wholesaleSaleNativeSqlController.patient.person.phone not emitted: endpoint_not_available -->
+      <label class="mx-3">NIC</label>
+      <label class="mx-3"> : </label>
+      <!-- TODO(ui_text): label_not_extracted -->
+      <select id="paymentMethod" formControlName="paymentMethod">
+        @for (item of paymentMethodsForPharmacyBillingOptions(); track $index) {
+          <option [ngValue]="item.value">{{ item.label }}</option>
+        }
+      </select>
+      <!-- TODO(widget-attributes): attributes bound to paymentMethod not reproduced: validation_message:requiredMessage -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <select id="paymentScheme" formControlName="paymentScheme">
+        @for (item of itemsOptions(); track $index) {
+          <option [ngValue]="item.value">{{ item.label }}</option>
+        }
+      </select>
+      <!-- TODO(widget-attributes): attributes bound to paymentScheme not reproduced: validation_message:requiredMessage -->
+      <!-- TODO(widget): p:autoComplete bound to institution not emitted: widget_attributes_unsupported (maxResults) -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="referralNo" type="text" formControlName="referralNo" placeholder="Policy NO" />
+      <!-- TODO(widget-attributes): attributes bound to referralNo not reproduced: validation_message:requiredMessage -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="referenceNo" type="text" formControlName="referenceNo" placeholder="Reference NO" />
+      <!-- TODO(widget-attributes): attributes bound to referenceNo not reproduced: validation_message:requiredMessage -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="comment" type="text" formControlName="comment" placeholder="Memo" />
+      <!-- TODO(widget-attributes): attributes bound to comment not reproduced: validation_message:requiredMessage -->
+      <!-- TODO(widget): p:autoComplete bound to toStaff not emitted: entity_converter_not_proven:source_shape (maxResults) -->
+      <!-- TODO(widget): p:autoComplete bound to toStaff not emitted: entity_converter_not_proven:source_shape (maxResults) -->
+      <!-- TODO(ui_text): label_not_extracted -->
+      <select id="paymentScheme" formControlName="paymentScheme">
+        <option [ngValue]="null">Discount Scheme</option>
+        @for (item of paymentSchemesForPharmacyOptions(); track $index) {
+          <option [ngValue]="item.value">{{ item.label }}</option>
+        }
+      </select>
+      <!-- TODO(widget-attributes): attributes bound to paymentScheme not reproduced: class -->
+      <label>Referring Doctor</label>
+      <!-- TODO(widget): p:autoComplete bound to referredBy not emitted: entity_converter_not_proven:source_shape (maxResults) -->
+      <label>Comments</label>
+      <!-- TODO(ui_text): label_not_extracted -->
+      <textarea id="comment" formControlName="comment" class="w-100 mx-4"></textarea>
+      <label>Total</label>
+      <span>{{ displayValues.total }}</span>
+      <label>Discount</label>
+      <span>{{ displayValues.discount }}</span>
+      <label>Net Total</label>
+      <span>{{ displayValues.netTotal }}</span>
+      <label>Tendered</label>
+      <!-- TODO(ui_text): label_not_extracted -->
+      <input id="cashPaid" type="text" formControlName="cashPaid" class="form-control text-end" />
+      <!-- TODO(widget-attributes): attributes bound to cashPaid not reproduced: accesskey, autocomplete, onfocus -->
+      <label>Balance</label>
+      <span>{{ displayValues.balance }}</span>
+      <button type="button" (click)="makeListNull()" [disabled]="submitting()">Search Sale Bills</button>
+      <button type="button" (click)="resetAll()" [disabled]="submitting()">New Sale</button>
+      <!-- TODO(widget): p:dialog bound to  not emitted: dialog_attributes_unsupported:rendered -->
+      <button type="button" routerLink="/pharmacy-bill-wholesale-sale-native">pharmacy-bill-wholesale-sale-native</button>
+      <button type="button" routerLink="/pharmacy-wholesale-pharmacy-search-sale-bill">pharmacy-wholesale-pharmacy-search-sale-bill</button>
+      <!-- TODO(p:ajax event=itemSelect listener=#&#123;wholesaleSaleNativeSqlController.handleSelect&#125; update=txtQty txtRate focusQty) bound to wholesaleSaleNativeSqlController.stockDto: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=query process=acStock) bound to wholesaleSaleNativeSqlController.stockDto: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=keyup listener=#&#123;wholesaleSaleNativeSqlController.calculateBillItemListner&#125; process=acStock txtQty update=txtRate txtVal) bound to intQty: ajax_update_target_static:txtVal -->
+      <!-- TODO(p:ajax event=blur listener=#&#123;wholesaleSaleNativeSqlController.calculateBillItemListner&#125; process=acStock txtQty update=txtRate txtVal) bound to intQty: ajax_update_target_static:txtVal -->
+      <!-- TODO(p:commandButton accesskey=a event=action process=&#64;this acStock txtQty focusForAcIx update=:#&#123;p:resolveFirstComponentWithId(&#39;netTotal&#39;, view).clientId&#125; :#&#123;p:resolveFirstComponentWithId(&#39;dis&#39;, view).clientId&#125; :#&#123;p:resolveFirstComponentWithId(&#39;total&#39;, view).clientId&#125; :#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125; tblBillItem txtRate txtQty acStock focusItem :#&#123;p:resolveFirstComponentWithId(&#39;panelError&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.addBillItem: ajax_attribute_unsupported:accesskey -->
+      <!-- TODO(p:ajax event=rowEdit listener=#&#123;wholesaleSaleNativeSqlController.onEdit&#125; update=&#64;this :#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125; :#&#123;p:resolveFirstComponentWithId(&#39;panelError&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.billItemDataList: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=rowEditCancel listener=#&#123;wholesaleSaleNativeSqlController.onEditCancel&#125; update=&#64;this :#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.billItemDataList: ajax_owner_not_emitted -->
+      <!-- TODO(p:commandButton event=action oncomplete=PF(&#39;substituteDialog&#39;).show(); process=&#64;this update=:#&#123;p:resolveFirstComponentWithId(&#39;substituteDlg&#39;,view).clientId&#125;) bound to wholesaleSaleNativeSqlController.prepareSubstitute: ajax_update_target_unresolved::#&#123;p:resolveFirstComponentWithId(&#39;substituteDlg&#39; -->
+      <!-- TODO(p:commandButton class=ui-button-danger event=action process=btnDelete update=tblBillItem :#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.removeBillItem: ajax_attribute_unsupported:class -->
+      <!-- TODO(p:commandButton event=action oncomplete=PF(&#39;substituteDialog&#39;).hide(); process=&#64;this update=:#&#123;p:resolveFirstComponentWithId(&#39;tblBillItem&#39;, view).clientId&#125; :#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.replaceSelectedSubstitute: ajax_update_target_unresolved::#&#123;p:resolveFirstComponentWithId(&#39;tblBillItem&#39; -->
+      <!-- TODO(p:ajax event= process=&#64;this update=viewPatient editPatient btnDone) bound to wholesaleSaleNativeSqlController.patientDetailsEditable: ajax_owner_not_emitted -->
+      <!-- TODO(p:commandButton alt=Save Patient Details class=ui-button-success event=action update=:#&#123;p:resolveFirstComponentWithId(&#39;panelPatient&#39;, view).clientId&#125;) bound to patientController.saveSelected: ajax_attribute_unsupported:alt -->
+      <!-- TODO(p:commandButton event=action process=btnSearchbyPhoneNo txtQuickSearchPhoneNumber update=panelPatient selectPatient editPatient viewPatient panelPayment panelBillDetails) bound to patientController.quickSearchPatientLongPhoneNumber: ajax_process_target_unresolved:btnSearchbyPhoneNo -->
+      <!-- TODO(p:commandButton event=action process=btnAddNewPatient update=panelPatient selectPatient editPatient viewPatient panelPayment panelBillDetails) bound to patientController.quickSearchNewPatient: ajax_process_target_unresolved:btnAddNewPatient -->
+      <!-- TODO(p:commandButton event=action process=btnSelectPt update=:#&#123;p:resolveFirstComponentWithId(&#39;panelPatient&#39;, view).clientId&#125; :#&#123;p:resolveFirstComponentWithId(&#39;panelPayment&#39;, view).clientId&#125; :#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125;) bound to patientController.selectQuickOneFromQuickSearchPatient: ajax_process_target_unresolved:btnSelectPt -->
+      <!-- TODO(p:ajax event=change process=cmbTitle update=cmbSex) bound to title: ajax_without_listener_updates_view -->
+      <!-- TODO(p:ajax event=dateSelect process=&#64;this update=year month day) bound to wholesaleSaleNativeSqlController.patient.person.dob: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=change listener=#&#123;wholesaleSaleNativeSqlController.listnerForPaymentMethodChange()&#125; process=&#64;this cmbPs cmbPaymentScheme update=panelBillDetails panelPaymentDetails) bound to paymentMethod: ajax_process_search_expression:&#64;this cmbPs cmbPaymentScheme -->
+      <!-- TODO(p:ajax event=change listener=#&#123;wholesaleSaleNativeSqlController.listnerForPaymentMethodChange()&#125; process=&#64;this pay update=panelBillDetails panelPaymentDetails) bound to paymentScheme: ajax_process_search_expression:&#64;this pay -->
+      <!-- TODO(f:ajax event=itemSelect listener=#&#123;wholesaleSaleNativeSqlController.calTotal()&#125; process=&#64;this update=:#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.paymentMethodData.credit.institution: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=itemSelect listener=#&#123;wholesaleSaleNativeSqlController.calTotal()&#125; process=&#64;this update=:#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.toStaff: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=itemSelect listener=#&#123;wholesaleSaleNativeSqlController.calTotal()&#125; process=&#64;this update=:#&#123;p:resolveFirstComponentWithId(&#39;panelBillDetails&#39;, view).clientId&#125;) bound to wholesaleSaleNativeSqlController.toStaff: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=change listener=#&#123;wholesaleSaleNativeSqlController.listnerForPaymentMethodChange()&#125; process=&#64;this pay update=panelBillDetails panelPaymentDetails) bound to paymentScheme: ajax_process_search_expression:&#64;this pay -->
+      <!-- TODO(p:ajax event=keyup process=total dis netTotal paid update=balance netTotal) bound to cashPaid: ajax_process_target_unresolved:total -->
+      <!-- TODO(p:commandButton class=ui-button-secondary mx-1 event=action onclick=PF(&#39;wholesaleSaleNativeConfigDialog&#39;).show();) bound to offset:74378: ajax_owner_not_emitted -->
+      <!-- TODO(p:commandButton class=ui-button-secondary mx-1 event=action onclick=PF(&#39;wholesaleSaleNativeConfigDialog&#39;).show();) bound to offset:74378: ajax_script_not_carried:onclick -->
+      <!-- TODO(p:ajax event=open listener=#&#123;pharmacyConfigController.loadCurrentConfig&#125; update=wholesaleSaleNativeConfigForm) bound to offset:80584: ajax_owner_not_emitted -->
+      <!-- TODO(p:commandButton class=ui-button-secondary event=action onclick=PF(&#39;wholesaleSaleNativeConfigDialog&#39;).hide(); return false;) bound to offset:83849: ajax_owner_not_emitted -->
+      <!-- TODO(p:commandButton class=ui-button-secondary event=action onclick=PF(&#39;wholesaleSaleNativeConfigDialog&#39;).hide(); return false;) bound to offset:83849: ajax_script_not_carried:onclick -->
+    </form>
+  `,
+})
+export class PharmacyBillWholesaleSaleNativeComponent implements OnInit {
+  protected readonly submitting = signal(false);
+
+  protected readonly titleOptions = signal<ReadonlyArray<{ label: string; value: unknown }>>([]);
+  protected readonly sexOptions = signal<ReadonlyArray<{ label: string; value: unknown }>>([]);
+  protected readonly paymentMethodsForPharmacyBillingOptions = signal<ReadonlyArray<{ label: string; value: unknown }>>([]);
+  protected readonly itemsOptions = signal<ReadonlyArray<{ label: string; value: string }>>([]);
+  protected readonly paymentSchemesForPharmacyOptions = signal<ReadonlyArray<{ label: string; value: string }>>([]);
+  // TODO(display): values come from the legacy bean properties; not extracted yet
+  protected readonly displayValues: { total: number; discount: number; netTotal: number; balance: number } = { total: 0, discount: 0, netTotal: 0, balance: 0 };
+  // TODO(duplicate_control): comment is bound by widgets of different kind or type (text(readonly=false):string:-:disabled=false / TextArea:string:-:disabled=false); the first defines the form control
+  protected readonly form = this.fb.nonNullable.group({
+    intQty: [0],
+    quickSearchPhoneNumber: [''],
+    title: [null], // TODO(initial_value): Java type not mapped to TypeScript (ts_type_unmapped); null is a placeholder, not the legacy default
+    name: [''],
+    sex: [null], // TODO(initial_value): Java type not mapped to TypeScript (ts_type_unmapped); null is a placeholder, not the legacy default
+    ageYearsComponent: [0],
+    ageMonthsComponent: [0],
+    ageDaysComponent: [0],
+    mobileNumberStringTransient: [''],
+    phoneNumberStringTransient: [''],
+    email: [''],
+    nic: [''],
+    address: [''],
+    paymentMethod: [null, [Validators.required]], // TODO(initial_value): Java type not mapped to TypeScript (ts_type_unmapped); null is a placeholder, not the legacy default
+    paymentScheme: [null, [Validators.required]], // TODO(initial_value): Java type not mapped to TypeScript (ts_type_unmapped); null is a placeholder, not the legacy default
+    referralNo: ['', [Validators.required]],
+    referenceNo: ['', [Validators.required]],
+    comment: ['', [Validators.required]],
+    cashPaid: [0],
+  });
+
+
+  protected opdBillController: { title: Record<string, string>[]; sex: Record<string, string>[] } = { title: [], sex: [] };
+
+  protected patientController: { quickSearchPhoneNumber: string | null } = { quickSearchPhoneNumber: null };
+
+  protected paymentSchemeController: { items: Record<string, string>[]; paymentSchemesForPharmacy: Record<string, string>[] } = { items: [], paymentSchemesForPharmacy: [] };
+
+  protected wholesaleSaleNativeSqlController: { intQty: number | null; billItem: WholesaleSaleNativeSqlControllerBillItemView | null; itemDataForSubstitution: WholesaleSaleNativeSqlControllerItemDataForSubstitutionView | null; patientDetailsEditable: boolean | null; paymentMethod: PaymentMethod | null; comment: string | null; cashPaid: number | null; balance: number | null; billItemDataList: WholesaleSaleNativeSqlControllerBillItemDataListView[] } = { intQty: null, billItem: null, itemDataForSubstitution: null, patientDetailsEditable: null, paymentMethod: null, comment: null, cashPaid: null, balance: null, billItemDataList: [] };
+
+  constructor(
+    private readonly fb: FormBuilder,
+    protected readonly gates: GateOutcomes,
+    private readonly enumControllerApi: EnumControllerApi,
+    private readonly opdBillControllerApi: OpdBillControllerApi,
+    private readonly patientControllerApi: PatientControllerApi,
+    private readonly paymentSchemeControllerApi: PaymentSchemeControllerApi,
+    private readonly searchControllerApi: SearchControllerApi,
+    private readonly wholesaleSaleNativeSqlControllerApi: WholesaleSaleNativeSqlControllerApi,
+  ) {}
+  // TODO(nav): outcome "/pharmacy_wholesale/pharmacy_search_sale_bill?faces-redirect=true" unresolved: form_apply_not_proven:multiple_beans:bean_kind_not_admitted (source: src/main/webapp/pharmacy/pharmacy_bill_wholesale_sale_native.xhtml@3056)
+  // TODO(nav): outcome "pharmacy_bill_wholesale_sale_native" unresolved: form_apply_not_proven:multiple_beans:bean_kind_not_admitted (source: src/main/webapp/pharmacy/pharmacy_bill_wholesale_sale_native.xhtml@4399)
+  // TODO(nav): outcome "/admin/page_configuration_view?faces-redirect=true" -> /page-configuration-view; action method navigateToPageAdmin(literal): argument binding unproven, no call emitted; which outcome applies depends on business logic not yet extracted (source: src/main/webapp/pharmacy/pharmacy_bill_wholesale_sale_native.xhtml)
+  // TODO(nav): outcome (none) unresolved: action_method_return_type_not_string; action method saveSelected(path): argument binding unproven, no call emitted (source: src/main/webapp/pharmacy/pharmacy_bill_wholesale_sale_native.xhtml)
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  /** Loads what the page reads (the JSF page-load, again after a command). */
+  private load(): void {
+    this.gates.read('/api/application-gate/outcomes/src-main-webapp-pharmacy-pharmacy-bill-wholesale-sale-native-xhtml');
+    this.wholesaleSaleNativeSqlControllerApi.getIntQty().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.intQty = value; /* TODO(read): scalar_control_not_proven: wholesaleSaleNativeSqlController.intQty */ this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.intQty', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getBillItem().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.billItem = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.billItem', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getItemDataForSubstitution().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.itemDataForSubstitution = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.itemDataForSubstitution', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getPatientDetailsEditable().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.patientDetailsEditable = value; /* TODO(read): scalar_control_not_proven: wholesaleSaleNativeSqlController.patientDetailsEditable */ this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.patientDetailsEditable', error); },
+    });
+    this.patientControllerApi.getQuickSearchPhoneNumber().subscribe({
+      next: (value) => { this.patientController.quickSearchPhoneNumber = value; if (value != null) { this.form.patchValue({ quickSearchPhoneNumber: value }); } this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('patientController.quickSearchPhoneNumber', error); },
+    });
+    this.opdBillControllerApi.getTitle().subscribe({
+      next: (value) => { this.opdBillController.title = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('opdBillController.title', error); },
+    });
+    this.opdBillControllerApi.getSex().subscribe({
+      next: (value) => { this.opdBillController.sex = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('opdBillController.sex', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getPaymentMethod().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.paymentMethod = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.paymentMethod', error); },
+    });
+    this.paymentSchemeControllerApi.getItems().subscribe({
+      next: (value) => { this.paymentSchemeController.items = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('paymentSchemeController.items', error); },
+    });
+    this.paymentSchemeControllerApi.getPaymentSchemesForPharmacy().subscribe({
+      next: (value) => { this.paymentSchemeController.paymentSchemesForPharmacy = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('paymentSchemeController.paymentSchemesForPharmacy', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getComment().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.comment = value; if (value != null) { this.form.patchValue({ comment: value }); } this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.comment', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getCashPaid().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.cashPaid = value; /* TODO(read): scalar_control_not_proven: wholesaleSaleNativeSqlController.cashPaid */ this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.cashPaid', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getBalance().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.balance = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.balance', error); },
+    });
+    this.wholesaleSaleNativeSqlControllerApi.getBillItemDataList().subscribe({
+      next: (value) => { this.wholesaleSaleNativeSqlController.billItemDataList = value;  this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('wholesaleSaleNativeSqlController.billItemDataList', error); },
+    });
+    this.opdBillControllerApi.getTitle().subscribe({
+      next: (value) => { this.titleOptions.set(value as unknown as ReadonlyArray<{ label: string; value: unknown }>); this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('opdBillController.title items', error); },
+    });
+    this.opdBillControllerApi.getSex().subscribe({
+      next: (value) => { this.sexOptions.set(value as unknown as ReadonlyArray<{ label: string; value: unknown }>); this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('opdBillController.sex items', error); },
+    });
+    this.enumControllerApi.getPaymentMethodsForPharmacyBilling$1().subscribe({
+      next: (value) => { this.paymentMethodsForPharmacyBillingOptions.set(value as unknown as ReadonlyArray<{ label: string; value: unknown }>); this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('enumController.paymentMethodsForPharmacyBilling~1 items', error); },
+    });
+    this.paymentSchemeControllerApi.getItems().subscribe({
+      next: (value) => { this.itemsOptions.set(value as unknown as ReadonlyArray<{ label: string; value: string }>); this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('paymentSchemeController.items items', error); },
+    });
+    this.paymentSchemeControllerApi.getPaymentSchemesForPharmacy().subscribe({
+      next: (value) => { this.paymentSchemesForPharmacyOptions.set(value as unknown as ReadonlyArray<{ label: string; value: string }>); this.defaultFirstOptions(); },
+      error: (error: unknown) => { console.error('paymentSchemeController.paymentSchemesForPharmacy items', error); },
+    });
+  }
+
+  /** A browser posts the first option for a value that matches none; the form stays pristine. */
+  private defaultFirstOptions(): void {
+    this.defaultFirstOption('paymentMethod', this.paymentMethodsForPharmacyBillingOptions(), (item) => item.value);
+    this.defaultFirstOption('paymentScheme', this.itemsOptions(), (item) => item.value);
+  }
+
+  private defaultFirstOption<T>(name: string, options: ReadonlyArray<T>, valueOf: (item: T) => unknown): void {
+    const control = this.form.get(name);
+    if (!control || options.length === 0) { return; }
+    if (!options.some((item) => valueOf(item) === control.value)) {
+      control.setValue(valueOf(options[0]), { emitEvent: false });
+    }
+  }
+
+  protected makeListNull(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    this.searchControllerApi.makeListNull().subscribe({
+      next: () => {
+        this.submitting.set(false);
+      },
+      error: (error: unknown) => {
+        console.error('makeListNull', error);
+        this.submitting.set(false);
+      },
+    });
+  }
+
+  protected settleBillWithPay(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    // TODO(call): form_body_not_proven:iteration_variable_written: wholesaleSaleNativeSqlController.settleBillWithPay
+    // business logic not yet extracted for settleBillWithPay — see eir::uir's module docs
+    console.warn("settleBillWithPay: business logic not yet extracted — see eir::uir's module docs");
+    // TODO(nav): outcome null -> no navigation, the page is shown again (source: src/main/webapp/pharmacy/pharmacy_bill_wholesale_sale_native.xhtml)
+    this.submitting.set(false);
+  }
+
+  protected resetAll(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    this.wholesaleSaleNativeSqlControllerApi.resetAll().subscribe({
+      next: () => {
+        this.submitting.set(false);
+      },
+      error: (error: unknown) => {
+        console.error('resetAll', error);
+        this.submitting.set(false);
+      },
+    });
+  }
+
+  protected addBillItem(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    // TODO(call): form_body_not_proven:iteration_variable_written: wholesaleSaleNativeSqlController.addBillItem
+    // business logic not yet extracted for addBillItem — see eir::uir's module docs
+    console.warn("addBillItem: business logic not yet extracted — see eir::uir's module docs");
+    this.submitting.set(false);
+  }
+
+  protected ajax_intQty_keyup(): void {
+    if (this.form.controls['intQty'].invalid) {
+      this.form.controls['intQty'].markAsTouched();
+      return;
+    }
+    // TODO(p:ajax): multiple_form_properties
+  }
+
+  protected ajax_intQty_blur(): void {
+    if (this.form.controls['intQty'].invalid) {
+      this.form.controls['intQty'].markAsTouched();
+      return;
+    }
+    // TODO(p:ajax): multiple_form_properties
+  }
+
+  protected ajax_ageYearsComponent_keyup(): void {
+    if (this.form.controls['ageYearsComponent'].invalid) {
+      this.form.controls['ageYearsComponent'].markAsTouched();
+      return;
+    }
+    // TODO(call): endpoint_not_available for wholesaleSaleNativeSqlController.calculateDobFromAge
+  }
+
+  protected ajax_ageMonthsComponent_keyup(): void {
+    if (this.form.controls['ageMonthsComponent'].invalid) {
+      this.form.controls['ageMonthsComponent'].markAsTouched();
+      return;
+    }
+    // TODO(call): endpoint_not_available for wholesaleSaleNativeSqlController.calculateDobFromAge
+  }
+
+  protected ajax_ageDaysComponent_keyup(): void {
+    if (this.form.controls['ageDaysComponent'].invalid) {
+      this.form.controls['ageDaysComponent'].markAsTouched();
+      return;
+    }
+    // TODO(call): endpoint_not_available for wholesaleSaleNativeSqlController.calculateDobFromAge
+  }
+
+  protected show_substituteDialog(): void {
+    (document.getElementById('dlg_substituteDialog') as HTMLDialogElement | null)?.showModal();
+  }
+
+  protected hide_substituteDialog(): void {
+    (document.getElementById('dlg_substituteDialog') as HTMLDialogElement | null)?.close();
+  }
+}

@@ -1,0 +1,1880 @@
+package com.divudi.bean.common;
+
+import org.springframework.web.context.annotation.SessionScope;
+
+import com.divudi.adapters.out.legacy.bean.cashTransaction.CashBookEntryController;
+import com.divudi.adapters.out.legacy.bean.cashTransaction.DrawerController;
+import com.divudi.adapters.out.legacy.bean.cashTransaction.FinancialTransactionController;
+import com.divudi.adapters.out.legacy.bean.inward.AdmissionController;
+import com.divudi.adapters.out.legacy.bean.membership.PaymentSchemeController;
+import com.divudi.domain.core.data.BillClassType;
+import com.divudi.domain.core.data.BillNumberSuffix;
+import com.divudi.domain.core.data.BillType;
+import com.divudi.core.data.BillTypeAtomic;
+import com.divudi.core.data.PaymentMethod;
+import com.divudi.adapters.out.legacy.core.data.dataStructure.ComponentDetail;
+import com.divudi.adapters.out.legacy.core.data.dataStructure.PaymentMethodData;
+import com.divudi.core.entity.Bill;
+import com.divudi.core.entity.BillItem;
+import com.divudi.core.entity.BilledBill;
+import com.divudi.core.entity.CancelledBill;
+import com.divudi.core.entity.Department;
+import com.divudi.core.entity.EncounterCreditCompany;
+import com.divudi.core.entity.Institution;
+import com.divudi.core.entity.Payment;
+import com.divudi.core.entity.WebUser;
+import com.divudi.adapters.out.legacy.core.facade.BillFacade;
+import com.divudi.adapters.out.legacy.core.facade.BillItemFacade;
+import com.divudi.adapters.out.legacy.core.facade.EncounterCreditCompanyFacade;
+import com.divudi.adapters.out.legacy.core.facade.PatientEncounterFacade;
+import com.divudi.adapters.out.legacy.core.facade.PaymentFacade;
+import com.divudi.adapters.out.legacy.core.util.JsfUtil;
+import com.divudi.adapters.out.legacy.ejb.BillNumberGenerator;
+import com.divudi.adapters.out.legacy.ejb.CashTransactionBean;
+import com.divudi.adapters.out.legacy.ejb.CreditBean;
+import com.divudi.adapters.out.legacy.service.PaymentService;
+import com.divudi.adapters.out.legacy.service.StaffService;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.logging.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+
+// TODO(constructor_injection: ctor_injection_dependency_cycle)
+@Named
+@SessionScope
+public class CashRecieveBillController implements Serializable {
+
+    public CashRecieveBillController() {
+    }
+
+    private static final Logger LOGGER = Logger.getLogger(CashRecieveBillController.class.getName());
+
+    @Autowired
+    @Lazy
+    private BillNumberGenerator billNumberBean;
+
+    @Autowired
+    @Lazy
+    private BillFacade billFacade;
+
+    @Autowired
+    @Lazy
+    private BillItemFacade billItemFacade;
+
+    @Autowired
+    @Lazy
+    private StaffService staffBean;
+
+    @Autowired
+    @Lazy
+    private PaymentFacade paymentFacade;
+
+    @Autowired
+    @Lazy
+    private CreditBean creditBean;
+
+    @Autowired
+    @Lazy
+    private PatientEncounterFacade patientEncounterFacade;
+
+    @Autowired
+    @Lazy
+    private EncounterCreditCompanyFacade encounterCreditCompanyFacade;
+
+    @Autowired
+    @Lazy
+    CashTransactionBean cashTransactionBean;
+
+    @Autowired
+    @Lazy
+    PaymentService paymentService;
+
+    @Inject
+    private BillBeanController billBean;
+
+    @Inject
+    private SessionController sessionController;
+
+    @Inject
+    private BillController billController;
+
+    @Inject
+    private CashBookEntryController cashBookEntryController;
+
+    @Inject
+    private DrawerController drawerController;
+
+    @Inject
+    WebUserController webUserController;
+
+    @Inject
+    private FinancialTransactionController financialTransactionController;
+
+    private Bill current;
+
+    private boolean printPreview = false;
+
+    private BillItem currentBillItem;
+
+    private BillItem removingItem;
+
+    private List<BillItem> billItems;
+
+    private List<BillItem> selectedBillItems;
+
+    private Bill selectedBill;
+
+    private PaymentMethodData paymentMethodData;
+
+    private PaymentMethod paymentMethod;
+
+    private Institution institution;
+
+    Department department;
+
+    Institution site;
+
+    private Institution creditCompany;
+
+    private Date inwardCCFromDate = startOfCurrentMonth();
+
+    private Date inwardCCToDate = new Date();
+
+    private String comment;
+
+    private String selectedBillType;
+
+    private List<EncounterCreditCompany> bhtCreditCompanies;
+
+    @Inject
+    private AdmissionController admissionController;
+
+    private List<Bill> creditBills;
+
+    @Inject
+    private PaymentSchemeController paymentSchemeController;
+
+    public void makeNull() {
+        printPreview = false;
+        currentBillItem = null;
+        removingItem = null;
+        billItems = null;
+        selectedBillItems = null;
+        paymentMethodData = null;
+        creditCompany = null;
+        bhtCreditCompanies = null;
+        recreateModel();
+    }
+
+    public String navigateToCreditCompanyBillInward() {
+        financialTransactionController.findNonClosedShiftStartFundBillIsAvailable();
+        if (financialTransactionController.getNonClosedShiftStartFundBill() == null) {
+            JsfUtil.addStartShiftFirstMessageForRedirect();
+            return "/cashier/index?faces-redirect=true";
+        }
+        return "/credit/credit_compnay_bill_inward?faces-redirect=true";
+    }
+
+    public String navigateToCreditCompanyBillPaymentInward() {
+        financialTransactionController.findNonClosedShiftStartFundBillIsAvailable();
+        if (financialTransactionController.getNonClosedShiftStartFundBill() == null) {
+            JsfUtil.addStartShiftFirstMessageForRedirect();
+            return "/cashier/index?faces-redirect=true";
+        }
+        return "/credit/credit_compnay_bill_payment_inward?faces-redirect=true";
+    }
+
+    public void selectInstitutionListener() {
+        Institution ins = creditCompany;
+        makeNull();
+
+        setCreditCompany(ins);
+        if (ins == null) {
+            return;
+        }
+        if (getCurrent() != null) {
+            getCurrent().setCreditCompany(ins);
+        }
+
+        List<Bill> list = getBillController().getCreditBills(ins);
+        for (Bill b : list) {
+            getCurrentBillItem().setReferenceBill(b);
+            selectBillListener();
+            if (getCurrentBillItem().getNetValue() == 0.0) {
+                continue;
+
+            }
+            addToBill();
+
+        }
+//        if (billItems != null) {
+//            selectedBillItems.addAll(billItems);
+//        }
+        calTotal();
+    }
+
+    public void selectVoucherListener() {
+        if (selectedBill == null) {
+            return;
+        }
+        Institution ins = selectedBill.getCreditCompany();
+        current = selectedBill;
+        makeNull();
+
+        setCreditCompany(ins);
+        if (ins == null) {
+            return;
+        }
+        if (getCurrent() != null) {
+            getCurrent().setCreditCompany(ins);
+        }
+
+        List<Bill> list = getBillController().getCreditBills(ins);
+        for (Bill b : list) {
+            getCurrentBillItem().setReferenceBill(b);
+            selectBillListener();
+            if (getCurrentBillItem().getNetValue() == 0.0) {
+                continue;
+            }
+            addToBillForVoucher();
+        }
+//        if (billItems != null) {
+//            selectedBillItems.addAll(billItems);
+//        }
+        calTotalForVoucher();
+    }
+
+    public void selectInstitutionListenerPharmacy() {
+        Institution ins = creditCompany;
+        makeNull();
+
+        setCreditCompany(ins);
+        if (ins == null) {
+            return;
+        }
+        if (getCurrent() != null) {
+            getCurrent().setCreditCompany(ins);
+        }
+
+        List<Bill> list = getBillController().getCreditBillsPharmacy(ins);
+        for (Bill b : list) {
+            getCurrentBillItem().setReferenceBill(b);
+            selectBillListener();
+            addToBillPharmacy();
+        }
+//        if (billItems != null) {
+//            selectedBillItems.addAll(billItems);
+//        }
+        calTotal();
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public void selectInstitutionListenerBht() {
+        Institution ins = creditCompany;
+        makeNull();
+
+        setCreditCompany(ins);
+        if (ins == null) {
+            return;
+        }
+        if (getCurrent() != null) {
+            getCurrent().setCreditCompany(ins);
+        }
+
+        List<Bill> list = getAdmissionController().getCreditPaymentBillsBht(ins);
+        for (Bill b : list) {
+            if (b.getNetTotal() - b.getPaidAmount() <= 0.01) {
+                continue;
+            }
+            getCurrentBillItem().setPatientEncounter(b.getPatientEncounter());
+            getCurrentBillItem().setNetValue(Math.max(0, b.getNetTotal() - b.getPaidAmount()));
+            getCurrentBillItem().getPatientEncounter().setCreditCompany(b.getCreditCompany());
+            getCurrentBillItem().setReferenceBill(b);
+            getCurrentBillItem().setBill(b);
+//            selectBhtListener();
+            addToBht();
+        }
+        if (billItems != null) {
+            selectedBillItems.addAll(billItems);
+        }
+        calTotal();
+    }
+
+    public void selectInstitutionListenerInwardCC() {
+        Institution ins = creditCompany;
+        makeNull();
+        setCreditCompany(ins);
+        if (ins == null) {
+            JsfUtil.addErrorMessage("Please select a credit company");
+            return;
+        }
+        getCurrent().setCreditCompany(ins);
+        List<Bill> list = getCreditBean().getUnpaidInwardCCBills(ins, inwardCCFromDate, inwardCCToDate);
+        for (Bill b : list) {
+            // A credit company bill's stored balance stays 0 until its first receive, so the
+            // due is net total less paid amount, as on Inward Payment by BHT (#25561).
+            double outstanding = b.getNetTotal() - b.getPaidAmount();
+            if (outstanding <= 0.01) {
+                continue;
+            }
+            getCurrentBillItem().setReferenceBill(b);
+            getCurrentBillItem().setNetValue(outstanding);
+            addToBill();
+        }
+        if (getBillItems().isEmpty()) {
+            JsfUtil.addErrorMessage("No due bills for this credit company in the selected dates");
+        }
+        calTotal();
+    }
+
+    public void changeNetValueListener(BillItem billItem) {
+//        if (!isPaidAmountOk(billItem)) {
+//            billItem.setNetValue(0);
+////            JsfUtil.addSuccessMessage("U cant add more than ballance");
+////            return;
+//        }
+        calTotal();
+    }
+
+    public void changeNetValueListenerForVoucher(BillItem billItem) {
+//        if (!isPaidAmountOk(billItem)) {
+//            billItem.setNetValue(0);
+////            JsfUtil.addSuccessMessage("U cant add more than ballance");
+////            return;
+//        }
+        calTotalForVoucher();
+    }
+
+    public void changeNetValueListenerBht(BillItem billItem) {
+//        if (!isBhtPaidAmountOk(billItem)) {
+//            billItem.setNetValue(0);
+////            JsfUtil.addSuccessMessage("U cant add more than ballance");
+////            return;
+//        }
+        calTotal();
+    }
+
+    private boolean isPaidAmountOk(BillItem tmp) {
+        double refBallance = getReferenceBallance(tmp);
+        double netValue = Math.abs(tmp.getNetValue());
+        if (refBallance >= netValue) {
+            return true;
+        }
+        if ((netValue - refBallance) < 0.1) {
+            return true;
+        }
+        return false;
+    }
+
+    private boolean isBhtPaidAmountOk(BillItem tmp) {
+        double refBallance = getReferenceBhtBallance(tmp);
+        double netValue = Math.abs(tmp.getNetValue());
+        if (refBallance >= netValue) {
+            return true;
+        }
+        if ((netValue - refBallance) < 0.1) {
+            return true;
+        }
+        return false;
+    }
+
+    private double getReferenceBallance(BillItem billItem) {
+        if ((billItem == null) || (billItem.getReferenceBill() == null)) {
+            return 0.0;
+        }
+        Bill referenceBill = billItem.getReferenceBill();
+        if (referenceBill.getPaymentMethod() == PaymentMethod.Credit) {
+            return creditBillDue(referenceBill);
+        }
+        double refBallance = 0;
+        double neTotal = Math.abs(referenceBill.getNetTotal() + referenceBill.getVat());
+        double refAmount = Math.abs(getCreditBean().getRefundAmount(referenceBill));
+        double paidAmt = Math.abs(getCreditBean().getTotalCreditSettledAmount(referenceBill));
+        refBallance = neTotal - (paidAmt + refAmount);
+        return refBallance;
+    }
+
+    private double calculateCurrentBalance(Bill bill) {
+        if (bill == null) {
+            return 0.0;
+        }
+        if (bill.getPaymentMethod() == PaymentMethod.Credit) {
+            return creditBillDue(bill);
+        }
+        double neTotal = Math.abs(bill.getNetTotal() + bill.getVat());
+        double refAmount = Math.abs(getCreditBean().getRefundAmount(bill));
+        double paidAmt = Math.abs(getCreditBean().getTotalCreditSettledAmount(bill));
+        double balance = neTotal - (paidAmt + refAmount);
+        return balance;
+    }
+
+    private double creditBillDue(Bill bill) {
+        double due;
+        if (bill.getId() == null) {
+            due = bill.getNetTotal() - (bill.getRefundAmount() + bill.getPaidAmount());
+        } else {
+            String jpql = "select b.netTotal - (coalesce(b.refundAmount,0) + coalesce(b.paidAmount,0)) " + "from Bill b where b.id = :id";
+            Map<String, Object> params = new HashMap<>();
+            params.put("id", bill.getId());
+            due = getBillFacade().findDoubleByJpql(jpql, params, true);
+        }
+        return Math.max(0, due);
+    }
+
+    private Bill freshBill(Bill bill) {
+        if (bill == null || bill.getId() == null) {
+            return bill;
+        }
+        Bill fresh = getBillFacade().find(bill.getId());
+        return fresh != null ? fresh : bill;
+    }
+
+    private double getReferenceBhtBallance(BillItem billItem) {
+        if (billItem.getReferenceBill() != null) {
+            return Math.max(0, billItem.getReferenceBill().getNetTotal() - billItem.getReferenceBill().getPaidAmount());
+        }
+        double used = Math.abs(billItem.getPatientEncounter().getCreditUsedAmount());
+        double paidAmt = Math.abs(getCreditBean().getPaidAmount(billItem.getPatientEncounter(), BillType.CashRecieveBill));
+        return used - paidAmt;
+    }
+
+    public void selectInwardCCBillBhtListener() {
+        if (selectedBill == null) {
+            return;
+        }
+        getCurrentBillItem().setReferenceBill(selectedBill);
+        getCurrentBillItem().setPatientEncounter(selectedBill.getPatientEncounter());
+        double outstanding = selectedBill.getNetTotal() - selectedBill.getPaidAmount();
+        if (outstanding > 0.01) {
+            getCurrentBillItem().setNetValue(outstanding);
+        }
+    }
+
+    public void selectBillListener() {
+        double dbl = getReferenceBallance(getCurrentBillItem());
+
+        if (dbl > 0.01) {
+            getCurrentBillItem().setNetValue(dbl);
+        }
+    }
+
+    public void selectBhtListener() {
+        bhtCreditCompanies = null;
+        if (getCurrentBillItem().getPatientEncounter() != null) {
+            String jpql = "SELECT ecc FROM EncounterCreditCompany ecc "
+                    + "WHERE ecc.patientEncounter = :pe AND ecc.retired = false";
+            java.util.HashMap<String, Object> params = new java.util.HashMap<>();
+            params.put("pe", getCurrentBillItem().getPatientEncounter());
+            List<EncounterCreditCompany> companies = encounterCreditCompanyFacade.findByJpql(jpql, params);
+            if (companies != null && companies.size() == 1) {
+                getCurrentBillItem().getPatientEncounter().setCreditCompany(companies.get(0).getInstitution());
+            } else if (companies != null && companies.size() > 1) {
+                bhtCreditCompanies = companies;
+            }
+        }
+
+        double dbl = getReferenceBhtBallance(getCurrentBillItem());
+        if (dbl > 0.01) {
+            getCurrentBillItem().setNetValue(dbl);
+        }
+    }
+
+    public void selectBhtCreditCompany(EncounterCreditCompany ecc) {
+        if (ecc != null && getCurrentBillItem() != null && getCurrentBillItem().getPatientEncounter() != null) {
+            getCurrentBillItem().getPatientEncounter().setCreditCompany(ecc.getInstitution());
+        }
+        bhtCreditCompanies = null;
+    }
+
+    public List<EncounterCreditCompany> getBhtCreditCompanies() {
+        return bhtCreditCompanies;
+    }
+
+    public void setBhtCreditCompanies(List<EncounterCreditCompany> bhtCreditCompanies) {
+        this.bhtCreditCompanies = bhtCreditCompanies;
+    }
+
+    public void remove(BillItem billItem) {
+        // Check if the item is already persisted to database
+        if (billItem.getId() != null) {
+            // If saved, retire the item instead of deleting to maintain audit trail
+            billItem.setBill(null);  // Remove relationship
+            billItem.setRetired(true);
+            billItem.setRetiredAt(new Date());
+            billItem.setRetirer(getSessionController().getLoggedUser());
+            getBillItemFacade().edit(billItem);  // Persist the retired state
+
+            // Reload all bill items from database to reflect changes
+            if (getCurrent() != null && getCurrent().getId() != null) {
+                getCurrent().setBillItems(getBillFacade().find(getCurrent().getId()).getBillItems());
+            }
+        } else {
+            // If not previously persisted, just remove from lists
+            getBillItems().remove(billItem.getSearialNo());
+            getSelectedBillItems().remove(billItem.getSearialNo());
+        }
+
+        calTotalWithResetingIndex();
+    }
+
+    private boolean errorCheckForAdding() {
+        // Check if referenceBill is null first
+        if (getCurrentBillItem().getReferenceBill() == null) {
+            JsfUtil.addErrorMessage("Please select a bill to add");
+            return true;
+        }
+
+        if (getCurrentBillItem().getReferenceBill().getCreditCompany() == null) {
+            JsfUtil.addErrorMessage("U cant add without credit company name");
+            return true;
+        }
+
+        for (BillItem b : getBillItems()) {
+            if (b.getReferenceBill().getId() == getCurrentBillItem().getReferenceBill().getId()) {
+                JsfUtil.addErrorMessage("This bill you already added.");
+                return true;
+            }
+
+        }
+
+        if (getCurrentBillItem().getNetValue() > getCurrentBillItem().getReferenceBill().getNetTotal()) {
+            JsfUtil.addErrorMessage("Amount is more than the required bill value.");
+            return true;
+        }
+
+//        double dbl = getReferenceBallance(getCurrentBillItem());
+//
+//        if (dbl < Math.abs(getCurrentBillItem().getNetValue())) {
+//            JsfUtil.addErrorMessage("U Cant Recieve Over Than Due");
+//            return true;
+//        }
+        for (BillItem b : getBillItems()) {
+            if (b.getReferenceBill() != null && b.getReferenceBill().getCreditCompany() != null) {
+                if (!Objects.equals(getCurrentBillItem().getReferenceBill().getCreditCompany().getId(), b.getReferenceBill().getCreditCompany().getId())) {
+                    JsfUtil.addErrorMessage("U can add only one type Credit companies at Once");
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private boolean errorCheckForAddingPharmacy() {
+        // Check if referenceBill is null first
+        if (getCurrentBillItem().getReferenceBill() == null) {
+            JsfUtil.addErrorMessage("Please select a bill to add");
+            return true;
+        }
+
+        if (getCurrentBillItem().getReferenceBill().getToInstitution() == null) {
+            JsfUtil.addErrorMessage("U cant add without credit company name");
+            return true;
+        }
+
+//        double dbl = getReferenceBallance(getCurrentBillItem());
+//
+//        if (dbl < Math.abs(getCurrentBillItem().getNetValue())) {
+//            JsfUtil.addErrorMessage("U Cant Recieve Over Than Due");
+//            return true;
+//        }
+        for (BillItem b : getBillItems()) {
+            if (b.getReferenceBill() != null && b.getReferenceBill().getToInstitution() != null) {
+                if (!Objects.equals(getCurrentBillItem().getReferenceBill().getToInstitution().getId(), b.getReferenceBill().getToInstitution().getId())) {
+                    JsfUtil.addErrorMessage("U can add only one type Credit companies at Once");
+                    return true;
+                }
+            }
+            if (b.getReferenceBill() != null) {
+                if (Objects.equals(getCurrentBillItem().getReferenceBill().getId(), b.getReferenceBill().getId())) {
+                    JsfUtil.addErrorMessage("U can add only one Bill at Once");
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private boolean isBhtOverPayment(List<BillItem> items) {
+        java.util.Map<Long, Double> payingByBill = new java.util.LinkedHashMap<>();
+        for (BillItem bi : items) {
+            if (bi == null || bi.getReferenceBill() == null || bi.getReferenceBill().getId() == null) {
+                continue;
+            }
+            payingByBill.merge(bi.getReferenceBill().getId(), bi.getNetValue(), Double::sum);
+        }
+        for (java.util.Map.Entry<Long, Double> e : payingByBill.entrySet()) {
+            Bill fresh = getBillFacade().find(e.getKey());
+            if (fresh == null) {
+                continue;
+            }
+            // Scalar query reads the database, not the (possibly stale) cached entity.
+            java.util.HashMap<String, Object> p = new java.util.HashMap<>();
+            p.put("id", e.getKey());
+            double due = Math.max(0, getBillFacade().findDoubleByJpql(
+                    "select b.netTotal - coalesce(b.paidAmount, 0) from Bill b where b.id = :id", p, true));
+            double paying = e.getValue();
+            if (paying - due > 0.01) {
+                if (due <= 0.01) {
+                    JsfUtil.addErrorMessage("Bill " + fresh.getDeptId() + " is already fully paid. Nothing was saved.");
+                } else {
+                    JsfUtil.addErrorMessage(String.format(
+                            "Payment amount (%.2f) cannot exceed the outstanding due amount (%.2f) of bill %s. Nothing was saved.",
+                            paying, due, fresh.getDeptId()));
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean errorCheckForAddingBht() {
+        Institution currentCc = null;
+        if (getCurrentBillItem().getReferenceBill() != null) {
+            currentCc = getCurrentBillItem().getReferenceBill().getCreditCompany();
+        } else if (getCurrentBillItem().getPatientEncounter() != null) {
+            currentCc = getCurrentBillItem().getPatientEncounter().getCreditCompany();
+        }
+        if (currentCc == null) {
+            JsfUtil.addErrorMessage("U cant add without credit company name");
+            return true;
+        }
+
+        // Only the bill being added is checked: existing lines for the same bill are summed
+        // in memory with the current line, so this costs one due query per add.
+        List<BillItem> toCheck = new ArrayList<>();
+        Bill currentRef = getCurrentBillItem().getReferenceBill();
+        if (currentRef != null) {
+            for (BillItem existing : getBillItems()) {
+                if (existing.getReferenceBill() != null
+                        && Objects.equals(existing.getReferenceBill().getId(), currentRef.getId())) {
+                    toCheck.add(existing);
+                }
+            }
+        }
+        toCheck.add(getCurrentBillItem());
+        if (isBhtOverPayment(toCheck)) {
+            return true;
+        }
+
+        for (BillItem b : getBillItems()) {
+            Institution existingCc = null;
+            if (b.getReferenceBill() != null) {
+                existingCc = b.getReferenceBill().getCreditCompany();
+            } else if (b.getPatientEncounter() != null) {
+                existingCc = b.getPatientEncounter().getCreditCompany();
+            }
+            if (existingCc != null && !Objects.equals(currentCc.getId(), existingCc.getId())) {
+                JsfUtil.addErrorMessage("U can add only one type Credit companies at Once");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void calTotalWithResetingIndex() {
+        double n = 0.0;
+        int index = 0;
+        for (BillItem b : billItems) {
+            b.setSearialNo(index++);
+            n += b.getNetValue();
+        }
+        n = 0.0;
+        index = 0;
+        for (BillItem b : getSelectedBillItems()) {
+            b.setSearialNo(index++);
+            n += b.getNetValue();
+        }
+        getCurrent().setNetTotal(n);
+        // //////// // System.out.println("AAA : " + n);
+    }
+
+    public void addToBill() {
+        if (errorCheckForAdding()) {
+            return;
+        }
+        if (getCurrent().getCreditCompany() == null){
+            getCurrent().setCreditCompany(getCurrentBillItem().getReferenceBill().getCreditCompany());
+        }
+        getCurrent().setFromInstitution(getCurrentBillItem().getReferenceBill().getCreditCompany());
+        getCurrentBillItem().setBill(getCurrentBillItem().getReferenceBill());
+        getCurrentBillItem().setPatientEncounter(getCurrentBillItem().getReferenceBill().getPatientEncounter());
+        getCurrentBillItem().setSearialNo(getBillItems().size());
+        getSelectedBillItems().add(getCurrentBillItem());
+        getBillItems().add(getCurrentBillItem());
+        currentBillItem = null;
+        calTotal();
+    }
+
+    public void addToBillForVoucher() {
+        if (errorCheckForAdding()) {
+            return;
+        }
+
+        getCurrent().setFromInstitution(getCurrentBillItem().getReferenceBill().getCreditCompany());
+        //     getCurrentBillItem().getBill().setNetTotal(getCurrentBillItem().getNetValue());
+        //     getCurrentBillItem().getBill().setTotal(getCurrent().getNetTotal());
+
+        getCurrentBillItem().setSearialNo(getBillItems().size());
+        getSelectedBillItems().add(getCurrentBillItem());
+        getBillItems().add(getCurrentBillItem());
+
+        currentBillItem = null;
+        calTotalForVoucher();
+    }
+
+    public void addToBillPharmacy() {
+        if (errorCheckForAddingPharmacy()) {
+            return;
+        }
+
+        getCurrent().setFromInstitution(getCurrentBillItem().getReferenceBill().getToInstitution());
+        //     getCurrentBillItem().getBill().setNetTotal(getCurrentBillItem().getNetValue());
+        //     getCurrentBillItem().getBill().setTotal(getCurrent().getNetTotal());
+
+        getCurrentBillItem().setSearialNo(getBillItems().size());
+        getSelectedBillItems().add(getCurrentBillItem());
+        getBillItems().add(getCurrentBillItem());
+
+        currentBillItem = null;
+        calTotal();
+    }
+
+    public void addToBht() {
+        if (errorCheckForAddingBht()) {
+            return;
+        }
+
+        Institution ccInstitution = (getCurrentBillItem().getReferenceBill() != null)
+                ? getCurrentBillItem().getReferenceBill().getCreditCompany()
+                : getCurrentBillItem().getPatientEncounter().getCreditCompany();
+        getCurrent().setFromInstitution(ccInstitution);
+        //     getCurrentBillItem().getBill().setNetTotal(getCurrentBillItem().getNetValue());
+        //     getCurrentBillItem().getBill().setTotal(getCurrent().getNetTotal());
+
+        getCurrentBillItem().setSearialNo(getBillItems().size());
+        getBillItems().add(getCurrentBillItem());
+        getSelectedBillItems().add(getCurrentBillItem());
+
+        currentBillItem = null;
+        calTotal();
+    }
+
+    public void addToBillCombined() {
+        // Validate that referenceBill is not null before routing
+        if (getCurrentBillItem().getReferenceBill() == null) {
+            JsfUtil.addErrorMessage("Please select a bill to add");
+            return;
+        }
+
+        Bill referenceBill = getCurrentBillItem().getReferenceBill();
+
+        // Validate payment amount
+        if (getCurrentBillItem().getNetValue() <= 0) {
+            JsfUtil.addErrorMessage("Please enter a valid payment amount greater than zero");
+            return;
+        }
+
+        // Validate that payment amount does not exceed due amount
+        double paymentAmount = getCurrentBillItem().getNetValue();
+        // Use calculated balance instead of persisted balance field to ensure accuracy
+        double dueAmount = getReferenceBallance(getCurrentBillItem());
+
+        // Use tolerance-based comparison to handle floating-point precision issues
+        // Allow small differences (less than 0.01) to accommodate decimal precision
+        if (paymentAmount - dueAmount > 0.01) {
+            String message = String.format("Payment amount (%.2f) cannot exceed the due amount (%.2f). " +
+                    "Maximum payable amount is %.2f",
+                    paymentAmount, dueAmount, dueAmount);
+            JsfUtil.addErrorMessage(message);
+            return;
+        }
+
+        // Determine the bill type from the reference bill properties
+        // First check BillTypeAtomic for OPD bills
+        BillTypeAtomic billTypeAtomic = referenceBill.getBillTypeAtomic();
+        if (billTypeAtomic != null) {
+            // Check if it's an OPD Batch bill
+            if (billTypeAtomic == BillTypeAtomic.OPD_BATCH_BILL_WITH_PAYMENT
+                    || billTypeAtomic == BillTypeAtomic.OPD_BATCH_BILL_PAYMENT_COLLECTION_AT_CASHIER) {
+                addToBill();
+                return;
+            }
+            // Check if it's an OPD Package bill
+            if (billTypeAtomic == BillTypeAtomic.PACKAGE_OPD_BATCH_BILL_WITH_PAYMENT
+                    || billTypeAtomic == BillTypeAtomic.PACKAGE_OPD_BATCH_BILL_PAYMENT_COLLECTION_AT_CASHIER) {
+                addToBill();
+                return;
+            }
+        }
+
+        // Check BillType for Pharmacy bills
+        BillType billType = referenceBill.getBillType();
+        if (billType != null) {
+            if (billType == BillType.PharmacySale || billType == BillType.PharmacyWholeSale) {
+                addToBillPharmacy();
+                return;
+            }
+        }
+
+        // If we reach here, the bill type is not supported
+        JsfUtil.addErrorMessage("Unsupported bill type. Cannot add this bill to the collection.");
+    }
+
+    public void addAllBill() {
+        for (Bill b : creditBills) {
+            currentBillItem = null;
+            getCurrentBillItem().setReferenceBill(b);
+            addToBill();
+        }
+    }
+
+    public void calTotal() {
+        double n = 0.0;
+//        //// // System.out.println("getBillItems().size() = " + getBillItems().size());
+//        //// // System.out.println("getSelectedBillItems().size() = " + getSelectedBillItems().size());
+        for (BillItem b : getSelectedBillItems()) {
+//            //// // System.out.println("b.getNetValue() = " + b.getNetValue());
+//            //// // System.out.println("b.getSearialNo() = " + b.getSearialNo());
+            n += b.getNetValue();
+        }
+        getCurrent().setNetTotal(n);
+        //////// // System.out.println("AAA : " + n);
+    }
+
+    public void calulateTotalForSettlingCreditForOpdPackageBills() {
+        double n = 0.0;
+        for (BillItem b : getSelectedBillItems()) {
+            n += b.getNetValue();
+        }
+        getCurrent().setNetTotal(n);
+    }
+
+    public void calulateTotalForSettlingCreditForOpdBatchBills() {
+        double n = 0.0;
+        for (BillItem b : getSelectedBillItems()) {
+            n += b.getNetValue();
+        }
+        getCurrent().setNetTotal(n);
+    }
+
+    public void calulateTotalForSettlingCreditForInwardCreditCompanyPaymentBills() {
+        double n = 0.0;
+        for (BillItem b : getSelectedBillItems()) {
+            n += b.getNetValue();
+        }
+        getCurrent().setNetTotal(n);
+    }
+
+    public void calTotalForVoucher() {
+        double n = 0.0;
+//        //// // System.out.println("getBillItems().size() = " + getBillItems().size());
+//        //// // System.out.println("getSelectedBillItems().size() = " + getSelectedBillItems().size());
+        for (BillItem b : getSelectedBillItems()) {
+//            //// // System.out.println("b.getNetValue() = " + b.getNetValue());
+//            //// // System.out.println("b.getSearialNo() = " + b.getSearialNo());
+            n += b.getNetValue();
+        }
+        getCurrent().setTotal(n);
+        //////// // System.out.println("AAA : " + n);
+    }
+
+    private boolean errorCheck() {
+        if (getSelectedBillItems().isEmpty()) {
+            JsfUtil.addErrorMessage("No Bill Item ");
+            return true;
+        }
+
+        if (getCurrent().getFromInstitution() == null) {
+            JsfUtil.addErrorMessage("Select Credit Company");
+            return true;
+        }
+
+        if (!Objects.equals(getBillItems().get(0).getReferenceBill().getCreditCompany().getId(), getCurrent().getFromInstitution().getId())) {
+            JsfUtil.addErrorMessage("Select same credit company as BillItem ");
+            return true;
+        }
+
+//        if (getCurrent().getPaymentScheme() == null) {
+//            return true;
+//        }
+        if (getCurrent().getPaymentMethod() == null) {
+            return true;
+        }
+
+        if (getPaymentSchemeController().checkPaymentMethodError(getCurrent().getPaymentMethod(), getPaymentMethodData())) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private boolean errorCheckPharmacy() {
+        if (getSelectedBillItems().isEmpty()) {
+            JsfUtil.addErrorMessage("No Bill Item ");
+            return true;
+        }
+
+        if (getCurrent().getFromInstitution() == null) {
+            JsfUtil.addErrorMessage("Select Credit Company");
+            return true;
+        }
+
+        if (!Objects.equals(getBillItems().get(0).getReferenceBill().getToInstitution().getId(), getCurrent().getFromInstitution().getId())) {
+            JsfUtil.addErrorMessage("Select same credit company as BillItem ");
+            return true;
+        }
+
+//        if (getCurrent().getPaymentScheme() == null) {
+//            return true;
+//        }
+        if (getCurrent().getPaymentMethod() == null) {
+            return true;
+        }
+
+        if (getPaymentSchemeController().checkPaymentMethodError(getCurrent().getPaymentMethod(), getPaymentMethodData())) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private boolean errorCheckBht() {
+        if (getBillItems().isEmpty()) {
+            JsfUtil.addErrorMessage("No Bill Item ");
+            return true;
+        }
+
+        if (getSelectedBillItems().isEmpty()) {
+            JsfUtil.addErrorMessage("No Selected Bill Item ");
+            return true;
+        }
+
+        if (getCurrent().getFromInstitution() == null) {
+            JsfUtil.addErrorMessage("Select Credit Company");
+            return true;
+        }
+
+        if (isBhtOverPayment(getSelectedBillItems())) {
+            return true;
+        }
+
+        Bill refBillCheck = getBillItems().get(0).getReferenceBill();
+        Institution billCreditCompany = (refBillCheck != null) ? refBillCheck.getCreditCompany()
+                : (getBillItems().get(0).getPatientEncounter() != null ? getBillItems().get(0).getPatientEncounter().getCreditCompany() : null);
+        if (billCreditCompany == null) {
+            JsfUtil.addErrorMessage("Credit company not found on selected bill");
+            return true;
+        }
+        if (!Objects.equals(billCreditCompany.getId(), getCurrent().getFromInstitution().getId())) {
+            JsfUtil.addErrorMessage("Select same credit company as BillItem ");
+            return true;
+        }
+
+//        if (getCurrent().getPaymentScheme() == null) {
+//            return true;
+//        }
+        if (getCurrent().getPaymentMethod() == null) {
+            return true;
+        }
+
+        if (getPaymentSchemeController().checkPaymentMethodError(getCurrent().getPaymentMethod(), getPaymentMethodData())) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private void saveBill(BillType billType, BillTypeAtomic billTypeAtomic) {
+        String deptId = billNumberBean.departmentBillNumberGeneratorYearly(sessionController.getDepartment(), billTypeAtomic);
+        getCurrent().setInsId(deptId);
+        getCurrent().setDeptId(deptId);
+        getCurrent().setBillType(billType);
+        getCurrent().setBillTypeAtomic(billTypeAtomic);
+        if (creditCompany != null) {
+            getCurrent().setCreditCompany(creditCompany);
+        }
+        getCurrent().setDepartment(getSessionController().getLoggedUser().getDepartment());
+        getCurrent().setInstitution(getSessionController().getLoggedUser().getDepartment().getInstitution());
+        getCurrent().setComments(comment);
+        getCurrent().setBillDate(new Date());
+        getCurrent().setBillTime(new Date());
+        getCurrent().setCreatedAt(new Date());
+        getCurrent().setCreater(getSessionController().getLoggedUser());
+        getCurrent().setNetTotal(getCurrent().getNetTotal());
+        if (getCurrent().getId() == null) {
+            getBillFacade().create(getCurrent());
+        } else {
+            getBillFacade().edit(getCurrent());
+        }
+    }
+
+    private void saveCancelBill(BillType billType, BillTypeAtomic billTypeAtomic, Bill b) {
+        b.setInsId(getBillNumberBean().institutionBillNumberGenerator(getSessionController().getInstitution(), billType, BillClassType.CancelledBill, BillNumberSuffix.CRDCAN));
+        b.setDeptId(getBillNumberBean().institutionBillNumberGenerator(getSessionController().getDepartment(), billType, BillClassType.CancelledBill, BillNumberSuffix.CRDCAN));
+
+        b.setBillType(billType);
+        b.setBillTypeAtomic(billTypeAtomic);
+
+        b.setDepartment(getSessionController().getLoggedUser().getDepartment());
+        b.setInstitution(getSessionController().getLoggedUser().getDepartment().getInstitution());
+
+        b.setComments(comment);
+
+        b.setBillDate(new Date());
+        b.setBillTime(new Date());
+
+        b.setCreatedAt(new Date());
+        b.setCreater(getSessionController().getLoggedUser());
+
+        b.setNetTotal(b.getNetTotal());
+
+        if (b.getId() == null) {
+            getBillFacade().create(b);
+        } else {
+            getBillFacade().edit(b);
+        }
+    }
+
+    public CashTransactionBean getCashTransactionBean() {
+        return cashTransactionBean;
+    }
+
+    public void setCashTransactionBean(CashTransactionBean cashTransactionBean) {
+        this.cashTransactionBean = cashTransactionBean;
+    }
+
+    // TODO(body: retention_calls_stubbed_member:createPayment)
+    public void settleCreditForOpdPackageBills() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settleCreditForOpdPackageBills — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_calls_stubbed_member:createPayment)
+    public void settleCreditForOpdBatchBills() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settleCreditForOpdBatchBills — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_calls_stubbed_member:updateDrawerForIns)
+    public void settleBill() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settleBill — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_calls_stubbed_member:createPayment)
+    public void settleCreditForInwardCreditCompanyPaymentBills() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settleCreditForInwardCreditCompanyPaymentBills — see lower::lir's module docs");
+    }
+
+    public void settleBillViaVoucher() {
+        Date startTime = new Date();
+        Date fromDate = null;
+        Date toDate = null;
+
+        current = selectedBill;
+
+        if (errorCheck()) {
+            return;
+        }
+
+        calTotalForVoucher();
+
+        if (getCurrent().getTotal() > getCurrent().getBalance()) {
+            JsfUtil.addErrorMessage("Bills Total is More Than Voucher");
+            return;
+        }
+
+        getCurrent().setBalance(getCurrent().getBalance() - getCurrent().getTotal());
+        getCurrent().setTotal(getCurrent().getNetTotal());
+        saveBillItem();
+        billFacade.edit(current);
+
+//        WebUser wb = getCashTransactionBean().saveBillCashInTransaction(getCurrent(), getSessionController().getLoggedUser());
+//        getSessionController().setLoggedUser(wb);
+        //   savePayments();
+        JsfUtil.addSuccessMessage("Bill Saved");
+        printPreview = true;
+    }
+
+    // TODO(body: retention_calls_stubbed_member:updateDrawerForIns)
+    public void settleBillForApproval() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settleBillForApproval — see lower::lir's module docs");
+    }
+
+    public String navigateToCancelOpdBill() {
+        printPreview = false;
+        return "/credit/views/bill_cancel?faces-redirect=true";
+    }
+
+    // TODO(body: retention_calls_stubbed_member:updateDrawerForOuts)
+    public void cancelBillToApprove(Bill b) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for cancelBillToApprove — see lower::lir's module docs");
+    }
+
+    public void approveBill(Bill b) {
+        if (b == null) {
+            JsfUtil.addErrorMessage("No Bill");
+        }
+        b.setApproveAt(new Date());
+        b.setApproveUser(sessionController.getLoggedUser());
+        billFacade.edit(b);
+        JsfUtil.addSuccessMessage("Approved");
+    }
+
+    public boolean checkForExpireofApproval(Bill b) {
+        if (webUserController.hasPrivilege("PettyCashBillApprove")) {
+            return false;
+        } else {
+            if ((b == null) || (b.getId() == null)) {
+                return true;
+            }
+            Date now = new Date();
+            long differenceInMillis = now.getTime() - b.getCreatedAt().getTime();
+            long oneDayInMillis = ((24 * 60) * 60) * 1000;
+            if (differenceInMillis > oneDayInMillis) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
+
+    public List<Bill> fetchCreditCompanyVouchers() {
+        List<BillTypeAtomic> billTypes = new ArrayList<>();
+        billTypes.add(BillTypeAtomic.OPD_CREDIT_COMPANY_PAYMENT_RECEIVED);
+        String sql = (((("SELECT b FROM Bill b " + "WHERE b.billTypeAtomic IN :billTypes ") + "AND b.approveAt IS NOT NULL ") + "AND b.retired = false ") + "AND b.balance > 0 ") + "ORDER BY b.id DESC";
+        Map<String, Object> temMap = new HashMap<>();
+        temMap.put("billTypes", billTypes);
+        List<Bill> bills = getBillFacade().findByJpql(sql, temMap);
+        return bills;
+    }
+
+    public void settleBillBht() {
+        Date startTime = new Date();
+        Date fromDate = null;
+        Date toDate = null;
+
+        if (errorCheckBht()) {
+            return;
+        }
+
+        getBillBean().setPaymentMethodData(getCurrent(), getCurrent().getPaymentMethod(), getPaymentMethodData());
+
+        getCurrent().setTotal(getCurrent().getNetTotal());
+
+        saveBill(BillType.CashRecieveBill, BillTypeAtomic.INPATIENT_CREDIT_COMPANY_PAYMENT_RECEIVED);
+        saveBillItemBht();
+
+
+        WebUser wb = getCashTransactionBean().saveBillCashInTransaction(getCurrent(), getSessionController().getLoggedUser());
+        getSessionController().setLoggedUser(wb);
+        //   savePayments();
+        JsfUtil.addSuccessMessage("Bill Saved");
+        recreateModel();
+    }
+
+    public void updateReferanceBills() {
+        for (BillItem b : getBillItems()) {
+            if (b.getReferenceBill() == null || b.getReferenceBill().getId() == null) {
+                continue;
+            }
+            Bill fresh = billFacade.find(b.getReferenceBill().getId());
+            if (fresh == null) {
+                continue;
+            }
+            fresh.setPaid(true);
+            fresh.setPaidBill(getCurrent());
+            billFacade.edit(fresh);
+            b.setReferenceBill(fresh);
+        }
+    }
+
+    public List<Payment> createPayment(Bill bill, PaymentMethod pm) {
+        List<Payment> ps = new ArrayList<>();
+        if (bill.getPaymentMethod() == PaymentMethod.MultiplePaymentMethods) {
+            for (ComponentDetail cd : paymentMethodData.getPaymentMethodMultiple().getMultiplePaymentMethodComponentDetails()) {
+                Payment p = new Payment();
+                p.setBill(bill);
+                p.setInstitution(getSessionController().getInstitution());
+                p.setDepartment(getSessionController().getDepartment());
+                p.setCreatedAt(new Date());
+                p.setCreater(getSessionController().getLoggedUser());
+                p.setPaymentMethod(cd.getPaymentMethod());
+
+                switch (cd.getPaymentMethod()) {
+                    case Card:
+                        p.setBank(cd.getPaymentMethodData().getCreditCard().getInstitution());
+                        p.setCreditCardRefNo(cd.getPaymentMethodData().getCreditCard().getNo());
+                        p.setPaidValue(cd.getPaymentMethodData().getCreditCard().getTotalValue());
+                        break;
+                    case Cheque:
+                        p.setChequeDate(cd.getPaymentMethodData().getCheque().getDate());
+                        p.setChequeRefNo(cd.getPaymentMethodData().getCheque().getNo());
+                        p.setPaidValue(cd.getPaymentMethodData().getCheque().getTotalValue());
+                        break;
+                    case Cash:
+                        p.setPaidValue(cd.getPaymentMethodData().getCash().getTotalValue());
+                        break;
+                    case ewallet:
+                        break;
+                    case Agent:
+                        break;
+                    case Credit:
+                        break;
+                    case PatientDeposit:
+                        break;
+                    case Slip:
+                        p.setPaidValue(cd.getPaymentMethodData().getSlip().getTotalValue());
+                        p.setBank(cd.getPaymentMethodData().getSlip().getInstitution());
+                        p.setRealizedAt(cd.getPaymentMethodData().getSlip().getDate());
+                        break;
+                    case OnCall:
+                        break;
+                    case OnlineSettlement:
+                        break;
+                    case Staff:
+                        p.setPaidValue(cd.getPaymentMethodData().getStaffCredit().getTotalValue());
+                        if (cd.getPaymentMethodData().getStaffCredit().getToStaff() != null) {
+                            staffBean.updateStaffCredit(cd.getPaymentMethodData().getStaffCredit().getToStaff(), cd.getPaymentMethodData().getStaffCredit().getTotalValue());
+                            JsfUtil.addSuccessMessage("Staff Welfare Balance Updated");
+                        }
+                        break;
+                    case YouOweMe:
+                        break;
+                    case MultiplePaymentMethods:
+                        break;
+                }
+
+                paymentFacade.create(p);
+                ps.add(p);
+            }
+        } else {
+            Payment p = new Payment();
+            p.setBill(bill);
+            p.setInstitution(getSessionController().getInstitution());
+            p.setDepartment(sessionController.getDepartment());
+            p.setCreatedAt(new Date());
+            p.setCreater(getSessionController().getLoggedUser());
+            p.setPaymentMethod(pm);
+
+            switch (pm) {
+                case Card:
+                    p.setBank(paymentMethodData.getCreditCard().getInstitution());
+                    p.setCreditCardRefNo(paymentMethodData.getCreditCard().getNo());
+                    break;
+                case Cheque:
+                    p.setChequeDate(paymentMethodData.getCheque().getDate());
+                    p.setChequeRefNo(paymentMethodData.getCheque().getNo());
+                    break;
+                case Cash:
+                    break;
+                case ewallet:
+                    break;
+                case Agent:
+                    break;
+                case Credit:
+                    break;
+                case PatientDeposit:
+                    break;
+                case Slip:
+                    p.setBank(paymentMethodData.getSlip().getInstitution());
+                    p.setRealizedAt(paymentMethodData.getSlip().getDate());
+                case OnCall:
+                    break;
+                case OnlineSettlement:
+                    break;
+                case Staff:
+                    break;
+                case YouOweMe:
+                    break;
+                case MultiplePaymentMethods:
+                    break;
+            }
+
+            p.setPaidValue(p.getBill().getNetTotal());
+            paymentFacade.create(p);
+            cashBookEntryController.writeCashBookEntryAtPaymentCreation(p);
+            ps.add(p);
+        }
+        return ps;
+    }
+
+    private void savePayments() {
+        for (BillItem b : getBillItems()) {
+            Bill bil = saveBhtPaymentBill(b);
+            saveBhtBillItem(bil);
+        }
+    }
+
+    private Bill saveBhtPaymentBill(BillItem b) {
+        Bill tmp = new BilledBill();
+
+        tmp.setInsId(getBillNumberBean().institutionBillNumberGenerator(getSessionController().getInstitution(), tmp.getBillType(), BillClassType.BilledBill, BillNumberSuffix.INWPAY));
+
+        tmp.setBillType(BillType.InwardPaymentBill);
+        tmp.setPatientEncounter(b.getPatientEncounter());
+        tmp.setPatient(b.getPatientEncounter().getPatient());
+        tmp.setPaymentScheme(getCurrent().getPaymentScheme());
+        tmp.setPaymentMethod(getCurrent().getPaymentMethod());
+        tmp.setInstitution(sessionController.getInstitution());
+        tmp.setDepartment(sessionController.getDepartment());
+        tmp.setNetTotal(b.getNetValue());
+        tmp.setCreatedAt(new Date());
+        tmp.setCreater(getSessionController().getLoggedUser());
+
+//        getBillNumberBean().departmentBillNumberGenerator(tmp, BillClassType.BilledBill, BillNumberSuffix.NONE);
+//        getBillNumberBean().institutionBillNumberGenerator(tmp, BillClassType.BilledBill, BillNumberSuffix.INWPAY);
+        getBillFacade().create(tmp);
+
+        return tmp;
+    }
+
+    public void removeAll() {
+        List<BillItem> tmp = new ArrayList<>();
+        for (BillItem b : getSelectedBillItems()) {
+            tmp.add(getBillItems().get(b.getSearialNo()));
+        }
+        billItems.removeAll(tmp);
+        for (BillItem b : billItems) {
+//            getBillItems().remove(b.getSearialNo());
+
+        }
+        calTotalWithResetingIndex();
+
+        selectedBillItems = new ArrayList<>();
+        selectedBillItems.addAll(billItems);
+    }
+
+    private void saveBhtBillItem(Bill b) {
+        BillItem temBi = new BillItem();
+        temBi.setBill(b);
+        temBi.setNetValue(b.getNetTotal());
+        temBi.setCreatedAt(new Date());
+        temBi.setCreater(getSessionController().getLoggedUser());
+        getBillItemFacade().create(temBi);
+    }
+
+    private void saveBillItem() {
+        for (BillItem savingBillItem : getSelectedBillItems()) {
+            savingBillItem.setCreatedAt(new Date());
+            savingBillItem.setCreater(getSessionController().getLoggedUser());
+            savingBillItem.setBill(getCurrent());
+            savingBillItem.setGrossValue(savingBillItem.getNetValue());
+            getCurrent().getBillItems().add(savingBillItem);
+            if (savingBillItem.getId() == null) {
+                getBillItemFacade().create(savingBillItem);
+            } else {
+                getBillItemFacade().edit(savingBillItem);
+            }
+            updateReferenceBill(savingBillItem);
+        }
+    }
+
+    private void saveBillItemForSponser(BillTypeAtomic bta) {
+        for (BillItem savingBillItem : getSelectedBillItems()) {
+            savingBillItem.setCreatedAt(new Date());
+            savingBillItem.setCreater(getSessionController().getLoggedUser());
+            savingBillItem.setBill(getCurrent());
+            savingBillItem.setGrossValue(savingBillItem.getNetValue());
+            getCurrent().getBillItems().add(savingBillItem);
+            if (savingBillItem.getId() == null) {
+                getBillItemFacade().create(savingBillItem);
+            } else {
+                getBillItemFacade().edit(savingBillItem);
+            }
+            updateSettlingCreditBillSettledValues(savingBillItem);
+        }
+    }
+
+    private void saveBillItemBht() {
+        for (BillItem tmp : getSelectedBillItems()) {
+            tmp.setCreatedAt(new Date());
+            tmp.setCreater(getSessionController().getLoggedUser());
+            tmp.setBill(getCurrent());
+            tmp.setNetValue(tmp.getNetValue());
+            getCurrent().getBillItems().add(tmp);
+            getBillItemFacade().create(tmp);
+
+            updateReferenceBht(tmp);
+
+        }
+        linkToFinalBillsOrWarn(getCurrent(), getSelectedBillItems());
+    }
+
+    private void updateReferenceBill(BillItem tmp) {
+        // Get the absolute payment value
+        double paymentValue = Math.abs(tmp.getNetValue());
+
+        // Step 1: Update the original bill (tmp.referenceBill)
+        Bill originalBill = tmp.getReferenceBill();
+        if (originalBill == null) {
+            throw new RuntimeException("Reference bill is null for BillItem ID: " + tmp.getId()
+                    + ". This indicates a data integrity issue.");
+        }
+        // Add the payment to a fresh copy, not the one held since the bill was
+        // selected, so a payment recorded meanwhile is not overwritten (#25467).
+        originalBill = freshBill(originalBill);
+        tmp.setReferenceBill(originalBill);
+
+        // Update original bill's financial fields
+        updateBillFinancialFieldsForPayment(originalBill, paymentValue);
+
+        // Step 2: Get and update the reference bill's reference bill if it exists
+        Bill referenceBillOfOriginal = originalBill.getReferenceBill();
+        if (referenceBillOfOriginal != null) {
+            referenceBillOfOriginal = freshBill(referenceBillOfOriginal);
+            // Update reference bill's financial fields as well
+            updateBillFinancialFieldsForPayment(referenceBillOfOriginal, paymentValue);
+        }
+    }
+
+    private void updateBillFinancialFieldsForPayment(Bill bill, double paymentValue) {
+        // Update paidAmount - add the payment amount
+        double currentPaidAmount = bill.getPaidAmount();
+        bill.setPaidAmount(currentPaidAmount + paymentValue);
+
+        // Update balance - deduct the payment amount (only if balance > 0)
+        double currentBalance = bill.getBalance();
+        if (currentBalance > 0) {
+            bill.setBalance(currentBalance - paymentValue);
+        }
+
+        // Save the updated bill
+        getBillFacade().edit(bill);
+    }
+
+    private void updateSettlingCreditBillSettledValues(BillItem billItemWithReferanceToCreditBill) {
+        // Work on a fresh copy of the reference bill, not the copy held in this session bean
+        // since the bill was selected, so other payments are never overwritten.
+        Bill referenceBill = billItemWithReferanceToCreditBill.getReferenceBill();
+        if (referenceBill != null && referenceBill.getId() != null) {
+            Bill fresh = getBillFacade().find(referenceBill.getId());
+            if (fresh != null) {
+                referenceBill = fresh;
+                billItemWithReferanceToCreditBill.setReferenceBill(fresh);
+            }
+        }
+
+        double settledCreditValueByCompanies = getCreditBean().getSettledAmountByCompany(referenceBill);
+        double settledCreditValueByPatient = getCreditBean().getSettledAmountByPatient(referenceBill);
+        double settleCreditValueTotal = settledCreditValueByCompanies + settledCreditValueByPatient;
+
+        // Update all financial fields consistently
+        referenceBill.setPaidAmount(settleCreditValueTotal);
+        referenceBill.setSettledAmountByPatient(settledCreditValueByPatient);
+        referenceBill.setSettledAmountBySponsor(settledCreditValueByCompanies);
+
+        // CRITICAL FIX: Update balance field to stay synchronized with paid amount
+        // Calculate the accurate current balance using the same formula as calculateCurrentBalance
+        double netTotal = Math.abs(referenceBill.getNetTotal() + referenceBill.getVat());
+        double refundAmount = Math.abs(getCreditBean().getRefundAmount(referenceBill));
+        double currentBalance = netTotal - (settleCreditValueTotal + refundAmount);
+        referenceBill.setBalance(Math.max(0, currentBalance)); // Ensure balance doesn't go negative
+
+        // Check if bill is fully paid and set paidAt timestamp
+        double absBillAmount = Math.abs(referenceBill.getNetTotal());
+        double absSettledAmount = Math.abs(referenceBill.getPaidAmount());
+        double difference = absBillAmount - absSettledAmount;
+        double absDifference = Math.abs(difference);
+        if (absDifference < 1.0) {
+            referenceBill.setPaidAt(new Date());
+        }
+
+        getBillFacade().edit(referenceBill);
+    }
+
+    private void linkToFinalBillsOrWarn(Bill payment, List<BillItem> items) {
+        if (!getBillBean().linkToFreshFinalBillsPerAdmission(payment, items)) {
+            JsfUtil.addErrorMessage("The final bill of an admission in this payment is cancelled, so this payment was not added to it. Please check the admission's final bill.");
+        }
+    }
+
+    private void updateReferenceBht(BillItem tmp) {
+        if (tmp.getReferenceBill() == null) {
+            return;
+        }
+        updateSettlingCreditBillSettledValues(tmp);
+    }
+
+    private static Date startOfCurrentMonth() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.DAY_OF_MONTH, 1);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+
+    public void recreateModel() {
+        current = null;
+        printPreview = false;
+        currentBillItem = null;
+        paymentMethodData = null;
+        billItems = null;
+        selectedBillItems = null;
+        creditCompany = null;
+        bhtCreditCompanies = null;
+        comment = null;
+        selectedBill = null;
+        selectedBillType = null;
+    }
+
+    public String prepareNewBill() {
+        recreateModel();
+        return "";
+    }
+
+    public String navigateWithPreloadedBills(List<Bill> bills) {
+        recreateModel();
+        if (bills == null || bills.isEmpty()) {
+            return null;
+        }
+        for (Bill bill : bills) {
+            if (bill == null) {
+                continue;
+            }
+            double balance = calculateCurrentBalance(bill);
+            if (balance <= 0.01) {
+                continue;
+            }
+            BillItem bi = new BillItem();
+            bi.setReferenceBill(bill);
+            bi.setBill(bill);
+            if (bill.getPatientEncounter() != null) {
+                bi.setPatientEncounter(bill.getPatientEncounter());
+            }
+            bi.setNetValue(balance);
+            bi.setSearialNo(getBillItems().size());
+            getBillItems().add(bi);
+            getSelectedBillItems().add(bi);
+            if (getCurrent().getCreditCompany() == null) {
+                getCurrent().setCreditCompany(bill.getCreditCompany());
+                getCurrent().setFromInstitution(bill.getCreditCompany());
+            }
+        }
+        if (getBillItems().isEmpty()) {
+            JsfUtil.addErrorMessage("No outstanding balances found for the selected bills.");
+            return null;
+        }
+        calTotal();
+        return "credit_company_bill_opd_combined?faces-redirect=true";
+    }
+
+    public String navigateToCancelCreditSettleBill() {
+        return "";
+    }
+
+    public Bill getCurrent() {
+        if (current == null) {
+            current = new BilledBill();
+        }
+        return current;
+    }
+
+    public void setCurrent(Bill current) {
+        this.current = current;
+    }
+
+    public boolean isPrintPreview() {
+        return printPreview;
+    }
+
+    public void setPrintPreview(boolean printPreview) {
+        this.printPreview = printPreview;
+    }
+
+    public BillNumberGenerator getBillNumberBean() {
+        return billNumberBean;
+    }
+
+    public void setBillNumberBean(BillNumberGenerator billNumberBean) {
+        this.billNumberBean = billNumberBean;
+    }
+
+    public SessionController getSessionController() {
+        return sessionController;
+    }
+
+    public void setSessionController(SessionController sessionController) {
+        this.sessionController = sessionController;
+    }
+
+    public BillFacade getBillFacade() {
+        return billFacade;
+    }
+
+    public void setBillFacade(BillFacade billFacade) {
+        this.billFacade = billFacade;
+    }
+
+    public BillItemFacade getBillItemFacade() {
+        return billItemFacade;
+    }
+
+    public void setBillItemFacade(BillItemFacade billItemFacade) {
+        this.billItemFacade = billItemFacade;
+    }
+
+    public BillItem getCurrentBillItem() {
+        if (currentBillItem == null) {
+            currentBillItem = new BillItem();
+        }
+        return currentBillItem;
+    }
+
+    public void setCurrentBillItem(BillItem currentBillItem) {
+        this.currentBillItem = currentBillItem;
+    }
+
+    public List<BillItem> getBillItems() {
+        if (billItems == null) {
+            billItems = new ArrayList<>();
+        }
+        return billItems;
+    }
+
+    public void setBillItems(List<BillItem> billItems) {
+        this.billItems = billItems;
+    }
+
+    public BillItem getRemovingItem() {
+        return removingItem;
+    }
+
+    public void setRemovingItem(BillItem removingItem) {
+        this.removingItem = removingItem;
+    }
+
+    public List<Bill> getCreditBills() {
+        return creditBills;
+    }
+
+    public void setCreditBills(List<Bill> creditBills) {
+        recreateModel();
+        this.creditBills = creditBills;
+        addAllBill();
+    }
+
+    public PaymentMethodData getPaymentMethodData() {
+        if (paymentMethodData == null) {
+            paymentMethodData = new PaymentMethodData();
+        }
+        return paymentMethodData;
+    }
+
+    public void setPaymentMethodData(PaymentMethodData paymentMethodData) {
+        this.paymentMethodData = paymentMethodData;
+    }
+
+    public BillBeanController getBillBean() {
+        return billBean;
+    }
+
+    public void setBillBean(BillBeanController billBean) {
+        this.billBean = billBean;
+    }
+
+    public PaymentSchemeController getPaymentSchemeController() {
+        return paymentSchemeController;
+    }
+
+    public void setPaymentSchemeController(PaymentSchemeController paymentSchemeController) {
+        this.paymentSchemeController = paymentSchemeController;
+    }
+
+    public CreditBean getCreditBean() {
+        return creditBean;
+    }
+
+    public void setCreditBean(CreditBean creditBean) {
+        this.creditBean = creditBean;
+    }
+
+    public Institution getCreditCompany() {
+        return creditCompany;
+    }
+
+    public void setCreditCompany(Institution creditCompany) {
+        this.creditCompany = creditCompany;
+    }
+
+    public Date getInwardCCFromDate() {
+        return inwardCCFromDate;
+    }
+
+    public void setInwardCCFromDate(Date inwardCCFromDate) {
+        this.inwardCCFromDate = inwardCCFromDate;
+    }
+
+    public Date getInwardCCToDate() {
+        return inwardCCToDate;
+    }
+
+    public void setInwardCCToDate(Date inwardCCToDate) {
+        this.inwardCCToDate = inwardCCToDate;
+    }
+
+    public BillController getBillController() {
+        return billController;
+    }
+
+    public void setBillController(BillController billController) {
+        this.billController = billController;
+    }
+
+    public List<BillItem> getSelectedBillItems() {
+        if (selectedBillItems == null) {
+            selectedBillItems = new ArrayList<>();
+        }
+        return selectedBillItems;
+    }
+
+    public void setSelectedBillItems(List<BillItem> selectedBillItems) {
+        this.selectedBillItems = selectedBillItems;
+    }
+
+    public PatientEncounterFacade getPatientEncounterFacade() {
+        return patientEncounterFacade;
+    }
+
+    public void setPatientEncounterFacade(PatientEncounterFacade patientEncounterFacade) {
+        this.patientEncounterFacade = patientEncounterFacade;
+    }
+
+    public AdmissionController getAdmissionController() {
+        return admissionController;
+    }
+
+    public void setAdmissionController(AdmissionController admissionController) {
+        this.admissionController = admissionController;
+    }
+
+    public Bill getSelectedBill() {
+        return selectedBill;
+    }
+
+    public void setSelectedBill(Bill selectedBill) {
+        this.selectedBill = selectedBill;
+    }
+
+    public PaymentMethod getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(PaymentMethod paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public Institution getSite() {
+        return site;
+    }
+
+    public void setSite(Institution site) {
+        this.site = site;
+    }
+
+    public Institution getInstitution() {
+        return institution;
+    }
+
+    public void setInstitution(Institution institution) {
+        this.institution = institution;
+    }
+
+    public double getRefundAmountForBill(Bill bill) {
+        if (bill == null) {
+            return 0.0;
+        }
+        return creditBean.getRefundAmount(bill);
+    }
+
+    public String getSelectedBillType() {
+        return selectedBillType;
+    }
+
+    public void setSelectedBillType(String selectedBillType) {
+        this.selectedBillType = selectedBillType;
+    }
+
+    public boolean isCurrentBillACancellationBill() {
+        if ((current == null) || (current.getBillTypeAtomic() == null)) {
+            return false;
+        }
+        BillTypeAtomic billType = current.getBillTypeAtomic();
+        return ((billType == BillTypeAtomic.OPD_CREDIT_COMPANY_PAYMENT_CANCELLATION) || (billType == BillTypeAtomic.INPATIENT_CREDIT_COMPANY_PAYMENT_CANCELLATION)) || (billType == BillTypeAtomic.PHARMACY_CREDIT_COMPANY_PAYMENT_CANCELLATION);
+    }
+
+    public void billTypeChanged() {
+        makeNull();
+        selectedBillType = this.selectedBillType; // Preserve the selected bill type
+    }
+
+    public List<Bill> completeCombinedCreditBills(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        // Create combined list to hold results from all bill types
+        List<Bill> combinedResults = new ArrayList<>();
+
+        try {
+            // Get results from OPD Batch bills
+            List<Bill> opdBatchBills = billController.completeOpdCreditBatchBill(query);
+            if (opdBatchBills != null && !opdBatchBills.isEmpty()) {
+                combinedResults.addAll(opdBatchBills);
+            }
+
+            // Get results from OPD Package bills
+            List<Bill> opdPackageBills = billController.completeOpdCreditPackageBatchBill(query);
+            if (opdPackageBills != null && !opdPackageBills.isEmpty()) {
+                combinedResults.addAll(opdPackageBills);
+            }
+
+            // Get results from Pharmacy bills
+            List<Bill> pharmacyBills = billController.completePharmacyCreditBill(query);
+            if (pharmacyBills != null && !pharmacyBills.isEmpty()) {
+                combinedResults.addAll(pharmacyBills);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return combinedResults;
+    }
+
+    // TODO(body: retention_calls_stubbed_member:settleUniversalCreditBills)
+    public void settleCombinedCreditBills() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settleCombinedCreditBills — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_calls_stubbed_member:createPayment)
+    public void settleUniversalCreditBills() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for settleUniversalCreditBills — see lower::lir's module docs");
+    }
+}

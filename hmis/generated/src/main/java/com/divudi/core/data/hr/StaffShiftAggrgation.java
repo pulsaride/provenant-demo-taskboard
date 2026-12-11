@@ -1,0 +1,70 @@
+package com.divudi.core.data.hr;
+
+import com.divudi.core.entity.Staff;
+
+public class StaffShiftAggrgation {
+
+    public StaffShiftAggrgation(Staff staff, Double workingTime, Double leavedTime, Double overTime, Double extraDutyTime) {
+        this.staff = staff;
+        this.workingTime = workingTime;
+        this.leavedTime = leavedTime;
+        this.overTime = overTime;
+        this.extraDutyTime = extraDutyTime;
+    }
+
+    public StaffShiftAggrgation(Staff staff, Double workingTime, Double leavedTime) {
+        this.staff = staff;
+        this.workingTime = workingTime;
+        this.leavedTime = leavedTime;
+    }
+
+    Staff staff;
+
+    Double workingTime;
+
+    Double leavedTime;
+
+    Double overTime;
+
+    Double extraDutyTime;
+
+    public Double getOverTime() {
+        return overTime;
+    }
+
+    public void setOverTime(Double overTime) {
+        this.overTime = overTime;
+    }
+
+    public Double getExtraDutyTime() {
+        return extraDutyTime;
+    }
+
+    public void setExtraDutyTime(Double extraDutyTime) {
+        this.extraDutyTime = extraDutyTime;
+    }
+
+    public Staff getStaff() {
+        return staff;
+    }
+
+    public void setStaff(Staff staff) {
+        this.staff = staff;
+    }
+
+    public Double getWorkingTime() {
+        return workingTime;
+    }
+
+    public void setWorkingTime(Double workingTime) {
+        this.workingTime = workingTime;
+    }
+
+    public Double getLeavedTime() {
+        return leavedTime;
+    }
+
+    public void setLeavedTime(Double leavedTime) {
+        this.leavedTime = leavedTime;
+    }
+}

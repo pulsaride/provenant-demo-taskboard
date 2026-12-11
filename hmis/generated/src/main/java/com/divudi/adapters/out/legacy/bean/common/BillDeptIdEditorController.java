@@ -1,0 +1,200 @@
+package com.divudi.adapters.out.legacy.bean.common;
+
+import org.springframework.web.context.annotation.SessionScope;
+import java.util.*;
+
+import com.divudi.domain.core.data.ReportViewType;
+import com.divudi.core.entity.Bill;
+import com.divudi.core.entity.Department;
+import com.divudi.core.entity.Institution;
+import com.divudi.core.entity.PaymentScheme;
+import com.divudi.core.entity.inward.AdmissionType;
+import com.divudi.adapters.out.legacy.core.facade.BillFacade;
+import com.divudi.adapters.out.legacy.core.util.CommonFunctions;
+import com.divudi.adapters.out.legacy.core.util.JsfUtil;
+import com.divudi.adapters.out.legacy.service.AuditService;
+import jakarta.inject.Named;
+import jakarta.persistence.TemporalType;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import com.divudi.bean.common.SessionController;
+
+@Named
+@SessionScope
+public class BillDeptIdEditorController implements Serializable, ControllerWithReportFilters {
+
+    private static final long serialVersionUID = 1L;
+
+    @Autowired
+    @Lazy
+    private BillFacade billFacade;
+
+    @Autowired
+    @Lazy
+    private AuditService auditService;
+
+    private final SessionController sessionController;
+
+    private List<Bill> bills;
+
+    private List<ReportViewType> reportViewTypes;
+
+    private Date fromDate;
+
+    private Date toDate;
+
+    private Institution institution;
+
+    private Institution site;
+
+    private Department department;
+
+    private AdmissionType admissionType;
+
+    private PaymentScheme paymentScheme;
+
+    private ReportViewType reportViewType;
+
+    public BillDeptIdEditorController(SessionController sessionController) {
+        this.sessionController = sessionController;
+    }
+
+    public String navigateToBillDeptIdEditor() {
+        bills = null;
+        return "/dataAdmin/bill_deptid_editor?faces-redirect=true";
+    }
+
+    public void listBills() {
+        bills = null;
+        Map<String, Object> params = new HashMap<>();
+        StringBuilder jpql = new StringBuilder("select b from Bill b where b.retired=false");
+        if ((fromDate != null) && (toDate != null)) {
+            jpql.append(" and b.createdAt between :fd and :td");
+            params.put("fd", fromDate);
+            params.put("td", toDate);
+        }
+        if (institution != null) {
+            jpql.append(" and b.department.institution=:ins");
+            params.put("ins", institution);
+        }
+        if (site != null) {
+            jpql.append(" and b.department.site=:site");
+            params.put("site", site);
+        }
+        if (department != null) {
+            jpql.append(" and b.department=:dept");
+            params.put("dept", department);
+        }
+        jpql.append(" order by b.id");
+        bills = billFacade.findByJpql(jpql.toString(), params, TemporalType.TIMESTAMP);
+    }
+
+    // TODO(body: retention_unresolved_type_name)
+    public void saveDeptIds() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for saveDeptIds — see lower::lir's module docs");
+    }
+
+    @Override
+    public Date getFromDate() {
+        if (fromDate == null) {
+            fromDate = CommonFunctions.getStartOfDay();
+        }
+        return fromDate;
+    }
+
+    // TODO(annotation: Override)
+    public void setFromDate(Date fromDate) {
+        this.fromDate = fromDate;
+    }
+
+    @Override
+    public Date getToDate() {
+        if (toDate == null) {
+            toDate = CommonFunctions.getEndOfDay();
+        }
+        return toDate;
+    }
+
+    // TODO(annotation: Override)
+    public void setToDate(Date toDate) {
+        this.toDate = toDate;
+    }
+
+    @Override
+    public Institution getInstitution() {
+        return institution;
+    }
+
+    @Override
+    public void setInstitution(Institution institution) {
+        this.institution = institution;
+    }
+
+    @Override
+    public Institution getSite() {
+        return site;
+    }
+
+    @Override
+    public void setSite(Institution site) {
+        this.site = site;
+    }
+
+    @Override
+    public Department getDepartment() {
+        return department;
+    }
+
+    @Override
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    @Override
+    public AdmissionType getAdmissionType() {
+        return admissionType;
+    }
+
+    @Override
+    public void setAdmissionType(AdmissionType admissionType) {
+        this.admissionType = admissionType;
+    }
+
+    @Override
+    public PaymentScheme getPaymentScheme() {
+        return paymentScheme;
+    }
+
+    @Override
+    public void setPaymentScheme(PaymentScheme paymentScheme) {
+        this.paymentScheme = paymentScheme;
+    }
+
+    @Override
+    public ReportViewType getReportViewType() {
+        return reportViewType;
+    }
+
+    @Override
+    public void setReportViewType(ReportViewType reportViewType) {
+        this.reportViewType = reportViewType;
+    }
+
+    public List<Bill> getBills() {
+        return bills;
+    }
+
+    public void setBills(List<Bill> bills) {
+        this.bills = bills;
+    }
+
+    public List<ReportViewType> getReportViewTypes() {
+        reportViewTypes = new ArrayList<>(Arrays.asList(ReportViewType.values()));
+        return reportViewTypes;
+    }
+}

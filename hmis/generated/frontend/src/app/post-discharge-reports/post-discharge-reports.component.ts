@@ -1,0 +1,159 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FacesMessages } from '../messages/faces-messages.service';
+import { GateOutcomes } from '../gates/gate-outcomes.service';
+import { AdminChangePasswordComponent } from '../admin-change-password/admin-change-password.component';
+import { EzcompLoginComponent } from '../ezcomp-login/ezcomp-login.component';
+import { FirstLoginComponent } from '../first-login/first-login.component';
+import { MenuComponent } from '../menu/menu.component';
+import { MyAuthenticatorComponent } from '../my-authenticator/my-authenticator.component';
+import { SelectDepartmentComponent } from '../select-department/select-department.component';
+import { InwardReportControllerBhtApi } from '../api/inward-report-controller-bht.api';
+
+@Component({
+  selector: 'app-post-discharge-reports',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule, AdminChangePasswordComponent, EzcompLoginComponent, FirstLoginComponent, MenuComponent, MyAuthenticatorComponent, SelectDepartmentComponent],
+  template: `
+    <form [formGroup]="form" data-legacy-body>
+      <!-- TODO(call): enter_default_command_not_proven: several commands, Enter runs none -->
+      <!-- TODO(ui_text): head_not_carried:meta -->
+      <!-- TODO(ui_text): html_element_not_carried:script -->
+      <!-- TODO(ui_text): html_element_not_carried:script -->
+      <!-- TODO(ui_text): head_not_carried:title -->
+      <!-- TODO(ui_text): script_not_carried -->
+      <!-- TODO(ui_text): conditional_rendering:expression_not_modelled -->
+      <!-- TODO(ui_text): html_element_not_carried:style -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <div class="d-flex justify-content-center align-items-center"><!-- TODO(ui_text): conditional_rendering:expression_not_modelled --></div>
+      <br>
+      <br>
+      <br>
+      <br>
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g59') && gates.gate('g1')) {
+        <app-ezcomp-login></app-ezcomp-login>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1517') && gates.gate('g1514') && gates.gate('g61')) {
+        <app-menu></app-menu>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1517') && gates.gate('g1514') && gates.gate('g60')) {
+        <app-admin-change-password></app-admin-change-password>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1517') && gates.gate('g1514') && gates.gate('g1521')) {
+        <app-my-authenticator></app-my-authenticator>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1518')) {
+        <app-select-department></app-select-department>
+      }
+      @if (gates.gate('g66') && gates.gate('g1515')) {
+        <app-first-login></app-first-login>
+      }
+      @if (gates.gate('g66') && gates.gate('g6') && gates.gate('g1517') && gates.gate('g1514') && gates.gate('g1520')) {
+        <div class="ui-growl ui-widget" id="postDischargeReportsGrowl">
+          @for (message of facesMessages.list(); track $index) {
+            <div class="ui-growl-item-container ui-state-highlight ui-corner-all ui-shadow" [class]="'ui-growl-' + message.severity.toLowerCase()">
+              <div class="ui-growl-item">
+                <div class="ui-growl-message"><span [class]="'ui-growl' + '-summary'">{{ message.summary }}</span></div>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="ui-panel">
+          <div class="ui-panel-titlebar">
+            <span class="ui-panel-title">
+              <label class="m-2">&#160;&#160;&#160;Post-Discharge Reports</label>
+              <button type="button" (click)="navigateToAdmissionProfile()" [disabled]="submitting()">Inpatient Dashboard </button>
+            </span>
+          </div>
+          <div class="ui-panel-content">
+            <div class="row">
+              <div class="col-3">
+                <div class="m-1"><!-- TODO(ui_text): component_library_not_modelled --></div>
+              </div>
+              <div class="col-9">
+                <div class="ui-panel">
+                  <div class="ui-panel-titlebar"><span class="ui-panel-title">Reports</span></div>
+                  <div class="ui-panel-content">
+                    <div class="d-grid gap-3">
+                      <!-- TODO(ui_text): conditional_rendering:expression_not_modelled -->
+                      <button type="button" (click)="navigateToInpatientPharmacyNetSummaryDto()" [disabled]="submitting()">Pharmacy Net Summary</button>
+                      <!-- TODO(widget): f:setPropertyActionListener bound to current not emitted: widget_not_proven -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </form>
+  `,
+})
+export class PostDischargeReportsComponent {
+  protected readonly submitting = signal(false);
+
+  protected readonly form = this.fb.nonNullable.group({
+  });
+
+
+  constructor(
+    private readonly fb: FormBuilder,
+    protected readonly facesMessages: FacesMessages,
+    protected readonly gates: GateOutcomes,
+    private readonly inwardReportControllerBhtApi: InwardReportControllerBhtApi,
+  ) {}
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  /** Loads what the page reads (the JSF page-load, again after a command). */
+  private load(): void {
+    this.gates.read('/api/application-gate/outcomes/src-main-webapp-inward-reports-post-discharge-reports-xhtml');
+  }
+
+  protected navigateToAdmissionProfile(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    // TODO(nav): outcome (none) unresolved: action_method_non_literal_return (source: src/main/webapp/inward/reports/post_discharge_reports.xhtml)
+    this.inwardReportControllerBhtApi.navigateToAdmissionProfile().subscribe({
+      next: () => {
+        this.facesMessages.clear();
+        this.submitting.set(false);
+      },
+      error: (error: unknown) => {
+        this.facesMessages.clear();
+        console.error('navigateToAdmissionProfile', error);
+        this.submitting.set(false);
+      },
+    });
+  }
+
+  protected navigateToInpatientPharmacyNetSummaryDto(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    // TODO(nav): outcome null -> no navigation, the page is shown again (source: src/main/webapp/inward/reports/post_discharge_reports.xhtml)
+    // TODO(nav): outcome "/inward/reports/inpatient_pharmacy_net_summary_dto?faces-redirect=true" -> /inpatient-pharmacy-net-summary-dto; which outcome applies depends on business logic not yet extracted (source: src/main/webapp/inward/reports/post_discharge_reports.xhtml)
+    this.inwardReportControllerBhtApi.navigateToInpatientPharmacyNetSummaryDto().subscribe({
+      next: () => {
+        this.facesMessages.clear();
+        this.submitting.set(false);
+      },
+      error: (error: unknown) => {
+        this.facesMessages.clear();
+        console.error('navigateToInpatientPharmacyNetSummaryDto', error);
+        this.submitting.set(false);
+      },
+    });
+  }
+}

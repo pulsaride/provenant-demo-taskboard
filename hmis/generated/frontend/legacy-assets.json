@@ -1,0 +1,124 @@
+{
+  "assets": [
+    {
+      "bytes": 210024,
+      "path": "frontend/src/legacy/chart/Chart.bundle.min.js",
+      "sha256": "c4a7a8279d29cdb5069294310d81c3ee8ee1c5ed0b68e19e82e52275bababe2b",
+      "source": "src/main/webapp/resources/chart/Chart.bundle.min.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 3318,
+      "path": "frontend/src/legacy/chart/utils.js",
+      "sha256": "0f2aa0b48a55e5bada7d08c3a536a9c3d33cf0b4a6cd600a9b3a9aa743dd9ff1",
+      "source": "src/main/webapp/resources/chart/utils.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 75864,
+      "path": "frontend/src/legacy/fonts/VRC.ttf",
+      "sha256": "01918d86cb163a715dcb97165b997256734dfcc9f550beeb7c142fa4a064cf1c",
+      "source": "src/main/webapp/resources/fonts/VRC.ttf",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 5757,
+      "path": "frontend/src/legacy/image/lock.png",
+      "sha256": "3daecfea0bc037c210ffc57cb51c5e0391c2273fd2a230737fcd7852db6dab0c",
+      "source": "src/main/webapp/resources/image/lock.png",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 6953,
+      "path": "frontend/src/legacy/images/html5up-hyperspace/pic01.jpg",
+      "sha256": "5728a4676851f5ea1df62538d7558717dc2855e865df250cf724843d631c8362",
+      "source": "src/main/webapp/resources/images/html5up-hyperspace/pic01.jpg",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 5767,
+      "path": "frontend/src/legacy/images/html5up-hyperspace/pic02.jpg",
+      "sha256": "5a6666264c620ceceac2ec4526cace4acb990aa8df13a4c90745b3b62a263c1b",
+      "source": "src/main/webapp/resources/images/html5up-hyperspace/pic02.jpg",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 37330,
+      "path": "frontend/src/legacy/js/bootstrap.min_1.js",
+      "sha256": "9c9e8f229f022531fb63fbcbb6d02c8bcbdc8df6616ca0ec706f301c73c2c8ff",
+      "source": "src/main/webapp/resources/js/bootstrap.min_1.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 4891,
+      "path": "frontend/src/legacy/js/excellentexport.js",
+      "sha256": "38cb77a65643881d449727be65bbd6b455c508f753d860f3f88ce1c1863e5ae1",
+      "source": "src/main/webapp/resources/js/excellentexport.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 2438,
+      "path": "frontend/src/legacy/js/html5up-hyperspace/breakpoints.min.js",
+      "sha256": "6986954512ea7fc9ea45934177dfc8aca9ed69dd08976114b0eb39a3e58d201d",
+      "source": "src/main/webapp/resources/js/html5up-hyperspace/breakpoints.min.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 2050,
+      "path": "frontend/src/legacy/js/html5up-hyperspace/browser.min.js",
+      "sha256": "cf3045098ce36f6b8a095b7d26c2afca6e266ffdd8e7aa07a7deb7f550ee46d2",
+      "source": "src/main/webapp/resources/js/html5up-hyperspace/browser.min.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 89501,
+      "path": "frontend/src/legacy/js/html5up-hyperspace/jquery.min.js",
+      "sha256": "ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e",
+      "source": "src/main/webapp/resources/js/html5up-hyperspace/jquery.min.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 2256,
+      "path": "frontend/src/legacy/js/html5up-hyperspace/jquery.scrollex.min.js",
+      "sha256": "acc48ffb07316007622f24af9f0bb81ad3cfcabe3531e3bcc7bbc6a6ce9c8096",
+      "source": "src/main/webapp/resources/js/html5up-hyperspace/jquery.scrollex.min.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 830,
+      "path": "frontend/src/legacy/js/html5up-hyperspace/jquery.scrolly.min.js",
+      "sha256": "08d27f460466e4b36d9eb2cfef27e442ca206f87d6cbb157f98c16704c999a2a",
+      "source": "src/main/webapp/resources/js/html5up-hyperspace/jquery.scrolly.min.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 3872,
+      "path": "frontend/src/legacy/js/html5up-hyperspace/main.js",
+      "sha256": "0eb987e6300fde9545edd2c2181d0fae47ec56b16bdf0a8da3078e1f134813b2",
+      "source": "src/main/webapp/resources/js/html5up-hyperspace/main.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 11847,
+      "path": "frontend/src/legacy/js/html5up-hyperspace/util.js",
+      "sha256": "b5424d77c6e517893b9adc5a6cf11428e58461ad9768ad056d918ff1d295c5f6",
+      "source": "src/main/webapp/resources/js/html5up-hyperspace/util.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 219,
+      "path": "frontend/src/legacy/js/jsfcrud.js",
+      "sha256": "e769ba906afb530ee684805c75552cd41d82a5161371b837b9c8816861a20eea",
+      "source": "src/main/webapp/resources/js/jsfcrud.js",
+      "tier": "Retained"
+    },
+    {
+      "bytes": 3445,
+      "path": "src/main/resources/provenant/legacy-bundles/placeholders.properties",
+      "sha256": "640c10fdf44e9015635fb243b664ad0ff0c6bac4cc2d4df72849e047d04ecfab",
+      "source": "src/main/resources/placeholders.properties",
+      "tier": "Retained"
+    }
+  ],
+  "note": "Legacy binary resources carried byte for byte; sha256 is of the carried bytes; the tier of each entry is the tier of that binary (this manifest is generated, tier Isolated)."
+}

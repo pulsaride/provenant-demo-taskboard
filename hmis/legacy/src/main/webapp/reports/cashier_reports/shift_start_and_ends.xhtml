@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+
+        <ui:composition template="./../index.xhtml">
+
+            <ui:define name="subcontent">
+                <h:outputStylesheet library="css" name="eight_col_filter_panel.css"/>
+                <h:form >
+
+                    <p:panel   header="Shift End Summary" class="m-1">
+                        <h:panelGrid 
+                            columns="8" 
+                            class="ui-fluid w-100"
+                            style="table-layout: fixed;"
+                            columnClasses="fp-col-label1,fp-col-input1,fp-col-space1,
+                                        fp-col-extraWidth-label2,fp-col-input2,fp-col-space2,
+                                        fp-col-label3,fp-col-input3">
+                                 
+                            <h:panelGroup layout="block" styleClass="form-group">
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="From"/>
+                                </div>
+                            </h:panelGroup>
+                            <p:calendar 
+                                class="w-100 " 
+                                inputStyleClass="w-100" 
+                                id="fromDate" 
+                                value="#{searchController.fromDate}" 
+                                pattern="#{sessionController.applicationPreference.longDateTimeFormat}" >
+                            </p:calendar>
+
+                            <p:spacer width="20" ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group">
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="To"/>          
+                                </div>
+                            </h:panelGroup>                      
+                            <p:calendar 
+                                class="w-100 " 
+                                inputStyleClass="w-100" 
+                                id="toDate" 
+                                value="#{searchController.toDate}" 
+                                navigator="false" 
+                                pattern="#{sessionController.applicationPreference.longDateTimeFormat}" >
+                            </p:calendar>
+
+                            <p:spacer width="20" ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group">
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="User"/>       
+                                </div>
+                            </h:panelGroup>
+                            <p:autoComplete 
+                                forceSelection="true"
+                                value="#{searchController.webUser}"
+                                placeholder="Select User"
+                                completeMethod="#{webUserController.completeUser}" 
+                                id="user"
+                                var="u" 
+                                itemLabel="#{u.webUserPerson.name}" 
+                                itemValue="#{u}"
+                                class="w-100"
+                                inputStyleClass="w-100"
+                                >
+                            </p:autoComplete>
+
+                            <h:panelGroup layout="block" styleClass="form-group">
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Institution"/>            
+                                </div>
+                            </h:panelGroup>                    
+                            <p:selectOneMenu class="w-100 " value="#{searchController.institution}" filter="true" >
+                                <f:selectItem itemLabel="All Institutions" ></f:selectItem>
+                                <f:selectItems value="#{sessionController.loggableInstitutions}" var="d" itemLabel="#{d.institution.name} - #{d.name}" itemValue="#{d}" ></f:selectItems>
+                            </p:selectOneMenu>
+
+                            <p:spacer width="20" ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group">
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Department"/>    
+                                </div>
+                            </h:panelGroup>                            
+                            <p:selectOneMenu class="w-100 "  value="#{searchController.department}" filter="true">
+                                <f:selectItem itemLabel="All Departments" ></f:selectItem>
+                                <f:selectItems value="#{sessionController.loggableDepartments}" var="d" itemLabel="#{d.institution.name} - #{d.name}" itemValue="#{d}" ></f:selectItems>
+                            </p:selectOneMenu>
+
+                            <p:spacer width="20" ></p:spacer>
+
+                            <h:panelGroup layout="block" styleClass="form-group">
+                                <div class="fp-label-text">
+                                    <h:outputLabel value="Site"/>   
+                                </div>
+                            </h:panelGroup>
+                            <p:selectOneMenu class="w-100 "  value="#{searchController.site}" filter="true">
+                                <f:selectItem itemLabel="All Sites" ></f:selectItem>
+                                <f:selectItems value="#{institutionController.sites}" var="site" itemLabel="#{site.name}" itemValue="#{site}" ></f:selectItems>
+                            </p:selectOneMenu>
+                        </h:panelGrid>
+
+                        <h:panelGrid columns="4" class="my-2" >
+
+                            <p:commandButton  
+                                value="Process" 
+                                ajax="false"
+                                action="#{searchController.generateShiftStartEndSummary()}" 
+                                class="ui-button-warning mx-1" icon="fas fa-cogs">
+                            </p:commandButton>
+
+                            <p:commandButton 
+                                value="To Print" 
+                                ajax="false" 
+                                icon="fas fa-print"
+                                class="ui-button-primary mx-1" 
+                                action="/reports/cashier_reports/shift_start_and_ends_print?faces-redirect=true"/>
+
+                            <p:commandButton 
+                                value="Download" 
+                                ajax="false" 
+                                icon="fas fa-file-excel"
+                                class="ui-button-success mx-1" >
+                                <p:fileDownload value="#{searchController.shiftEndSummaryReportAsExcel}" />
+                            </p:commandButton>
+
+                            <p:commandButton 
+                                value="PDF" 
+                                ajax="false" 
+                                icon="fas fa-file-pdf"
+                                class="ui-button-danger mx-1" >
+                                <p:fileDownload value="#{searchController.shiftEndSummaryReportAsPdf}" />
+                            </p:commandButton>
+
+                        </h:panelGrid>
+
+                        <p:dataTable 
+                            value="#{searchController.bills}" 
+                            var="bill"
+                            paginator="true" 
+                            rows="10" 
+                            id="tblCashier"
+                            paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+                            currentPageReportTemplate="(Page {currentPage} of {totalPages})"
+                            paginatorPosition="top">
+
+                            
+                            <p:column headerText="ID" sortBy="#{bill.id}">
+                                <h:outputText value="#{bill.id}" />
+                            </p:column>
+                            
+                            <p:column headerText="Institution" sortBy="#{bill.institution.name}">
+                                <h:outputText value="#{bill.institution.name}" />
+                            </p:column>
+
+                            <p:column headerText="Site" sortBy="#{bill.department.site.name}">
+                                <h:outputText value="#{bill.department.site.name}" />
+                            </p:column>
+
+                            <p:column headerText="Department" sortBy="#{bill.department.name}">
+                                <h:outputText value="#{bill.department.name}" />
+                            </p:column>
+
+                            <p:column headerText="Date" sortBy="#{bill.createdAt}">
+                                <h:outputText value="#{bill.createdAt}">
+                                    <f:convertDateTime pattern="#{sessionController.applicationPreference.shortDateTimeFormat}" />
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column headerText="Staff" sortBy="#{bill.staff.person.name}">
+                                <h:outputText value="#{bill.staff.person.name}" />
+                            </p:column>
+
+                            <p:column headerText="Starting Bill" >
+                                <h:outputText value="#{bill.referenceBill.billTypeAtomic}" />
+                            </p:column>
+
+                            <p:column headerText="Ending Bill" >
+                                <h:outputText value="#{bill.referenceBill.insId}" />
+                            </p:column>
+                            
+                            <p:column headerText="Short or Excess" >
+                                
+                            </p:column>
+                            
+                            <p:column headerText="Action" >
+                                
+                            </p:column>
+                        </p:dataTable>
+
+                    </p:panel>
+
+                </h:form>
+
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

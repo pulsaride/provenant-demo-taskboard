@@ -1,0 +1,535 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="/resources/template/template.xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:in="http://xmlns.jcp.org/jsf/composite/patient"
+                xmlns:common="http://xmlns.jcp.org/jsf/composite/ezcomp/common"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:bill="http://xmlns.jcp.org/jsf/composite/inward"
+                xmlns:cc_credit="http://xmlns.jcp.org/jsf/composite/inward/creditCompany"
+                xmlns:admcc="http://xmlns.jcp.org/jsf/composite/ezcomp/inpatient"
+                >
+
+
+    <ui:define name="content">
+        <h:panelGroup id="panSearch2">
+            <h:form id="frmBhtEdit">
+                <h:panelGroup class="row" rendered="#{not bhtEditController.admissionEditFormReady}">
+                    <div class="col-12">
+                        <p:panel styleClass="shadow-sm">
+                            <f:facet name="header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fa-solid fa-address-card fa-lg text-primary me-3"></i>
+                                        <div>
+                                            <h4 class="mb-1 text-primary">Patient Selection</h4>
+                                            <p class="mb-0 text-muted small">Search and select an inpatient to edit admission details</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <h:panelGroup rendered="#{webUserController.hasPrivilege('NursingWorkBench')}">
+                                            <p:commandButton
+                                                value="Nursing WorkBench"
+                                                action="#{nursingWorkBenchController.navigateToBackNursingWorkBench()}"
+                                                ajax="false"
+                                                class="ui-button-operating-theatre"
+                                                icon="fa fa-arrow-left">
+                                            </p:commandButton>
+                                        </h:panelGroup>
+                                    </div>
+                                </div>
+                            </f:facet>
+
+                            <div class="row justify-content-center">
+                                <div class="col-12 col-lg-10 col-xl-8">
+                                    <div class="card border-0 bg-light">
+                                        <div class="card-body p-4">
+                                            <div class="text-center mb-4">
+                                                <i class="fa-solid fa-search fa-3x text-info mb-3"></i>
+                                                <h5 class="text-dark mb-2">Find Inpatient</h5>
+                                                <p class="text-muted">Search by patient name, BHT number, or PHN to edit admission details</p>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-12">
+                                                    <h:outputLabel for="insSelect" styleClass="form-label fw-bold text-dark mb-2">
+                                                        <i class="fa-solid fa-hospital me-2 text-primary"></i>
+                                                        Institution
+                                                    </h:outputLabel>
+                                                    <p:selectOneMenu id="insSelect"
+                                                                     label="Institution"
+                                                                     value="#{bhtEditController.institution}"
+                                                                     style="width:100%">
+                                                        <f:selectItem itemLabel="All Institutions" itemValue="#{null}" />
+                                                        <f:selectItems value="#{sessionController.loggableInstitutions}"
+                                                                       var="ins"
+                                                                       itemLabel="#{ins.name}"
+                                                                       itemValue="#{ins}" />
+                                                        <p:ajax listener="#{bhtEditController.onInstitutionChange}" update="admissionSearch pnlPatientPreview btnSelect" />
+                                                    </p:selectOneMenu>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-12">
+                                                    <h:outputLabel styleClass="form-label fw-bold text-dark mb-2">
+                                                        <i class="fa-solid fa-user me-2 text-primary"></i>
+                                                        Patient Search
+                                                    </h:outputLabel>
+                                                    <admcc:admission_search
+                                                        id="admissionSearch"
+                                                        widgetVar="aPt"
+                                                        inputId="acPt"
+                                                        value="#{bhtEditController.current}"
+                                                        completeMethod="#{bhtEditController.completePatientByInstitution}"
+                                                        continueClientId="frmBhtEdit:btnSelect"
+                                                        itemSelectUpdate=":frmBhtEdit:pnlPatientPreview :frmBhtEdit:btnSelect" />
+                                                </div>
+                                            </div>
+
+                                            <h:panelGroup id="pnlPatientPreview">
+                                                <h:panelGroup rendered="#{bhtEditController.current ne null and bhtEditController.current.bhtNo ne null}" layout="block">
+                                                    <div class="card border-primary mt-3 mb-3">
+                                                        <div class="card-header bg-primary text-white py-2">
+                                                            <div class="d-flex align-items-center">
+                                                                <i class="fa-solid fa-user-check me-2"></i>
+                                                                <strong>Selected Patient</strong>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card-body py-3">
+                                                            <div class="row">
+                                                                <div class="col-md-3 mb-2">
+                                                                    <small class="text-muted d-block">Patient Name</small>
+                                                                    <strong>#{bhtEditController.current.patient.person.nameWithTitle}</strong>
+                                                                </div>
+                                                                <div class="col-md-2 mb-2">
+                                                                    <small class="text-muted d-block">BHT No</small>
+                                                                    <strong class="text-primary">#{bhtEditController.current.bhtNo}</strong>
+                                                                </div>
+                                                                <div class="col-md-2 mb-2">
+                                                                    <small class="text-muted d-block">PHN</small>
+                                                                    <strong>#{bhtEditController.current.patient.phn}</strong>
+                                                                </div>
+                                                                <div class="col-md-2 mb-2">
+                                                                    <small class="text-muted d-block">Room</small>
+                                                                    <h:panelGroup rendered="#{bhtEditController.current.currentPatientRoom ne null}">
+                                                                        <strong>#{bhtEditController.current.currentPatientRoom.roomFacilityCharge.name}</strong>
+                                                                    </h:panelGroup>
+                                                                    <h:panelGroup rendered="#{bhtEditController.current.currentPatientRoom eq null}">
+                                                                        <span class="text-muted">Not assigned</span>
+                                                                    </h:panelGroup>
+                                                                </div>
+                                                                <div class="col-md-3 mb-2">
+                                                                    <small class="text-muted d-block">Status</small>
+                                                                    <p:badge value="Discharged" styleClass="ui-badge-danger" rendered="#{bhtEditController.current.discharged}" />
+                                                                    <p:badge value="Active" styleClass="ui-badge-success" rendered="#{!bhtEditController.current.discharged}" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </h:panelGroup>
+                                            </h:panelGroup>
+
+                                            <div class="row">
+                                                <div class="col-12 text-center">
+                                                    <p:commandButton
+                                                        id="btnSelect"
+                                                        ajax="false"
+                                                        value="Continue"
+                                                        icon="fa-solid fa-arrow-right"
+                                                        class="ui-button-success btn-lg"
+                                                        style="min-width: 200px; height: 50px;"
+                                                        title="Continue to edit admission details"
+                                                        disabled="#{empty bhtEditController.current.bhtNo}"
+                                                        action="#{bhtEditController.navigateToEditAdmissionDetails()}" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+                </h:panelGroup>
+
+                <h:panelGroup  rendered="#{bhtEditController.admissionEditFormReady}">
+                    <p:panel>
+                        <f:facet name="header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h:outputText styleClass="fa-solid fa-hospital"></h:outputText>
+                                    <h:outputLabel value="Admission Details" class="mx-4"></h:outputLabel>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <p:commandButton
+                                        ajax="false" 
+                                        value="Save" 
+                                        icon="fa fa-check"
+                                        action="#{bhtEditController.saveCurrent}"  
+                                        class="ui-button-success">
+                                    </p:commandButton>
+
+                                    <h:panelGroup rendered="#{webUserController.hasPrivilege('InwardSearch')}">
+
+                                        <p:commandButton 
+                                            ajax="false" 
+                                            icon="fa fa-search"
+                                            value="Patient Lookup" 
+                                            class="ui-button-warning"
+                                            action="#{patientController.navigateToSearchPatients()}" >
+                                        </p:commandButton>
+
+                                        <p:commandButton 
+                                            ajax="false" 
+                                            icon="fa fa-user"
+                                            value="Patient Profile" 
+                                            class="ui-button-warning"
+                                            action="#{patientController.navigateToOpdPatientProfile()}" >
+                                            <f:setPropertyActionListener value="#{bhtEditController.current.patient}" target="#{patientController.current}" ></f:setPropertyActionListener>
+                                        </p:commandButton>
+
+                                        <p:commandButton 
+                                            ajax="false" 
+                                            icon="fa fa-id-card"
+                                            value="Inpatient Dashboard" 
+                                            class="ui-button-secondary"
+                                            action="#{admissionController.navigateToAdmissionProfilePage}" >
+                                            <f:setPropertyActionListener value="#{bhtEditController.current}" target="#{admissionController.current}" ></f:setPropertyActionListener>
+                                        </p:commandButton>
+                                    </h:panelGroup>
+
+                                    <h:panelGroup rendered="#{webUserController.hasPrivilege('NursingWorkBench')}">
+                                        <p:commandButton 
+                                            value="Nursing WorkBench" 
+                                            ajax="false"
+                                            action="#{nursingWorkBenchController.navigateToBackNursingWorkBench()}" 
+                                            class="ui-button-operating-theatre"
+                                            icon="fa fa-arrow-left">
+                                        </p:commandButton>
+                                    </h:panelGroup>
+                                </div>
+                            </div>
+                        </f:facet>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <common:patient_details searchable="false" controller="#{bhtEditController}" class="w-100"/>
+
+                                <div class="d-flex gap-2 my-2">
+                                    <p:commandButton
+                                        value="Edit Patient Details"
+                                        ajax="false"
+                                        action="#{patientController.navigateToOpdPatientEdit()}"
+                                        icon="fa fa-edit"
+                                        class="ui-button-warning"
+                                        rendered="#{bhtEditController.patient ne null and bhtEditController.patient.id ne null}">
+                                        <f:setPropertyActionListener
+                                            value="#{bhtEditController.patient}"
+                                            target="#{patientController.current}" />
+                                    </p:commandButton>
+                                    <p:commandButton
+                                        value="Manage Patient Allergies"
+                                        ajax="false"
+                                        action="#{bhtEditController.navigateToManageAllergies()}"
+                                        icon="fa-solid fa-allergies"
+                                        rendered="#{bhtEditController.patient ne null}">
+                                    </p:commandButton>
+                                </div>
+
+                                <p:panel class="my-2">
+                                    <f:facet name="header">
+                                        <h:outputText styleClass="fa-solid fa-bed"></h:outputText>
+                                        <h:outputLabel value="Admission" class="mx-4"></h:outputLabel>
+                                    </f:facet>
+                                    <h:panelGrid columns="2" class="w-100" >
+
+                                        <p:outputLabel  value="Date of Admission"  />
+                                        <p:datePicker 
+                                            class="w-100"
+                                            inputStyleClass="w-100"
+                                            value="#{bhtEditController.current.dateOfAdmission}"
+                                            pattern="dd/MM/yyyy hh mm ss a" 
+                                            showTime="true"
+                                            yearNavigator="true"
+                                            monthNavigator="true"
+                                            showButtonBar="true"
+                                            readonly="#{not configOptionApplicationController.getBooleanValueByKey('Allowing the user to modify the Date of Admission in BHT.',false)}"
+                                            timeInput="true">
+                                            <f:ajax event="dateSelect" execute="@this" />
+                                        </p:datePicker>
+
+                                        <p:outputLabel  value="BHT No(full)"  />
+                                        <p:inputText  
+                                            class="w-100" 
+                                            value="#{bhtEditController.current.bhtNo}" 
+                                            readonly="#{not configOptionApplicationController.getBooleanValueByKey('Allowing the user to modify the BHT Number.',false)}">
+                                        </p:inputText>
+
+                                        <p:outputLabel  value="Consultant"  />
+                                        <p:autoComplete 
+                                            forceSelection="true" 
+                                            value="#{bhtEditController.current.referringConsultant}" 
+                                            id="refCon"
+                                            completeMethod="#{consultantController.completeConsultant}" 
+                                            var="mysp" 
+                                            itemLabel="#{mysp.person.name}" 
+                                            itemValue="#{mysp}"
+                                            styleClass="form-control w-100"
+                                            class="w-100" 
+                                            inputStyleClass="w-100">
+                                        </p:autoComplete>
+
+                                        <p:outputLabel  value="Medical Officer"  />
+                                        <p:autoComplete 
+                                            forceSelection="true" 
+                                            id="scStaff" 
+                                            placeholder="OPD Doctor"
+                                            value="#{bhtEditController.current.opdDoctor}" 
+                                            completeMethod="#{doctorController.completeDoctor}"
+                                            var="mys" 
+                                            itemLabel="#{mys.person.name}" 
+                                            itemValue="#{mys}"
+                                            styleClass="form-control w-100"
+                                            class="w-100" 
+                                            inputStyleClass="w-100">
+                                        </p:autoComplete>
+
+                                        <p:outputLabel  value="Doctor who referred patient"  />
+                                        <p:autoComplete 
+                                            forceSelection="true"
+                                            value="#{bhtEditController.current.referringDoctor}"
+                                            completeMethod="#{doctorController.completeDoctor}" 
+                                            var="ix"
+                                            itemLabel="#{ix.person.name}" 
+                                            itemValue="#{ix}" 
+                                            styleClass="form-control w-100"
+                                            class="w-100" 
+                                            inputStyleClass="w-100">
+                                        </p:autoComplete>
+
+                                        <p:outputLabel  value="Staff who referred patient"  />
+                                        <p:autoComplete 
+                                            forceSelection="true"
+                                            value="#{bhtEditController.current.referringStaff}"
+                                            completeMethod="#{staffController.completeStaff}" 
+                                            var="ix"
+                                            class="w-100 form-control" 
+                                            styleClass="w-100" 
+                                            inputStyleClass="w-100"
+                                            itemLabel="#{ix.person.name}" 
+                                            itemValue="#{ix}">
+                                        </p:autoComplete>
+
+                                        <p:outputLabel  value="Referral Institution"  />
+                                        <p:autoComplete 
+                                            forceSelection="true" 
+                                            value="#{bhtEditController.current.referredByInstitution}"
+                                            completeMethod="#{institutionController.completeIns}" 
+                                            var="refi"
+                                            itemLabel="#{refi.name}" 
+                                            itemValue="#{refi}" 
+                                            class="w-100 form-control" 
+                                            styleClass="w-100" 
+                                            inputStyleClass="w-100">
+                                            <p:column headerText="Name">#{refi.name}</p:column>
+                                            <p:column headerText="Code">#{refi.institutionCode}</p:column>
+                                            <p:column headerText="Institution Type">#{refi.institutionType}</p:column>
+                                        </p:autoComplete>
+
+                                        <p:outputLabel  value="Workplace"  />
+                                        <p:autoComplete  
+                                            forceSelection="true" 
+                                            value="#{bhtEditController.current.workplace}"
+                                            completeMethod="#{institutionController.completeIns}" 
+                                            var="mysp"
+                                            itemLabel="#{mysp.name}" 
+                                            itemValue="#{mysp}" 
+                                            class="w-100 form-control" 
+                                            styleClass="w-100" 
+                                            inputStyleClass="w-100">
+                                        </p:autoComplete>
+
+                                        <p:outputLabel  value="Referral Number"  />
+                                        <p:inputText  class="w-100"  value="#{bhtEditController.current.referralId}" ></p:inputText>
+
+                                        <p:outputLabel  value="Local/Foreigner"  />
+                                        <p:selectBooleanCheckbox 
+                                            value="#{bhtEditController.current.foriegner}" 
+                                            itemLabel="Foreigner">
+                                        </p:selectBooleanCheckbox>
+
+                                        <p:outputLabel  class="w-100"  value="Claimable/Non-Claimable"  />
+                                        <p:selectBooleanCheckbox 
+                                            value="#{bhtEditController.current.claimable}" 
+                                            itemLabel="Claimable">
+                                        </p:selectBooleanCheckbox>
+
+                                    </h:panelGrid>
+                                </p:panel>  
+
+                                <p:panel >
+                                    <f:facet name="header">
+                                        <h:outputText styleClass="fa-solid fa-hospital"></h:outputText>
+                                        <h:outputLabel value="Hospital" class="mx-4"></h:outputLabel>
+                                    </f:facet>
+                                    <h:panelGrid columns="2" class="w-100">
+
+                                        <h:outputLabel  value="OPD Doctor" ></h:outputLabel>
+                                        <p:autoComplete  
+                                            class="w-100 mx-2" 
+                                            inputStyleClass="w-100" 
+                                            forceSelection="true" 
+                                            id="refDoc"
+                                            value="#{bhtEditController.current.opdDoctor}" 
+                                            completeMethod="#{doctorController.completeDoctor}"
+                                            var="mys" 
+                                            itemLabel="#{mys.person.nameWithTitle}" 
+                                            itemValue="#{mys}">
+                                        </p:autoComplete>
+
+                                        <p:outputLabel value="Referring Doctor"/>                            
+                                        <p:autoComplete 
+                                            inputStyleClass="w-100" 
+                                            id="acRefDoc" 
+                                            forceSelection="true" 
+                                            value="#{bhtEditController.current.referringDoctor}"
+                                            completeMethod="#{doctorController.completeDoctor}" 
+                                            var="ix" 
+                                            itemLabel="#{ix.person.name}" 
+                                            itemValue="#{ix}"  
+                                            class="w-100 mx-2">
+                                        </p:autoComplete>
+
+                                        <p:outputLabel value="Admission Type "/>
+                                        <h:outputLabel class="mx-2" value="#{bhtEditController.current.admissionType.name}"/>                               
+
+                                        <h:outputLabel value="Payment Method"/>
+                                        <h:outputText class="mx-2 fw-bold" value="#{bhtEditController.current.paymentMethod}" />
+
+                                        <h:outputLabel value="Discount Scheme"/>
+                                        <h:outputText class="mx-2 fw-bold" value="#{bhtEditController.paymentScheme != null ? bhtEditController.paymentScheme.name : 'None'}" />
+
+                                    </h:panelGrid>
+
+                                </p:panel>
+
+                                <p:panel header="Credit Company" class="mt-2">
+                                    <cc_credit:creditCompanyListView controller="#{bhtEditController}" />
+                                </p:panel>
+
+                            </div>
+
+                            <div class="col-6">
+
+                                <p:panel>
+                                    <f:facet name="header">
+                                        <h:outputText styleClass="fa-solid fa-person-shelter"></h:outputText>
+                                        <h:outputLabel value="Room Details" class="mx-4"></h:outputLabel>
+                                    </f:facet>
+                                    <p:dataTable value="#{bhtEditController.current.currentPatientRoom}" var="rm">
+                                        <p:column headerText="Room Name">
+                                            #{rm.roomFacilityCharge.name}
+                                        </p:column>      
+                                        <p:column headerText="Admitted At">
+                                            <h:outputText value="#{rm.admittedAt}">
+                                                <f:convertDateTime pattern="dd/MMM/yyyy hh:mm:ss a" />
+                                            </h:outputText>
+                                        </p:column>
+
+                                        <p:column headerText="Admitted By">
+                                            #{rm.addmittedBy.webUserPerson.name}
+                                        </p:column> 
+                                        <p:column headerText="Discharged At">
+                                            #{rm.dischargedAt}
+                                        </p:column>     
+                                        <p:column headerText="Discharge By">
+                                            #{rm.dischargedBy}
+                                        </p:column> 
+                                    </p:dataTable>
+                                </p:panel>
+
+                                <p:panel class="mt-2">
+                                    <f:facet name="header">
+                                        <h:outputText styleClass="fas fa-list-alt"></h:outputText>
+                                        <h:outputLabel value="Guardian Details" class="mx-4"></h:outputLabel>
+                                    </f:facet>
+                                    <h:panelGrid columns="2" class="w-100">
+                                        <p:outputLabel value="Title" for="cmbGuardianTitle" />
+                                        <p:selectOneMenu
+                                            id="cmbGuardianTitle"
+                                            class="mx-2 w-100"
+                                            autoWidth="false"
+                                            value="#{bhtEditController.current.guardian.title}">
+                                            <f:selectItem itemLabel="Select Title" />
+                                            <f:selectItems value="#{enumController.title}" />
+                                        </p:selectOneMenu>
+                                        <p:outputLabel   value="Name:" />
+                                        <p:inputText class="mx-2 w-100" autocomplete="off"  value="#{bhtEditController.current.guardian.name}" />
+                                        <p:outputLabel value="NIC / Passport"/>
+                                        <p:inputText class="mx-2 w-100" autocomplete="off" value="#{bhtEditController.current.guardian.nic}"/>
+                                        <p:outputLabel value="Mobile No" />
+                                        <p:inputText  class="mx-2 w-100"  value="#{bhtEditController.current.guardian.mobile}"  />
+                                        <p:outputLabel value="Home Phone No" />
+                                        <p:inputText class="mx-2 w-100"   value="#{bhtEditController.current.guardian.phone}"  />
+                                        <p:outputLabel   value="Address" />
+                                        <p:inputText class="mx-2 w-100" autocomplete="off" value="#{bhtEditController.current.guardian.address}" />
+                                        <p:outputLabel value="Relationship" />
+                                        <p:selectOneMenu 
+                                            value="#{bhtEditController.current.guardianRelationshipToPatient}"
+                                            filter="true"
+                                            filterMatchMode="contains"
+                                            class="mx-2 w-100">
+                                            <f:selectItems 
+                                                value="#{clinicalEntityController.relationships}" 
+                                                var="r"
+                                                itemLabel="#{r.name}" 
+                                                itemValue="#{r}" >
+                                            </f:selectItems>
+                                        </p:selectOneMenu>
+                                    </h:panelGrid>
+                                </p:panel>
+
+                                <h:panelGroup id="grpBill" class="mt-2">
+                                    <p:panel id="panPrint" class="w-100" >
+                                        <f:facet name="header">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h:outputText styleClass="fa-solid fa-file-invoice"></h:outputText>
+                                                    <h:outputLabel value="Bill Print" class="mx-4"></h:outputLabel>
+                                                </div>
+                                                <div>
+                                                    <p:commandButton class="  ui-button-info" icon="fas fa-print" value="Print" ajax="false" >
+                                                        <p:printer target="gpBillPreview" ></p:printer>
+                                                    </p:commandButton>
+                                                </div>
+                                            </div>
+
+                                        </f:facet>
+                                        <h:panelGroup id="gpBillPreview" >
+                                            <h:panelGroup rendered="#{!configOptionApplicationController.getBooleanValueByKey('Admission Needed Header and Logo')}">
+                                                <bill:bht_sethma admission="#{admissionController.current}" controller="#{admissionController}" />
+                                            </h:panelGroup>
+                                            <h:panelGroup rendered="#{configOptionApplicationController.getBooleanValueByKey('Admission Needed Header and Logo')}">
+                                                <bill:bht_with_header_logo admission="#{admissionController.current}" controller="#{admissionController}" />
+                                            </h:panelGroup>
+                                        </h:panelGroup>
+                                    </p:panel>
+                                </h:panelGroup>
+
+
+                            </div>
+                        </div>
+                    </p:panel>
+
+                </h:panelGroup>
+            </h:form>
+
+        </h:panelGroup>
+
+    </ui:define>
+
+</ui:composition>

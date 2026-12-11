@@ -1,0 +1,90 @@
+package com.divudi.core.data.dataStructure;
+
+import com.divudi.core.entity.Item;
+import java.util.Date;
+
+public class ItemTransactionSummeryRowReorder {
+
+    public ItemTransactionSummeryRowReorder() {
+    }
+
+    public ItemTransactionSummeryRowReorder(Item item, double quantity, Date date) {
+        this.item = item;
+        this.quantity = quantity;
+        this.date = date;
+    }
+
+    public ItemTransactionSummeryRowReorder(Item item, Double quantity, Date date) {
+        this.item = item;
+        this.quantity = quantity;
+        this.date = date;
+    }
+
+    public ItemTransactionSummeryRowReorder(Item item, double quantity, Double value, Date date) {
+        this.item = item;
+        this.quantity = quantity;
+        this.value = value;
+        this.date = date;
+    }
+
+    public ItemTransactionSummeryRowReorder(Item item, Double quantity, double value, Date date) {
+        this.item = item;
+        this.quantity = quantity;
+        this.value = value;
+        this.date = date;
+    }
+
+    public ItemTransactionSummeryRowReorder(Item item, double quantity, double value, Date date) {
+        this.item = item;
+        this.quantity = quantity;
+        this.value = value;
+        this.date = date;
+    }
+
+    public ItemTransactionSummeryRowReorder(Item item, Double quantity, Double value, Date date) {
+        this.item = item;
+        this.quantity = quantity;
+        this.value = value;
+        this.date = date;
+    }
+
+    Item item;
+
+    Double quantity;
+
+    Double value;
+
+    Date date;
+
+    public Item getItem() {
+        return item;
+    }
+
+    public void setItem(Item item) {
+        this.item = item;
+    }
+
+    public Double getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Double quantity) {
+        this.quantity = quantity;
+    }
+
+    public Double getValue() {
+        return value;
+    }
+
+    public void setValue(Double value) {
+        this.value = value;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+}

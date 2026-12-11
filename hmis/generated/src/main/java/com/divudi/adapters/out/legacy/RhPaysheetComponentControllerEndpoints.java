@@ -1,0 +1,51 @@
+package com.divudi.adapters.out.legacy;
+
+import com.divudi.bean.common.EnumController;
+import com.divudi.adapters.out.legacy.bean.hr.PaysheetComponentController;
+import com.divudi.domain.core.data.hr.PaysheetComponentType;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class RhPaysheetComponentControllerEndpoints {
+
+    private final ObjectProvider<EnumController> enumControllerProvider;
+    private final ObjectProvider<PaysheetComponentController> paysheetComponentControllerProvider;
+
+    public RhPaysheetComponentControllerEndpoints(ObjectProvider<EnumController> enumControllerProvider, ObjectProvider<PaysheetComponentController> paysheetComponentControllerProvider) {
+        this.enumControllerProvider = enumControllerProvider;
+        this.paysheetComponentControllerProvider = paysheetComponentControllerProvider;
+    }
+
+    // delegates to the retained backing bean com.divudi.bean.hr.PaysheetComponentController (one Spring-managed instance per call; legacy scope @SessionScoped)
+    @PostMapping("/api/paysheetComponentController/prepareAdd")
+    public ResponseEntity<Void> apiPaysheetcomponentcontrollerPrepareadd(@RequestBody PaysheetComponentControllerPrepareAddRequest body) {
+        PaysheetComponentController bean = paysheetComponentControllerProvider.getObject();
+        EnumController enumControllerBean = enumControllerProvider.getObject();
+        {
+            var allowedOptions = enumControllerBean.getPaysheetComponentTypesUserDefinded();
+            if (body.currentComponentType() != null && (allowedOptions == null || !allowedOptions.contains(body.currentComponentType()))) {
+                throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "The posted constant is not among the options");
+            }
+        }
+        bean.getCurrent().setComponentType(body.currentComponentType());
+        bean.getCurrent().setIncludeForAllowance(body.currentIncludeForAllowance());
+        bean.getCurrent().setIncludedForEpf(body.currentIncludedForEpf());
+        bean.getCurrent().setIncludedForEtf(body.currentIncludedForEtf());
+        bean.getCurrent().setIncludedForNoPay(body.currentIncludedForNoPay());
+        bean.getCurrent().setIncludedForOt(body.currentIncludedForOt());
+        bean.getCurrent().setIncludedForPayTax(body.currentIncludedForPayTax());
+        bean.getCurrent().setIncludedForPh(body.currentIncludedForPh());
+        bean.getCurrent().setName(body.currentName());
+        bean.getCurrent().setOrderNo(body.currentOrderNo());
+        bean.prepareAdd();
+        return ResponseEntity.noContent().build();
+    }
+
+    // the form values of the command, applied as the legacy's Update Model phase did
+    public record PaysheetComponentControllerPrepareAddRequest(PaysheetComponentType currentComponentType, boolean currentIncludeForAllowance, boolean currentIncludedForEpf, boolean currentIncludedForEtf, boolean currentIncludedForNoPay, boolean currentIncludedForOt, boolean currentIncludedForPayTax, boolean currentIncludedForPh, String currentName, int currentOrderNo) {}
+}

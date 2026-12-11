@@ -1,0 +1,345 @@
+# emit-sql refusal report (PostgreSQL 16; guarantee tier: Isolated)
+# Not carried by the RIR, hence never emitted: defaults, UNIQUE/CHECK, composite
+# primary keys, sequences, indexes, views, foreign-key names, ON DELETE.
+# Oracle treats '' as NULL and PostgreSQL does not: empty-string data and
+# NOT NULL / unique behaviour on '' differ after migration.
+# Tables with no legacy DDL are derived from the JPA mapping (explicit
+# annotations and JPA defaults only); UNIQUE, sequences and identity keys
+# are emitted for them, NOT NULL only where the mapping states it.
+tables_emitted=6
+tables_refused=325
+columns_emitted=26
+foreign_keys_emitted=0
+foreign_keys_refused=0
+tables_derived_from_jpa=6
+columns_with_widened_varchar_length=0
+refusals=329
+REFUSED column sms.CREATEDAT | unmapped_type | DATETIME
+REFUSED column sms.RECEIVEDMESSAGE | unmapped_type | longtext
+REFUSED column sms.RETIRED | unmapped_type | TINYINT(1)
+REFUSED column sms.RETIREDAT | unmapped_type | DATETIME
+REFUSED column sms.SENDINGMESSAGE | unmapped_type | longtext
+REFUSED table AdditionalForm | jpa_inheritance_not_derived | AdditionalForm extends entity HrForm
+REFUSED table AdjustmentBillItem | jpa_relation_target_unresolved | com.divudi.core.entity.BillItem is not a derived table
+REFUSED table AdjustmentCategory | jpa_inheritance_not_derived | AdjustmentCategory extends entity Category
+REFUSED table Admission | jpa_inheritance_not_derived | Admission extends entity PatientEncounter
+REFUSED table AdmissionChargeItem | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table AdmissionNumber | jpa_relation_target_unresolved | com.divudi.core.entity.inward.AdmissionType is not a derived table
+REFUSED table AdmissionType | jpa_inheritance_not_derived | AdmissionType extends entity Category
+REFUSED table AgentHistory | jpa_lob_not_derived | @Lob
+REFUSED table AgentReferenceBook | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table AgentsFees | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table AggregatedRecord | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table AiConversation | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table AiMessage | jpa_lob_not_derived | @Lob
+REFUSED table AllowedPaymentMethod | jpa_enum_ordinal_not_derived | com.divudi.core.data.PaymentMethod
+REFUSED table AmendmentForm | jpa_inheritance_not_derived | AmendmentForm extends entity HrForm
+REFUSED table Amp | jpa_inheritance_not_derived | Amp extends entity PharmaceuticalItem
+REFUSED table Ampp | jpa_inheritance_not_derived | Ampp extends entity PharmaceuticalItem
+REFUSED table AnalyzerMessage | jpa_lob_not_derived | @Lob
+REFUSED table Antibiotic | jpa_inheritance_not_derived | Antibiotic extends entity Vtm
+REFUSED table ApiKey | jpa_enum_ordinal_not_derived | com.divudi.core.data.ApiKeyType
+REFUSED table AppEmail | jpa_lob_not_derived | @Lob
+REFUSED table Appointment | jpa_inheritance_not_derived | Appointment extends entity PatientEncounter
+REFUSED table AppointmentActivity | jpa_lob_not_derived | @Lob
+REFUSED table AppointmentScheduleDateOverride | jpa_relation_target_unresolved | com.divudi.core.entity.AppointmentScheduleTemplate is not a derived table
+REFUSED table AppointmentScheduleInstance | jpa_relation_target_unresolved | com.divudi.core.entity.AppointmentScheduleTemplate is not a derived table
+REFUSED table AppointmentScheduleTemplate | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table Area | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table ArrivalRecord | jpa_inheritance_not_derived | ArrivalRecord extends entity FingerPrintRecord
+REFUSED table AssetCategory | jpa_inheritance_not_derived | AssetCategory extends entity StoreItemCategory
+REFUSED table Atm | jpa_inheritance_not_derived | Atm extends entity PharmaceuticalItem
+REFUSED table AuditEvent | jpa_column_definition_not_derived | @Column(columnDefinition|table)
+REFUSED table BankAccount | jpa_lob_not_derived | @Lob
+REFUSED table BasicSalary | jpa_inheritance_not_derived | BasicSalary extends entity PaysheetComponent
+REFUSED table Bill | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table BillComponent | jpa_relation_target_unresolved | com.divudi.core.entity.Packege is not a derived table
+REFUSED table BillEntry | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table BillExpense | jpa_inheritance_not_derived | BillExpense extends entity Item
+REFUSED table BillFee | jpa_lob_not_derived | @Lob
+REFUSED table BillFeePayment | jpa_relation_target_unresolved | com.divudi.core.entity.BillFee is not a derived table
+REFUSED table BillFinanceDetails | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table BillItem | jpa_lob_not_derived | @Lob
+REFUSED table BillItemFinanceDetails | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table BillNumber | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table BillSession | jpa_relation_target_unresolved | com.divudi.core.entity.Packege is not a derived table
+REFUSED table BilledBill | jpa_inheritance_not_derived | BilledBill extends entity Bill
+REFUSED table CancelledBill | jpa_inheritance_not_derived | CancelledBill extends entity Bill
+REFUSED table CaptureComponent | jpa_lob_not_derived | @Lob
+REFUSED table CashBook | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table CashBookEntry | jpa_enum_ordinal_not_derived | com.divudi.core.data.PaymentMethod
+REFUSED table CashTransaction | jpa_relation_target_unresolved | com.divudi.core.entity.cashTransaction.Drawer is not a derived table
+REFUSED table CashTransactionHistory | jpa_relation_target_unresolved | com.divudi.core.entity.cashTransaction.CashTransaction is not a derived table
+REFUSED table CashierItem | jpa_inheritance_not_derived | CashierItem extends entity Item
+REFUSED table Category | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table CategoryItem | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table Channeling | jpa_inheritance_not_derived | Channeling extends entity PatientEncounter
+REFUSED table ChannellingMemberShipDiscount | jpa_inheritance_not_derived | ChannellingMemberShipDiscount extends entity PriceMatrix
+REFUSED table ClientAccount | jpa_relation_target_unresolved | com.divudi.core.entity.Person is not a derived table
+REFUSED table ClinicalEntity | jpa_inheritance_not_derived | ClinicalEntity extends entity Item
+REFUSED table ClinicalFindingItem | jpa_inheritance_not_derived | ClinicalFindingItem extends entity Item
+REFUSED table ClinicalFindingValue | jpa_lob_not_derived | @Lob
+REFUSED table CommonReportItem | jpa_inheritance_not_derived | CommonReportItem extends entity ReportItem
+REFUSED table ConfigOption | jpa_lob_not_derived | @Lob
+REFUSED table Consultant | jpa_inheritance_not_derived | Consultant extends entity Doctor
+REFUSED table ConsumableCategory | jpa_inheritance_not_derived | ConsumableCategory extends entity StoreItemCategory
+REFUSED table CoveringLetter | jpa_lob_not_derived | @Lob
+REFUSED table CoveringLetterItem | jpa_relation_target_unresolved | com.divudi.core.entity.clinical.CoveringLetter is not a derived table
+REFUSED table DatabaseMigration | jpa_lob_not_derived | @Lob
+REFUSED table DefaultServiceDepartment | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table Denomination | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table DenominationTransaction | jpa_relation_target_unresolved | com.divudi.core.entity.Bill is not a derived table
+REFUSED table Department | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table DepartmentMachine | jpa_field_type_not_derived | com.divudi.core.entity.Department
+REFUSED table DesignComponent | jpa_lob_not_derived | @Lob
+REFUSED table DesignComponentAssignment | jpa_relation_target_unresolved | com.divudi.core.entity.web.DesignComponent is not a derived table
+REFUSED table DesignComponentChoice | jpa_relation_target_unresolved | com.divudi.core.entity.web.DesignComponent is not a derived table
+REFUSED table Designation | jpa_inheritance_not_derived | Designation extends entity Category
+REFUSED table DetailedFinancialBill | jpa_relation_target_unresolved | com.divudi.core.entity.Bill is not a derived table
+REFUSED table DiscardCategory | jpa_inheritance_not_derived | DiscardCategory extends entity Category
+REFUSED table Doctor | jpa_inheritance_not_derived | Doctor extends entity Staff
+REFUSED table DoctorInstitution | jpa_relation_target_unresolved | com.divudi.core.entity.Doctor is not a derived table
+REFUSED table DoctorSpeciality | jpa_inheritance_not_derived | DoctorSpeciality extends entity Speciality
+REFUSED table DocumentTemplate | jpa_lob_not_derived | @Lob
+REFUSED table DosageForm | jpa_inheritance_not_derived | DosageForm extends entity Category
+REFUSED table Drawer | jpa_field_type_not_derived | com.divudi.core.entity.WebUser
+REFUSED table DrawerEntry | jpa_relation_target_unresolved | com.divudi.core.entity.cashTransaction.Drawer is not a derived table
+REFUSED table EncounterComponent | jpa_enum_ordinal_not_derived | com.divudi.core.data.inward.PatientEncounterComponentType
+REFUSED table EncounterCreditCompany | jpa_relation_target_unresolved | com.divudi.core.entity.PatientEncounter is not a derived table
+REFUSED table Family | jpa_lob_not_derived | @Lob
+REFUSED table FamilyMember | jpa_relation_target_unresolved | com.divudi.core.entity.Family is not a derived table
+REFUSED table Fee | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table FeeChange | jpa_field_type_not_derived | com.divudi.core.entity.Fee
+REFUSED table FeeValue | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table FinalBillPdfSnapshot | jpa_column_definition_not_derived | @Column(columnDefinition|table)
+REFUSED table FingerPrintRecord | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table FingerPrintRecordHistory | jpa_relation_target_unresolved | com.divudi.core.entity.hr.FingerPrintRecord is not a derived table
+REFUSED table Form | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table FormFormat | jpa_inheritance_not_derived | FormFormat extends entity Category
+REFUSED table FormItemValue | jpa_lob_not_derived | @Lob
+REFUSED table FrequencyUnit | jpa_inheritance_not_derived | FrequencyUnit extends entity Category
+REFUSED table Grade | jpa_inheritance_not_derived | Grade extends entity Category
+REFUSED table GuardianRoom | jpa_inheritance_not_derived | GuardianRoom extends entity PatientRoom
+REFUSED table HistoricalRecord | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table HrForm | jpa_inheritance_not_derived | HrForm extends entity Form
+REFUSED table HrmVariables | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table InpatientPackage | jpa_element_collection_not_derived | Map<String, Double> chargeTypeAmounts
+REFUSED table InpatientPackageItem | jpa_relation_target_unresolved | com.divudi.core.entity.inward.InpatientPackage is not a derived table
+REFUSED table Institution | jpa_lob_not_derived | @Lob
+REFUSED table InventoryCategory | jpa_inheritance_not_derived | InventoryCategory extends entity Category
+REFUSED table Investigation | jpa_inheritance_not_derived | Investigation extends entity Item
+REFUSED table InvestigationCategory | jpa_inheritance_not_derived | InvestigationCategory extends entity Category
+REFUSED table InvestigationComponent | jpa_relation_target_unresolved | com.divudi.core.entity.lab.Investigation is not a derived table
+REFUSED table InvestigationItem | jpa_inheritance_not_derived | InvestigationItem extends entity ReportItem
+REFUSED table InvestigationItemValue | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table InvestigationItemValueCategory | jpa_inheritance_not_derived | InvestigationItemValueCategory extends entity Category
+REFUSED table InvestigationItemValueFlag | jpa_inheritance_not_derived | InvestigationItemValueFlag extends entity InvestigationItemValue
+REFUSED table InvestigationItemValueForCategory | jpa_inheritance_not_derived | InvestigationItemValueForCategory extends entity InvestigationItemValue
+REFUSED table InvestigationReportItemValue | jpa_relation_target_unresolved | com.divudi.core.entity.lab.InvestigationItem is not a derived table
+REFUSED table InvestigationTube | jpa_inheritance_not_derived | InvestigationTube extends entity Category
+REFUSED table InvestigationValidaterComponent | jpa_relation_target_unresolved | com.divudi.core.entity.lab.InvestigationItem is not a derived table
+REFUSED table InvestigationValidator | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table InwardDiscountMatrix | jpa_inheritance_not_derived | InwardDiscountMatrix extends entity PriceMatrix
+REFUSED table InwardFee | jpa_inheritance_not_derived | InwardFee extends entity Fee
+REFUSED table InwardMemberShipDiscount | jpa_inheritance_not_derived | InwardMemberShipDiscount extends entity PriceMatrix
+REFUSED table InwardPriceAdjustment | jpa_inheritance_not_derived | InwardPriceAdjustment extends entity PriceMatrix
+REFUSED table InwardService | jpa_inheritance_not_derived | InwardService extends entity Service
+REFUSED table IssueRateMargins | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table Item | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table ItemBatch | jpa_lob_not_derived | @Lob
+REFUSED table ItemBatchArchive | jpa_lob_not_derived | @Lob
+REFUSED table ItemFee | jpa_inheritance_not_derived | ItemFee extends entity Fee
+REFUSED table ItemForItem | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table ItemMapping | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table ItemUsage | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table ItemsCategories | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table ItemsDistributors | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table IxCal | jpa_lob_not_derived | @Lob
+REFUSED table Lab | jpa_inheritance_not_derived | Lab extends entity Department
+REFUSED table LabTestHistory | jpa_relation_target_unresolved | com.divudi.core.entity.lab.PatientInvestigation is not a derived table
+REFUSED table LabVisit | jpa_inheritance_not_derived | LabVisit extends entity PatientEncounter
+REFUSED table LeaveForm | jpa_inheritance_not_derived | LeaveForm extends entity HrForm
+REFUSED table LeaveFormSystem | jpa_inheritance_not_derived | LeaveFormSystem extends entity LeaveForm
+REFUSED table Loan | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table Logins | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table MEDICATIONADMINISTRATIONRECORD | jpa_relation_target_unresolved | com.divudi.core.entity.PatientEncounter is not a derived table
+REFUSED table Machine | jpa_inheritance_not_derived | Machine extends entity Category
+REFUSED table Make | jpa_inheritance_not_derived | Make extends entity Category
+REFUSED table Mapping | jpa_lob_not_derived | @Lob
+REFUSED table MeasurementUnit | jpa_inheritance_not_derived | MeasurementUnit extends entity Category
+REFUSED table MedicalPackage | jpa_inheritance_not_derived | MedicalPackage extends entity Item
+REFUSED table MedicalPackageFee | jpa_inheritance_not_derived | MedicalPackageFee extends entity Fee
+REFUSED table MedicalPackageItem | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table MembershipScheme | jpa_inheritance_not_derived | MembershipScheme extends entity Category
+REFUSED table MetadataCategory | jpa_inheritance_not_derived | MetadataCategory extends entity Category
+REFUSED table MetadataSuperCategory | jpa_inheritance_not_derived | MetadataSuperCategory extends entity Category
+REFUSED table Nationality | jpa_inheritance_not_derived | Nationality extends entity Category
+REFUSED table Notification | jpa_lob_not_derived | @Lob
+REFUSED table OnlineBooking | jpa_field_type_not_derived | com.divudi.core.entity.WebUser
+REFUSED table OpdMemberShipDiscount | jpa_inheritance_not_derived | OpdMemberShipDiscount extends entity PriceMatrix
+REFUSED table OpdVisit | jpa_inheritance_not_derived | OpdVisit extends entity PatientEncounter
+REFUSED table OtpCode | jpa_relation_target_unresolved | com.divudi.core.entity.Sms is not a derived table
+REFUSED table PackageFee | jpa_inheritance_not_derived | PackageFee extends entity Fee
+REFUSED table PackageItem | jpa_relation_target_unresolved | com.divudi.core.entity.Packege is not a derived table
+REFUSED table Packege | jpa_inheritance_not_derived | Packege extends entity Item
+REFUSED table Patient | jpa_lob_not_derived | @Lob
+REFUSED table PatientDeposit | jpa_relation_target_unresolved | com.divudi.core.entity.Patient is not a derived table
+REFUSED table PatientDepositHistory | jpa_enum_ordinal_not_derived | com.divudi.core.data.HistoryType
+REFUSED table PatientEncounter | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table PatientFlag | jpa_relation_target_unresolved | com.divudi.core.entity.Patient is not a derived table
+REFUSED table PatientFormEntry | jpa_lob_not_derived | @Lob
+REFUSED table PatientInsurance | jpa_relation_target_unresolved | com.divudi.core.entity.Patient is not a derived table
+REFUSED table PatientInvestigation | jpa_enum_ordinal_not_derived | com.divudi.core.data.lab.PatientInvestigationStatus
+REFUSED table PatientItem | jpa_relation_target_unresolved | com.divudi.core.entity.Patient is not a derived table
+REFUSED table PatientMergeRecord | jpa_lob_not_derived | @Lob
+REFUSED table PatientReport | jpa_lob_not_derived | @Lob
+REFUSED table PatientReportGroup | jpa_relation_target_unresolved | com.divudi.core.entity.lab.PatientReport is not a derived table
+REFUSED table PatientReportItemValue | jpa_lob_not_derived | @Lob
+REFUSED table PatientRoom | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table PatientRoomTimedItemCharge | jpa_relation_target_unresolved | com.divudi.core.entity.inward.PatientRoom is not a derived table
+REFUSED table PatientSample | jpa_enum_ordinal_not_derived | com.divudi.core.data.lab.Priority
+REFUSED table PatientSampleComponant | jpa_relation_target_unresolved | com.divudi.core.entity.Patient is not a derived table
+REFUSED table PatientSessionInstanceActivity | jpa_relation_target_unresolved | com.divudi.core.entity.Patient is not a derived table
+REFUSED table PatientTransferRequest | jpa_relation_target_unresolved | com.divudi.core.entity.inward.Admission is not a derived table
+REFUSED table PayeeTaxRange | jpa_relation_target_unresolved | com.divudi.core.entity.hr.HrmVariables is not a derived table
+REFUSED table Payment | jpa_lob_not_derived | @Lob
+REFUSED table PaymentGatewayTransaction | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table PaymentHandoverItem | jpa_relation_target_unresolved | com.divudi.core.entity.Payment is not a derived table
+REFUSED table PaymentItem | jpa_inheritance_not_derived | PaymentItem extends entity Item
+REFUSED table PaymentMethodValue | jpa_enum_ordinal_not_derived | com.divudi.core.data.PaymentMethod
+REFUSED table PaymentScheme | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table PaymentSchemeDiscount | jpa_inheritance_not_derived | PaymentSchemeDiscount extends entity PriceMatrix
+REFUSED table PaysheetComponent | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table Person | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table PersonInstitution | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table PersonRelationship | jpa_relation_target_unresolved | com.divudi.core.entity.Person is not a derived table
+REFUSED table PhDate | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table PharmaceuticalBillItem | jpa_lob_not_derived | @Lob
+REFUSED table PharmaceuticalCategory | jpa_inheritance_not_derived | PharmaceuticalCategory extends entity Category
+REFUSED table PharmaceuticalItem | jpa_inheritance_not_derived | PharmaceuticalItem extends entity Item
+REFUSED table PharmaceuticalItemCategory | jpa_inheritance_not_derived | PharmaceuticalItemCategory extends entity Category
+REFUSED table PharmaceuticalItemType | jpa_inheritance_not_derived | PharmaceuticalItemType extends entity Category
+REFUSED table PharmacyMemberShipDiscount | jpa_inheritance_not_derived | PharmacyMemberShipDiscount extends entity PriceMatrix
+REFUSED table PharmacyTransferIssueDraftItem | jpa_relation_target_unresolved | com.divudi.core.entity.Bill is not a derived table
+REFUSED table PreBill | jpa_inheritance_not_derived | PreBill extends entity Bill
+REFUSED table Prescription | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table PrescriptionTemplate | jpa_enum_ordinal_not_derived | com.divudi.core.data.clinical.FavouriteType
+REFUSED table Price | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table PriceMatrix | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table ProcessDefinition | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table ProcessInstance | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table ProcessStepActionDefinition | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table ProcessStepDefinition | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table ProcessStepInstance | jpa_relation_target_unresolved | com.divudi.core.entity.process.ProcessInstance is not a derived table
+REFUSED table PurchasePrice | jpa_inheritance_not_derived | PurchasePrice extends entity Price
+REFUSED table RefundBill | jpa_inheritance_not_derived | RefundBill extends entity Bill
+REFUSED table Relation | jpa_inheritance_not_derived | Relation extends entity Category
+REFUSED table Religion | jpa_inheritance_not_derived | Religion extends entity Category
+REFUSED table Reorder | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table ReportFormat | jpa_inheritance_not_derived | ReportFormat extends entity Category
+REFUSED table ReportItem | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table ReportTemplate | jpa_enum_ordinal_not_derived | com.divudi.core.data.analytics.ReportTemplateType
+REFUSED table Request | jpa_lob_not_derived | @Lob
+REFUSED table Reservation | jpa_relation_target_unresolved | com.divudi.core.entity.Appointment is not a derived table
+REFUSED table RestrictedPaymentMethod | jpa_enum_ordinal_not_derived | com.divudi.core.data.PaymentMethod
+REFUSED table RetailSalePrice | jpa_inheritance_not_derived | RetailSalePrice extends entity Price
+REFUSED table Room | jpa_inheritance_not_derived | Room extends entity Category
+REFUSED table RoomCategory | jpa_inheritance_not_derived | RoomCategory extends entity Category
+REFUSED table RoomFacilityCharge | jpa_relation_target_unresolved | com.divudi.core.entity.inward.Room is not a derived table
+REFUSED table RoomFacilityTimedItem | jpa_relation_target_unresolved | com.divudi.core.entity.inward.TimedItem is not a derived table
+REFUSED table Roster | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table Route | jpa_inheritance_not_derived | Route extends entity Department
+REFUSED table RouteOfAdministration | jpa_inheritance_not_derived | RouteOfAdministration extends entity Category
+REFUSED table SHIFTSTAFFREQUIREMENT | jpa_relation_target_unresolved | com.divudi.core.entity.hr.Shift is not a derived table
+REFUSED table STOCKARCHIVE | jpa_relation_target_unresolved | com.divudi.core.entity.pharmacy.ItemBatchArchive is not a derived table
+REFUSED table STOCKHISTORYARCHIVE | jpa_relation_target_unresolved | com.divudi.core.entity.pharmacy.PharmaceuticalBillItem is not a derived table
+REFUSED table SalaryCycle | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table SalaryHold | jpa_lob_not_derived | @Lob
+REFUSED table Sample | jpa_inheritance_not_derived | Sample extends entity Category
+REFUSED table ScheduledProcessConfiguration | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table Service | jpa_inheritance_not_derived | Service extends entity Item
+REFUSED table ServiceCategory | jpa_inheritance_not_derived | ServiceCategory extends entity Category
+REFUSED table ServiceSession | jpa_inheritance_not_derived | ServiceSession extends entity Item
+REFUSED table ServiceSessionInstance | jpa_enum_ordinal_not_derived | com.divudi.core.data.SessionNumberType
+REFUSED table ServiceSessionLeave | jpa_inheritance_not_derived | ServiceSessionLeave extends entity ServiceSession
+REFUSED table ServiceSubCategory | jpa_inheritance_not_derived | ServiceSubCategory extends entity Category
+REFUSED table SessionFee | jpa_inheritance_not_derived | SessionFee extends entity Fee
+REFUSED table SessionInstance | jpa_field_type_not_derived | com.divudi.core.entity.WebUser
+REFUSED table SessionInstanceActivity | jpa_field_type_not_derived | com.divudi.core.entity.BillSession
+REFUSED table SessionNumberGenerator | jpa_inheritance_not_derived | SessionNumberGenerator extends entity Category
+REFUSED table Sex | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table Shift | jpa_relation_target_unresolved | com.divudi.core.entity.hr.Roster is not a derived table
+REFUSED table ShiftAmendment | jpa_relation_target_unresolved | com.divudi.core.entity.Staff is not a derived table
+REFUSED table ShiftPreference | jpa_relation_target_unresolved | com.divudi.core.entity.Staff is not a derived table
+REFUSED table Sms | jpa_lob_not_derived | @Lob
+REFUSED table Speciality | jpa_inheritance_not_derived | Speciality extends entity Category
+REFUSED table Staff | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table StaffBasics | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffEmployment is not a derived table
+REFUSED table StaffCategory | jpa_inheritance_not_derived | StaffCategory extends entity Category
+REFUSED table StaffDesignation | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffEmployment is not a derived table
+REFUSED table StaffEmployeeStatus | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffEmployment is not a derived table
+REFUSED table StaffEmployment | jpa_lob_not_derived | @Lob
+REFUSED table StaffGrade | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffEmployment is not a derived table
+REFUSED table StaffLeave | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table StaffLeaveEntitle | jpa_relation_target_unresolved | com.divudi.core.entity.Staff is not a derived table
+REFUSED table StaffLeaveSystem | jpa_inheritance_not_derived | StaffLeaveSystem extends entity StaffLeave
+REFUSED table StaffMapping | jpa_relation_target_unresolved | com.divudi.core.entity.Staff is not a derived table
+REFUSED table StaffPaysheetComponent | jpa_relation_target_unresolved | com.divudi.core.entity.hr.PaysheetComponent is not a derived table
+REFUSED table StaffSalary | jpa_relation_target_unresolved | com.divudi.core.entity.Staff is not a derived table
+REFUSED table StaffSalaryComponant | jpa_relation_target_unresolved | com.divudi.core.entity.Staff is not a derived table
+REFUSED table StaffShift | jpa_unmodelled_mapping_annotation | @Inheritance
+REFUSED table StaffShiftAmendment | jpa_inheritance_not_derived | StaffShiftAmendment extends entity StaffShift
+REFUSED table StaffShiftExtra | jpa_inheritance_not_derived | StaffShiftExtra extends entity StaffShift
+REFUSED table StaffShiftHistory | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffShift is not a derived table
+REFUSED table StaffShiftReplace | jpa_inheritance_not_derived | StaffShiftReplace extends entity StaffShift
+REFUSED table StaffStaffCategory | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffEmployment is not a derived table
+REFUSED table StaffWorkDay | jpa_relation_target_unresolved | com.divudi.core.entity.Staff is not a derived table
+REFUSED table StaffWorkingDepartment | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffEmployment is not a derived table
+REFUSED table Stock | jpa_relation_target_unresolved | com.divudi.core.entity.pharmacy.ItemBatch is not a derived table
+REFUSED table StockBill | jpa_relation_target_unresolved | com.divudi.core.entity.Bill is not a derived table
+REFUSED table StockHistory | jpa_relation_target_unresolved | com.divudi.core.entity.pharmacy.PharmaceuticalBillItem is not a derived table
+REFUSED table StockVarientBillItem | jpa_relation_target_unresolved | com.divudi.core.entity.Item is not a derived table
+REFUSED table StoreItemCategory | jpa_inheritance_not_derived | StoreItemCategory extends entity Category
+REFUSED table SurgeryType | jpa_inheritance_not_derived | SurgeryType extends entity Category
+REFUSED table TemplateComponent | jpa_lob_not_derived | @Lob
+REFUSED table TestFlag | jpa_inheritance_not_derived | TestFlag extends entity InvestigationItemValue
+REFUSED table TheatreRoom | jpa_inheritance_not_derived | TheatreRoom extends entity PatientRoom
+REFUSED table TheatreService | jpa_inheritance_not_derived | TheatreService extends entity Service
+REFUSED table TimedItem | jpa_inheritance_not_derived | TimedItem extends entity Item
+REFUSED table TimedItemCategory | jpa_inheritance_not_derived | TimedItemCategory extends entity Category
+REFUSED table TimedItemFee | jpa_inheritance_not_derived | TimedItemFee extends entity Fee
+REFUSED table Token | jpa_enum_ordinal_not_derived | com.divudi.core.data.TokenType
+REFUSED table TransferForm | jpa_inheritance_not_derived | TransferForm extends entity HrForm
+REFUSED table TriggerSubscription | jpa_enum_ordinal_not_derived | com.divudi.core.data.TriggerType
+REFUSED table Upload | jpa_column_definition_not_derived | @Column(columnDefinition|table)
+REFUSED table UserFavoriteReport | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table UserIcon | jpa_enum_ordinal_not_derived | com.divudi.core.data.Icon
+REFUSED table UserNotification | jpa_field_type_not_derived | com.divudi.core.entity.Department
+REFUSED table UserPreference | jpa_lob_not_derived | @Lob
+REFUSED table UserStock | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table UserStockContainer | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table VirtualProductIngredient | jpa_relation_target_unresolved | com.divudi.core.entity.pharmacy.Vtm is not a derived table
+REFUSED table Vmp | jpa_inheritance_not_derived | Vmp extends entity PharmaceuticalItem
+REFUSED table Vmpp | jpa_inheritance_not_derived | Vmpp extends entity PharmaceuticalItem
+REFUSED table Vocabulary | jpa_inheritance_not_derived | Vocabulary extends entity Category
+REFUSED table Vtm | jpa_table_option_not_derived | @Table(indexes)
+REFUSED table WebContent | jpa_lob_not_derived | @Lob
+REFUSED table WebTemplate | jpa_lob_not_derived | @Lob
+REFUSED table WebTheme | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table WebUser | jpa_relation_target_unresolved | com.divudi.core.entity.Institution is not a derived table
+REFUSED table WebUserDashboard | jpa_enum_ordinal_not_derived | com.divudi.core.data.Dashboard
+REFUSED table WebUserDefaultLoginPage | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table WebUserDepartment | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table WebUserPasswordHistory | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table WebUserPaymentScheme | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table WebUserPrivilege | jpa_unmodelled_mapping_annotation | @Convert
+REFUSED table WebUserRole | jpa_relation_target_unresolved | com.divudi.core.entity.WebUser is not a derived table
+REFUSED table WebUserRolePrivilege | jpa_unmodelled_mapping_annotation | @Convert
+REFUSED table WebUserRoleUser | jpa_relation_target_unresolved | com.divudi.core.entity.Department is not a derived table
+REFUSED table WebUserRoute | jpa_relation_target_unresolved | com.divudi.core.entity.Route is not a derived table
+REFUSED table WholeSalePrice | jpa_inheritance_not_derived | WholeSalePrice extends entity Price
+REFUSED table WorkingTime | jpa_relation_target_unresolved | com.divudi.core.entity.hr.StaffShift is not a derived table
+REFUSED table WorksheetFormat | jpa_inheritance_not_derived | WorksheetFormat extends entity Category
+REFUSED table WorksheetItem | jpa_inheritance_not_derived | WorksheetItem extends entity ReportItem
+REFUSED table patientmergeaffectedrecord | jpa_relation_target_unresolved | com.divudi.core.entity.PatientMergeRecord is not a derived table
+REFUSED table reportlog | ddl_unparsed | 

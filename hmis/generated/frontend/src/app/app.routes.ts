@@ -1,0 +1,6146 @@
+import { Routes } from '@angular/router';
+import { AaaImportantCodeBlocksComponent } from './aaa-important-code-blocks/aaa-important-code-blocks.component';
+import { AboutSoftwareComponent } from './about-software/about-software.component';
+import { AcceptSamplesComponent } from './accept-samples/accept-samples.component';
+import { ActivateInstitutionsComponent } from './activate-institutions/activate-institutions.component';
+import { ActiveShiftsComponent } from './active-shifts/active-shifts.component';
+import { AddComponent } from './add/add.component';
+import { AddBookingComponent } from './add-booking/add-booking.component';
+import { AddDefaultServiceDepartmentComponent } from './add-default-service-department/add-default-service-department.component';
+import { AddFamilyComponent } from './add-family/add-family.component';
+import { AddManyIxComponent } from './add-many-ix/add-many-ix.component';
+import { AddToStockBillsComponent } from './add-to-stock-bills/add-to-stock-bills.component';
+import { AdditionalFormReportVeificationComponent } from './additional-form-report-veification/additional-form-report-veification.component';
+import { AdminAllBillTypeBillsComponent } from './admin-all-bill-type-bills/admin-all-bill-type-bills.component';
+import { AdminAllBillTypeBills1Component } from './admin-all-bill-type-bills-1/admin-all-bill-type-bills-1.component';
+import { AdminAmpComponent } from './admin-amp/admin-amp.component';
+import { AdminBulkDeleteComponent } from './admin-bulk-delete/admin-bulk-delete.component';
+import { AdminChangePaymentmethodComponent } from './admin-change-paymentmethod/admin-change-paymentmethod.component';
+import { AdminDataAdministrationComponent } from './admin-data-administration/admin-data-administration.component';
+import { AdminDiagnosesComponent } from './admin-diagnoses/admin-diagnoses.component';
+import { AdminDiscountsComponent } from './admin-discounts/admin-discounts.component';
+import { AdminDoctorConsultantComponent } from './admin-doctor-consultant/admin-doctor-consultant.component';
+import { AdminDoctorConsultant1Component } from './admin-doctor-consultant-1/admin-doctor-consultant-1.component';
+import { AdminDoctorSpecialityComponent } from './admin-doctor-speciality/admin-doctor-speciality.component';
+import { AdminEditStaffBalanceComponent } from './admin-edit-staff-balance/admin-edit-staff-balance.component';
+import { AdminFeesComponent } from './admin-fees/admin-fees.component';
+import { AdminFunctionsComponent } from './admin-functions/admin-functions.component';
+import { AdminInpatientsIndexComponent } from './admin-inpatients-index/admin-inpatients-index.component';
+import { AdminInstitutionsIndexComponent } from './admin-institutions-index/admin-institutions-index.component';
+import { AdminItemsComponent } from './admin-items/admin-items.component';
+import { AdminItemsIndexComponent } from './admin-items-index/admin-items-index.component';
+import { AdminItemsItemsComponent } from './admin-items-items/admin-items-items.component';
+import { AdminLimsIndexComponent } from './admin-lims-index/admin-lims-index.component';
+import { AdminManageDashboardsComponent } from './admin-manage-dashboards/admin-manage-dashboards.component';
+import { AdminManageStaffIndexComponent } from './admin-manage-staff-index/admin-manage-staff-index.component';
+import { AdminMangeApplicationOptionsComponent } from './admin-mange-application-options/admin-mange-application-options.component';
+import { AdminMangeApplicationPreferencesComponent } from './admin-mange-application-preferences/admin-mange-application-preferences.component';
+import { AdminMangeDepartmentOptionsComponent } from './admin-mange-department-options/admin-mange-department-options.component';
+import { AdminMangeDepartmentPreferencesComponent } from './admin-mange-department-preferences/admin-mange-department-preferences.component';
+import { AdminMangeInstitutionOptionsComponent } from './admin-mange-institution-options/admin-mange-institution-options.component';
+import { AdminMangeInstitutionsPreferencesComponent } from './admin-mange-institutions-preferences/admin-mange-institutions-preferences.component';
+import { AdminMangeUserOptionsComponent } from './admin-mange-user-options/admin-mange-user-options.component';
+import { AdminMembershipSchemeComponent } from './admin-membership-scheme/admin-membership-scheme.component';
+import { AdminOpdBillDiscountComponent } from './admin-opd-bill-discount/admin-opd-bill-discount.component';
+import { AdminPricingIndexComponent } from './admin-pricing-index/admin-pricing-index.component';
+import { AdminProcessDefinitionsComponent } from './admin-process-definitions/admin-process-definitions.component';
+import { AdminProcessStepActionDefinitionsComponent } from './admin-process-step-action-definitions/admin-process-step-action-definitions.component';
+import { AdminProcessStepDefinitionsComponent } from './admin-process-step-definitions/admin-process-step-definitions.component';
+import { AdminRelationshipsComponent } from './admin-relationships/admin-relationships.component';
+import { AdminSpecialityComponent } from './admin-speciality/admin-speciality.component';
+import { AdminStaffConvertSpecialitiesComponent } from './admin-staff-convert-specialities/admin-staff-convert-specialities.component';
+import { AdminStaffListComponent } from './admin-staff-list/admin-staff-list.component';
+import { AdminStaffSignatureUrlComponent } from './admin-staff-signature-url/admin-staff-signature-url.component';
+import { AdminStaffViewSignatureComponent } from './admin-staff-view-signature/admin-staff-view-signature.component';
+import { AdminUserStaffComponent } from './admin-user-staff/admin-user-staff.component';
+import { AdminUsersIndexComponent } from './admin-users-index/admin-users-index.component';
+import { AdmissionBookComponent } from './admission-book/admission-book.component';
+import { AdmissionBookAllComponent } from './admission-book-all/admission-book-all.component';
+import { AdmissionCategoryWiseAdmissionComponent } from './admission-category-wise-admission/admission-category-wise-admission.component';
+import { AdmissionCategoryWiseAdmissionPrintViewComponent } from './admission-category-wise-admission-print-view/admission-category-wise-admission-print-view.component';
+import { AdmissionCountConsultantWiseComponent } from './admission-count-consultant-wise/admission-count-consultant-wise.component';
+import { AdmissionCountConsultantWisePrintComponent } from './admission-count-consultant-wise-print/admission-count-consultant-wise-print.component';
+import { AdmissionCountPaymentTypeWiseComponent } from './admission-count-payment-type-wise/admission-count-payment-type-wise.component';
+import { AdmissionDischargeReportComponent } from './admission-discharge-report/admission-discharge-report.component';
+import { AdmissionDischargeReportPrintComponent } from './admission-discharge-report-print/admission-discharge-report-print.component';
+import { AdmissionDocumentsComponent } from './admission-documents/admission-documents.component';
+import { AdmissionEventHistoryComponent } from './admission-event-history/admission-event-history.component';
+import { AdmissionFormsComponent } from './admission-forms/admission-forms.component';
+import { AdmissionProfileComponent } from './admission-profile/admission-profile.component';
+import { AdmissionSentEmailsComponent } from './admission-sent-emails/admission-sent-emails.component';
+import { AdmitRoomComponent } from './admit-room/admit-room.component';
+import { AfterStockTakingComponent } from './after-stock-taking/after-stock-taking.component';
+import { AgencyComponent } from './agency/agency.component';
+import { AgencyBillSearchOwnComponent } from './agency-bill-search-own/agency-bill-search-own.component';
+import { AgencyCreditNoteBillComponent } from './agency-credit-note-bill/agency-credit-note-bill.component';
+import { AgencyCreditNoteBillCancelComponent } from './agency-credit-note-bill-cancel/agency-credit-note-bill-cancel.component';
+import { AgencyCreditNoteBillReprintComponent } from './agency-credit-note-bill-reprint/agency-credit-note-bill-reprint.component';
+import { AgencyCreditNoteBillSearchOwnComponent } from './agency-credit-note-bill-search-own/agency-credit-note-bill-search-own.component';
+import { AgencyDebitNoteBillComponent } from './agency-debit-note-bill/agency-debit-note-bill.component';
+import { AgencyDebitNoteBillCancelComponent } from './agency-debit-note-bill-cancel/agency-debit-note-bill-cancel.component';
+import { AgencyDebitNoteBillReprintComponent } from './agency-debit-note-bill-reprint/agency-debit-note-bill-reprint.component';
+import { AgencyDepositBillComponent } from './agency-deposit-bill/agency-deposit-bill.component';
+import { AgencyDepositBillCancellationComponent } from './agency-deposit-bill-cancellation/agency-deposit-bill-cancellation.component';
+import { AgencyDepositBillReprintComponent } from './agency-deposit-bill-reprint/agency-deposit-bill-reprint.component';
+import { AgencyDirectFundBillReprintComponent } from './agency-direct-fund-bill-reprint/agency-direct-fund-bill-reprint.component';
+import { AgencyManagementComponent } from './agency-management/agency-management.component';
+import { AgencyManagementAgencyStatementComponent } from './agency-management-agency-statement/agency-management-agency-statement.component';
+import { AgencyManagementBillCancelComponent } from './agency-management-bill-cancel/agency-management-bill-cancel.component';
+import { AgencyManagementBillPrintComponent } from './agency-management-bill-print/agency-management-bill-print.component';
+import { AgencyManagementBillRefundComponent } from './agency-management-bill-refund/agency-management-bill-refund.component';
+import { AgencyManagementBillReprintComponent } from './agency-management-bill-reprint/agency-management-bill-reprint.component';
+import { AgencyManagementViewCcBillCancellationViewComponent } from './agency-management-view-cc-bill-cancellation-view/agency-management-view-cc-bill-cancellation-view.component';
+import { AgencyManagementViewCcBillRefundViewComponent } from './agency-management-view-cc-bill-refund-view/agency-management-view-cc-bill-refund-view.component';
+import { AgencyManagementViewCcBillViewComponent } from './agency-management-view-cc-bill-view/agency-management-view-cc-bill-view.component';
+import { AgencyManagementViewCcCreditNoteCancellationViewComponent } from './agency-management-view-cc-credit-note-cancellation-view/agency-management-view-cc-credit-note-cancellation-view.component';
+import { AgencyManagementViewCcCreditNoteViewComponent } from './agency-management-view-cc-credit-note-view/agency-management-view-cc-credit-note-view.component';
+import { AgencyManagementViewCcDebitNoteCancellationViewComponent } from './agency-management-view-cc-debit-note-cancellation-view/agency-management-view-cc-debit-note-cancellation-view.component';
+import { AgencyManagementViewCcDebitNoteViewComponent } from './agency-management-view-cc-debit-note-view/agency-management-view-cc-debit-note-view.component';
+import { AgencyManagementViewCcPaymentCancellationBillViewComponent } from './agency-management-view-cc-payment-cancellation-bill-view/agency-management-view-cc-payment-cancellation-bill-view.component';
+import { AgencyManagementViewCcPaymentMadeBillViewComponent } from './agency-management-view-cc-payment-made-bill-view/agency-management-view-cc-payment-made-bill-view.component';
+import { AgencyManagementViewCcPaymentMadeCancellationBillViewComponent } from './agency-management-view-cc-payment-made-cancellation-bill-view/agency-management-view-cc-payment-made-cancellation-bill-view.component';
+import { AgencyManagementViewCcPaymentReceivedBillViewComponent } from './agency-management-view-cc-payment-received-bill-view/agency-management-view-cc-payment-received-bill-view.component';
+import { AgencyNoteBillSearchOwnComponent } from './agency-note-bill-search-own/agency-note-bill-search-own.component';
+import { AgencyRefereceBookComponent } from './agency-referece-book/agency-referece-book.component';
+import { AgencyReportAgentHistoryComponent } from './agency-report-agent-history/agency-report-agent-history.component';
+import { AgencySearchBillOwnComponent } from './agency-search-bill-own/agency-search-bill-own.component';
+import { AgencyUpdateCreditLimitComponent } from './agency-update-credit-limit/agency-update-credit-limit.component';
+import { AgencyUploadComponent } from './agency-upload/agency-upload.component';
+import { AgentBillCancelComponent } from './agent-bill-cancel/agent-bill-cancel.component';
+import { AgentBillReprintComponent } from './agent-bill-reprint/agent-bill-reprint.component';
+import { AgentBillSearchOwnComponent } from './agent-bill-search-own/agent-bill-search-own.component';
+import { AgentChannelBookingsComponent } from './agent-channel-bookings/agent-channel-bookings.component';
+import { AgentChannelBookingsPrintComponent } from './agent-channel-bookings-print/agent-channel-bookings-print.component';
+import { AgentRefereceBookComponent } from './agent-referece-book/agent-referece-book.component';
+import { AiChatComponent } from './ai-chat/ai-chat.component';
+import { AllAuditEventsComponent } from './all-audit-events/all-audit-events.component';
+import { AllBillsComponent } from './all-bills/all-bills.component';
+import { AllCashierShiftsComponent } from './all-cashier-shifts/all-cashier-shifts.component';
+import { AllCashierSummaryComponent } from './all-cashier-summary/all-cashier-summary.component';
+import { AllCashierSummaryPreviewComponent } from './all-cashier-summary-preview/all-cashier-summary-preview.component';
+import { AllCashierSummaryPrintComponent } from './all-cashier-summary-print/all-cashier-summary-print.component';
+import { AllDepartmentSaleReportComponent } from './all-department-sale-report/all-department-sale-report.component';
+import { AllDoctorChannelComponent } from './all-doctor-channel/all-doctor-channel.component';
+import { AllDrawersComponent } from './all-drawers/all-drawers.component';
+import { AllFinancialTransactionSummaryComponent } from './all-financial-transaction-summary/all-financial-transaction-summary.component';
+import { AllFinancialTransactionSummaryByUserComponent } from './all-financial-transaction-summary-by-user/all-financial-transaction-summary-by-user.component';
+import { AllItemMovementSummaryComponent } from './all-item-movement-summary/all-item-movement-summary.component';
+import { AllPaymentByCreatedDateDischargedOnlyComponent } from './all-payment-by-created-date-discharged-only/all-payment-by-created-date-discharged-only.component';
+import { AllTransactionSummeryComponent } from './all-transaction-summery/all-transaction-summery.component';
+import { AllUsersDrawerHistoryComponent } from './all-users-drawer-history/all-users-drawer-history.component';
+import { AlternativeReportSelectorComponent } from './alternative-report-selector/alternative-report-selector.component';
+import { AmcReportComponent } from './amc-report/amc-report.component';
+import { AmpAuditEventsComponent } from './amp-audit-events/amp-audit-events.component';
+import { AmpListComponent } from './amp-list/amp-list.component';
+import { AmpMultipleComponent } from './amp-multiple/amp-multiple.component';
+import { AmppComponent } from './ampp/ampp.component';
+import { AmppAuditEventsComponent } from './ampp-audit-events/ampp-audit-events.component';
+import { AmppListComponent } from './ampp-list/ampp-list.component';
+import { AmppMultipleComponent } from './ampp-multiple/ampp-multiple.component';
+import { AmpsComponent } from './amps/amps.component';
+import { AnalyticsBillFeesComponent } from './analytics-bill-fees/analytics-bill-fees.component';
+import { AnalyticsCommonFiltersComponent } from './analytics-common-filters/analytics-common-filters.component';
+import { AnalyticsDayEndSummeryComponent } from './analytics-day-end-summery/analytics-day-end-summery.component';
+import { AnalyticsIncomeBreakdownByCategoryComponent } from './analytics-income-breakdown-by-category/analytics-income-breakdown-by-category.component';
+import { AnalyticsOpdIndexComponent } from './analytics-opd-index/analytics-opd-index.component';
+import { AnalyticsPatientInvestigationsComponent } from './analytics-patient-investigations/analytics-patient-investigations.component';
+import { AnalyticsPaymentsComponent } from './analytics-payments/analytics-payments.component';
+import { AnalyticsShiftEndSummaryBreakdownComponent } from './analytics-shift-end-summary-breakdown/analytics-shift-end-summary-breakdown.component';
+import { AnalyzerTestComponent } from './analyzer-test/analyzer-test.component';
+import { AnnualTestStatisticsComponent } from './annual-test-statistics/annual-test-statistics.component';
+import { AppointmentAdmitComponent } from './appointment-admit/appointment-admit.component';
+import { AppointmentDepositConversionComponent } from './appointment-deposit-conversion/appointment-deposit-conversion.component';
+import { AppointmentManagementComponent } from './appointment-management/appointment-management.component';
+import { AppointmentScheduleDateOverridesComponent } from './appointment-schedule-date-overrides/appointment-schedule-date-overrides.component';
+import { AppointmentScheduleTemplatesComponent } from './appointment-schedule-templates/appointment-schedule-templates.component';
+import { ApproveBillForPaymentComponent } from './approve-bill-for-payment/approve-bill-for-payment.component';
+import { ApproveSupplierPaymentComponent } from './approve-supplier-payment/approve-supplier-payment.component';
+import { ArchiveItemBatchComponent } from './archive-item-batch/archive-item-batch.component';
+import { ArchiveStockHistoryComponent } from './archive-stock-history/archive-stock-history.component';
+import { AreaComponent } from './area/area.component';
+import { AssestAmcExpiryReportComponent } from './assest-amc-expiry-report/assest-amc-expiry-report.component';
+import { AssestTransferReportComponent } from './assest-transfer-report/assest-transfer-report.component';
+import { AssetCategoryCreateComponent } from './asset-category-create/asset-category-create.component';
+import { AssetCategoryEditComponent } from './asset-category-edit/asset-category-edit.component';
+import { AssetCategoryListComponent } from './asset-category-list/asset-category-list.component';
+import { AssetCategoryViewComponent } from './asset-category-view/asset-category-view.component';
+import { AssetGrnReportComponent } from './asset-grn-report/asset-grn-report.component';
+import { AssetRegisterComponent } from './asset-register/asset-register.component';
+import { AssetWarrantyExpireReportComponent } from './asset-warranty-expire-report/asset-warranty-expire-report.component';
+import { AssignFeeListsToCollectingCentresComponent } from './assign-fee-lists-to-collecting-centres/assign-fee-lists-to-collecting-centres.component';
+import { AtcComponent } from './atc/atc.component';
+import { AtcMultipleComponent } from './atc-multiple/atc-multiple.component';
+import { AtmComponent } from './atm/atm.component';
+import { AtmAuditEventsComponent } from './atm-audit-events/atm-audit-events.component';
+import { AtmDtoComponent } from './atm-dto/atm-dto.component';
+import { AtmListComponent } from './atm-list/atm-list.component';
+import { AtmMultipleComponent } from './atm-multiple/atm-multiple.component';
+import { AtmsComponent } from './atms/atms.component';
+import { AttendanceReportComponent } from './attendance-report/attendance-report.component';
+import { AuditEventListComponent } from './audit-event-list/audit-event-list.component';
+import { AutoOrderingByAllItemsComponent } from './auto-ordering-by-all-items/auto-ordering-by-all-items.component';
+import { AutoOrderingByDistributorComponent } from './auto-ordering-by-distributor/auto-ordering-by-distributor.component';
+import { AutoOrderingByItemsBelowRolComponent } from './auto-ordering-by-items-below-rol/auto-ordering-by-items-below-rol.component';
+import { AutoOrderingBySelectedItemsComponent } from './auto-ordering-by-selected-items/auto-ordering-by-selected-items.component';
+import { BankAccountComponent } from './bank-account/bank-account.component';
+import { BankingBranchComponent } from './banking-branch/banking-branch.component';
+import { BatchBillCancelComponent } from './batch-bill-cancel/batch-bill-cancel.component';
+import { BatchBillListComponent } from './batch-bill-list/batch-bill-list.component';
+import { BedOccupencyDashboardComponent } from './bed-occupency-dashboard/bed-occupency-dashboard.component';
+import { BeforeStockTakingComponent } from './before-stock-taking/before-stock-taking.component';
+import { BeforeStockTakingPrintComponent } from './before-stock-taking-print/before-stock-taking-print.component';
+import { BhtBillCancelComponent } from './bht-bill-cancel/bht-bill-cancel.component';
+import { BhtDepositByCreatedDateAllComponent } from './bht-deposit-by-created-date-all/bht-deposit-by-created-date-all.component';
+import { BhtDepositByCreatedDateDischargedComponent } from './bht-deposit-by-created-date-discharged/bht-deposit-by-created-date-discharged.component';
+import { BhtDepositByCreatedDateDischargedAboveComponent } from './bht-deposit-by-created-date-discharged-above/bht-deposit-by-created-date-discharged-above.component';
+import { BhtDepositByCreatedDateDischargedAllComponent } from './bht-deposit-by-created-date-discharged-all/bht-deposit-by-created-date-discharged-all.component';
+import { BhtDepositByCreatedDateNotDischargeComponent } from './bht-deposit-by-created-date-not-discharge/bht-deposit-by-created-date-not-discharge.component';
+import { BhtDepositByDischargeDateComponent } from './bht-deposit-by-discharge-date/bht-deposit-by-discharge-date.component';
+import { BhtDepositByDischargeDateAndCreatedDateComponent } from './bht-deposit-by-discharge-date-and-created-date/bht-deposit-by-discharge-date-and-created-date.component';
+import { BhtDepositOfAdmittedPatientComponent } from './bht-deposit-of-admitted-patient/bht-deposit-of-admitted-patient.component';
+import { BhtDepositOfNotDischargedPatientComponent } from './bht-deposit-of-not-discharged-patient/bht-deposit-of-not-discharged-patient.component';
+import { BhtDepositOfNotDischargedPatientByBhtComponent } from './bht-deposit-of-not-discharged-patient-by-bht/bht-deposit-of-not-discharged-patient-by-bht.component';
+import { BhtIssueComponent } from './bht-issue/bht-issue.component';
+import { BhtIssuePrintComponent } from './bht-issue-print/bht-issue-print.component';
+import { BhtLabInvestigationListComponent } from './bht-lab-investigation-list/bht-lab-investigation-list.component';
+import { BhtSummeryLetterComponent } from './bht-summery-letter/bht-summery-letter.component';
+import { BillAdminComponent } from './bill-admin/bill-admin.component';
+import { BillAllViewComponent } from './bill-all-view/bill-all-view.component';
+import { BillCancelRequestApprovelComponent } from './bill-cancel-request-approvel/bill-cancel-request-approvel.component';
+import { BillCancelRequestCancelComponent } from './bill-cancel-request-cancel/bill-cancel-request-cancel.component';
+import { BillChangeFromInstitutionComponent } from './bill-change-from-institution/bill-change-from-institution.component';
+import { BillContactNumbers1Component } from './bill-contact-numbers-1/bill-contact-numbers-1.component';
+import { BillCountListComponent } from './bill-count-list/bill-count-list.component';
+import { BillDealorComponent } from './bill-dealor/bill-dealor.component';
+import { BillDealorAllComponent } from './bill-dealor-all/bill-dealor-all.component';
+import { BillDeptidEditorComponent } from './bill-deptid-editor/bill-deptid-editor.component';
+import { BillExpensesComponent } from './bill-expenses/bill-expenses.component';
+import { BillItemListComponent } from './bill-item-list/bill-item-list.component';
+import { BillItemListPrintComponent } from './bill-item-list-print/bill-item-list-print.component';
+import { BillItemReportComponent } from './bill-item-report/bill-item-report.component';
+import { BillItemReportPrintComponent } from './bill-item-report-print/bill-item-report-print.component';
+import { BillItemsComponent } from './bill-items/bill-items.component';
+import { BillPaymentOpdComponent } from './bill-payment-opd/bill-payment-opd.component';
+import { BillPaymentsComponent } from './bill-payments/bill-payments.component';
+import { BillPrintAdvanceComponent } from './bill-print-advance/bill-print-advance.component';
+import { BillReturnPrintComponent } from './bill-return-print/bill-return-print.component';
+import { BillSummeryComponent } from './bill-summery/bill-summery.component';
+import { BillSummery1Component } from './bill-summery-1/bill-summery-1.component';
+import { BillTypeIncomeComponent } from './bill-type-income/bill-type-income.component';
+import { BillTypeSummeryComponent } from './bill-type-summery/bill-type-summery.component';
+import { BillTypesComponent } from './bill-types/bill-types.component';
+import { BillViewComponent } from './bill-view/bill-view.component';
+import { BillWiseItemMovementReportComponent } from './bill-wise-item-movement-report/bill-wise-item-movement-report.component';
+import { BillfeeTypeSummeryComponent } from './billfee-type-summery/billfee-type-summery.component';
+import { BillsByItemCategoryComponent } from './bills-by-item-category/bills-by-item-category.component';
+import { BillsDtoComponent } from './bills-dto/bills-dto.component';
+import { BillsWithErrorsComponent } from './bills-with-errors/bills-with-errors.component';
+import { BinCardComponent } from './bin-card/bin-card.component';
+import { BinCardBatchComponent } from './bin-card-batch/bin-card-batch.component';
+import { BinCardDtoComponent } from './bin-card-dto/bin-card-dto.component';
+import { BinCardItemComponent } from './bin-card-item/bin-card-item.component';
+import { BulkHospitalFeeEditComponent } from './bulk-hospital-fee-edit/bulk-hospital-fee-edit.component';
+import { BulkUpdateItemsFeesComponent } from './bulk-update-items-fees/bulk-update-items-fees.component';
+import { CalculationComponent } from './calculation/calculation.component';
+import { CalendarComponent } from './calendar/calendar.component';
+import { CancelBillDealorComponent } from './cancel-bill-dealor/cancel-bill-dealor.component';
+import { CancellationBillsComponent } from './cancellation-bills/cancellation-bills.component';
+import { CancelledOpdBatchBillComponent } from './cancelled-opd-batch-bill/cancelled-opd-batch-bill.component';
+import { CancelledOpdBillComponent } from './cancelled-opd-bill/cancelled-opd-bill.component';
+import { CaptureComponentComponent } from './capture-component/capture-component.component';
+import { CaptureComponentsComponent } from './capture-components/capture-components.component';
+import { CardPaymentsComponent } from './card-payments/card-payments.component';
+import { CashBookEntryComponent } from './cash-book-entry/cash-book-entry.component';
+import { CashBookSummeryDepartmentComponent } from './cash-book-summery-department/cash-book-summery-department.component';
+import { CashBookSummeryInstitutionComponent } from './cash-book-summery-institution/cash-book-summery-institution.component';
+import { CashBookSummerySiteComponent } from './cash-book-summery-site/cash-book-summery-site.component';
+import { CashInCancelComponent } from './cash-in-cancel/cash-in-cancel.component';
+import { CashInOutLedgerComponent } from './cash-in-out-ledger/cash-in-out-ledger.component';
+import { CashInReprintComponent } from './cash-in-reprint/cash-in-reprint.component';
+import { CashInwardAccessComponent } from './cash-inward-access/cash-inward-access.component';
+import { CashInwardAccessAgeComponent } from './cash-inward-access-age/cash-inward-access-age.component';
+import { CashInwardExcessComponent } from './cash-inward-excess/cash-inward-excess.component';
+import { CashInwardExcessAgeComponent } from './cash-inward-excess-age/cash-inward-excess-age.component';
+import { CashOutCancelComponent } from './cash-out-cancel/cash-out-cancel.component';
+import { CashOutReprintComponent } from './cash-out-reprint/cash-out-reprint.component';
+import { CashTransactionAdministrationComponent } from './cash-transaction-administration/cash-transaction-administration.component';
+import { CashTransactionDrawerComponent } from './cash-transaction-drawer/cash-transaction-drawer.component';
+import { CashTransactionReportComponent } from './cash-transaction-report/cash-transaction-report.component';
+import { CashierCashierSummaryComponent } from './cashier-cashier-summary/cashier-cashier-summary.component';
+import { CashierDetailedComponent } from './cashier-detailed/cashier-detailed.component';
+import { CashierDrawerEntryHistoryComponent } from './cashier-drawer-entry-history/cashier-drawer-entry-history.component';
+import { CashierIncomeBillComponent } from './cashier-income-bill/cashier-income-bill.component';
+import { CashierReportsCashierSummaryComponent } from './cashier-reports-cashier-summary/cashier-reports-cashier-summary.component';
+import { CashierReportsShiftEndCashInHandPrintComponent } from './cashier-reports-shift-end-cash-in-hand-print/cashier-reports-shift-end-cash-in-hand-print.component';
+import { CashierShiftBillSearchComponent } from './cashier-shift-bill-search/cashier-shift-bill-search.component';
+import { CashierShiftEndCashInHandPrintComponent } from './cashier-shift-end-cash-in-hand-print/cashier-shift-end-cash-in-hand-print.component';
+import { CashierShiftEndSummaryBreakdownComponent } from './cashier-shift-end-summary-breakdown/cashier-shift-end-summary-breakdown.component';
+import { CategoryListComponent } from './category-list/category-list.component';
+import { CategorySessionCountsComponent } from './category-session-counts/category-session-counts.component';
+import { CbssComponent } from './cbss/cbss.component';
+import { CcBillCancelRequestComponent } from './cc-bill-cancel-request/cc-bill-cancel-request.component';
+import { CcBillCancelRequestApprovelComponent } from './cc-bill-cancel-request-approvel/cc-bill-cancel-request-approvel.component';
+import { CcBillCancellationRequestCancelComponent } from './cc-bill-cancellation-request-cancel/cc-bill-cancellation-request-cancel.component';
+import { CcBillItemListComponent } from './cc-bill-item-list/cc-bill-item-list.component';
+import { CcBillReprintViewComponent } from './cc-bill-reprint-view/cc-bill-reprint-view.component';
+import { CcBillReturnPrintComponent } from './cc-bill-return-print/cc-bill-return-print.component';
+import { CcBookEditHistoryComponent } from './cc-book-edit-history/cc-book-edit-history.component';
+import { CcDepositBillAdminComponent } from './cc-deposit-bill-admin/cc-deposit-bill-admin.component';
+import { CcDepositBillReprintComponent } from './cc-deposit-bill-reprint/cc-deposit-bill-reprint.component';
+import { CcInvestigationListComponent } from './cc-investigation-list/cc-investigation-list.component';
+import { CcOriginalBillReprintComponent } from './cc-original-bill-reprint/cc-original-bill-reprint.component';
+import { CcPaymentCancelComponent } from './cc-payment-cancel/cc-payment-cancel.component';
+import { CcRefereceBookComponent } from './cc-referece-book/cc-referece-book.component';
+import { CcRepaymentBillReprintComponent } from './cc-repayment-bill-reprint/cc-repayment-bill-reprint.component';
+import { CcSelfAboutComponent } from './cc-self-about/cc-self-about.component';
+import { CcSelfAuthenticatorComponent } from './cc-self-authenticator/cc-self-authenticator.component';
+import { CcSelfBillComponent } from './cc-self-bill/cc-self-bill.component';
+import { CcSelfBillCancelComponent } from './cc-self-bill-cancel/cc-self-bill-cancel.component';
+import { CcSelfBillOriginalPrintComponent } from './cc-self-bill-original-print/cc-self-bill-original-print.component';
+import { CcSelfBillPrintComponent } from './cc-self-bill-print/cc-self-bill-print.component';
+import { CcSelfBillRefundComponent } from './cc-self-bill-refund/cc-self-bill-refund.component';
+import { CcSelfBillReprintComponent } from './cc-self-bill-reprint/cc-self-bill-reprint.component';
+import { CcSelfChangePasswordComponent } from './cc-self-change-password/cc-self-change-password.component';
+import { CcSelfIndexComponent } from './cc-self-index/cc-self-index.component';
+import { CcSelfReceiptReportComponent } from './cc-self-receipt-report/cc-self-receipt-report.component';
+import { CcSelfReceiptReportPrintComponent } from './cc-self-receipt-report-print/cc-self-receipt-report-print.component';
+import { CcSelfReportPrintComponent } from './cc-self-report-print/cc-self-report-print.component';
+import { CcSelfReportsComponent } from './cc-self-reports/cc-self-reports.component';
+import { CcSelfSampleManagementComponent } from './cc-self-sample-management/cc-self-sample-management.component';
+import { CcSelfSearchBillsComponent } from './cc-self-search-bills/cc-self-search-bills.component';
+import { CcSelfStatementComponent } from './cc-self-statement/cc-self-statement.component';
+import { CcSelfUnauthorizedComponent } from './cc-self-unauthorized/cc-self-unauthorized.component';
+import { CcSelfUploadReportPrintComponent } from './cc-self-upload-report-print/cc-self-upload-report-print.component';
+import { CcUpdateCreditLimitComponent } from './cc-update-credit-limit/cc-update-credit-limit.component';
+import { ChangeCategoriesComponent } from './change-categories/change-categories.component';
+import { ChangeMembershipComponent } from './change-membership/change-membership.component';
+import { ChannelAbsentViewTodayComponent } from './channel-absent-view-today/channel-absent-view-today.component';
+import { ChannelAgentCreditBulkUpdateComponent } from './channel-agent-credit-bulk-update/channel-agent-credit-bulk-update.component';
+import { ChannelAgentRefereceBookComponent } from './channel-agent-referece-book/channel-agent-referece-book.component';
+import { ChannelAllDoctorBookingsComponent } from './channel-all-doctor-bookings/channel-all-doctor-bookings.component';
+import { ChannelAllDoctorBookingsPrintComponent } from './channel-all-doctor-bookings-print/channel-all-doctor-bookings-print.component';
+import { ChannelAllDoctorChannelComponent } from './channel-all-doctor-channel/channel-all-doctor-channel.component';
+import { ChannelBillSearchComponent } from './channel-bill-search/channel-bill-search.component';
+import { ChannelBillSessionTransferComponent } from './channel-bill-session-transfer/channel-bill-session-transfer.component';
+import { ChannelBookedListComponent } from './channel-booked-list/channel-booked-list.component';
+import { ChannelBookingComponent } from './channel-booking/channel-booking.component';
+import { ChannelBookingByDateComponent } from './channel-booking-by-date/channel-booking-by-date.component';
+import { ChannelBookingByMonthComponent } from './channel-booking-by-month/channel-booking-by-month.component';
+import { ChannelBookingEditingAppoinmentCountComponent } from './channel-booking-editing-appoinment-count/channel-booking-editing-appoinment-count.component';
+import { ChannelBookingOnlineSuccessComponent } from './channel-booking-online-success/channel-booking-online-success.component';
+import { ChannelBookingPastComponent } from './channel-booking-past/channel-booking-past.component';
+import { ChannelBookingPastOldComponent } from './channel-booking-past-old/channel-booking-past-old.component';
+import { ChannelBookingUserPerformanceComponent } from './channel-booking-user-performance/channel-booking-user-performance.component';
+import { ChannelCancelViewTodayComponent } from './channel-cancel-view-today/channel-cancel-view-today.component';
+import { ChannelCardIncomePrintComponent } from './channel-card-income-print/channel-card-income-print.component';
+import { ChannelCardSummeryReportComponent } from './channel-card-summery-report/channel-card-summery-report.component';
+import { ChannelChannelDoctorViewComponent } from './channel-channel-doctor-view/channel-channel-doctor-view.component';
+import { ChannelChannelNurseViewComponent } from './channel-channel-nurse-view/channel-channel-nurse-view.component';
+import { ChannelChannelPatientViewTodayComponent } from './channel-channel-patient-view-today/channel-channel-patient-view-today.component';
+import { ChannelChannelSchedulingIndexComponent } from './channel-channel-scheduling-index/channel-channel-scheduling-index.component';
+import { ChannelChannelUserViewComponent } from './channel-channel-user-view/channel-channel-user-view.component';
+import { ChannelChannelViewsIndexComponent } from './channel-channel-views-index/channel-channel-views-index.component';
+import { ChannelCreditNoteBillComponent } from './channel-credit-note-bill/channel-credit-note-bill.component';
+import { ChannelCreditNoteBillCancelComponent } from './channel-credit-note-bill-cancel/channel-credit-note-bill-cancel.component';
+import { ChannelCreditNoteBillReprintComponent } from './channel-credit-note-bill-reprint/channel-credit-note-bill-reprint.component';
+import { ChannelCreditNoteBillSearchOwnComponent } from './channel-credit-note-bill-search-own/channel-credit-note-bill-search-own.component';
+import { ChannelDebitNoteBillComponent } from './channel-debit-note-bill/channel-debit-note-bill.component';
+import { ChannelDebitNoteBillCancelComponent } from './channel-debit-note-bill-cancel/channel-debit-note-bill-cancel.component';
+import { ChannelDebitNoteBillReprintComponent } from './channel-debit-note-bill-reprint/channel-debit-note-bill-reprint.component';
+import { ChannelDebitNoteBillSearchOwnComponent } from './channel-debit-note-bill-search-own/channel-debit-note-bill-search-own.component';
+import { ChannelDisplayComponent } from './channel-display/channel-display.component';
+import { ChannelDoctorComponent } from './channel-doctor/channel-doctor.component';
+import { ChannelDoctorLeaveComponent } from './channel-doctor-leave/channel-doctor-leave.component';
+import { ChannelDoctorLeaveByDateComponent } from './channel-doctor-leave-by-date/channel-doctor-leave-by-date.component';
+import { ChannelDoctorLeaveByServiceSessionComponent } from './channel-doctor-leave-by-service-session/channel-doctor-leave-by-service-session.component';
+import { ChannelDoctorSessionReportComponent } from './channel-doctor-session-report/channel-doctor-session-report.component';
+import { ChannelDoctorViewPastComponent } from './channel-doctor-view-past/channel-doctor-view-past.component';
+import { ChannelDoctorViewTodayComponent } from './channel-doctor-view-today/channel-doctor-view-today.component';
+import { ChannelDoctorViewToday1Component } from './channel-doctor-view-today-1/channel-doctor-view-today-1.component';
+import { ChannelDoctorViewTodayAllComponent } from './channel-doctor-view-today-all/channel-doctor-view-today-all.component';
+import { ChannelDoctorViewTodayAll1Component } from './channel-doctor-view-today-all-1/channel-doctor-view-today-all-1.component';
+import { ChannelExpensesBillComponent } from './channel-expenses-bill/channel-expenses-bill.component';
+import { ChannelExpensesBillCancelComponent } from './channel-expenses-bill-cancel/channel-expenses-bill-cancel.component';
+import { ChannelExpensesBillReprintComponent } from './channel-expenses-bill-reprint/channel-expenses-bill-reprint.component';
+import { ChannelExpensesBillSearchOwnComponent } from './channel-expenses-bill-search-own/channel-expenses-bill-search-own.component';
+import { ChannelFeeComponent } from './channel-fee/channel-fee.component';
+import { ChannelFeeChangeComponent } from './channel-fee-change/channel-fee-change.component';
+import { ChannelIncomeComponent } from './channel-income/channel-income.component';
+import { ChannelIncomeBillComponent } from './channel-income-bill/channel-income-bill.component';
+import { ChannelIncomeBillCancelComponent } from './channel-income-bill-cancel/channel-income-bill-cancel.component';
+import { ChannelIncomeBillPrintComponent } from './channel-income-bill-print/channel-income-bill-print.component';
+import { ChannelIncomeBillReprintComponent } from './channel-income-bill-reprint/channel-income-bill-reprint.component';
+import { ChannelIncomeBillSearchOwnComponent } from './channel-income-bill-search-own/channel-income-bill-search-own.component';
+import { ChannelInstitutionsComponent } from './channel-institutions/channel-institutions.component';
+import { ChannelInstitutionsUdateCreditLimitComponent } from './channel-institutions-udate-credit-limit/channel-institutions-udate-credit-limit.component';
+import { ChannelListComponent } from './channel-list/channel-list.component';
+import { ChannelNurseViewWithItemsComponent } from './channel-nurse-view-with-items/channel-nurse-view-with-items.component';
+import { ChannelPaymentAgencyBillSearchComponent } from './channel-payment-agency-bill-search/channel-payment-agency-bill-search.component';
+import { ChannelPaymentAgentBillComponent } from './channel-payment-agent-bill/channel-payment-agent-bill.component';
+import { ChannelPaymentBillReprintComponent } from './channel-payment-bill-reprint/channel-payment-bill-reprint.component';
+import { ChannelPaymentBillSearchComponent } from './channel-payment-bill-search/channel-payment-bill-search.component';
+import { ChannelPaymentReportComponent } from './channel-payment-report/channel-payment-report.component';
+import { ChannelPaymentReportByDateComponent } from './channel-payment-report-by-date/channel-payment-report-by-date.component';
+import { ChannelPaymentReportBySessionComponent } from './channel-payment-report-by-session/channel-payment-report-by-session.component';
+import { ChannelPaymentSessionComponent } from './channel-payment-session/channel-payment-session.component';
+import { ChannelPaymentSessionByDatesComponent } from './channel-payment-session-by-dates/channel-payment-session-by-dates.component';
+import { ChannelPaymentStaffBillComponent } from './channel-payment-staff-bill/channel-payment-staff-bill.component';
+import { ChannelPaymentStaffBillCancelComponent } from './channel-payment-staff-bill-cancel/channel-payment-staff-bill-cancel.component';
+import { ChannelPaymentsDueAgentComponent } from './channel-payments-due-agent/channel-payments-due-agent.component';
+import { ChannelPaymentsDueSearchComponent } from './channel-payments-due-search/channel-payments-due-search.component';
+import { ChannelPhoneViewComponent } from './channel-phone-view/channel-phone-view.component';
+import { ChannelQueueComponent } from './channel-queue/channel-queue.component';
+import { ChannelQueueDisplayComponent } from './channel-queue-display/channel-queue-display.component';
+import { ChannelQueueSessionComponent } from './channel-queue-session/channel-queue-session.component';
+import { ChannelReportAbsentPatientsComponent } from './channel-report-absent-patients/channel-report-absent-patients.component';
+import { ChannelReportAbsentPatientsPrintComponent } from './channel-report-absent-patients-print/channel-report-absent-patients-print.component';
+import { ChannelReportAgentBalanceComponent } from './channel-report-agent-balance/channel-report-agent-balance.component';
+import { ChannelReportAgentChannelsComponent } from './channel-report-agent-channels/channel-report-agent-channels.component';
+import { ChannelReportAgentDetailsComponent } from './channel-report-agent-details/channel-report-agent-details.component';
+import { ChannelReportAgentHistoryComponent } from './channel-report-agent-history/channel-report-agent-history.component';
+import { ChannelReportAgentHistory1Component } from './channel-report-agent-history-1/channel-report-agent-history-1.component';
+import { ChannelReportAgentHistory2Component } from './channel-report-agent-history-2/channel-report-agent-history-2.component';
+import { ChannelReportAgentPaymentBillComponent } from './channel-report-agent-payment-bill/channel-report-agent-payment-bill.component';
+import { ChannelReportAgentRefereceBookComponent } from './channel-report-agent-referece-book/channel-report-agent-referece-book.component';
+import { ChannelReportAgentRefereceBook1Component } from './channel-report-agent-referece-book-1/channel-report-agent-referece-book-1.component';
+import { ChannelReportAgentRefereceBookBulkDeleteComponent } from './channel-report-agent-referece-book-bulk-delete/channel-report-agent-referece-book-bulk-delete.component';
+import { ChannelReportAgentWiseChannelTotalComponent } from './channel-report-agent-wise-channel-total/channel-report-agent-wise-channel-total.component';
+import { ChannelReportAgentWiseChannelTotalSummeryComponent } from './channel-report-agent-wise-channel-total-summery/channel-report-agent-wise-channel-total-summery.component';
+import { ChannelReportAllBillsComponent } from './channel-report-all-bills/channel-report-all-bills.component';
+import { ChannelReportAllBillsForVatComponent } from './channel-report-all-bills-for-vat/channel-report-all-bills-for-vat.component';
+import { ChannelReportAllBillsForVat1Component } from './channel-report-all-bills-for-vat-1/channel-report-all-bills-for-vat-1.component';
+import { ChannelReportAllBookingComponent } from './channel-report-all-booking/channel-report-all-booking.component';
+import { ChannelReportAllBookingSpecialComponent } from './channel-report-all-booking-special/channel-report-all-booking-special.component';
+import { ChannelReportAreaWithCountComponent } from './channel-report-area-with-count/channel-report-area-with-count.component';
+import { ChannelReportBillSession1Component } from './channel-report-bill-session-1/channel-report-bill-session-1.component';
+import { ChannelReportByBillClassComponent } from './channel-report-by-bill-class/channel-report-by-bill-class.component';
+import { ChannelReportByBillClassAllComponent } from './channel-report-by-bill-class-all/channel-report-by-bill-class-all.component';
+import { ChannelReportByBillClassByUserComponent } from './channel-report-by-bill-class-by-user/channel-report-by-bill-class-by-user.component';
+import { ChannelReportByBillClassByUserByPaymentMethordComponent } from './channel-report-by-bill-class-by-user-by-payment-methord/channel-report-by-bill-class-by-user-by-payment-methord.component';
+import { ChannelReportByConsultantComponent } from './channel-report-by-consultant/channel-report-by-consultant.component';
+import { ChannelReportByCountsForDoctorsDailyComponent } from './channel-report-by-counts-for-doctors-daily/channel-report-by-counts-for-doctors-daily.component';
+import { ChannelReportByCountsForDoctorsOrderedComponent } from './channel-report-by-counts-for-doctors-ordered/channel-report-by-counts-for-doctors-ordered.component';
+import { ChannelReportByFeeComponent } from './channel-report-by-fee/channel-report-by-fee.component';
+import { ChannelReportByFee1Component } from './channel-report-by-fee-1/channel-report-by-fee-1.component';
+import { ChannelReportCashierAllSummeryComponent } from './channel-report-cashier-all-summery/channel-report-cashier-all-summery.component';
+import { ChannelReportCashierSummeryComponent } from './channel-report-cashier-summery/channel-report-cashier-summery.component';
+import { ChannelReportCashierSummeryAllComponent } from './channel-report-cashier-summery-all/channel-report-cashier-summery-all.component';
+import { ChannelReportCashierSummeryAllTotalOnlyComponent } from './channel-report-cashier-summery-all-total-only/channel-report-cashier-summery-all-total-only.component';
+import { ChannelReportCashierSummeryByUserComponent } from './channel-report-cashier-summery-by-user/channel-report-cashier-summery-by-user.component';
+import { ChannelReportCashierSummeryDateComponent } from './channel-report-cashier-summery-date/channel-report-cashier-summery-date.component';
+import { ChannelReportCashierSummeryDateCreatedComponent } from './channel-report-cashier-summery-date-created/channel-report-cashier-summery-date-created.component';
+import { ChannelReportCashierSummeryDateCreatedSummeryComponent } from './channel-report-cashier-summery-date-created-summery/channel-report-cashier-summery-date-created-summery.component';
+import { ChannelReportChannelSheduleComponent } from './channel-report-channel-shedule/channel-report-channel-shedule.component';
+import { ChannelReportChannelSheduleSumeryComponent } from './channel-report-channel-shedule-sumery/channel-report-channel-shedule-sumery.component';
+import { ChannelReportConsultantMonthCountComponent } from './channel-report-consultant-month-count/channel-report-consultant-month-count.component';
+import { ChannelReportConsultantMonthCount1Component } from './channel-report-consultant-month-count-1/channel-report-consultant-month-count-1.component';
+import { ChannelReportDailyChannelAndScanCountBarChartComponent } from './channel-report-daily-channel-and-scan-count-bar-chart/channel-report-daily-channel-and-scan-count-bar-chart.component';
+import { ChannelReportDepartmentWiseBillsComponent } from './channel-report-department-wise-bills/channel-report-department-wise-bills.component';
+import { ChannelReportDoctorLeaveComponent } from './channel-report-doctor-leave/channel-report-doctor-leave.component';
+import { ChannelReportInvestigationSummeryByFeetypeComponent } from './channel-report-investigation-summery-by-feetype/channel-report-investigation-summery-by-feetype.component';
+import { ChannelReportMonthlyAllVatComponent } from './channel-report-monthly-all-vat/channel-report-monthly-all-vat.component';
+import { ChannelReportPatientCountComponent } from './channel-report-patient-count/channel-report-patient-count.component';
+import { ChannelReportPatientCountIncomeComponent } from './channel-report-patient-count-income/channel-report-patient-count-income.component';
+import { ChannelReportPatientCountIncomeWithDocComponent } from './channel-report-patient-count-income-with-doc/channel-report-patient-count-income-with-doc.component';
+import { ChannelReportScanChannelCountComponent } from './channel-report-scan-channel-count/channel-report-scan-channel-count.component';
+import { ChannelReportSpecialityWiseComponent } from './channel-report-speciality-wise/channel-report-speciality-wise.component';
+import { ChannelReportSpecilityMonthCountComponent } from './channel-report-specility-month-count/channel-report-specility-month-count.component';
+import { ChannelReportStaffBookingDetailComponent } from './channel-report-staff-booking-detail/channel-report-staff-booking-detail.component';
+import { ChannelReportStaffBookingSummeryComponent } from './channel-report-staff-booking-summery/channel-report-staff-booking-summery.component';
+import { ChannelReportStaffWisePatientCountComponent } from './channel-report-staff-wise-patient-count/channel-report-staff-wise-patient-count.component';
+import { ChannelReportsComponent } from './channel-reports/channel-reports.component';
+import { ChannelReportsIndexComponent } from './channel-reports-index/channel-reports-index.component';
+import { ChannelScanningIncomePrintComponent } from './channel-scanning-income-print/channel-scanning-income-print.component';
+import { ChannelSchedulingAppointmentActivityManagementComponent } from './channel-scheduling-appointment-activity-management/channel-scheduling-appointment-activity-management.component';
+import { ChannelSessionActivitiesComponent } from './channel-session-activities/channel-session-activities.component';
+import { ChannelSessionViewComponent } from './channel-session-view/channel-session-view.component';
+import { ChannelSheduleComponent } from './channel-shedule/channel-shedule.component';
+import { ChannelUnpaidReportComponent } from './channel-unpaid-report/channel-unpaid-report.component';
+import { ChannelUserWiseSummeryComponent } from './channel-user-wise-summery/channel-user-wise-summery.component';
+import { ChannelViewsChannelDoctorViewComponent } from './channel-views-channel-doctor-view/channel-views-channel-doctor-view.component';
+import { ChannelViewsChannelNurseViewComponent } from './channel-views-channel-nurse-view/channel-views-channel-nurse-view.component';
+import { ChannelViewsChannelPatientViewTodayComponent } from './channel-views-channel-patient-view-today/channel-views-channel-patient-view-today.component';
+import { ChannelViewsChannelUserViewComponent } from './channel-views-channel-user-view/channel-views-channel-user-view.component';
+import { ChannellingComponent } from './channelling/channelling.component';
+import { ChannellingPaymentFeeListComponent } from './channelling-payment-fee-list/channelling-payment-fee-list.component';
+import { ChannellingPaymentListComponent } from './channelling-payment-list/channelling-payment-list.component';
+import { ChartComponent } from './chart/chart.component';
+import { CheckSmsComponent } from './check-sms/check-sms.component';
+import { CheckSupplierPaymentComponent } from './check-supplier-payment/check-supplier-payment.component';
+import { ChequePrintComponent } from './cheque-print/cheque-print.component';
+import { ClientListComponent } from './client-list/client-list.component';
+import { ClientPortalHomeComponent } from './client-portal-home/client-portal-home.component';
+import { ClientPortalLoginComponent } from './client-portal-login/client-portal-login.component';
+import { ClinicAppointmentActivityManagementComponent } from './clinic-appointment-activity-management/clinic-appointment-activity-management.component';
+import { ClinicReportsComponent } from './clinic-reports/clinic-reports.component';
+import { ClinicSheduleComponent } from './clinic-shedule/clinic-shedule.component';
+import { ClinicalAdministrationComponent } from './clinical-administration/clinical-administration.component';
+import { ClinicalDataComponent } from './clinical-data/clinical-data.component';
+import { ClinicalDataDiagnosisCardComponent } from './clinical-data-diagnosis-card/clinical-data-diagnosis-card.component';
+import { ClinicalDataImagesComponent } from './clinical-data-images/clinical-data-images.component';
+import { ClinicalDataInvestigationsComponent } from './clinical-data-investigations/clinical-data-investigations.component';
+import { ClinicalDiagnosisComponent } from './clinical-diagnosis/clinical-diagnosis.component';
+import { ClinicalEntitiesComponent } from './clinical-entities/clinical-entities.component';
+import { ClinicalFavouriteDiagnosisComponent } from './clinical-favourite-diagnosis/clinical-favourite-diagnosis.component';
+import { ClinicalFavouriteItemComponent } from './clinical-favourite-item/clinical-favourite-item.component';
+import { ClinicalFavouriteItemByAgeComponent } from './clinical-favourite-item-by-age/clinical-favourite-item-by-age.component';
+import { ClinicalFavouriteItemByWeightComponent } from './clinical-favourite-item-by-weight/clinical-favourite-item-by-weight.component';
+import { ClinicalFindingItemComponent } from './clinical-finding-item/clinical-finding-item.component';
+import { ClinicalInvestigationsComponent } from './clinical-investigations/clinical-investigations.component';
+import { ClinicalNewOpdVisitComponent } from './clinical-new-opd-visit/clinical-new-opd-visit.component';
+import { ClinicalPharmacySaleComponent } from './clinical-pharmacy-sale/clinical-pharmacy-sale.component';
+import { ClinicalPrintBarcodeComponent } from './clinical-print-barcode/clinical-print-barcode.component';
+import { ClinicalProceduresComponent } from './clinical-procedures/clinical-procedures.component';
+import { ClinicalQueueComponent } from './clinical-queue/clinical-queue.component';
+import { ClinicalReportsAllOpdVisitsComponent } from './clinical-reports-all-opd-visits/clinical-reports-all-opd-visits.component';
+import { ClinicalReportsIndexComponent } from './clinical-reports-index/clinical-reports-index.component';
+import { ClinicalResultValuesComponent } from './clinical-result-values/clinical-result-values.component';
+import { ClinicalSignsComponent } from './clinical-signs/clinical-signs.component';
+import { ClinicalSymptomsComponent } from './clinical-symptoms/clinical-symptoms.component';
+import { ClinicalTreatmentComponent } from './clinical-treatment/clinical-treatment.component';
+import { ClinicalVocabularyComponent } from './clinical-vocabulary/clinical-vocabulary.component';
+import { ClosingStockReportComponent } from './closing-stock-report/closing-stock-report.component';
+import { ClosingStockReportLegacyComponent } from './closing-stock-report-legacy/closing-stock-report-legacy.component';
+import { ClosingStockReportPrintComponent } from './closing-stock-report-print/closing-stock-report-print.component';
+import { CollectingBillSearchAllComponent } from './collecting-bill-search-all/collecting-bill-search-all.component';
+import { CollectingBillitemSearchAllComponent } from './collecting-billitem-search-all/collecting-billitem-search-all.component';
+import { CollectingCenterCreditNoteBillComponent } from './collecting-center-credit-note-bill/collecting-center-credit-note-bill.component';
+import { CollectingCenterCreditNoteBillCancelComponent } from './collecting-center-credit-note-bill-cancel/collecting-center-credit-note-bill-cancel.component';
+import { CollectingCenterCreditNoteBillReprintComponent } from './collecting-center-credit-note-bill-reprint/collecting-center-credit-note-bill-reprint.component';
+import { CollectingCenterCreditNoteBillSearchOwnComponent } from './collecting-center-credit-note-bill-search-own/collecting-center-credit-note-bill-search-own.component';
+import { CollectingCenterDebitNoteBillComponent } from './collecting-center-debit-note-bill/collecting-center-debit-note-bill.component';
+import { CollectingCenterDebitNoteBillCancelComponent } from './collecting-center-debit-note-bill-cancel/collecting-center-debit-note-bill-cancel.component';
+import { CollectingCenterDebitNoteBillReprintComponent } from './collecting-center-debit-note-bill-reprint/collecting-center-debit-note-bill-reprint.component';
+import { CollectingCenterNoteBillSearchOwnComponent } from './collecting-center-note-bill-search-own/collecting-center-note-bill-search-own.component';
+import { CollectingCenterReportHistory1Component } from './collecting-center-report-history-1/collecting-center-report-history-1.component';
+import { CollectingCentreComponent } from './collecting-centre/collecting-centre.component';
+import { CollectingCentreBillCancelComponent } from './collecting-centre-bill-cancel/collecting-centre-bill-cancel.component';
+import { CollectingCentreBillPrintComponent } from './collecting-centre-bill-print/collecting-centre-bill-print.component';
+import { CollectingCentreBillRefundComponent } from './collecting-centre-bill-refund/collecting-centre-bill-refund.component';
+import { CollectingCentreBillReprintComponent } from './collecting-centre-bill-reprint/collecting-centre-bill-reprint.component';
+import { CollectingCentreBillReturnComponent } from './collecting-centre-bill-return/collecting-centre-bill-return.component';
+import { CollectingCentreBillSearchOwnComponent } from './collecting-centre-bill-search-own/collecting-centre-bill-search-own.component';
+import { CollectingCentreCcStatementComponent } from './collecting-centre-cc-statement/collecting-centre-cc-statement.component';
+import { CollectingCentreCourierIndexComponent } from './collecting-centre-courier-index/collecting-centre-courier-index.component';
+import { CollectingCentreDepositBillComponent } from './collecting-centre-deposit-bill/collecting-centre-deposit-bill.component';
+import { CollectingCentrePriceListUploadComponent } from './collecting-centre-price-list-upload/collecting-centre-price-list-upload.component';
+import { CollectingCentreRepaymentBillSearchComponent } from './collecting-centre-repayment-bill-search/collecting-centre-repayment-bill-search.component';
+import { CollectingCentreReportAgentHistoryComponent } from './collecting-centre-report-agent-history/collecting-centre-report-agent-history.component';
+import { CollectingCentreSearchBillOwnComponent } from './collecting-centre-search-bill-own/collecting-centre-search-bill-own.component';
+import { CollectingCentreSpecialFeeUploadComponent } from './collecting-centre-special-fee-upload/collecting-centre-special-fee-upload.component';
+import { CollectingCentreUploadComponent } from './collecting-centre-upload/collecting-centre-upload.component';
+import { CollectingCentreViewCcBillCancellationViewComponent } from './collecting-centre-view-cc-bill-cancellation-view/collecting-centre-view-cc-bill-cancellation-view.component';
+import { CollectingCentreViewCcBillRefundViewComponent } from './collecting-centre-view-cc-bill-refund-view/collecting-centre-view-cc-bill-refund-view.component';
+import { CollectingCentreViewCcBillViewComponent } from './collecting-centre-view-cc-bill-view/collecting-centre-view-cc-bill-view.component';
+import { CollectingCentreViewCcCreditNoteCancellationViewComponent } from './collecting-centre-view-cc-credit-note-cancellation-view/collecting-centre-view-cc-credit-note-cancellation-view.component';
+import { CollectingCentreViewCcCreditNoteViewComponent } from './collecting-centre-view-cc-credit-note-view/collecting-centre-view-cc-credit-note-view.component';
+import { CollectingCentreViewCcDebitNoteCancellationViewComponent } from './collecting-centre-view-cc-debit-note-cancellation-view/collecting-centre-view-cc-debit-note-cancellation-view.component';
+import { CollectingCentreViewCcDebitNoteViewComponent } from './collecting-centre-view-cc-debit-note-view/collecting-centre-view-cc-debit-note-view.component';
+import { CollectingCentreViewCcPaymentCancellationBillViewComponent } from './collecting-centre-view-cc-payment-cancellation-bill-view/collecting-centre-view-cc-payment-cancellation-bill-view.component';
+import { CollectingCentreViewCcPaymentMadeBillViewComponent } from './collecting-centre-view-cc-payment-made-bill-view/collecting-centre-view-cc-payment-made-bill-view.component';
+import { CollectingCentreViewCcPaymentMadeCancellationBillViewComponent } from './collecting-centre-view-cc-payment-made-cancellation-bill-view/collecting-centre-view-cc-payment-made-cancellation-bill-view.component';
+import { CollectingCentreViewCcPaymentReceivedBillViewComponent } from './collecting-centre-view-cc-payment-received-bill-view/collecting-centre-view-cc-payment-received-bill-view.component';
+import { CollectionCenterBalanceReportComponent } from './collection-center-balance-report/collection-center-balance-report.component';
+import { CollectionCenterBalanceReportViewComponent } from './collection-center-balance-report-view/collection-center-balance-report-view.component';
+import { CollectionCenterBillWiseDetailReportComponent } from './collection-center-bill-wise-detail-report/collection-center-bill-wise-detail-report.component';
+import { CollectionCenterBillWiseDetailReportPrintComponent } from './collection-center-bill-wise-detail-report-print/collection-center-bill-wise-detail-report-print.component';
+import { CollectionCenterBookReportComponent } from './collection-center-book-report/collection-center-book-report.component';
+import { CollectionCenterBookReportViewComponent } from './collection-center-book-report-view/collection-center-book-report-view.component';
+import { CollectionCenterBookWiseDetailViewComponent } from './collection-center-book-wise-detail-view/collection-center-book-wise-detail-view.component';
+import { CollectionCenterCurrentBalanceReportComponent } from './collection-center-current-balance-report/collection-center-current-balance-report.component';
+import { CollectionCenterReceiptReportComponent } from './collection-center-receipt-report/collection-center-receipt-report.component';
+import { CollectionCenterReciptReportViewComponent } from './collection-center-recipt-report-view/collection-center-recipt-report-view.component';
+import { CollectionCenterReciptReportsComponent } from './collection-center-recipt-reports/collection-center-recipt-reports.component';
+import { CollectionCenterReciptReportsCComponent } from './collection-center-recipt-reports-c/collection-center-recipt-reports-c.component';
+import { CollectionCenterReportPrintComponent } from './collection-center-report-print/collection-center-report-print.component';
+import { CollectionCenterReportPrintViewComponent } from './collection-center-report-print-view/collection-center-report-print-view.component';
+import { CollectionCenterStatementComponent } from './collection-center-statement/collection-center-statement.component';
+import { CollectionCenterStatementReportComponent } from './collection-center-statement-report/collection-center-statement-report.component';
+import { CollectionCenterStatementViewComponent } from './collection-center-statement-view/collection-center-statement-view.component';
+import { CollectionCenterTestWiseCountReportComponent } from './collection-center-test-wise-count-report/collection-center-test-wise-count-report.component';
+import { CollectionCenterWiseIncomeComponent } from './collection-center-wise-income/collection-center-wise-income.component';
+import { CollectionCenterWiseInvoiceListReportComponent } from './collection-center-wise-invoice-list-report/collection-center-wise-invoice-list-report.component';
+import { CollectionCenterWiseInvoiceListReportViewComponent } from './collection-center-wise-invoice-list-report-view/collection-center-wise-invoice-list-report-view.component';
+import { CollectionCenterWiseSummaryReportComponent } from './collection-center-wise-summary-report/collection-center-wise-summary-report.component';
+import { CollectionCenterWiseSummaryReportViewComponent } from './collection-center-wise-summary-report-view/collection-center-wise-summary-report-view.component';
+import { CollectionCentreBookWiseDetailComponent } from './collection-centre-book-wise-detail/collection-centre-book-wise-detail.component';
+import { CompanyOpdCreditSettleBillsComponent } from './company-opd-credit-settle-bills/company-opd-credit-settle-bills.component';
+import { CompleteApprovedAndSettledSupplierPaymentComponent } from './complete-approved-and-settled-supplier-payment/complete-approved-and-settled-supplier-payment.component';
+import { CompleteBillPaymentComponent } from './complete-bill-payment/complete-bill-payment.component';
+import { ConfigOptionChangesComponent } from './config-option-changes/config-option-changes.component';
+import { ConfigOptionDuplicatesComponent } from './config-option-duplicates/config-option-duplicates.component';
+import { ConfigOptionEventsComponent } from './config-option-events/config-option-events.component';
+import { ConsolidatedIncomeReportComponent } from './consolidated-income-report/consolidated-income-report.component';
+import { ConsultantComponent } from './consultant/consultant.component';
+import { ConsultantCreateComponent } from './consultant-create/consultant-create.component';
+import { ConsultantEditComponent } from './consultant-edit/consultant-edit.component';
+import { ConsultantListComponent } from './consultant-list/consultant-list.component';
+import { ConsultantViewComponent } from './consultant-view/consultant-view.component';
+import { ConsumableCategoryCreateComponent } from './consumable-category-create/consumable-category-create.component';
+import { ConsumableCategoryEditComponent } from './consumable-category-edit/consumable-category-edit.component';
+import { ConsumableCategoryListComponent } from './consumable-category-list/consumable-category-list.component';
+import { ConsumableCategoryViewComponent } from './consumable-category-view/consumable-category-view.component';
+import { ConsumptionComponent } from './consumption/consumption.component';
+import { ConsumptionDtoComponent } from './consumption-dto/consumption-dto.component';
+import { ContactComponent } from './contact/contact.component';
+import { ContactUsComponent } from './contact-us/contact-us.component';
+import { ContactUs2Component } from './contact-us-2/contact-us-2.component';
+import { ContactUs3Component } from './contact-us-3/contact-us-3.component';
+import { ConvertInwardAdmissionComponent } from './convert-inward-admission/convert-inward-admission.component';
+import { ConvertIouToCashComponent } from './convert-iou-to-cash/convert-iou-to-cash.component';
+import { CorporateMembershipNewComponent } from './corporate-membership-new/corporate-membership-new.component';
+import { CorporateMembershipSearchComponent } from './corporate-membership-search/corporate-membership-search.component';
+import { CostOfGoodsSoldComponent } from './cost-of-goods-sold/cost-of-goods-sold.component';
+import { CostOfGoodsSoldPrintComponent } from './cost-of-goods-sold-print/cost-of-goods-sold-print.component';
+import { CountByMachineComponent } from './count-by-machine/count-by-machine.component';
+import { CountByMachineAndBillTypeComponent } from './count-by-machine-and-bill-type/count-by-machine-and-bill-type.component';
+import { CountByMachineAndItemComponent } from './count-by-machine-and-item/count-by-machine-and-item.component';
+import { CourierCollectSamplesComponent } from './courier-collect-samples/courier-collect-samples.component';
+import { CourierLabReportPrintComponent } from './courier-lab-report-print/courier-lab-report-print.component';
+import { CourierPatientReportPrintComponent } from './courier-patient-report-print/courier-patient-report-print.component';
+import { CourierReportIndexComponent } from './courier-report-index/courier-report-index.component';
+import { CourierUploadPatientReportPrintComponent } from './courier-upload-patient-report-print/courier-upload-patient-report-print.component';
+import { CoveringLetterBatchComponent } from './covering-letter-batch/covering-letter-batch.component';
+import { CoveringLetterListComponent } from './covering-letter-list/covering-letter-list.component';
+import { CoveringLetterPrintComponent } from './covering-letter-print/covering-letter-print.component';
+import { CreateItemsForNewInstitutionComponent } from './create-items-for-new-institution/create-items-for-new-institution.component';
+import { CreditBillAllComponent } from './credit-bill-all/credit-bill-all.component';
+import { CreditCompaniesComponent } from './credit-companies/credit-companies.component';
+import { CreditCompanyComponent } from './credit-company/credit-company.component';
+import { CreditCompanyBillCancelComponent } from './credit-company-bill-cancel/credit-company-bill-cancel.component';
+import { CreditCompanyBillItemListComponent } from './credit-company-bill-item-list/credit-company-bill-item-list.component';
+import { CreditCompanyBillItemListPrintComponent } from './credit-company-bill-item-list-print/credit-company-bill-item-list-print.component';
+import { CreditCompanyBillOpdCombinedComponent } from './credit-company-bill-opd-combined/credit-company-bill-opd-combined.component';
+import { CreditCompanyBillReprintComponent } from './credit-company-bill-reprint/credit-company-bill-reprint.component';
+import { CreditCompanyBillSearchComponent } from './credit-company-bill-search/credit-company-bill-search.component';
+import { CreditCompanyBillSearchBillItemsComponent } from './credit-company-bill-search-bill-items/credit-company-bill-search-bill-items.component';
+import { CreditCompanyInwardAccessComponent } from './credit-company-inward-access/credit-company-inward-access.component';
+import { CreditCompanyInwardAccessAgeComponent } from './credit-company-inward-access-age/credit-company-inward-access-age.component';
+import { CreditCompanyInwardExcessComponent } from './credit-company-inward-excess/credit-company-inward-excess.component';
+import { CreditCompanyInwardExcessAgeComponent } from './credit-company-inward-excess-age/credit-company-inward-excess-age.component';
+import { CreditCompanyOpdAccessComponent } from './credit-company-opd-access/credit-company-opd-access.component';
+import { CreditCompanyOpdAccessAgeComponent } from './credit-company-opd-access-age/credit-company-opd-access-age.component';
+import { CreditCompanyOpdDueComponent } from './credit-company-opd-due/credit-company-opd-due.component';
+import { CreditCompanyOpdDueAgeComponent } from './credit-company-opd-due-age/credit-company-opd-due-age.component';
+import { CreditCompanyOpdDueByBillItemComponent } from './credit-company-opd-due-by-bill-item/credit-company-opd-due-by-bill-item.component';
+import { CreditCompanyOpdDuePrintComponent } from './credit-company-opd-due-print/credit-company-opd-due-print.component';
+import { CreditCompanyPayIndexComponent } from './credit-company-pay-index/credit-company-pay-index.component';
+import { CreditCompanyPharmacyDueComponent } from './credit-company-pharmacy-due/credit-company-pharmacy-due.component';
+import { CreditCompanyPharmacyDueAgeComponent } from './credit-company-pharmacy-due-age/credit-company-pharmacy-due-age.component';
+import { CreditCompanyUploadComponent } from './credit-company-upload/credit-company-upload.component';
+import { CreditCompnayBillInwardComponent } from './credit-compnay-bill-inward/credit-compnay-bill-inward.component';
+import { CreditCompnayBillInwardAllComponent } from './credit-compnay-bill-inward-all/credit-compnay-bill-inward-all.component';
+import { CreditCompnayBillOpdComponent } from './credit-compnay-bill-opd/credit-compnay-bill-opd.component';
+import { CreditCompnayBillOpdAllComponent } from './credit-compnay-bill-opd-all/credit-compnay-bill-opd-all.component';
+import { CreditCompnayBillOpdAllByVoucherComponent } from './credit-compnay-bill-opd-all-by-voucher/credit-compnay-bill-opd-all-by-voucher.component';
+import { CreditCompnayBillOpdAllVoucherComponent } from './credit-compnay-bill-opd-all-voucher/credit-compnay-bill-opd-all-voucher.component';
+import { CreditCompnayBillOpdAllVoucherApproveComponent } from './credit-compnay-bill-opd-all-voucher-approve/credit-compnay-bill-opd-all-voucher-approve.component';
+import { CreditCompnayBillPaymentInwardComponent } from './credit-compnay-bill-payment-inward/credit-compnay-bill-payment-inward.component';
+import { CreditCompnayBillPharmacyComponent } from './credit-compnay-bill-pharmacy/credit-compnay-bill-pharmacy.component';
+import { CreditCompnayBillPharmacyAllComponent } from './credit-compnay-bill-pharmacy-all/credit-compnay-bill-pharmacy-all.component';
+import { CreditCompnayPackageBillOpdComponent } from './credit-compnay-package-bill-opd/credit-compnay-package-bill-opd.component';
+import { CreditInvoiceDispatchReportComponent } from './credit-invoice-dispatch-report/credit-invoice-dispatch-report.component';
+import { CreditInwardDueAgeComponent } from './credit-inward-due-age/credit-inward-due-age.component';
+import { CreditInwardDueAgeCreditCompanyComponent } from './credit-inward-due-age-credit-company/credit-inward-due-age-credit-company.component';
+import { CreditInwardDueAgeCreditCompanyDetailComponent } from './credit-inward-due-age-credit-company-detail/credit-inward-due-age-credit-company-detail.component';
+import { CreditInwardDueSearchComponent } from './credit-inward-due-search/credit-inward-due-search.component';
+import { CreditInwardDueSearchCreditCompanyComponent } from './credit-inward-due-search-credit-company/credit-inward-due-search-credit-company.component';
+import { CreditReportsComponent } from './credit-reports/credit-reports.component';
+import { DailyBillTypeCountsComponent } from './daily-bill-type-counts/daily-bill-type-counts.component';
+import { DailyDoctorCountsComponent } from './daily-doctor-counts/daily-doctor-counts.component';
+import { DailyInwardFeeSummeryComponent } from './daily-inward-fee-summery/daily-inward-fee-summery.component';
+import { DailyInwardFeeSummeryCountsComponent } from './daily-inward-fee-summery-counts/daily-inward-fee-summery-counts.component';
+import { DailyRefundBillReportComponent } from './daily-refund-bill-report/daily-refund-bill-report.component';
+import { DailyReturnComponent } from './daily-return/daily-return.component';
+import { DailyReturnDtoComponent } from './daily-return-dto/daily-return-dto.component';
+import { DailySessionCountsComponent } from './daily-session-counts/daily-session-counts.component';
+import { DailyStockValuesDrillDownLevel1Component } from './daily-stock-values-drill-down-level1/daily-stock-values-drill-down-level1.component';
+import { DailyStockValuesDrillDownLevel1PrintComponent } from './daily-stock-values-drill-down-level1-print/daily-stock-values-drill-down-level1-print.component';
+import { DailyStockValuesDrillDownLevel2Component } from './daily-stock-values-drill-down-level2/daily-stock-values-drill-down-level2.component';
+import { DailyStockValuesDrillDownLevel2PrintComponent } from './daily-stock-values-drill-down-level2-print/daily-stock-values-drill-down-level2-print.component';
+import { DailyStockValuesReportComponent } from './daily-stock-values-report/daily-stock-values-report.component';
+import { DailyStockValuesReportOptimizedComponent } from './daily-stock-values-report-optimized/daily-stock-values-report-optimized.component';
+import { DailyStockValuesReportPrintComponent } from './daily-stock-values-report-print/daily-stock-values-report-print.component';
+import { DailySummaryByDepartmentComponent } from './daily-summary-by-department/daily-summary-by-department.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { DataAdminDownloadsComponent } from './data-admin-downloads/data-admin-downloads.component';
+import { DataAdminInvestigationListComponent } from './data-admin-investigation-list/data-admin-investigation-list.component';
+import { DataAdminListAmpsComponent } from './data-admin-list-amps/data-admin-list-amps.component';
+import { DataAdminReportComponent } from './data-admin-report/data-admin-report.component';
+import { DataAdminReportTemplateComponent } from './data-admin-report-template/data-admin-report-template.component';
+import { DataEntryFormsComponent } from './data-entry-forms/data-entry-forms.component';
+import { DataEntryItemComponent } from './data-entry-item/data-entry-item.component';
+import { DataEntryItemsComponent } from './data-entry-items/data-entry-items.component';
+import { DatabaseMigrationComponent } from './database-migration/database-migration.component';
+import { DataentryComponent } from './dataentry/dataentry.component';
+import { Dataentry1Component } from './dataentry-1/dataentry-1.component';
+import { DayEndReportComponent } from './day-end-report/day-end-report.component';
+import { DealorDueComponent } from './dealor-due/dealor-due.component';
+import { DealorDueAgeComponent } from './dealor-due-age/dealor-due-age.component';
+import { DealorDuePharmacyComponent } from './dealor-due-pharmacy/dealor-due-pharmacy.component';
+import { DealorPaymentDoneComponent } from './dealor-payment-done/dealor-payment-done.component';
+import { DealorPaymentDoneSearchComponent } from './dealor-payment-done-search/dealor-payment-done-search.component';
+import { DebtorBalanceReportComponent } from './debtor-balance-report/debtor-balance-report.component';
+import { DebtorSettlementComponent } from './debtor-settlement/debtor-settlement.component';
+import { DeletedAdmissionBookComponent } from './deleted-admission-book/deleted-admission-book.component';
+import { DeletedDistributorsComponent } from './deleted-distributors/deleted-distributors.component';
+import { DepartmentAuditEventsComponent } from './department-audit-events/department-audit-events.component';
+import { DepartmentBulkDeleteComponent } from './department-bulk-delete/department-bulk-delete.component';
+import { DepartmentByDepartmentTypeComponent } from './department-by-department-type/department-by-department-type.component';
+import { DepartmentDuplicatesComponent } from './department-duplicates/department-duplicates.component';
+import { DepartmentMachineComponent } from './department-machine/department-machine.component';
+import { DepartmentManagementComponent } from './department-management/department-management.component';
+import { DepartmentManagementAllComponent } from './department-management-all/department-management-all.component';
+import { DepartmentPreferencesComponent } from './department-preferences/department-preferences.component';
+import { DepartmentReportComponent } from './department-report/department-report.component';
+import { DepartmentRevenueReportComponent } from './department-revenue-report/department-revenue-report.component';
+import { DepartmentUploadComponent } from './department-upload/department-upload.component';
+import { DepartmentsComponent } from './departments/departments.component';
+import { DepositBillCancellationComponent } from './deposit-bill-cancellation/deposit-bill-cancellation.component';
+import { DepositFundsComponent } from './deposit-funds/deposit-funds.component';
+import { DepositFundsPrintComponent } from './deposit-funds-print/deposit-funds-print.component';
+import { DeptsComponent } from './depts/depts.component';
+import { DesignComponentAssignmentComponent } from './design-component-assignment/design-component-assignment.component';
+import { DesignComponentAssignmentListComponent } from './design-component-assignment-list/design-component-assignment-list.component';
+import { DirectPurchaseComponent } from './direct-purchase/direct-purchase.component';
+import { DirectPurchaseReturnComponent } from './direct-purchase-return/direct-purchase-return.component';
+import { DirectPurchaseSummeryReportComponent } from './direct-purchase-summery-report/direct-purchase-summery-report.component';
+import { DirectPurchaseSummeryReportPrintComponent } from './direct-purchase-summery-report-print/direct-purchase-summery-report-print.component';
+import { DisbursementIndexComponent } from './disbursement-index/disbursement-index.component';
+import { DischargeBookComponent } from './discharge-book/discharge-book.component';
+import { DischargeBookNoChangesDueComponent } from './discharge-book-no-changes-due/discharge-book-no-changes-due.component';
+import { DischargeBookNoChangesDueWithLetterComponent } from './discharge-book-no-changes-due-with-letter/discharge-book-no-changes-due-with-letter.component';
+import { DischargeConditionsComponent } from './discharge-conditions/discharge-conditions.component';
+import { DiscountComponent } from './discount/discount.component';
+import { DiscountDashboardComponent } from './discount-dashboard/discount-dashboard.component';
+import { DisplayComponent } from './display/display.component';
+import { DisposalIndexComponent } from './disposal-index/disposal-index.component';
+import { DivideSamplesComponent } from './divide-samples/divide-samples.component';
+import { DoctorCardComponent } from './doctor-card/doctor-card.component';
+import { DoctorCreateComponent } from './doctor-create/doctor-create.component';
+import { DoctorEditComponent } from './doctor-edit/doctor-edit.component';
+import { DoctorListComponent } from './doctor-list/doctor-list.component';
+import { DoctorSpecialityCreateComponent } from './doctor-speciality-create/doctor-speciality-create.component';
+import { DoctorSpecialityEditComponent } from './doctor-speciality-edit/doctor-speciality-edit.component';
+import { DoctorSpecialityListComponent } from './doctor-speciality-list/doctor-speciality-list.component';
+import { DoctorSpecialityViewComponent } from './doctor-speciality-view/doctor-speciality-view.component';
+import { DoctorViewComponent } from './doctor-view/doctor-view.component';
+import { DoctorsExcludingConsultantsComponent } from './doctors-excluding-consultants/doctors-excluding-consultants.component';
+import { DoctorsIncludingConsultantsComponent } from './doctors-including-consultants/doctors-including-consultants.component';
+import { DocumentTemplateComponent } from './document-template/document-template.component';
+import { DocumentTemplatesComponent } from './document-templates/document-templates.component';
+import { DonationComponent } from './donation/donation.component';
+import { DonationBillListComponent } from './donation-bill-list/donation-bill-list.component';
+import { DonationBillListPrintComponent } from './donation-bill-list-print/donation-bill-list-print.component';
+import { DosageFormsComponent } from './dosage-forms/dosage-forms.component';
+import { DosageFormsMultipleComponent } from './dosage-forms-multiple/dosage-forms-multiple.component';
+import { DownloadBaseItemFeesComponent } from './download-base-item-fees/download-base-item-fees.component';
+import { DownloadBillsComponent } from './download-bills/download-bills.component';
+import { DownloadBillsAndItemsComponent } from './download-bills-and-items/download-bills-and-items.component';
+import { DownloadItemFeesForCollectingCentresComponent } from './download-item-fees-for-collecting-centres/download-item-fees-for-collecting-centres.component';
+import { DownloadItemFeesForListsComponent } from './download-item-fees-for-lists/download-item-fees-for-lists.component';
+import { DownloadItemFeesForSitesComponent } from './download-item-fees-for-sites/download-item-fees-for-sites.component';
+import { DownloadItemsComponent } from './download-items/download-items.component';
+import { DownloadLogFilesComponent } from './download-log-files/download-log-files.component';
+import { DrawerAdjustmentAdminComponent } from './drawer-adjustment-admin/drawer-adjustment-admin.component';
+import { DrawerAdjustmentApproveComponent } from './drawer-adjustment-approve/drawer-adjustment-approve.component';
+import { DrawerAdjustmentCashComponent } from './drawer-adjustment-cash/drawer-adjustment-cash.component';
+import { DrawerAdjustmentChequeComponent } from './drawer-adjustment-cheque/drawer-adjustment-cheque.component';
+import { DrawerAdjustmentCreditCardComponent } from './drawer-adjustment-credit-card/drawer-adjustment-credit-card.component';
+import { DrawerAdjustmentRequestComponent } from './drawer-adjustment-request/drawer-adjustment-request.component';
+import { DrawerAdjustmentSlipComponent } from './drawer-adjustment-slip/drawer-adjustment-slip.component';
+import { DrawerAdjustmentsComponent } from './drawer-adjustments/drawer-adjustments.component';
+import { DrawerHistoryComponent } from './drawer-history/drawer-history.component';
+import { DtoPatientSampleListComponent } from './dto-patient-sample-list/dto-patient-sample-list.component';
+import { DurationServiceReportComponent } from './duration-service-report/duration-service-report.component';
+import { DurationServiceReportViewComponent } from './duration-service-report-view/duration-service-report-view.component';
+import { DynamicReportSummaryComponent } from './dynamic-report-summary/dynamic-report-summary.component';
+import { DynamicReportsComponent } from './dynamic-reports/dynamic-reports.component';
+import { EditBhtComponent } from './edit-bht/edit-bht.component';
+import { EditDefaultServiceDepartmentComponent } from './edit-default-service-department/edit-default-service-department.component';
+import { EditHistoryRecordComponent } from './edit-history-record/edit-history-record.component';
+import { EditPaymentComponent } from './edit-payment/edit-payment.component';
+import { EmailFailedListComponent } from './email-failed-list/email-failed-list.component';
+import { EmailListComponent } from './email-list/email-list.component';
+import { EmailSendComponent } from './email-send/email-send.component';
+import { EmailViewComponent } from './email-view/email-view.component';
+import { EmployeeAssetIssueComponent } from './employee-asset-issue/employee-asset-issue.component';
+import { EmployeeDetailsComponent } from './employee-details/employee-details.component';
+import { EmployeeEndOfProbationComponent } from './employee-end-of-probation/employee-end-of-probation.component';
+import { EmployeeToRetiredComponent } from './employee-to-retired/employee-to-retired.component';
+import { EmployeeWorkedDayReportComponent } from './employee-worked-day-report/employee-worked-day-report.component';
+import { EmployeeWorkedDayReportSalaryCycleComponent } from './employee-worked-day-report-salary-cycle/employee-worked-day-report-salary-cycle.component';
+import { EmrAdminIndexComponent } from './emr-admin-index/emr-admin-index.component';
+import { EmrDataEntryFormComponent } from './emr-data-entry-form/emr-data-entry-form.component';
+import { EmrOpdVisitComponent } from './emr-opd-visit/emr-opd-visit.component';
+import { EmrOpdVisitPrintComponent } from './emr-opd-visit-print/emr-opd-visit-print.component';
+import { EmrOpdVisitViewComponent } from './emr-opd-visit-view/emr-opd-visit-view.component';
+import { EmrPatientProfileComponent } from './emr-patient-profile/emr-patient-profile.component';
+import { EmrPatientReportComponent } from './emr-patient-report/emr-patient-report.component';
+import { EmrPatientSearchComponent } from './emr-patient-search/emr-patient-search.component';
+import { EmrReportsIndexComponent } from './emr-reports-index/emr-reports-index.component';
+import { EmrSelectDataEntryFormComponent } from './emr-select-data-entry-form/emr-select-data-entry-form.component';
+import { EmrSettingsIndexComponent } from './emr-settings-index/emr-settings-index.component';
+import { EpfComponent } from './epf/epf.component';
+import { EtfComponent } from './etf/etf.component';
+import { ExpenseBillComponent } from './expense-bill/expense-bill.component';
+import { ExpenseBillCancelComponent } from './expense-bill-cancel/expense-bill-cancel.component';
+import { ExpenseBillCancellationPrintComponent } from './expense-bill-cancellation-print/expense-bill-cancellation-print.component';
+import { ExpenseBillCancelledReprintComponent } from './expense-bill-cancelled-reprint/expense-bill-cancelled-reprint.component';
+import { ExpenseBillPrintComponent } from './expense-bill-print/expense-bill-print.component';
+import { ExpenseBillReprintComponent } from './expense-bill-reprint/expense-bill-reprint.component';
+import { ExpiryItemComponent } from './expiry-item/expiry-item.component';
+import { ExpiryItemPrintComponent } from './expiry-item-print/expiry-item-print.component';
+import { ExportComponent } from './export/export.component';
+import { ExternalLaboratoryWorkloadComponent } from './external-laboratory-workload/external-laboratory-workload.component';
+import { FaceletErrorComponent } from './facelet-error/facelet-error.component';
+import { FacilitiesComponent } from './facilities/facilities.component';
+import { FamiliesComponent } from './families/families.component';
+import { FamilyMembershipManageComponent } from './family-membership-manage/family-membership-manage.component';
+import { FamilyMembershipNewComponent } from './family-membership-new/family-membership-new.component';
+import { FamilyMembershipSearchComponent } from './family-membership-search/family-membership-search.component';
+import { FavouriteIndexComponent } from './favourite-index/favourite-index.component';
+import { FeeListTypesComponent } from './fee-list-types/fee-list-types.component';
+import { FeelistItemFeesUploadComponent } from './feelist-item-fees-upload/feelist-item-fees-upload.component';
+import { FeelistTypeUploadToReplaceComponent } from './feelist-type-upload-to-replace/feelist-type-upload-to-replace.component';
+import { FillMissingDeptBillNumberComponent } from './fill-missing-dept-bill-number/fill-missing-dept-bill-number.component';
+import { FinancialReportsIncomeBreakdownByCategoryComponent } from './financial-reports-income-breakdown-by-category/financial-reports-income-breakdown-by-category.component';
+import { FinancialReportsInwardDueAgeComponent } from './financial-reports-inward-due-age/financial-reports-inward-due-age.component';
+import { FinancialReportsInwardDueAgeCreditCompanyComponent } from './financial-reports-inward-due-age-credit-company/financial-reports-inward-due-age-credit-company.component';
+import { FinancialReportsInwardDueAgeCreditCompanyDetailComponent } from './financial-reports-inward-due-age-credit-company-detail/financial-reports-inward-due-age-credit-company-detail.component';
+import { FinancialReportsInwardDueSearchComponent } from './financial-reports-inward-due-search/financial-reports-inward-due-search.component';
+import { FinancialReportsInwardDueSearchCreditCompanyComponent } from './financial-reports-inward-due-search-credit-company/financial-reports-inward-due-search-credit-company.component';
+import { FinancialReportsPettyCashPaymentComponent } from './financial-reports-petty-cash-payment/financial-reports-petty-cash-payment.component';
+import { FinancialReportsStaffWelfareComponent } from './financial-reports-staff-welfare/financial-reports-staff-welfare.component';
+import { FinancialTransactionSummaryDepartmentComponent } from './financial-transaction-summary-department/financial-transaction-summary-department.component';
+import { FinancialTransactionSummaryPaymentMethodComponent } from './financial-transaction-summary-payment-method/financial-transaction-summary-payment-method.component';
+import { FinancialTransactionSummaryUsersComponent } from './financial-transaction-summary-users/financial-transaction-summary-users.component';
+import { FinancialTransactionSummaryUsersPaymentMethodComponent } from './financial-transaction-summary-users-payment-method/financial-transaction-summary-users-payment-method.component';
+import { FingerAnalysisReportBySalaryCycleComponent } from './finger-analysis-report-by-salary-cycle/finger-analysis-report-by-salary-cycle.component';
+import { FingerprintApproveComponent } from './fingerprint-approve/fingerprint-approve.component';
+import { FingerprintRecordByLoggedComponent } from './fingerprint-record-by-logged/fingerprint-record-by-logged.component';
+import { FingerprintRecordByVerifiedComponent } from './fingerprint-record-by-verified/fingerprint-record-by-verified.component';
+import { FingerprintRecordNoShiftSettledComponent } from './fingerprint-record-no-shift-settled/fingerprint-record-no-shift-settled.component';
+import { FixComponent } from './fix/fix.component';
+import { FixItemCategoriesByCodeComponent } from './fix-item-categories-by-code/fix-item-categories-by-code.component';
+import { FixedAssetIssueComponent } from './fixed-asset-issue/fixed-asset-issue.component';
+import { FlagsComponent } from './flags/flags.component';
+import { FloatTransferReportComponent } from './float-transfer-report/float-transfer-report.component';
+import { FormFormatComponent } from './form-format/form-format.component';
+import { FormFormatCategoryComponent } from './form-format-category/form-format-category.component';
+import { FormsDataEntryFormComponent } from './forms-data-entry-form/forms-data-entry-form.component';
+import { FundAddComponent } from './fund-add/fund-add.component';
+import { FundTransferBillComponent } from './fund-transfer-bill/fund-transfer-bill.component';
+import { FundTransferBillCancelComponent } from './fund-transfer-bill-cancel/fund-transfer-bill-cancel.component';
+import { FundTransferBillCancelPrintComponent } from './fund-transfer-bill-cancel-print/fund-transfer-bill-cancel-print.component';
+import { FundTransferBillDeclineComponent } from './fund-transfer-bill-decline/fund-transfer-bill-decline.component';
+import { FundTransferBillPrintComponent } from './fund-transfer-bill-print/fund-transfer-bill-print.component';
+import { FundTransferBillsForMeToReceiveComponent } from './fund-transfer-bills-for-me-to-receive/fund-transfer-bills-for-me-to-receive.component';
+import { FundTransferBillsMyFloatInsComponent } from './fund-transfer-bills-my-float-ins/fund-transfer-bills-my-float-ins.component';
+import { FundTransferBillsMyFloatOutsComponent } from './fund-transfer-bills-my-float-outs/fund-transfer-bills-my-float-outs.component';
+import { FundTransferMyRequestsComponent } from './fund-transfer-my-requests/fund-transfer-my-requests.component';
+import { FundTransferReceiveBillComponent } from './fund-transfer-receive-bill/fund-transfer-receive-bill.component';
+import { FundTransferReceiveBillPrintComponent } from './fund-transfer-receive-bill-print/fund-transfer-receive-bill-print.component';
+import { FundTransferRequestBillComponent } from './fund-transfer-request-bill/fund-transfer-request-bill.component';
+import { FundTransferRequestBillPrintComponent } from './fund-transfer-request-bill-print/fund-transfer-request-bill-print.component';
+import { FundTransferRequestBillsForMeComponent } from './fund-transfer-request-bills-for-me/fund-transfer-request-bills-for-me.component';
+import { FundWithdrawalBillComponent } from './fund-withdrawal-bill/fund-withdrawal-bill.component';
+import { FundWithdrawalBillPrintComponent } from './fund-withdrawal-bill-print/fund-withdrawal-bill-print.component';
+import { GeneralCreditBillListComponent } from './general-credit-bill-list/general-credit-bill-list.component';
+import { GeneralErrorComponent } from './general-error/general-error.component';
+import { GenerateBarcodePComponent } from './generate-barcode-p/generate-barcode-p.component';
+import { GenerateBarcodePCupComponent } from './generate-barcode-p-cup/generate-barcode-p-cup.component';
+import { GenerateBarcodesForLabComponent } from './generate-barcodes-for-lab/generate-barcodes-for-lab.component';
+import { GenerateSupplierPaymentComponent } from './generate-supplier-payment/generate-supplier-payment.component';
+import { GoodInTransitComponent } from './good-in-transit/good-in-transit.component';
+import { GoodInTransitPrintComponent } from './good-in-transit-print/good-in-transit-print.component';
+import { GrnCashComponent } from './grn-cash/grn-cash.component';
+import { GrnCashPrintComponent } from './grn-cash-print/grn-cash-print.component';
+import { GrnCreditComponent } from './grn-credit/grn-credit.component';
+import { GrnCreditPrintComponent } from './grn-credit-print/grn-credit-print.component';
+import { GrnDetailedViewComponent } from './grn-detailed-view/grn-detailed-view.component';
+import { GrnReportComponent } from './grn-report/grn-report.component';
+import { GrnReportCancelPrintComponent } from './grn-report-cancel-print/grn-report-cancel-print.component';
+import { GrnReportDetailPrintComponent } from './grn-report-detail-print/grn-report-detail-print.component';
+import { GrnReportPrintComponent } from './grn-report-print/grn-report-print.component';
+import { GrnReportReturnPrintComponent } from './grn-report-return-print/grn-report-return-print.component';
+import { GrnReturnVarianceReportComponent } from './grn-return-variance-report/grn-return-variance-report.component';
+import { GrnReturnVarianceReportPrintComponent } from './grn-return-variance-report-print/grn-return-variance-report-print.component';
+import { GrnReturnWithCostingComponent } from './grn-return-with-costing/grn-return-with-costing.component';
+import { GrnSummaryReportComponent } from './grn-summary-report/grn-summary-report.component';
+import { GrnSummaryViewComponent } from './grn-summary-view/grn-summary-view.component';
+import { HandoverAcceptComponent } from './handover-accept/handover-accept.component';
+import { HandoverAcceptBillPrintComponent } from './handover-accept-bill-print/handover-accept-bill-print.component';
+import { HandoverAcceptRowDetailComponent } from './handover-accept-row-detail/handover-accept-row-detail.component';
+import { HandoverAcceptSelectComponent } from './handover-accept-select/handover-accept-select.component';
+import { HandoverAcceptViewComponent } from './handover-accept-view/handover-accept-view.component';
+import { HandoverBillsForMeToReceiveComponent } from './handover-bills-for-me-to-receive/handover-bills-for-me-to-receive.component';
+import { HandoverBillsFromMeComponent } from './handover-bills-from-me/handover-bills-from-me.component';
+import { HandoverCreationPrintDetailsComponent } from './handover-creation-print-details/handover-creation-print-details.component';
+import { HandoverCreationPrintSummaryComponent } from './handover-creation-print-summary/handover-creation-print-summary.component';
+import { HandoverReceiveBillPrintComponent } from './handover-receive-bill-print/handover-receive-bill-print.component';
+import { HandoverReprintComponent } from './handover-reprint/handover-reprint.component';
+import { HandoverSamplesToLabComponent } from './handover-samples-to-lab/handover-samples-to-lab.component';
+import { HandoverStartComponent } from './handover-start/handover-start.component';
+import { HandoverStartAllComponent } from './handover-start-all/handover-start-all.component';
+import { HandoverStartAllBillTypeDetailsComponent } from './handover-start-all-bill-type-details/handover-start-all-bill-type-details.component';
+import { HandoverStartForPeriodComponent } from './handover-start-for-period/handover-start-for-period.component';
+import { HandoverStartSelectComponent } from './handover-start-select/handover-start-select.component';
+import { HandoverStatusReportComponent } from './handover-status-report/handover-status-report.component';
+import { HandoverViewComponent } from './handover-view/handover-view.component';
+import { HandoverViewPrintDetailsComponent } from './handover-view-print-details/handover-view-print-details.component';
+import { HandoverViewPrintSummaryComponent } from './handover-view-print-summary/handover-view-print-summary.component';
+import { HeadCountComponent } from './head-count/head-count.component';
+import { HistoricalRecordGenerateComponent } from './historical-record-generate/historical-record-generate.component';
+import { HistoricalRecordListComponent } from './historical-record-list/historical-record-list.component';
+import { HospitalCensusComponent } from './hospital-census/hospital-census.component';
+import { HospitalCensusReportComponent } from './hospital-census-report/hospital-census-report.component';
+import { HospitalDoctorFeeReportComponent } from './hospital-doctor-fee-report/hospital-doctor-fee-report.component';
+import { HospitalDoctorFeeReportPrintComponent } from './hospital-doctor-fee-report-print/hospital-doctor-fee-report-print.component';
+import { HrAdminComponent } from './hr-admin/hr-admin.component';
+import { HrChangeStaffComponent } from './hr-change-staff/hr-change-staff.component';
+import { HrDashboardComponent } from './hr-dashboard/hr-dashboard.component';
+import { HrFormStaffAdditionalExtraComponent } from './hr-form-staff-additional-extra/hr-form-staff-additional-extra.component';
+import { HrFormStaffAdditionalReportComponent } from './hr-form-staff-additional-report/hr-form-staff-additional-report.component';
+import { HrFormStaffAdditionalReport1Component } from './hr-form-staff-additional-report-1/hr-form-staff-additional-report-1.component';
+import { HrFormStaffAdditionalShiftComponent } from './hr-form-staff-additional-shift/hr-form-staff-additional-shift.component';
+import { HrFormStaffAdditionalShiftDayOffComponent } from './hr-form-staff-additional-shift-day-off/hr-form-staff-additional-shift-day-off.component';
+import { HrFormStaffAmendmentComponent } from './hr-form-staff-amendment/hr-form-staff-amendment.component';
+import { HrFormStaffAmendment1Component } from './hr-form-staff-amendment-1/hr-form-staff-amendment-1.component';
+import { HrFormStaffFormReportComponent } from './hr-form-staff-form-report/hr-form-staff-form-report.component';
+import { HrFormStaffLeaveComponent } from './hr-form-staff-leave/hr-form-staff-leave.component';
+import { HrFormStaffLeaveFromAttendanceComponent } from './hr-form-staff-leave-from-attendance/hr-form-staff-leave-from-attendance.component';
+import { HrFormStaffLeaveReportComponent } from './hr-form-staff-leave-report/hr-form-staff-leave-report.component';
+import { HrFormStaffShiftLateInApprovedComponent } from './hr-form-staff-shift-late-in-approved/hr-form-staff-shift-late-in-approved.component';
+import { HrFormStaffShiftReportComponent } from './hr-form-staff-shift-report/hr-form-staff-shift-report.component';
+import { HrFormStaffTransferComponent } from './hr-form-staff-transfer/hr-form-staff-transfer.component';
+import { HrHrStaffAdminComponent } from './hr-hr-staff-admin/hr-hr-staff-admin.component';
+import { HrHrmVariablesComponent } from './hr-hrm-variables/hr-hrm-variables.component';
+import { HrPaysheetComponentComponent } from './hr-paysheet-component/hr-paysheet-component.component';
+import { HrPaysheetComponentSystemComponent } from './hr-paysheet-component-system/hr-paysheet-component-system.component';
+import { HrPhDateComponent } from './hr-ph-date/hr-ph-date.component';
+import { HrReportAllStaffSalaryComponent } from './hr-report-all-staff-salary/hr-report-all-staff-salary.component';
+import { HrReportAttendanceComponent } from './hr-report-attendance/hr-report-attendance.component';
+import { HrReportAttendanceEarlyInComponent } from './hr-report-attendance-early-in/hr-report-attendance-early-in.component';
+import { HrReportAttendanceEarlyOutComponent } from './hr-report-attendance-early-out/hr-report-attendance-early-out.component';
+import { HrReportAttendanceLateInComponent } from './hr-report-attendance-late-in/hr-report-attendance-late-in.component';
+import { HrReportAttendanceLateInEarlyOutComponent } from './hr-report-attendance-late-in-early-out/hr-report-attendance-late-in-early-out.component';
+import { HrReportAttendanceLateOutComponent } from './hr-report-attendance-late-out/hr-report-attendance-late-out.component';
+import { HrReportDepartmentComponent } from './hr-report-department/hr-report-department.component';
+import { HrReportEmployeeDetailComponent } from './hr-report-employee-detail/hr-report-employee-detail.component';
+import { HrReportEmployeeDetail1Component } from './hr-report-employee-detail-1/hr-report-employee-detail-1.component';
+import { HrReportEmployeeDetailImportComponent } from './hr-report-employee-detail-import/hr-report-employee-detail-import.component';
+import { HrReportEmployeeDetailZoneCodeComponent } from './hr-report-employee-detail-zone-code/hr-report-employee-detail-zone-code.component';
+import { HrReportEpfDetailComponent } from './hr-report-epf-detail/hr-report-epf-detail.component';
+import { HrReportFingerPrintHistoryComponent } from './hr-report-finger-print-history/hr-report-finger-print-history.component';
+import { HrReportFingerPrintRecordApprovedComponent } from './hr-report-finger-print-record-approved/hr-report-finger-print-record-approved.component';
+import { HrReportFingerPrintRecordLoggedComponent } from './hr-report-finger-print-record-logged/hr-report-finger-print-record-logged.component';
+import { HrReportFingerPrintRecordNoShiftSettedComponent } from './hr-report-finger-print-record-no-shift-setted/hr-report-finger-print-record-no-shift-setted.component';
+import { HrReportFingerPrintRecordVerifiedComponent } from './hr-report-finger-print-record-verified/hr-report-finger-print-record-verified.component';
+import { HrReportGrativityComponent } from './hr-report-grativity/hr-report-grativity.component';
+import { HrReportHeadCountComponent } from './hr-report-head-count/hr-report-head-count.component';
+import { HrReportLeaveComponent } from './hr-report-leave/hr-report-leave.component';
+import { HrReportLeaveSummeryComponent } from './hr-report-leave-summery/hr-report-leave-summery.component';
+import { HrReportLeaveSummeryByStaffComponent } from './hr-report-leave-summery-by-staff/hr-report-leave-summery-by-staff.component';
+import { HrReportLeaveSystemComponent } from './hr-report-leave-system/hr-report-leave-system.component';
+import { HrReportLeaveSystem1Component } from './hr-report-leave-system-1/hr-report-leave-system-1.component';
+import { HrReportMonthEndEmployeeDateComponent } from './hr-report-month-end-employee-date/hr-report-month-end-employee-date.component';
+import { HrReportMonthEndEmployeeDate1Component } from './hr-report-month-end-employee-date-1/hr-report-month-end-employee-date-1.component';
+import { HrReportMonthEndStaffShiftDataComponent } from './hr-report-month-end-staff-shift-data/hr-report-month-end-staff-shift-data.component';
+import { HrReportMonthEndWorkTimeComponent } from './hr-report-month-end-work-time/hr-report-month-end-work-time.component';
+import { HrReportMonthEndWorkTimeMiniutsComponent } from './hr-report-month-end-work-time-miniuts/hr-report-month-end-work-time-miniuts.component';
+import { HrReportMonthEndWorkTimeMiniutsSummeryComponent } from './hr-report-month-end-work-time-miniuts-summery/hr-report-month-end-work-time-miniuts-summery.component';
+import { HrReportMonthEndWorkTimeNoPayComponent } from './hr-report-month-end-work-time-no-pay/hr-report-month-end-work-time-no-pay.component';
+import { HrReportOverTimeComponent } from './hr-report-over-time/hr-report-over-time.component';
+import { HrReportPhDateComponent } from './hr-report-ph-date/hr-report-ph-date.component';
+import { HrReportShiftComponent } from './hr-report-shift/hr-report-shift.component';
+import { HrReportShiftTableComponent } from './hr-report-shift-table/hr-report-shift-table.component';
+import { HrReportStaffEpfEtfComponent } from './hr-report-staff-epf-etf/hr-report-staff-epf-etf.component';
+import { HrReportStaffEpfEtf1Component } from './hr-report-staff-epf-etf-1/hr-report-staff-epf-etf-1.component';
+import { HrReportStaffEpfEtfToExportComponent } from './hr-report-staff-epf-etf-to-export/hr-report-staff-epf-etf-to-export.component';
+import { HrReportStaffNoPayAndLateComponent } from './hr-report-staff-no-pay-and-late/hr-report-staff-no-pay-and-late.component';
+import { HrReportStaffOverTimeComponent } from './hr-report-staff-over-time/hr-report-staff-over-time.component';
+import { HrReportStaffPayrollComponent } from './hr-report-staff-payroll/hr-report-staff-payroll.component';
+import { HrReportStaffPayroll1Component } from './hr-report-staff-payroll-1/hr-report-staff-payroll-1.component';
+import { HrReportStaffPayrollDataTableComponent } from './hr-report-staff-payroll-data-table/hr-report-staff-payroll-data-table.component';
+import { HrReportStaffPayrollDepartmentComponent } from './hr-report-staff-payroll-department/hr-report-staff-payroll-department.component';
+import { HrReportStaffPayrollRosterComponent } from './hr-report-staff-payroll-roster/hr-report-staff-payroll-roster.component';
+import { HrReportStaffSalaryComponent } from './hr-report-staff-salary/hr-report-staff-salary.component';
+import { HrReportStaffSalaryByDepartmentComponent } from './hr-report-staff-salary-by-department/hr-report-staff-salary-by-department.component';
+import { HrReportStaffSalaryComponentComponent } from './hr-report-staff-salary-component/hr-report-staff-salary-component.component';
+import { HrReportStaffSalaryComponentSummeryBankViseComponent } from './hr-report-staff-salary-component-summery-bank-vise/hr-report-staff-salary-component-summery-bank-vise.component';
+import { HrReportStaffSalaryDeletedReportComponent } from './hr-report-staff-salary-deleted-report/hr-report-staff-salary-deleted-report.component';
+import { HrReportStaffSalaryGenerateOrNotComponent } from './hr-report-staff-salary-generate-or-not/hr-report-staff-salary-generate-or-not.component';
+import { HrReportStaffSalaryPaymentBankComponent } from './hr-report-staff-salary-payment-bank/hr-report-staff-salary-payment-bank.component';
+import { HrReportStaffSalaryPaymentBankSummeryComponent } from './hr-report-staff-salary-payment-bank-summery/hr-report-staff-salary-payment-bank-summery.component';
+import { HrReportStaffShiftComponent } from './hr-report-staff-shift/hr-report-staff-shift.component';
+import { HrReportStaffShiftDetailComponent } from './hr-report-staff-shift-detail/hr-report-staff-shift-detail.component';
+import { HrReportStaffShiftExtraComponent } from './hr-report-staff-shift-extra/hr-report-staff-shift-extra.component';
+import { HrReportStaffShiftHistoryComponent } from './hr-report-staff-shift-history/hr-report-staff-shift-history.component';
+import { HrReportSummeryByStaffComponent } from './hr-report-summery-by-staff/hr-report-summery-by-staff.component';
+import { HrReportWorkingTimeComponent } from './hr-report-working-time/hr-report-working-time.component';
+import { HrReportsComponent } from './hr-reports/hr-reports.component';
+import { HrRosterComponent } from './hr-roster/hr-roster.component';
+import { HrSalaryCycleComponent } from './hr-salary-cycle/hr-salary-cycle.component';
+import { HrShiftComponent } from './hr-shift/hr-shift.component';
+import { HrShiftAmmendmentComponent } from './hr-shift-ammendment/hr-shift-ammendment.component';
+import { HrShiftReplaceComponent } from './hr-shift-replace/hr-shift-replace.component';
+import { HrShiftReportComponent } from './hr-shift-report/hr-shift-report.component';
+import { HrShiftStaffEditSearchComponent } from './hr-shift-staff-edit-search/hr-shift-staff-edit-search.component';
+import { HrShiftTableComponent } from './hr-shift-table/hr-shift-table.component';
+import { HrShiftTableByStaffComponent } from './hr-shift-table-by-staff/hr-shift-table-by-staff.component';
+import { HrShiftTableFingerPrintComponent } from './hr-shift-table-finger-print/hr-shift-table-finger-print.component';
+import { HrShiftTableFingerPrintByStaffComponent } from './hr-shift-table-finger-print-by-staff/hr-shift-table-finger-print-by-staff.component';
+import { HrStaffBasicIndividualComponent } from './hr-staff-basic-individual/hr-staff-basic-individual.component';
+import { HrStaffCategoryComponent } from './hr-staff-category/hr-staff-category.component';
+import { HrStaffDesignationComponent } from './hr-staff-designation/hr-staff-designation.component';
+import { HrStaffFingerEditComponent } from './hr-staff-finger-edit/hr-staff-finger-edit.component';
+import { HrStaffFingerEditSearchComponent } from './hr-staff-finger-edit-search/hr-staff-finger-edit-search.component';
+import { HrStaffGradeComponent } from './hr-staff-grade/hr-staff-grade.component';
+import { HrStaffLeaveComponent } from './hr-staff-leave/hr-staff-leave.component';
+import { HrStaffLeaveEditComponent } from './hr-staff-leave-edit/hr-staff-leave-edit.component';
+import { HrStaffLeaveEditSearchComponent } from './hr-staff-leave-edit-search/hr-staff-leave-edit-search.component';
+import { HrStaffLeaveEntitleComponent } from './hr-staff-leave-entitle/hr-staff-leave-entitle.component';
+import { HrStaffLoan1Component } from './hr-staff-loan-1/hr-staff-loan-1.component';
+import { HrStaffLoanInstallmentComponent } from './hr-staff-loan-installment/hr-staff-loan-installment.component';
+import { HrStaffPaysheetComponentAllComponent } from './hr-staff-paysheet-component-all/hr-staff-paysheet-component-all.component';
+import { HrStaffPaysheetComponentAllPerformaceAllovancePercentatgeComponent } from './hr-staff-paysheet-component-all-performace-allovance-percentatge/hr-staff-paysheet-component-all-performace-allovance-percentatge.component';
+import { HrStaffPaysheetComponentAllPerformanceAllovanceComponent } from './hr-staff-paysheet-component-all-performance-allovance/hr-staff-paysheet-component-all-performance-allovance.component';
+import { HrStaffPaysheetComponentIndividualComponent } from './hr-staff-paysheet-component-individual/hr-staff-paysheet-component-individual.component';
+import { HrStaffPaysheetComponentListComponent } from './hr-staff-paysheet-component-list/hr-staff-paysheet-component-list.component';
+import { HrStaffRosterComponent } from './hr-staff-roster/hr-staff-roster.component';
+import { HrStaffSalaryComponent } from './hr-staff-salary/hr-staff-salary.component';
+import { HrStaffSalary1Component } from './hr-staff-salary-1/hr-staff-salary-1.component';
+import { HrStaffSalaryAdvanceComponent } from './hr-staff-salary-advance/hr-staff-salary-advance.component';
+import { HrStaffSalaryCheckingComponent } from './hr-staff-salary-checking/hr-staff-salary-checking.component';
+import { HrStaffSalaryPrintComponent } from './hr-staff-salary-print/hr-staff-salary-print.component';
+import { HrStaffSalarySpecialComponent } from './hr-staff-salary-special/hr-staff-salary-special.component';
+import { HrStaffShiftEditComponent } from './hr-staff-shift-edit/hr-staff-shift-edit.component';
+import { HrStaffWithoutDoctorsAdminComponent } from './hr-staff-without-doctors-admin/hr-staff-without-doctors-admin.component';
+import { HrUploadAttendanceComponent } from './hr-upload-attendance/hr-upload-attendance.component';
+import { ImageComponent } from './image/image.component';
+import { ImportBillComponent } from './import-bill/import-bill.component';
+import { ImportReportFormatComponent } from './import-report-format/import-report-format.component';
+import { ImporterComponent } from './importer/importer.component';
+import { InactivePatientsComponent } from './inactive-patients/inactive-patients.component';
+import { IncomeBillCancelComponent } from './income-bill-cancel/income-bill-cancel.component';
+import { IncomeBillCancellationPrintComponent } from './income-bill-cancellation-print/income-bill-cancellation-print.component';
+import { IncomeBillCancelledReprintComponent } from './income-bill-cancelled-reprint/income-bill-cancelled-reprint.component';
+import { IncomeBillCountsComponent } from './income-bill-counts/income-bill-counts.component';
+import { IncomeBillPrintComponent } from './income-bill-print/income-bill-print.component';
+import { IncomeBillReprintComponent } from './income-bill-reprint/income-bill-reprint.component';
+import { IncomeForScanningBookingsComponent } from './income-for-scanning-bookings/income-for-scanning-bookings.component';
+import { IncomeFromCardPaymentsComponent } from './income-from-card-payments/income-from-card-payments.component';
+import { IncomeSummeryComponent } from './income-summery/income-summery.component';
+import { IncomeWithAgentBookingsComponent } from './income-with-agent-bookings/income-with-agent-bookings.component';
+import { IncomeWithAgentBookingsPrintComponent } from './income-with-agent-bookings-print/income-with-agent-bookings-print.component';
+import { IncomeWithSummeryByUserComponent } from './income-with-summery-by-user/income-with-summery-by-user.component';
+import { IncomeWithSummeryByUserPrintComponent } from './income-with-summery-by-user-print/income-with-summery-by-user-print.component';
+import { IndexInwardDueAccessComponent } from './index-inward-due-access/index-inward-due-access.component';
+import { IndexOpdDueAccessComponent } from './index-opd-due-access/index-opd-due-access.component';
+import { IndexPharmacyDueAccessComponent } from './index-pharmacy-due-access/index-pharmacy-due-access.component';
+import { Index1Component } from './index1/index1.component';
+import { IndexwebComponent } from './indexweb/indexweb.component';
+import { IndividualMembershipNewComponent } from './individual-membership-new/individual-membership-new.component';
+import { IndividualMembershipSearchComponent } from './individual-membership-search/individual-membership-search.component';
+import { InitialFundBillComponent } from './initial-fund-bill/initial-fund-bill.component';
+import { InitialFundBillListComponent } from './initial-fund-bill-list/initial-fund-bill-list.component';
+import { InitialFundBillPrintComponent } from './initial-fund-bill-print/initial-fund-bill-print.component';
+import { InpatientCreditCompanyBillCancelComponent } from './inpatient-credit-company-bill-cancel/inpatient-credit-company-bill-cancel.component';
+import { InpatientCreditCompanyBillReprintComponent } from './inpatient-credit-company-bill-reprint/inpatient-credit-company-bill-reprint.component';
+import { InpatientDirectIssueReportComponent } from './inpatient-direct-issue-report/inpatient-direct-issue-report.component';
+import { InpatientLabInvestigationItemListComponent } from './inpatient-lab-investigation-item-list/inpatient-lab-investigation-item-list.component';
+import { InpatientPaymentBillListDtoComponent } from './inpatient-payment-bill-list-dto/inpatient-payment-bill-list-dto.component';
+import { InpatientPharmacyAndServiceItemListDtoComponent } from './inpatient-pharmacy-and-service-item-list-dto/inpatient-pharmacy-and-service-item-list-dto.component';
+import { InpatientPharmacyDirectIssuesListComponent } from './inpatient-pharmacy-direct-issues-list/inpatient-pharmacy-direct-issues-list.component';
+import { InpatientPharmacyItemListDtoComponent } from './inpatient-pharmacy-item-list-dto/inpatient-pharmacy-item-list-dto.component';
+import { InpatientPharmacyItemMovementSummaryComponent } from './inpatient-pharmacy-item-movement-summary/inpatient-pharmacy-item-movement-summary.component';
+import { InpatientPharmacyNetSummaryDtoComponent } from './inpatient-pharmacy-net-summary-dto/inpatient-pharmacy-net-summary-dto.component';
+import { InpatientPharmacyRequestDraftsListComponent } from './inpatient-pharmacy-request-drafts-list/inpatient-pharmacy-request-drafts-list.component';
+import { InpatientPharmacyRequestedItemOverviewByBillComponent } from './inpatient-pharmacy-requested-item-overview-by-bill/inpatient-pharmacy-requested-item-overview-by-bill.component';
+import { InpatientPharmacyRequestsListComponent } from './inpatient-pharmacy-requests-list/inpatient-pharmacy-requests-list.component';
+import { InpatientPharmacyReturnsListComponent } from './inpatient-pharmacy-returns-list/inpatient-pharmacy-returns-list.component';
+import { InpatientPharmacyUnacceptedIssuesListComponent } from './inpatient-pharmacy-unaccepted-issues-list/inpatient-pharmacy-unaccepted-issues-list.component';
+import { InpatientSearchComponent } from './inpatient-search/inpatient-search.component';
+import { InpatientSendEmailComponent } from './inpatient-send-email/inpatient-send-email.component';
+import { InpatientServiceBillListDtoComponent } from './inpatient-service-bill-list-dto/inpatient-service-bill-list-dto.component';
+import { InpatientServiceItemListDtoComponent } from './inpatient-service-item-list-dto/inpatient-service-item-list-dto.component';
+import { InstitutionAuditEventsComponent } from './institution-audit-events/institution-audit-events.component';
+import { InstitutionBranchComponent } from './institution-branch/institution-branch.component';
+import { InstitutionBulkDeleteComponent } from './institution-bulk-delete/institution-bulk-delete.component';
+import { InstitutionDuplicatesComponent } from './institution-duplicates/institution-duplicates.component';
+import { InstitutionItemFeeUploadComponent } from './institution-item-fee-upload/institution-item-fee-upload.component';
+import { InstitutionManagementComponent } from './institution-management/institution-management.component';
+import { InstitutionsAdminStaffSignatureComponent } from './institutions-admin-staff-signature/institutions-admin-staff-signature.component';
+import { InstitutionsBankComponent } from './institutions-bank/institutions-bank.component';
+import { InstitutionsDepartmentComponent } from './institutions-department/institutions-department.component';
+import { InstitutionsInstitutionComponent } from './institutions-institution/institutions-institution.component';
+import { InstitutionsInstitutionsComponent } from './institutions-institutions/institutions-institutions.component';
+import { InstitutonByInstitutionTypeComponent } from './instituton-by-institution-type/instituton-by-institution-type.component';
+import { InventoryReportDepartmentAssetsComponent } from './inventory-report-department-assets/inventory-report-department-assets.component';
+import { InventoryReportsOpdCreditComponent } from './inventory-reports-opd-credit/inventory-reports-opd-credit.component';
+import { InvestigationBulkUnDeleteComponent } from './investigation-bulk-un-delete/investigation-bulk-un-delete.component';
+import { InvestigationCategoriesComponent } from './investigation-categories/investigation-categories.component';
+import { InvestigationCountsComponent } from './investigation-counts/investigation-counts.component';
+import { InvestigationFeeComponent } from './investigation-fee/investigation-fee.component';
+import { InvestigationFormatComponent } from './investigation-format/investigation-format.component';
+import { InvestigationFormatMultipleComponent } from './investigation-format-multiple/investigation-format-multiple.component';
+import { InvestigationFormatPastdataComponent } from './investigation-format-pastdata/investigation-format-pastdata.component';
+import { InvestigationItemValidatorComponent } from './investigation-item-validator/investigation-item-validator.component';
+import { InvestigationLinksComponent } from './investigation-links/investigation-links.component';
+import { InvestigationListByCategoryComponent } from './investigation-list-by-category/investigation-list-by-category.component';
+import { InvestigationListForExportComponent } from './investigation-list-for-export/investigation-list-for-export.component';
+import { InvestigationListToRemoveComponent } from './investigation-list-to-remove/investigation-list-to-remove.component';
+import { InvestigationMonthEndDetailedComponent } from './investigation-month-end-detailed/investigation-month-end-detailed.component';
+import { InvestigationMonthEndSummeryComponent } from './investigation-month-end-summery/investigation-month-end-summery.component';
+import { InvestigationPriceListComponent } from './investigation-price-list/investigation-price-list.component';
+import { InvestigationSearchForReportingBhtComponent } from './investigation-search-for-reporting-bht/investigation-search-for-reporting-bht.component';
+import { InvestigationSingleComponent } from './investigation-single/investigation-single.component';
+import { InvestigationSpecimanComponent } from './investigation-speciman/investigation-speciman.component';
+import { InvestigationSummeryComponent } from './investigation-summery/investigation-summery.component';
+import { InvestigationUploadJsonComponent } from './investigation-upload-json/investigation-upload-json.component';
+import { InvestigationValueComponentComponent } from './investigation-value-component/investigation-value-component.component';
+import { InvestigationValuesComponent } from './investigation-values/investigation-values.component';
+import { InvestigationValuesToDeleteComponent } from './investigation-values-to-delete/investigation-values-to-delete.component';
+import { InvestigationWiseReportComponent } from './investigation-wise-report/investigation-wise-report.component';
+import { InvestigationWithFeeComponent } from './investigation-with-fee/investigation-with-fee.component';
+import { InvestigationsComponent } from './investigations/investigations.component';
+import { InvestigationsServicesListComponent } from './investigations-services-list/investigations-services-list.component';
+import { InvoiceAndReciptReportSerialWiseComponent } from './invoice-and-recipt-report-serial-wise/invoice-and-recipt-report-serial-wise.component';
+import { InwardAddGuardianRoomComponent } from './inward-add-guardian-room/inward-add-guardian-room.component';
+import { InwardAddRoomComponent } from './inward-add-room/inward-add-room.component';
+import { InwardAdministrationComponent } from './inward-administration/inward-administration.component';
+import { InwardAdmissionComponent } from './inward-admission/inward-admission.component';
+import { InwardAdmissionChargeItemComponent } from './inward-admission-charge-item/inward-admission-charge-item.component';
+import { InwardAdmissionChildComponent } from './inward-admission-child/inward-admission-child.component';
+import { InwardAdmissionEditComponent } from './inward-admission-edit/inward-admission-edit.component';
+import { InwardAdmissionItemsAndFeesComponent } from './inward-admission-items-and-fees/inward-admission-items-and-fees.component';
+import { InwardAdmissionNumberManagementComponent } from './inward-admission-number-management/inward-admission-number-management.component';
+import { InwardAdmissionTypeComponent } from './inward-admission-type/inward-admission-type.component';
+import { InwardAppointmentComponent } from './inward-appointment/inward-appointment.component';
+import { InwardAppointmentBillRefundComponent } from './inward-appointment-bill-refund/inward-appointment-bill-refund.component';
+import { InwardAppointmentEditComponent } from './inward-appointment-edit/inward-appointment-edit.component';
+import { InwardAssessmentDischargeMedicinesComponent } from './inward-assessment-discharge-medicines/inward-assessment-discharge-medicines.component';
+import { InwardAssessmentInwardMedicinesComponent } from './inward-assessment-inward-medicines/inward-assessment-inward-medicines.component';
+import { InwardBedBoardComponent } from './inward-bed-board/inward-bed-board.component';
+import { InwardBhtCreditPaymentReportComponent } from './inward-bht-credit-payment-report/inward-bht-credit-payment-report.component';
+import { InwardBillCancelRequestComponent } from './inward-bill-cancel-request/inward-bill-cancel-request.component';
+import { InwardBillDepositComponent } from './inward-bill-deposit/inward-bill-deposit.component';
+import { InwardBillFinalComponent } from './inward-bill-final/inward-bill-final.component';
+import { InwardBillFinalBreakDownComponent } from './inward-bill-final-break-down/inward-bill-final-break-down.component';
+import { InwardBillFinalBreakDownErrorComponent } from './inward-bill-final-break-down-error/inward-bill-final-break-down-error.component';
+import { InwardBillIntrimComponent } from './inward-bill-intrim/inward-bill-intrim.component';
+import { InwardBillIntrimEstimateComponent } from './inward-bill-intrim-estimate/inward-bill-intrim-estimate.component';
+import { InwardBillIntrimFinalizedComponent } from './inward-bill-intrim-finalized/inward-bill-intrim-finalized.component';
+import { InwardBillIntrimFinalizedErrorCorrectionComponent } from './inward-bill-intrim-finalized-error-correction/inward-bill-intrim-finalized-error-correction.component';
+import { InwardBillIntrimFinalizedXhtmlComponent } from './inward-bill-intrim-finalized-xhtml/inward-bill-intrim-finalized-xhtml.component';
+import { InwardBillIntrimPrintComponent } from './inward-bill-intrim-print/inward-bill-intrim-print.component';
+import { InwardBillOutsideChargeComponent } from './inward-bill-outside-charge/inward-bill-outside-charge.component';
+import { InwardBillPaymentComponent } from './inward-bill-payment/inward-bill-payment.component';
+import { InwardBillPayment1Component } from './inward-bill-payment-1/inward-bill-payment-1.component';
+import { InwardBillPostFinalPaymentComponent } from './inward-bill-post-final-payment/inward-bill-post-final-payment.component';
+import { InwardBillPostFinalPaymentRefundComponent } from './inward-bill-post-final-payment-refund/inward-bill-post-final-payment-refund.component';
+import { InwardBillProfessionalComponent } from './inward-bill-professional/inward-bill-professional.component';
+import { InwardBillProfessionalEstimateComponent } from './inward-bill-professional-estimate/inward-bill-professional-estimate.component';
+import { InwardBillProfessionalPaymentComponent } from './inward-bill-professional-payment/inward-bill-professional-payment.component';
+import { InwardBillRefundComponent } from './inward-bill-refund/inward-bill-refund.component';
+import { InwardBillServiceComponent } from './inward-bill-service/inward-bill-service.component';
+import { InwardBillServiceInvestigationLabelPrintComponent } from './inward-bill-service-investigation-label-print/inward-bill-service-investigation-label-print.component';
+import { InwardBillServiceRefundComponent } from './inward-bill-service-refund/inward-bill-service-refund.component';
+import { InwardBillStaffPaymentComponent } from './inward-bill-staff-payment/inward-bill-staff-payment.component';
+import { InwardBillStaffPaymentCancelComponent } from './inward-bill-staff-payment-cancel/inward-bill-staff-payment-cancel.component';
+import { InwardBillSurgeryIssueComponent } from './inward-bill-surgery-issue/inward-bill-surgery-issue.component';
+import { InwardBillSurgeryListComponent } from './inward-bill-surgery-list/inward-bill-surgery-list.component';
+import { InwardBillSurgeryPaymentComponent } from './inward-bill-surgery-payment/inward-bill-surgery-payment.component';
+import { InwardBillSurgeryServiceComponent } from './inward-bill-surgery-service/inward-bill-surgery-service.component';
+import { InwardCancelAdmissionComponent } from './inward-cancel-admission/inward-cancel-admission.component';
+import { InwardCancelBillDepositComponent } from './inward-cancel-bill-deposit/inward-cancel-bill-deposit.component';
+import { InwardCancelBillFinalComponent } from './inward-cancel-bill-final/inward-cancel-bill-final.component';
+import { InwardCancelBillPaymentComponent } from './inward-cancel-bill-payment/inward-cancel-bill-payment.component';
+import { InwardCancelBillProfessionalComponent } from './inward-cancel-bill-professional/inward-cancel-bill-professional.component';
+import { InwardCancelBillProvisionalComponent } from './inward-cancel-bill-provisional/inward-cancel-bill-provisional.component';
+import { InwardCancelBillRefundComponent } from './inward-cancel-bill-refund/inward-cancel-bill-refund.component';
+import { InwardCancelBillServiceComponent } from './inward-cancel-bill-service/inward-cancel-bill-service.component';
+import { InwardChangePatientComponent } from './inward-change-patient/inward-change-patient.component';
+import { InwardChargeComponent } from './inward-charge/inward-charge.component';
+import { InwardChargeTypeLabelsComponent } from './inward-charge-type-labels/inward-charge-type-labels.component';
+import { InwardClinicalAssessmentComponent } from './inward-clinical-assessment/inward-clinical-assessment.component';
+import { InwardClinicalAssessmentListComponent } from './inward-clinical-assessment-list/inward-clinical-assessment-list.component';
+import { InwardClinicalDischargeComponent } from './inward-clinical-discharge/inward-clinical-discharge.component';
+import { InwardCreditCompanyCommitmentReportComponent } from './inward-credit-company-commitment-report/inward-credit-company-commitment-report.component';
+import { InwardCreditCompanyDebtorGroupedReportComponent } from './inward-credit-company-debtor-grouped-report/inward-credit-company-debtor-grouped-report.component';
+import { InwardCreditCompanyDebtorReportComponent } from './inward-credit-company-debtor-report/inward-credit-company-debtor-report.component';
+import { InwardCreditCompanyPaymentReportComponent } from './inward-credit-company-payment-report/inward-credit-company-payment-report.component';
+import { InwardDepositCancelBillPaymentComponent } from './inward-deposit-cancel-bill-payment/inward-deposit-cancel-bill-payment.component';
+import { InwardDiagnosisCardsComponent } from './inward-diagnosis-cards/inward-diagnosis-cards.component';
+import { InwardDischargeComponent } from './inward-discharge/inward-discharge.component';
+import { InwardDiscountMatrixPharmacyComponent } from './inward-discount-matrix-pharmacy/inward-discount-matrix-pharmacy.component';
+import { InwardDiscountMatrixRoomChargesComponent } from './inward-discount-matrix-room-charges/inward-discount-matrix-room-charges.component';
+import { InwardDiscountMatrixServiceInvestigationComponent } from './inward-discount-matrix-service-investigation/inward-discount-matrix-service-investigation.component';
+import { InwardEditAdmissionPaymentComponent } from './inward-edit-admission-payment/inward-edit-admission-payment.component';
+import { InwardEditBhtComponent } from './inward-edit-bht/inward-edit-bht.component';
+import { InwardEditBillItemComponent } from './inward-edit-bill-item/inward-edit-bill-item.component';
+import { InwardEditBillItemViewComponent } from './inward-edit-bill-item-view/inward-edit-bill-item-view.component';
+import { InwardFeeListComponent } from './inward-fee-list/inward-fee-list.component';
+import { InwardFeeMarginAllowedComponent } from './inward-fee-margin-allowed/inward-fee-margin-allowed.component';
+import { InwardFinalBillApproveComponent } from './inward-final-bill-approve/inward-final-bill-approve.component';
+import { InwardFinalBillEmailComponent } from './inward-final-bill-email/inward-final-bill-email.component';
+import { InwardFinalBillListComponent } from './inward-final-bill-list/inward-final-bill-list.component';
+import { InwardInpatientPackageComponent } from './inward-inpatient-package/inward-inpatient-package.component';
+import { InwardInpatientPackageItemComponent } from './inward-inpatient-package-item/inward-inpatient-package-item.component';
+import { InwardInwardSearchServiceComponent } from './inward-inward-search-service/inward-inward-search-service.component';
+import { InwardInwardTimedServiceConsumeSurgeryComponent } from './inward-inward-timed-service-consume-surgery/inward-inward-timed-service-consume-surgery.component';
+import { InwardItemizedServiceSummaryDtoComponent } from './inward-itemized-service-summary-dto/inward-itemized-service-summary-dto.component';
+import { InwardLabDashboardComponent } from './inward-lab-dashboard/inward-lab-dashboard.component';
+import { InwardLettersComponent } from './inward-letters/inward-letters.component';
+import { InwardManageAllergiesComponent } from './inward-manage-allergies/inward-manage-allergies.component';
+import { InwardNursingDischargeComponent } from './inward-nursing-discharge/inward-nursing-discharge.component';
+import { InwardOutstandingSummaryComponent } from './inward-outstanding-summary/inward-outstanding-summary.component';
+import { InwardPackageChangeComponent } from './inward-package-change/inward-package-change.component';
+import { InwardPatientAcceptComponent } from './inward-patient-accept/inward-patient-accept.component';
+import { InwardPatientAcceptSingleComponent } from './inward-patient-accept-single/inward-patient-accept-single.component';
+import { InwardPatientCopayDueAgeComponent } from './inward-patient-copay-due-age/inward-patient-copay-due-age.component';
+import { InwardPatientCopayDueSearchComponent } from './inward-patient-copay-due-search/inward-patient-copay-due-search.component';
+import { InwardPatientCopayPaymentComponent } from './inward-patient-copay-payment/inward-patient-copay-payment.component';
+import { InwardPatientHistoryComponent } from './inward-patient-history/inward-patient-history.component';
+import { InwardPatientReportPrintComponent } from './inward-patient-report-print/inward-patient-report-print.component';
+import { InwardPatientRoomDetailsComponent } from './inward-patient-room-details/inward-patient-room-details.component';
+import { InwardPayComponent } from './inward-pay/inward-pay.component';
+import { InwardPaymentBillListDepartmentDtoComponent } from './inward-payment-bill-list-department-dto/inward-payment-bill-list-department-dto.component';
+import { InwardPaymentBillListDepartmentDtoPrintComponent } from './inward-payment-bill-list-department-dto-print/inward-payment-bill-list-department-dto-print.component';
+import { InwardPaymentBillReprintComponent } from './inward-payment-bill-reprint/inward-payment-bill-reprint.component';
+import { InwardPaymentStaffBillCancelComponent } from './inward-payment-staff-bill-cancel/inward-payment-staff-bill-cancel.component';
+import { InwardPharmacyBillReturnBhtIssueComponent } from './inward-pharmacy-bill-return-bht-issue/inward-pharmacy-bill-return-bht-issue.component';
+import { InwardPharmacyCancelBillRetailBhtComponent } from './inward-pharmacy-cancel-bill-retail-bht/inward-pharmacy-cancel-bill-retail-bht.component';
+import { InwardPharmacyCancelBillReturnBhtComponent } from './inward-pharmacy-cancel-bill-return-bht/inward-pharmacy-cancel-bill-return-bht.component';
+import { InwardPharmacyReprintBillReturnBhtComponent } from './inward-pharmacy-reprint-bill-return-bht/inward-pharmacy-reprint-bill-return-bht.component';
+import { InwardPhysicalDischargeComponent } from './inward-physical-discharge/inward-physical-discharge.component';
+import { InwardPriceAdjustmentInvestigationComponent } from './inward-price-adjustment-investigation/inward-price-adjustment-investigation.component';
+import { InwardPriceAdjustmentPharmacyComponent } from './inward-price-adjustment-pharmacy/inward-price-adjustment-pharmacy.component';
+import { InwardPriceAdjustmentRoomCategoryComponent } from './inward-price-adjustment-room-category/inward-price-adjustment-room-category.component';
+import { InwardPriceAdjustmentServiceComponent } from './inward-price-adjustment-service/inward-price-adjustment-service.component';
+import { InwardPriceAdjustmentServiceAllComponent } from './inward-price-adjustment-service-all/inward-price-adjustment-service-all.component';
+import { InwardPriceAdjustmentStoreComponent } from './inward-price-adjustment-store/inward-price-adjustment-store.component';
+import { InwardProfessionalFeeHoldComponent } from './inward-professional-fee-hold/inward-professional-fee-hold.component';
+import { InwardProfessionalPaymentAndOpdPaymentDueComponent } from './inward-professional-payment-and-opd-payment-due/inward-professional-payment-and-opd-payment-due.component';
+import { InwardProfessionalPaymentDischargedOrNotdischargedComponent } from './inward-professional-payment-discharged-or-notdischarged/inward-professional-payment-discharged-or-notdischarged.component';
+import { InwardProfessionalPaymentDischargedOrNotdischargedPrintComponent } from './inward-professional-payment-discharged-or-notdischarged-print/inward-professional-payment-discharged-or-notdischarged-print.component';
+import { InwardProfessionalPaymentDueComponent } from './inward-professional-payment-due/inward-professional-payment-due.component';
+import { InwardProfessionalPaymentHoldComponent } from './inward-professional-payment-hold/inward-professional-payment-hold.component';
+import { InwardProfessionalPaymentReportDtoComponent } from './inward-professional-payment-report-dto/inward-professional-payment-report-dto.component';
+import { InwardProvisionalBillEditComponent } from './inward-provisional-bill-edit/inward-provisional-bill-edit.component';
+import { InwardReportBhtBilComponent } from './inward-report-bht-bil/inward-report-bht-bil.component';
+import { InwardReportBhtDepositDetailComponent } from './inward-report-bht-deposit-detail/inward-report-bht-deposit-detail.component';
+import { InwardReportBhtDepositDetailWithCreditCompaniesComponent } from './inward-report-bht-deposit-detail-with-credit-companies/inward-report-bht-deposit-detail-with-credit-companies.component';
+import { InwardReportBhtIncomeByCaregoriesComponent } from './inward-report-bht-income-by-caregories/inward-report-bht-income-by-caregories.component';
+import { InwardReportBhtIncomeByCaregoriesBhtComponent } from './inward-report-bht-income-by-caregories-bht/inward-report-bht-income-by-caregories-bht.component';
+import { InwardReportBhtIncomeByCaregoriesBhtBillItemComponent } from './inward-report-bht-income-by-caregories-bht-bill-item/inward-report-bht-income-by-caregories-bht-bill-item.component';
+import { InwardReportBhtInwardChargeCategoryComponent } from './inward-report-bht-inward-charge-category/inward-report-bht-inward-charge-category.component';
+import { InwardReportBhtInwardVatComponent } from './inward-report-bht-inward-vat/inward-report-bht-inward-vat.component';
+import { InwardReportBhtPaymentDetailComponent } from './inward-report-bht-payment-detail/inward-report-bht-payment-detail.component';
+import { InwardReportBhtPaymentSummaryComponent } from './inward-report-bht-payment-summary/inward-report-bht-payment-summary.component';
+import { InwardReportBhtRoomDetailComponent } from './inward-report-bht-room-detail/inward-report-bht-room-detail.component';
+import { InwardReportBhtViceIncomeByCaregoriesComponent } from './inward-report-bht-vice-income-by-caregories/inward-report-bht-vice-income-by-caregories.component';
+import { InwardReportCombinedPaymentsComponent } from './inward-report-combined-payments/inward-report-combined-payments.component';
+import { InwardReportDischargeBhtSummeryComponent } from './inward-report-discharge-bht-summery/inward-report-discharge-bht-summery.component';
+import { InwardReportDiscountComponent } from './inward-report-discount/inward-report-discount.component';
+import { InwardReportInvoiceJournalComponent } from './inward-report-invoice-journal/inward-report-invoice-journal.component';
+import { InwardReportInwardChargeTypeBreakdownComponent } from './inward-report-inward-charge-type-breakdown/inward-report-inward-charge-type-breakdown.component';
+import { InwardReportInwardChargeTypeDetailComponent } from './inward-report-inward-charge-type-detail/inward-report-inward-charge-type-detail.component';
+import { InwardReportProfessionalDonePaymentComponent } from './inward-report-professional-done-payment/inward-report-professional-done-payment.component';
+import { InwardReportProfessionalFeeSummaryComponent } from './inward-report-professional-fee-summary/inward-report-professional-fee-summary.component';
+import { InwardReportProfessionalPaymentComponent } from './inward-report-professional-payment/inward-report-professional-payment.component';
+import { InwardReportProfessionalPaymentDueComponent } from './inward-report-professional-payment-due/inward-report-professional-payment-due.component';
+import { InwardReportRoomComponent } from './inward-report-room/inward-report-room.component';
+import { InwardReportRoomDetailComponent } from './inward-report-room-detail/inward-report-room-detail.component';
+import { InwardReportTimedServiceComponent } from './inward-report-timed-service/inward-report-timed-service.component';
+import { InwardReportsComponent } from './inward-reports/inward-reports.component';
+import { InwardReportsInpatientPharmacyItemListComponent } from './inward-reports-inpatient-pharmacy-item-list/inward-reports-inpatient-pharmacy-item-list.component';
+import { InwardReprintBillComponent } from './inward-reprint-bill/inward-reprint-bill.component';
+import { InwardReprintBillDepositComponent } from './inward-reprint-bill-deposit/inward-reprint-bill-deposit.component';
+import { InwardReprintBillFinalComponent } from './inward-reprint-bill-final/inward-reprint-bill-final.component';
+import { InwardReprintBillIntrimComponent } from './inward-reprint-bill-intrim/inward-reprint-bill-intrim.component';
+import { InwardReprintBillPaymentComponent } from './inward-reprint-bill-payment/inward-reprint-bill-payment.component';
+import { InwardReprintBillPostFinalPaymentComponent } from './inward-reprint-bill-post-final-payment/inward-reprint-bill-post-final-payment.component';
+import { InwardReprintBillProfessionalComponent } from './inward-reprint-bill-professional/inward-reprint-bill-professional.component';
+import { InwardReprintBillRefundComponent } from './inward-reprint-bill-refund/inward-reprint-bill-refund.component';
+import { InwardReprintBillServiceComponent } from './inward-reprint-bill-service/inward-reprint-bill-service.component';
+import { InwardReprintStaffPaymentComponent } from './inward-reprint-staff-payment/inward-reprint-staff-payment.component';
+import { InwardReservationsScheduleCalendarComponent } from './inward-reservations-schedule-calendar/inward-reservations-schedule-calendar.component';
+import { InwardRoomComponent } from './inward-room/inward-room.component';
+import { InwardRoomCategoryComponent } from './inward-room-category/inward-room-category.component';
+import { InwardRoomChangeComponent } from './inward-room-change/inward-room-change.component';
+import { InwardRoomChangeGuardianComponent } from './inward-room-change-guardian/inward-room-change-guardian.component';
+import { InwardRoomDischargeReceiptComponent } from './inward-room-discharge-receipt/inward-room-discharge-receipt.component';
+import { InwardRoomFacilityComponent } from './inward-room-facility/inward-room-facility.component';
+import { InwardRoomFacility1Component } from './inward-room-facility-1/inward-room-facility-1.component';
+import { InwardRoomOccupancyComponent } from './inward-room-occupancy/inward-room-occupancy.component';
+import { InwardRoomVacantComponent } from './inward-room-vacant/inward-room-vacant.component';
+import { InwardSearchBalancePaymentComponent } from './inward-search-balance-payment/inward-search-balance-payment.component';
+import { InwardSearchBalancePayment1Component } from './inward-search-balance-payment-1/inward-search-balance-payment-1.component';
+import { InwardSearchDepositComponent } from './inward-search-deposit/inward-search-deposit.component';
+import { InwardSearchFinalComponent } from './inward-search-final/inward-search-final.component';
+import { InwardSearchFinalCheckComponent } from './inward-search-final-check/inward-search-final-check.component';
+import { InwardSearchIntrimComponent } from './inward-search-intrim/inward-search-intrim.component';
+import { InwardSearchPaymentComponent } from './inward-search-payment/inward-search-payment.component';
+import { InwardSearchProfessionalComponent } from './inward-search-professional/inward-search-professional.component';
+import { InwardSearchProfessionalEstimateComponent } from './inward-search-professional-estimate/inward-search-professional-estimate.component';
+import { InwardSearchProfessionalPaymentDoneComponent } from './inward-search-professional-payment-done/inward-search-professional-payment-done.component';
+import { InwardSearchProfessionalPaymentDueComponent } from './inward-search-professional-payment-due/inward-search-professional-payment-due.component';
+import { InwardSearchProvisionalComponent } from './inward-search-provisional/inward-search-provisional.component';
+import { InwardSearchRefundComponent } from './inward-search-refund/inward-search-refund.component';
+import { InwardSearchServiceWithPaymentMethordComponent } from './inward-search-service-with-payment-methord/inward-search-service-with-payment-methord.component';
+import { InwardSearchSurgeryComponent } from './inward-search-surgery/inward-search-surgery.component';
+import { InwardSearchSurgery1Component } from './inward-search-surgery-1/inward-search-surgery-1.component';
+import { InwardSendToTheatreComponent } from './inward-send-to-theatre/inward-send-to-theatre.component';
+import { InwardServiceComponent } from './inward-service/inward-service.component';
+import { InwardServiceBatchBillPrintComponent } from './inward-service-batch-bill-print/inward-service-batch-bill-print.component';
+import { InwardServiceBillComponent } from './inward-service-bill/inward-service-bill.component';
+import { InwardServiceBillAcComponent } from './inward-service-bill-ac/inward-service-bill-ac.component';
+import { InwardStoreReprintBillReturnBhtComponent } from './inward-store-reprint-bill-return-bht/inward-store-reprint-bill-return-bht.component';
+import { InwardStoreReprintBillSaleBhtComponent } from './inward-store-reprint-bill-sale-bht/inward-store-reprint-bill-sale-bht.component';
+import { InwardSurgeryTypeComponent } from './inward-surgery-type/inward-surgery-type.component';
+import { InwardTheatreStatusComponent } from './inward-theatre-status/inward-theatre-status.component';
+import { InwardTimedItemComponent } from './inward-timed-item/inward-timed-item.component';
+import { InwardTimedItemCategoryComponent } from './inward-timed-item-category/inward-timed-item-category.component';
+import { InwardTimedItemFeeComponent } from './inward-timed-item-fee/inward-timed-item-fee.component';
+import { InwardTimedItemTheatreOnlyComponent } from './inward-timed-item-theatre-only/inward-timed-item-theatre-only.component';
+import { InwardTimedServiceConsumeComponent } from './inward-timed-service-consume/inward-timed-service-consume.component';
+import { InwardTransferInitiateComponent } from './inward-transfer-initiate/inward-transfer-initiate.component';
+import { InwardUploadComponent } from './inward-upload/inward-upload.component';
+import { InwardUploadPatientReportPrintComponent } from './inward-upload-patient-report-print/inward-upload-patient-report-print.component';
+import { InwardUploadsComponent } from './inward-uploads/inward-uploads.component';
+import { InwardViewAppointmentBillReceiptComponent } from './inward-view-appointment-bill-receipt/inward-view-appointment-bill-receipt.component';
+import { InwardWardMedicinesComponent } from './inward-ward-medicines/inward-ward-medicines.component';
+import { InwardWardMedicinesTimelineComponent } from './inward-ward-medicines-timeline/inward-ward-medicines-timeline.component';
+import { IouBillComponent } from './iou-bill/iou-bill.component';
+import { IouBillReprintComponent } from './iou-bill-reprint/iou-bill-reprint.component';
+import { IouConversionBillReportComponent } from './iou-conversion-bill-report/iou-conversion-bill-report.component';
+import { IouConversionPaymentReportComponent } from './iou-conversion-payment-report/iou-conversion-payment-report.component';
+import { IouSettleBillReprintComponent } from './iou-settle-bill-reprint/iou-settle-bill-reprint.component';
+import { IouTrackComponent } from './iou-track/iou-track.component';
+import { IpAdmissionReportComponent } from './ip-admission-report/ip-admission-report.component';
+import { IpDrugReturnComponent } from './ip-drug-return/ip-drug-return.component';
+import { IpDrugReturnPrintComponent } from './ip-drug-return-print/ip-drug-return-print.component';
+import { IpIncomeCategoryWiseReportComponent } from './ip-income-category-wise-report/ip-income-category-wise-report.component';
+import { IpServiceReportComponent } from './ip-service-report/ip-service-report.component';
+import { IpUnsettledInvoicesComponent } from './ip-unsettled-invoices/ip-unsettled-invoices.component';
+import { IssueForBhtRequestListComponent } from './issue-for-bht-request-list/issue-for-bht-request-list.component';
+import { IssueIndexComponent } from './issue-index/issue-index.component';
+import { IssueRateMarginManagerComponent } from './issue-rate-margin-manager/issue-rate-margin-manager.component';
+import { IssueRateMarginManager1Component } from './issue-rate-margin-manager-1/issue-rate-margin-manager-1.component';
+import { ItemAndFeeUploadForCollectingCentresComponent } from './item-and-fee-upload-for-collecting-centres/item-and-fee-upload-for-collecting-centres.component';
+import { ItemAndFeeUploadForOutsourceInvestigationComponent } from './item-and-fee-upload-for-outsource-investigation/item-and-fee-upload-for-outsource-investigation.component';
+import { ItemAndFeesUploadComponent } from './item-and-fees-upload/item-and-fees-upload.component';
+import { ItemAndFeesUploadWithForeignerFeeComponent } from './item-and-fees-upload-with-foreigner-fee/item-and-fees-upload-with-foreigner-fee.component';
+import { ItemBulkUnDeleteComponent } from './item-bulk-un-delete/item-bulk-un-delete.component';
+import { ItemCountsByDepartmentComponent } from './item-counts-by-department/item-counts-by-department.component';
+import { ItemCountsByInstitutionComponent } from './item-counts-by-institution/item-counts-by-institution.component';
+import { ItemFeeListComponent } from './item-fee-list/item-fee-list.component';
+import { ItemFeeListCollectingCentreComponent } from './item-fee-list-collecting-centre/item-fee-list-collecting-centre.component';
+import { ItemFeeUploadCollectingCentreComponent } from './item-fee-upload-collecting-centre/item-fee-upload-collecting-centre.component';
+import { ItemFeeUploadToReplaceComponent } from './item-fee-upload-to-replace/item-fee-upload-to-replace.component';
+import { ItemFeeValueListComponent } from './item-fee-value-list/item-fee-value-list.component';
+import { ItemListComponent } from './item-list/item-list.component';
+import { ItemListForVatComponent } from './item-list-for-vat/item-list-for-vat.component';
+import { ItemRequestPendingListComponent } from './item-request-pending-list/item-request-pending-list.component';
+import { ItemStockHistoryComponent } from './item-stock-history/item-stock-history.component';
+import { ItemSupplierPricesComponent } from './item-supplier-prices/item-supplier-prices.component';
+import { ItemizedSaleReportComponent } from './itemized-sale-report/itemized-sale-report.component';
+import { ItemizedSaleSummaryComponent } from './itemized-sale-summary/itemized-sale-summary.component';
+import { ItemizedSaleSummaryDtoComponent } from './itemized-sale-summary-dto/itemized-sale-summary-dto.component';
+import { ItemizedSaleSummaryPrint1Component } from './itemized-sale-summary-print-1/itemized-sale-summary-print-1.component';
+import { ItemsAndFeesComponent } from './items-and-fees/items-and-fees.component';
+import { ItemsCategoryComponent } from './items-category/items-category.component';
+import { ItemsDownloadsComponent } from './items-downloads/items-downloads.component';
+import { ItemsInvestigationCategoryComponent } from './items-investigation-category/items-investigation-category.component';
+import { ItemsInvestigationUploadComponent } from './items-investigation-upload/items-investigation-upload.component';
+import { ItemsListComponent } from './items-list/items-list.component';
+import { ItemsMultipleComponent } from './items-multiple/items-multiple.component';
+import { ItemsOpdServiceListToRemoveComponent } from './items-opd-service-list-to-remove/items-opd-service-list-to-remove.component';
+import { IxComponent } from './ix/ix.component';
+import { IxCountByBilledInstitutionComponent } from './ix-count-by-billed-institution/ix-count-by-billed-institution.component';
+import { IxCountByInstitutionAndCollectingCentreComponent } from './ix-count-by-institution-and-collecting-centre/ix-count-by-institution-and-collecting-centre.component';
+import { IxForIxComponent } from './ix-for-ix/ix-for-ix.component';
+import { KioskRegistrationComponent } from './kiosk-registration/kiosk-registration.component';
+import { KitchenComponent } from './kitchen/kitchen.component';
+import { LabAdministrationComponent } from './lab-administration/lab-administration.component';
+import { LabAmpComponent } from './lab-amp/lab-amp.component';
+import { LabAmpAuditEventsComponent } from './lab-amp-audit-events/lab-amp-audit-events.component';
+import { LabAmpListComponent } from './lab-amp-list/lab-amp-list.component';
+import { LabAmppComponent } from './lab-ampp/lab-ampp.component';
+import { LabAmppAuditEventsComponent } from './lab-ampp-audit-events/lab-ampp-audit-events.component';
+import { LabAmppListComponent } from './lab-ampp-list/lab-ampp-list.component';
+import { LabAtmComponent } from './lab-atm/lab-atm.component';
+import { LabAtmAuditEventsComponent } from './lab-atm-audit-events/lab-atm-audit-events.component';
+import { LabAtmListComponent } from './lab-atm-list/lab-atm-list.component';
+import { LabBillEditComponent } from './lab-bill-edit/lab-bill-edit.component';
+import { LabBillItemListComponent } from './lab-bill-item-list/lab-bill-item-list.component';
+import { LabBillWiseIncomeComponent } from './lab-bill-wise-income/lab-bill-wise-income.component';
+import { LabCancelledBillListComponent } from './lab-cancelled-bill-list/lab-cancelled-bill-list.component';
+import { LabCancelledBillListPrintComponent } from './lab-cancelled-bill-list-print/lab-cancelled-bill-list-print.component';
+import { LabCollectSamplesComponent } from './lab-collect-samples/lab-collect-samples.component';
+import { LabDailySummaryByDepartmentComponent } from './lab-daily-summary-by-department/lab-daily-summary-by-department.component';
+import { LabDailySummaryByDepartmentDtoComponent } from './lab-daily-summary-by-department-dto/lab-daily-summary-by-department-dto.component';
+import { LabDynamicLabelsComponent } from './lab-dynamic-labels/lab-dynamic-labels.component';
+import { LabInstitutionComponent } from './lab-institution/lab-institution.component';
+import { LabInstitutionsUdateCreditLimitComponent } from './lab-institutions-udate-credit-limit/lab-institutions-udate-credit-limit.component';
+import { LabInvestigationComponent } from './lab-investigation/lab-investigation.component';
+import { LabInvestigationListFeeComponent } from './lab-investigation-list-fee/lab-investigation-list-fee.component';
+import { LabInvestigationListFee1Component } from './lab-investigation-list-fee-1/lab-investigation-list-fee-1.component';
+import { LabInvestigationListForDevelopersComponent } from './lab-investigation-list-for-developers/lab-investigation-list-for-developers.component';
+import { LabInvestigationUploadComponent } from './lab-investigation-upload/lab-investigation-upload.component';
+import { LabInwardOrderReportComponent } from './lab-inward-order-report/lab-inward-order-report.component';
+import { LabInwardOrderReportPrintComponent } from './lab-inward-order-report-print/lab-inward-order-report-print.component';
+import { LabInwardSearchServiceComponent } from './lab-inward-search-service/lab-inward-search-service.component';
+import { LabOtherComponent } from './lab-other/lab-other.component';
+import { LabPatientReportComponent } from './lab-patient-report/lab-patient-report.component';
+import { LabPatientReportPrintComponent } from './lab-patient-report-print/lab-patient-report-print.component';
+import { LabPatientSampleComponent } from './lab-patient-sample/lab-patient-sample.component';
+import { LabReceiveComponent } from './lab-receive/lab-receive.component';
+import { LabRegisterComponent } from './lab-register/lab-register.component';
+import { LabReportCollectingCenterRefereceBookComponent } from './lab-report-collecting-center-referece-book/lab-report-collecting-center-referece-book.component';
+import { LabReportsComponent } from './lab-reports/lab-reports.component';
+import { LabSearchForRemoveEnterdReportComponent } from './lab-search-for-remove-enterd-report/lab-search-for-remove-enterd-report.component';
+import { LabSummeriesIndexComponent } from './lab-summeries-index/lab-summeries-index.component';
+import { LabTestHistoryComponent } from './lab-test-history/lab-test-history.component';
+import { LabUploadPatientReportPrintComponent } from './lab-upload-patient-report-print/lab-upload-patient-report-print.component';
+import { LabVmpComponent } from './lab-vmp/lab-vmp.component';
+import { LabVmpAuditEventsComponent } from './lab-vmp-audit-events/lab-vmp-audit-events.component';
+import { LabVmpListComponent } from './lab-vmp-list/lab-vmp-list.component';
+import { LabVmppComponent } from './lab-vmpp/lab-vmpp.component';
+import { LabVmppAuditEventsComponent } from './lab-vmpp-audit-events/lab-vmpp-audit-events.component';
+import { LabVmppListComponent } from './lab-vmpp-list/lab-vmpp-list.component';
+import { LabVtmComponent } from './lab-vtm/lab-vtm.component';
+import { LabVtmAuditEventsComponent } from './lab-vtm-audit-events/lab-vtm-audit-events.component';
+import { LabVtmListComponent } from './lab-vtm-list/lab-vtm-list.component';
+import { LaborataryCardIncomeReportComponent } from './laboratary-card-income-report/laboratary-card-income-report.component';
+import { LaborataryCardIncomeReportPrintComponent } from './laboratary-card-income-report-print/laboratary-card-income-report-print.component';
+import { LaborataryIncomeReportComponent } from './laboratary-income-report/laboratary-income-report.component';
+import { LaborataryIncomeReportDtoComponent } from './laboratary-income-report-dto/laboratary-income-report-dto.component';
+import { LaborataryIncomeReportPrintComponent } from './laboratary-income-report-print/laboratary-income-report-print.component';
+import { LaboratarySummaryComponent } from './laboratary-summary/laboratary-summary.component';
+import { LaboratarySummaryPrintComponent } from './laboratary-summary-print/laboratary-summary-print.component';
+import { LaboratoryAllIncomeSummaryComponent } from './laboratory-all-income-summary/laboratory-all-income-summary.component';
+import { LaboratoryDoctorDashboardComponent } from './laboratory-doctor-dashboard/laboratory-doctor-dashboard.component';
+import { LaboratoryManagementDashboardComponent } from './laboratory-management-dashboard/laboratory-management-dashboard.component';
+import { LaboratoryWorkloadComponent } from './laboratory-workload/laboratory-workload.component';
+import { LaboratoryWorkloadViewComponent } from './laboratory-workload-view/laboratory-workload-view.component';
+import { LateInAndEarlyOutComponent } from './late-in-and-early-out/late-in-and-early-out.component';
+import { LateLeaveDetailsComponent } from './late-leave-details/late-leave-details.component';
+import { LeaveFormComponent } from './leave-form/leave-form.component';
+import { LeaveReportComponent } from './leave-report/leave-report.component';
+import { LeaveReportSummeryComponent } from './leave-report-summery/leave-report-summery.component';
+import { LeaveSummeryReportComponent } from './leave-summery-report/leave-summery-report.component';
+import { LimsCategoryComponent } from './lims-category/lims-category.component';
+import { LimsDynamicLabelsComponent } from './lims-dynamic-labels/lims-dynamic-labels.component';
+import { LimsInvestigationComponent } from './lims-investigation/lims-investigation.component';
+import { LimsInvestigationCategoryComponent } from './lims-investigation-category/lims-investigation-category.component';
+import { LimsInvestigationListComponent } from './lims-investigation-list/lims-investigation-list.component';
+import { LimsReportTemplateComponent } from './lims-report-template/lims-report-template.component';
+import { ListAllGrnsComponent } from './list-all-grns/list-all-grns.component';
+import { ListBankAccountsComponent } from './list-bank-accounts/list-bank-accounts.component';
+import { ListBanksComponent } from './list-banks/list-banks.component';
+import { ListBillsComponent } from './list-bills/list-bills.component';
+import { ListBillsToApproveSupplierPaymentsComponent } from './list-bills-to-approve-supplier-payments/list-bills-to-approve-supplier-payments.component';
+import { ListBillsToCompleteSupplierPaymentsComponent } from './list-bills-to-complete-supplier-payments/list-bills-to-complete-supplier-payments.component';
+import { ListBillsToGenerateSupplierPaymentsComponent } from './list-bills-to-generate-supplier-payments/list-bills-to-generate-supplier-payments.component';
+import { ListBillsToSettleSupplierPaymentsComponent } from './list-bills-to-settle-supplier-payments/list-bills-to-settle-supplier-payments.component';
+import { ListChequesComponent } from './list-cheques/list-cheques.component';
+import { ListDefaultServiceDepartmentsComponent } from './list-default-service-departments/list-default-service-departments.component';
+import { ListGrnReturnsToGenerateSupplierPaymentsComponent } from './list-grn-returns-to-generate-supplier-payments/list-grn-returns-to-generate-supplier-payments.component';
+import { ListMedicinesComponent } from './list-medicines/list-medicines.component';
+import { ListOfAllSaleBillsComponent } from './list-of-all-sale-bills/list-of-all-sale-bills.component';
+import { ListPaymentsComponent } from './list-payments/list-payments.component';
+import { ListStoreComponent } from './list-store/list-store.component';
+import { ListSupplierPaymentsComponent } from './list-supplier-payments/list-supplier-payments.component';
+import { ListToCashRecieveComponent } from './list-to-cash-recieve/list-to-cash-recieve.component';
+import { LogoutComponent } from './logout/logout.component';
+import { LongComponent } from './long/long.component';
+import { MaageOpdTokensComponent } from './maage-opd-tokens/maage-opd-tokens.component';
+import { MachineComponent } from './machine/machine.component';
+import { MainWebappEditPatientComponent } from './main-webapp-edit-patient/main-webapp-edit-patient.component';
+import { MainWebappIndexComponent } from './main-webapp-index/main-webapp-index.component';
+import { MakeCreateComponent } from './make-create/make-create.component';
+import { MakeEditComponent } from './make-edit/make-edit.component';
+import { MakeListComponent } from './make-list/make-list.component';
+import { MakeViewComponent } from './make-view/make-view.component';
+import { ManageAntibioticsComponent } from './manage-antibiotics/manage-antibiotics.component';
+import { ManageBanksComponent } from './manage-banks/manage-banks.component';
+import { ManageBookingComponent } from './manage-booking/manage-booking.component';
+import { ManageBookingByDateComponent } from './manage-booking-by-date/manage-booking-by-date.component';
+import { ManageBookingByMonthComponent } from './manage-booking-by-month/manage-booking-by-month.component';
+import { ManageBookingPastComponent } from './manage-booking-past/manage-booking-past.component';
+import { ManageCategoriesComponent } from './manage-categories/manage-categories.component';
+import { ManageCollectingCentreItemFeesComponent } from './manage-collecting-centre-item-fees/manage-collecting-centre-item-fees.component';
+import { ManageContainersComponent } from './manage-containers/manage-containers.component';
+import { ManageDepartmentItemMappingsComponent } from './manage-department-item-mappings/manage-department-item-mappings.component';
+import { ManageFeeListItemFeesComponent } from './manage-fee-list-item-fees/manage-fee-list-item-fees.component';
+import { ManageFeesComponent } from './manage-fees/manage-fees.component';
+import { ManageForDepartmentItemFeesComponent } from './manage-for-department-item-fees/manage-for-department-item-fees.component';
+import { ManageForSiteItemFeesComponent } from './manage-for-site-item-fees/manage-for-site-item-fees.component';
+import { ManageInstitutionItemMappingsComponent } from './manage-institution-item-mappings/manage-institution-item-mappings.component';
+import { ManageInvestigationComponent } from './manage-investigation/manage-investigation.component';
+import { ManageItemFeesComponent } from './manage-item-fees/manage-item-fees.component';
+import { ManageItemFeesBulkComponent } from './manage-item-fees-bulk/manage-item-fees-bulk.component';
+import { ManageItemFeesMultipleComponent } from './manage-item-fees-multiple/manage-item-fees-multiple.component';
+import { ManageOutsideChargeItemMappingsComponent } from './manage-outside-charge-item-mappings/manage-outside-charge-item-mappings.component';
+import { ManagePatientsComponent } from './manage-patients/manage-patients.component';
+import { ManageRoutesComponent } from './manage-routes/manage-routes.component';
+import { ManageSpecimensComponent } from './manage-specimens/manage-specimens.component';
+import { ManageStaffMappingsComponent } from './manage-staff-mappings/manage-staff-mappings.component';
+import { ManageUnitComponent } from './manage-unit/manage-unit.component';
+import { ManageUserSignatureComponent } from './manage-user-signature/manage-user-signature.component';
+import { ManageUsersComponent } from './manage-users/manage-users.component';
+import { ManagementIndexComponent } from './management-index/management-index.component';
+import { ManufacturerComponent } from './manufacturer/manufacturer.component';
+import { MarkInComponent } from './mark-in/mark-in.component';
+import { MarkedInsCurrentComponent } from './marked-ins-current/marked-ins-current.component';
+import { MembersComponent } from './members/members.component';
+import { MembershipAdminIndexComponent } from './membership-admin-index/membership-admin-index.component';
+import { MembershipAnalyticsIndexComponent } from './membership-analytics-index/membership-analytics-index.component';
+import { MembershipMembershipSchemeComponent } from './membership-membership-scheme/membership-membership-scheme.component';
+import { MembershipMembershipSchemeDiscountChannellingByDepartmentComponent } from './membership-membership-scheme-discount-channelling-by-department/membership-membership-scheme-discount-channelling-by-department.component';
+import { MembershipMembershipSchemeDiscountInwardComponent } from './membership-membership-scheme-discount-inward/membership-membership-scheme-discount-inward.component';
+import { MembershipMembershipSchemeDiscountOpdByCategoryComponent } from './membership-membership-scheme-discount-opd-by-category/membership-membership-scheme-discount-opd-by-category.component';
+import { MembershipMembershipSchemeDiscountOpdByDepartmentComponent } from './membership-membership-scheme-discount-opd-by-department/membership-membership-scheme-discount-opd-by-department.component';
+import { MembershipMembershipSchemePaymentMethodAllowedComponent } from './membership-membership-scheme-payment-method-allowed/membership-membership-scheme-payment-method-allowed.component';
+import { MembershipPaymentSchemeDiscountPharmacyByCategoryComponent } from './membership-payment-scheme-discount-pharmacy-by-category/membership-payment-scheme-discount-pharmacy-by-category.component';
+import { MembershipPaymentSchemePaymentMethodAllowedComponent } from './membership-payment-scheme-payment-method-allowed/membership-payment-scheme-payment-method-allowed.component';
+import { MembershipPharmacyItemsDiscountableBulkComponent } from './membership-pharmacy-items-discountable-bulk/membership-pharmacy-items-discountable-bulk.component';
+import { MembershipReportInwardComponent } from './membership-report-inward/membership-report-inward.component';
+import { MembershipReportOpdComponent } from './membership-report-opd/membership-report-opd.component';
+import { MembershipSchemeDiscountPharmacyByDepartmentAndCategoryComponent } from './membership-scheme-discount-pharmacy-by-department-and-category/membership-scheme-discount-pharmacy-by-department-and-category.component';
+import { MetadataSuperCategoryComponent } from './metadata-super-category/metadata-super-category.component';
+import { MfComponent } from './mf/mf.component';
+import { MiscellaneousBillReportComponent } from './miscellaneous-bill-report/miscellaneous-bill-report.component';
+import { MiscellaneousFeeReportComponent } from './miscellaneous-fee-report/miscellaneous-fee-report.component';
+import { MiscellaneousStaffFeeComponent } from './miscellaneous-staff-fee/miscellaneous-staff-fee.component';
+import { MissingCcCancellationBillsComponent } from './missing-cc-cancellation-bills/missing-cc-cancellation-bills.component';
+import { MissingDatabaseFieldsComponent } from './missing-database-fields/missing-database-fields.component';
+import { MobileTemplateComponent } from './mobile-template/mobile-template.component';
+import { ModalityDowntimeComponent } from './modality-downtime/modality-downtime.component';
+import { MonthEndEmployeeNopayReportByMinutesComponent } from './month-end-employee-nopay-report-by-minutes/month-end-employee-nopay-report-by-minutes.component';
+import { MonthEndEmployeeSummeryComponent } from './month-end-employee-summery/month-end-employee-summery.component';
+import { MonthendEmployeeWorkingTimeAndOvertimeComponent } from './monthend-employee-working-time-and-overtime/monthend-employee-working-time-and-overtime.component';
+import { MovementOutBySaleIssueAndConsumptionWithCurrentStockReportComponent } from './movement-out-by-sale-issue-and-consumption-with-current-stock-report/movement-out-by-sale-issue-and-consumption-with-current-stock-report.component';
+import { MultipleInvestigationUpdateComponent } from './multiple-investigation-update/multiple-investigation-update.component';
+import { MultipleItemEditComponent } from './multiple-item-edit/multiple-item-edit.component';
+import { MwapiComponent } from './mwapi/mwapi.component';
+import { MyCashierDetailedComponent } from './my-cashier-detailed/my-cashier-detailed.component';
+import { MyCashierSummaryComponent } from './my-cashier-summary/my-cashier-summary.component';
+import { MyDepartmentAllCashierSummaryComponent } from './my-department-all-cashier-summary/my-department-all-cashier-summary.component';
+import { MyDrawerComponent } from './my-drawer/my-drawer.component';
+import { MyDrawerEntryHistoryComponent } from './my-drawer-entry-history/my-drawer-entry-history.component';
+import { MyFloatTransferReportComponent } from './my-float-transfer-report/my-float-transfer-report.component';
+import { MyIouConversionsComponent } from './my-iou-conversions/my-iou-conversions.component';
+import { MyLabReportsComponent } from './my-lab-reports/my-lab-reports.component';
+import { MyProfessionalPaymentsComponent } from './my-professional-payments/my-professional-payments.component';
+import { MyServiceDepartmentRevenueReportByPeriodComponent } from './my-service-department-revenue-report-by-period/my-service-department-revenue-report-by-period.component';
+import { MyShiftsComponent } from './my-shifts/my-shifts.component';
+import { NameToCodeComponent } from './name-to-code/name-to-code.component';
+import { NationalityComponent } from './nationality/nationality.component';
+import { NewInvestigationWizardComponent } from './new-investigation-wizard/new-investigation-wizard.component';
+import { NewjsfComponent } from './newjsf/newjsf.component';
+import { NonCashSettlementApprovalsComponent } from './non-cash-settlement-approvals/non-cash-settlement-approvals.component';
+import { NopayAndSalaryAllowanceReportComponent } from './nopay-and-salary-allowance-report/nopay-and-salary-allowance-report.component';
+import { ObAgencyDirectFundBillSearchComponent } from './ob-agency-direct-fund-bill-search/ob-agency-direct-fund-bill-search.component';
+import { ObAgentDirectFundsComponent } from './ob-agent-direct-funds/ob-agent-direct-funds.component';
+import { ObAgentManagementComponent } from './ob-agent-management/ob-agent-management.component';
+import { ObAgentPaidBillReprintComponent } from './ob-agent-paid-bill-reprint/ob-agent-paid-bill-reprint.component';
+import { ObPaymentBillSearchComponent } from './ob-payment-bill-search/ob-payment-bill-search.component';
+import { ObPaymentHandleComponent } from './ob-payment-handle/ob-payment-handle.component';
+import { OnlineBookingAgencyAnalyticsComponent } from './online-booking-agency-analytics/online-booking-agency-analytics.component';
+import { OnlineFormStatusComponent } from './online-form-status/online-form-status.component';
+import { OnlineSessionBookingCountComponent } from './online-session-booking-count/online-session-booking-count.component';
+import { OnlineSessionBookingCountPrintComponent } from './online-session-booking-count-print/online-session-booking-count-print.component';
+import { OpDrugReturnComponent } from './op-drug-return/op-drug-return.component';
+import { OpDrugReturnDtoComponent } from './op-drug-return-dto/op-drug-return-dto.component';
+import { OpDrugReturnPrintComponent } from './op-drug-return-print/op-drug-return-print.component';
+import { OpdAdministrationComponent } from './opd-administration/opd-administration.component';
+import { OpdAnalyticsIndexComponent } from './opd-analytics-index/opd-analytics-index.component';
+import { OpdAnalyticsSaleReportComponent } from './opd-analytics-sale-report/opd-analytics-sale-report.component';
+import { OpdAndInwardDueReportComponent } from './opd-and-inward-due-report/opd-and-inward-due-report.component';
+import { OpdBatchBillComponent } from './opd-batch-bill/opd-batch-bill.component';
+import { OpdBatchBillPrintComponent } from './opd-batch-bill-print/opd-batch-bill-print.component';
+import { OpdBatchBillSearchComponent } from './opd-batch-bill-search/opd-batch-bill-search.component';
+import { OpdBillAcComponent } from './opd-bill-ac/opd-bill-ac.component';
+import { OpdBillAdminComponent } from './opd-bill-admin/opd-bill-admin.component';
+import { OpdBillAwaitingCancellationComponent } from './opd-bill-awaiting-cancellation/opd-bill-awaiting-cancellation.component';
+import { OpdBillBatchPreSettleComponent } from './opd-bill-batch-pre-settle/opd-bill-batch-pre-settle.component';
+import { OpdBillCancelComponent } from './opd-bill-cancel/opd-bill-cancel.component';
+import { OpdBillCancelRequestComponent } from './opd-bill-cancel-request/opd-bill-cancel-request.component';
+import { OpdBillItemListComponent } from './opd-bill-item-list/opd-bill-item-list.component';
+import { OpdBillListComponent } from './opd-bill-list/opd-bill-list.component';
+import { OpdBillPackageComponent } from './opd-bill-package/opd-bill-package.component';
+import { OpdBillPaymentsComponent } from './opd-bill-payments/opd-bill-payments.component';
+import { OpdBillPreSettleComponent } from './opd-bill-pre-settle/opd-bill-pre-settle.component';
+import { OpdBillPrintLastComponent } from './opd-bill-print-last/opd-bill-print-last.component';
+import { OpdBillRefundComponent } from './opd-bill-refund/opd-bill-refund.component';
+import { OpdBillReportComponent } from './opd-bill-report/opd-bill-report.component';
+import { OpdBillReprintComponent } from './opd-bill-reprint/opd-bill-reprint.component';
+import { OpdBillReturnComponent } from './opd-bill-return/opd-bill-return.component';
+import { OpdBillSearchComponent } from './opd-bill-search/opd-bill-search.component';
+import { OpdBillsAndBillItemsComponent } from './opd-bills-and-bill-items/opd-bills-and-bill-items.component';
+import { OpdCancelBatchBillPrintComponent } from './opd-cancel-batch-bill-print/opd-cancel-batch-bill-print.component';
+import { OpdCancellationBillAdminComponent } from './opd-cancellation-bill-admin/opd-cancellation-bill-admin.component';
+import { OpdCancellationBillListComponent } from './opd-cancellation-bill-list/opd-cancellation-bill-list.component';
+import { OpdCreditPaymentReportComponent } from './opd-credit-payment-report/opd-credit-payment-report.component';
+import { OpdCreditPrintComponent } from './opd-credit-print/opd-credit-print.component';
+import { OpdDoctorPaymentIndexComponent } from './opd-doctor-payment-index/opd-doctor-payment-index.component';
+import { OpdDoctorPaymentsDoneComponent } from './opd-doctor-payments-done/opd-doctor-payments-done.component';
+import { OpdIncomeComponent } from './opd-income/opd-income.component';
+import { OpdIncomeDailySummaryComponent } from './opd-income-daily-summary/opd-income-daily-summary.component';
+import { OpdIncomeReportComponent } from './opd-income-report/opd-income-report.component';
+import { OpdIncomeReportDtoComponent } from './opd-income-report-dto/opd-income-report-dto.component';
+import { OpdIncomeReportPrintComponent } from './opd-income-report-print/opd-income-report-print.component';
+import { OpdIncomeReportPrint1Component } from './opd-income-report-print1/opd-income-report-print1.component';
+import { OpdItemsAndDoctorFeeUploadComponent } from './opd-items-and-doctor-fee-upload/opd-items-and-doctor-fee-upload.component';
+import { OpdItemsAndHospitalFeeUploadComponent } from './opd-items-and-hospital-fee-upload/opd-items-and-hospital-fee-upload.component';
+import { OpdItemsUploadToCorrectCodeComponent } from './opd-items-upload-to-correct-code/opd-items-upload-to-correct-code.component';
+import { OpdMedicalPackageItemComponent } from './opd-medical-package-item/opd-medical-package-item.component';
+import { OpdMedicalPackageItemPricesComponent } from './opd-medical-package-item-prices/opd-medical-package-item-prices.component';
+import { OpdMedicalPackageNameComponent } from './opd-medical-package-name/opd-medical-package-name.component';
+import { OpdOpdBillComponent } from './opd-opd-bill/opd-opd-bill.component';
+import { OpdOrderComponent } from './opd-order/opd-order.component';
+import { OpdPackageBatchBillCancelComponent } from './opd-package-batch-bill-cancel/opd-package-batch-bill-cancel.component';
+import { OpdPackageBatchBillPrintComponent } from './opd-package-batch-bill-print/opd-package-batch-bill-print.component';
+import { OpdPackageBillCancelComponent } from './opd-package-bill-cancel/opd-package-bill-cancel.component';
+import { OpdPackageBillSearchComponent } from './opd-package-bill-search/opd-package-bill-search.component';
+import { OpdPatientEditComponent } from './opd-patient-edit/opd-patient-edit.component';
+import { OpdPatientSearchComponent } from './opd-patient-search/opd-patient-search.component';
+import { OpdPaymentFeeListComponent } from './opd-payment-fee-list/opd-payment-fee-list.component';
+import { OpdPaymentListComponent } from './opd-payment-list/opd-payment-list.component';
+import { OpdPreBillComponent } from './opd-pre-bill/opd-pre-bill.component';
+import { OpdPrebillForTabComponent } from './opd-prebill-for-tab/opd-prebill-for-tab.component';
+import { OpdProfessionalPaymentDueComponent } from './opd-professional-payment-due/opd-professional-payment-due.component';
+import { OpdQueueComponent } from './opd-queue/opd-queue.component';
+import { OpdRefundBillComponent } from './opd-refund-bill/opd-refund-bill.component';
+import { OpdRefundBillAdminComponent } from './opd-refund-bill-admin/opd-refund-bill-admin.component';
+import { OpdReportByReferingDoctorAllComponent } from './opd-report-by-refering-doctor-all/opd-report-by-refering-doctor-all.component';
+import { OpdRevenueDashboardComponent } from './opd-revenue-dashboard/opd-revenue-dashboard.component';
+import { OpdSaleComponent } from './opd-sale/opd-sale.component';
+import { OpdSaleCashComponent } from './opd-sale-cash/opd-sale-cash.component';
+import { OpdSearchBillChangePaymentComponent } from './opd-search-bill-change-payment/opd-search-bill-change-payment.component';
+import { OpdSearchBillFeePaymentComponent } from './opd-search-bill-fee-payment/opd-search-bill-fee-payment.component';
+import { OpdSearchBillFullPaidComponent } from './opd-search-bill-full-paid/opd-search-bill-full-paid.component';
+import { OpdSearchBillFullPaidBillsComponent } from './opd-search-bill-full-paid-bills/opd-search-bill-full-paid-bills.component';
+import { OpdSearchBillOwnComponent } from './opd-search-bill-own/opd-search-bill-own.component';
+import { OpdSearchBillToPayComponent } from './opd-search-bill-to-pay/opd-search-bill-to-pay.component';
+import { OpdSearchBillitemOwnComponent } from './opd-search-billitem-own/opd-search-billitem-own.component';
+import { OpdSearchPreBatchBillComponent } from './opd-search-pre-batch-bill/opd-search-pre-batch-bill.component';
+import { OpdSearchPreBillComponent } from './opd-search-pre-bill/opd-search-pre-bill.component';
+import { OpdSearchPreRefundBillForReturnCashComponent } from './opd-search-pre-refund-bill-for-return-cash/opd-search-pre-refund-bill-for-return-cash.component';
+import { OpdSearchUserBillsComponent } from './opd-search-user-bills/opd-search-user-bills.component';
+import { OpdServiceComponent } from './opd-service/opd-service.component';
+import { OpdServiceAndInvestgationDepartmentListComponent } from './opd-service-and-investgation-department-list/opd-service-and-investgation-department-list.component';
+import { OpdServiceCategoryComponent } from './opd-service-category/opd-service-category.component';
+import { OpdServiceDepartmentListComponent } from './opd-service-department-list/opd-service-department-list.component';
+import { OpdServiceFeeComponent } from './opd-service-fee/opd-service-fee.component';
+import { OpdServiceInactiveComponent } from './opd-service-inactive/opd-service-inactive.component';
+import { OpdServiceListComponent } from './opd-service-list/opd-service-list.component';
+import { OpdServiceListToVatableComponent } from './opd-service-list-to-vatable/opd-service-list-to-vatable.component';
+import { OpdServiceSubcategoryComponent } from './opd-service-subcategory/opd-service-subcategory.component';
+import { OpdStaffPaymentReportOwnComponent } from './opd-staff-payment-report-own/opd-staff-payment-report-own.component';
+import { OpdSummaryByItemComponent } from './opd-summary-by-item/opd-summary-by-item.component';
+import { OpdTokenIndexComponent } from './opd-token-index/opd-token-index.component';
+import { OpdTokenPrintComponent } from './opd-token-print/opd-token-print.component';
+import { OpdTokensCalledComponent } from './opd-tokens-called/opd-tokens-called.component';
+import { OpdTokensCompletedComponent } from './opd-tokens-completed/opd-tokens-completed.component';
+import { OpdTokensWaitingComponent } from './opd-tokens-waiting/opd-tokens-waiting.component';
+import { OpdWeeklyComponent } from './opd-weekly/opd-weekly.component';
+import { OpticianAmpComponent } from './optician-amp/optician-amp.component';
+import { OpticianOpdVisitComponent } from './optician-opd-visit/optician-opd-visit.component';
+import { OpticianOpdVisitPrintComponent } from './optician-opd-visit-print/optician-opd-visit-print.component';
+import { OpticianOpdVisitViewComponent } from './optician-opd-visit-view/optician-opd-visit-view.component';
+import { OpticianPatientEditComponent } from './optician-patient-edit/optician-patient-edit.component';
+import { OpticianPatientProfileComponent } from './optician-patient-profile/optician-patient-profile.component';
+import { OrderingDataComponent } from './ordering-data/ordering-data.component';
+import { OrderingRequirementReportComponent } from './ordering-requirement-report/ordering-requirement-report.component';
+import { OrganismAntibioticSensitivityComponent } from './organism-antibiotic-sensitivity/organism-antibiotic-sensitivity.component';
+import { OriginalBillReprintComponent } from './original-bill-reprint/original-bill-reprint.component';
+import { OtRoomWiseSurgeryCountComponent } from './ot-room-wise-surgery-count/ot-room-wise-surgery-count.component';
+import { OtherInstitutionBillsComponent } from './other-institution-bills/other-institution-bills.component';
+import { OutsideBillServiceReportComponent } from './outside-bill-service-report/outside-bill-service-report.component';
+import { OutsidePaymentComponent } from './outside-payment/outside-payment.component';
+import { PackageAdmitComponent } from './package-admit/package-admit.component';
+import { PackageBillReprintComponent } from './package-bill-reprint/package-bill-reprint.component';
+import { PackageItemComponent } from './package-item/package-item.component';
+import { PackageItemPricesComponent } from './package-item-prices/package-item-prices.component';
+import { PackageNameComponent } from './package-name/package-name.component';
+import { PackageReportComponent } from './package-report/package-report.component';
+import { PageConfigurationViewComponent } from './page-configuration-view/page-configuration-view.component';
+import { PageSpecificConfigManagementComponent } from './page-specific-config-management/page-specific-config-management.component';
+import { PageSpecificDepartmentConfigManagementComponent } from './page-specific-department-config-management/page-specific-department-config-management.component';
+import { PageSpecificPrivilegeManagementComponent } from './page-specific-privilege-management/page-specific-privilege-management.component';
+import { PasswordComponent } from './password/password.component';
+import { PastChannelBookingComponent } from './past-channel-booking/past-channel-booking.component';
+import { PathologyFormatComponent } from './pathology-format/pathology-format.component';
+import { PatientAcceptPaymentComponent } from './patient-accept-payment/patient-accept-payment.component';
+import { PatientBasicInfoComponent } from './patient-basic-info/patient-basic-info.component';
+import { PatientDataManagementComponent } from './patient-data-management/patient-data-management.component';
+import { PatientDepositBalanceReportComponent } from './patient-deposit-balance-report/patient-deposit-balance-report.component';
+import { PatientDepositBillComponent } from './patient-deposit-bill/patient-deposit-bill.component';
+import { PatientDepositBillReprintComponent } from './patient-deposit-bill-reprint/patient-deposit-bill-reprint.component';
+import { PatientDepositCancelReprintComponent } from './patient-deposit-cancel-reprint/patient-deposit-cancel-reprint.component';
+import { PatientDepositHistoriesReportComponent } from './patient-deposit-histories-report/patient-deposit-histories-report.component';
+import { PatientDepositHistoryComponent } from './patient-deposit-history/patient-deposit-history.component';
+import { PatientDepositPatientDepositSearchComponent } from './patient-deposit-patient-deposit-search/patient-deposit-patient-deposit-search.component';
+import { PatientDepositPayComponent } from './patient-deposit-pay/patient-deposit-pay.component';
+import { PatientDepositReceiveComponent } from './patient-deposit-receive/patient-deposit-receive.component';
+import { PatientDepositReturnReprintComponent } from './patient-deposit-return-reprint/patient-deposit-return-reprint.component';
+import { PatientDepositReturnSearchComponent } from './patient-deposit-return-search/patient-deposit-return-search.component';
+import { PatientHistoryComponent } from './patient-history/patient-history.component';
+import { PatientIndicationsReportComponent } from './patient-indications-report/patient-indications-report.component';
+import { PatientInvestigationsToCollectComponent } from './patient-investigations-to-collect/patient-investigations-to-collect.component';
+import { PatientJourneyComponent } from './patient-journey/patient-journey.component';
+import { PatientLabInvestigationListComponent } from './patient-lab-investigation-list/patient-lab-investigation-list.component';
+import { PatientLabReportsComponent } from './patient-lab-reports/patient-lab-reports.component';
+import { PatientManagementComponent } from './patient-management/patient-management.component';
+import { PatientPatientDepositSearchComponent } from './patient-patient-deposit-search/patient-patient-deposit-search.component';
+import { PatientPhotoCaptureComponent } from './patient-photo-capture/patient-photo-capture.component';
+import { PatientPortalComponent } from './patient-portal/patient-portal.component';
+import { PatientPortalChannellingPaymentStatusComponent } from './patient-portal-channelling-payment-status/patient-portal-channelling-payment-status.component';
+import { PatientPortalChannellingPaymentSuccessfulComponent } from './patient-portal-channelling-payment-successful/patient-portal-channelling-payment-successful.component';
+import { PatientPortalChannellingPaymentUnsuccessfulComponent } from './patient-portal-channelling-payment-unsuccessful/patient-portal-channelling-payment-unsuccessful.component';
+import { PatientPortalPayComponent } from './patient-portal-pay/patient-portal-pay.component';
+import { PatientReceiveComponent } from './patient-receive/patient-receive.component';
+import { PatientRefundPaymentComponent } from './patient-refund-payment/patient-refund-payment.component';
+import { PatientReportPrintEmailPfdComponent } from './patient-report-print-email-pfd/patient-report-print-email-pfd.component';
+import { PatientReportWithoutSampleSendingProcessComponent } from './patient-report-without-sample-sending-process/patient-report-without-sample-sending-process.component';
+import { PatientReportsSearchComponent } from './patient-reports-search/patient-reports-search.component';
+import { PatientSampleEditComponent } from './patient-sample-edit/patient-sample-edit.component';
+import { PatientSampleListComponent } from './patient-sample-list/patient-sample-list.component';
+import { PatientSamplePrintComponent } from './patient-sample-print/patient-sample-print.component';
+import { PatientSamplesComponent } from './patient-samples/patient-samples.component';
+import { PatientSpecificDepositBalanceReportComponent } from './patient-specific-deposit-balance-report/patient-specific-deposit-balance-report.component';
+import { PatientSpecificDepositHistoriesReportComponent } from './patient-specific-deposit-histories-report/patient-specific-deposit-histories-report.component';
+import { PatientSurgeryComponent } from './patient-surgery/patient-surgery.component';
+import { PatientsPastbookingsChannelComponent } from './patients-pastbookings-channel/patients-pastbookings-channel.component';
+import { PatientsRelationshipsComponent } from './patients-relationships/patients-relationships.component';
+import { PayAgencyComponent } from './pay-agency/pay-agency.component';
+import { PayChequesComponent } from './pay-cheques/pay-cheques.component';
+import { PayCollectingCentreComponent } from './pay-collecting-centre/pay-collecting-centre.component';
+import { PayDoctorComponent } from './pay-doctor/pay-doctor.component';
+import { PayDoctorBillsComponent } from './pay-doctor-bills/pay-doctor-bills.component';
+import { PayIndexComponent } from './pay-index/pay-index.component';
+import { PaySupplierComponent } from './pay-supplier/pay-supplier.component';
+import { PaymentItemsComponent } from './payment-items/payment-items.component';
+import { PaymentMethodDiscountOpdByCategoryComponent } from './payment-method-discount-opd-by-category/payment-method-discount-opd-by-category.component';
+import { PaymentMethodDiscountOpdByItemComponent } from './payment-method-discount-opd-by-item/payment-method-discount-opd-by-item.component';
+import { PaymentMethodDiscountPharmacyByCategoryComponent } from './payment-method-discount-pharmacy-by-category/payment-method-discount-pharmacy-by-category.component';
+import { PaymentSchemeDiscountChannelComponent } from './payment-scheme-discount-channel/payment-scheme-discount-channel.component';
+import { PaymentSchemeDiscountCreditCompanyComponent } from './payment-scheme-discount-credit-company/payment-scheme-discount-credit-company.component';
+import { PaymentSchemeDiscountCreditCompanyItemsComponent } from './payment-scheme-discount-credit-company-items/payment-scheme-discount-credit-company-items.component';
+import { PaymentSchemeDiscountOpdByCategoryComponent } from './payment-scheme-discount-opd-by-category/payment-scheme-discount-opd-by-category.component';
+import { PaymentSchemeDiscountOpdByDepartmentComponent } from './payment-scheme-discount-opd-by-department/payment-scheme-discount-opd-by-department.component';
+import { PaymentSchemeDiscountOpdByItemComponent } from './payment-scheme-discount-opd-by-item/payment-scheme-discount-opd-by-item.component';
+import { PaymentSchemeDiscountOpdBySiteComponent } from './payment-scheme-discount-opd-by-site/payment-scheme-discount-opd-by-site.component';
+import { PaymentSchemePaymentMethodAllowed1Component } from './payment-scheme-payment-method-allowed-1/payment-scheme-payment-method-allowed-1.component';
+import { PaymentSchemePaymentMethodRestrictedComponent } from './payment-scheme-payment-method-restricted/payment-scheme-payment-method-restricted.component';
+import { PaymentSettlementReportComponent } from './payment-settlement-report/payment-settlement-report.component';
+import { PaymentStaffBillComponent } from './payment-staff-bill/payment-staff-bill.component';
+import { PeakHourStatisticsComponent } from './peak-hour-statistics/peak-hour-statistics.component';
+import { PersonInstitutionComponent } from './person-institution/person-institution.component';
+import { PersonSearchComponent } from './person-search/person-search.component';
+import { PettyCashBillComponent } from './petty-cash-bill/petty-cash-bill.component';
+import { PettyCashBillCancelComponent } from './petty-cash-bill-cancel/petty-cash-bill-cancel.component';
+import { PettyCashBillCancelRequestComponent } from './petty-cash-bill-cancel-request/petty-cash-bill-cancel-request.component';
+import { PettyCashBillCancelRequestApprovelComponent } from './petty-cash-bill-cancel-request-approvel/petty-cash-bill-cancel-request-approvel.component';
+import { PettyCashBillCancellationRequestComponent } from './petty-cash-bill-cancellation-request/petty-cash-bill-cancellation-request.component';
+import { PettyCashBillReprintComponent } from './petty-cash-bill-reprint/petty-cash-bill-reprint.component';
+import { PettyCashBillRequestCancelComponent } from './petty-cash-bill-request-cancel/petty-cash-bill-request-cancel.component';
+import { PettyCashBillReturnComponent } from './petty-cash-bill-return/petty-cash-bill-return.component';
+import { PettyCashBillReturnPrintComponent } from './petty-cash-bill-return-print/petty-cash-bill-return-print.component';
+import { PettyCashBillSearchOwnComponent } from './petty-cash-bill-search-own/petty-cash-bill-search-own.component';
+import { PettyCashBillToApproveComponent } from './petty-cash-bill-to-approve/petty-cash-bill-to-approve.component';
+import { PettyCashCancelBillToApproveComponent } from './petty-cash-cancel-bill-to-approve/petty-cash-cancel-bill-to-approve.component';
+import { PettyCashPaymentPrintComponent } from './petty-cash-payment-print/petty-cash-payment-print.component';
+import { PettyCashPrebillReprintComponent } from './petty-cash-prebill-reprint/petty-cash-prebill-reprint.component';
+import { PettycashBillReturnComponent } from './pettycash-bill-return/pettycash-bill-return.component';
+import { PharmaceuticalBillItemsComponent } from './pharmaceutical-bill-items/pharmaceutical-bill-items.component';
+import { PharmaceuticalItemCategoryComponent } from './pharmaceutical-item-category/pharmaceutical-item-category.component';
+import { PharmacyAddToStockSearchBillComponent } from './pharmacy-add-to-stock-search-bill/pharmacy-add-to-stock-search-bill.component';
+import { PharmacyAdjustmentApprovedRequestsComponent } from './pharmacy-adjustment-approved-requests/pharmacy-adjustment-approved-requests.component';
+import { PharmacyAdjustmentBatchChangeComponent } from './pharmacy-adjustment-batch-change/pharmacy-adjustment-batch-change.component';
+import { PharmacyAdjustmentBatchCreateComponent } from './pharmacy-adjustment-batch-create/pharmacy-adjustment-batch-create.component';
+import { PharmacyAdjustmentCategoryComponent } from './pharmacy-adjustment-category/pharmacy-adjustment-category.component';
+import { PharmacyAdjustmentCostRateComponent } from './pharmacy-adjustment-cost-rate/pharmacy-adjustment-cost-rate.component';
+import { PharmacyAdjustmentDepartmentComponent } from './pharmacy-adjustment-department/pharmacy-adjustment-department.component';
+import { PharmacyAdjustmentDepartmentAllComponent } from './pharmacy-adjustment-department-all/pharmacy-adjustment-department-all.component';
+import { PharmacyAdjustmentDepartmentByItemComponent } from './pharmacy-adjustment-department-by-item/pharmacy-adjustment-department-by-item.component';
+import { PharmacyAdjustmentDepartmentByItemZeroComponent } from './pharmacy-adjustment-department-by-item-zero/pharmacy-adjustment-department-by-item-zero.component';
+import { PharmacyAdjustmentExpiryDateComponent } from './pharmacy-adjustment-expiry-date/pharmacy-adjustment-expiry-date.component';
+import { PharmacyAdjustmentIndexComponent } from './pharmacy-adjustment-index/pharmacy-adjustment-index.component';
+import { PharmacyAdjustmentPurchaseRateComponent } from './pharmacy-adjustment-purchase-rate/pharmacy-adjustment-purchase-rate.component';
+import { PharmacyAdjustmentReprintComponent } from './pharmacy-adjustment-reprint/pharmacy-adjustment-reprint.component';
+import { PharmacyAdjustmentRequestApprovelComponent } from './pharmacy-adjustment-request-approvel/pharmacy-adjustment-request-approvel.component';
+import { PharmacyAdjustmentRetailSaleRateComponent } from './pharmacy-adjustment-retail-sale-rate/pharmacy-adjustment-retail-sale-rate.component';
+import { PharmacyAdjustmentSalePrice1Component } from './pharmacy-adjustment-sale-price-1/pharmacy-adjustment-sale-price-1.component';
+import { PharmacyAdjustmentStaffComponent } from './pharmacy-adjustment-staff/pharmacy-adjustment-staff.component';
+import { PharmacyAdjustmentWholeSaleRateComponent } from './pharmacy-adjustment-whole-sale-rate/pharmacy-adjustment-whole-sale-rate.component';
+import { PharmacyAdminIndexComponent } from './pharmacy-admin-index/pharmacy-admin-index.component';
+import { PharmacyAdminItemsComponent } from './pharmacy-admin-items/pharmacy-admin-items.component';
+import { PharmacyAnalyticsComponent } from './pharmacy-analytics/pharmacy-analytics.component';
+import { PharmacyBillIssueBhtComponent } from './pharmacy-bill-issue-bht/pharmacy-bill-issue-bht.component';
+import { PharmacyBillPaymentPharmacyComponent } from './pharmacy-bill-payment-pharmacy/pharmacy-bill-payment-pharmacy.component';
+import { PharmacyBillPreSettleComponent } from './pharmacy-bill-pre-settle/pharmacy-bill-pre-settle.component';
+import { PharmacyBillReportComponent } from './pharmacy-bill-report/pharmacy-bill-report.component';
+import { PharmacyBillRetailSaleComponent } from './pharmacy-bill-retail-sale/pharmacy-bill-retail-sale.component';
+import { PharmacyBillRetailSale1Component } from './pharmacy-bill-retail-sale-1/pharmacy-bill-retail-sale-1.component';
+import { PharmacyBillRetailSale2Component } from './pharmacy-bill-retail-sale-2/pharmacy-bill-retail-sale-2.component';
+import { PharmacyBillRetailSale3Component } from './pharmacy-bill-retail-sale-3/pharmacy-bill-retail-sale-3.component';
+import { PharmacyBillRetailSaleForCashierComponent } from './pharmacy-bill-retail-sale-for-cashier/pharmacy-bill-retail-sale-for-cashier.component';
+import { PharmacyBillRetailSaleForCashier1Component } from './pharmacy-bill-retail-sale-for-cashier-1/pharmacy-bill-retail-sale-for-cashier-1.component';
+import { PharmacyBillRetailSaleForCashier2Component } from './pharmacy-bill-retail-sale-for-cashier-2/pharmacy-bill-retail-sale-for-cashier-2.component';
+import { PharmacyBillRetailSaleForCashier3Component } from './pharmacy-bill-retail-sale-for-cashier-3/pharmacy-bill-retail-sale-for-cashier-3.component';
+import { PharmacyBillRetailSaleForCashierNativeComponent } from './pharmacy-bill-retail-sale-for-cashier-native/pharmacy-bill-retail-sale-for-cashier-native.component';
+import { PharmacyBillRetailSaleNativeComponent } from './pharmacy-bill-retail-sale-native/pharmacy-bill-retail-sale-native.component';
+import { PharmacyBillRetailSaleNative1Component } from './pharmacy-bill-retail-sale-native-1/pharmacy-bill-retail-sale-native-1.component';
+import { PharmacyBillRetailSaleNative2Component } from './pharmacy-bill-retail-sale-native-2/pharmacy-bill-retail-sale-native-2.component';
+import { PharmacyBillRetailSaleNative3Component } from './pharmacy-bill-retail-sale-native-3/pharmacy-bill-retail-sale-native-3.component';
+import { PharmacyBillReturnIssueComponent } from './pharmacy-bill-return-issue/pharmacy-bill-return-issue.component';
+import { PharmacyBillReturnPreComponent } from './pharmacy-bill-return-pre/pharmacy-bill-return-pre.component';
+import { PharmacyBillReturnPreCashComponent } from './pharmacy-bill-return-pre-cash/pharmacy-bill-return-pre-cash.component';
+import { PharmacyBillReturnRetailComponent } from './pharmacy-bill-return-retail/pharmacy-bill-return-retail.component';
+import { PharmacyBillReturnTransferIssueForInpatientRequestsComponent } from './pharmacy-bill-return-transfer-issue-for-inpatient-requests/pharmacy-bill-return-transfer-issue-for-inpatient-requests.component';
+import { PharmacyBillReverseBhtComponent } from './pharmacy-bill-reverse-bht/pharmacy-bill-reverse-bht.component';
+import { PharmacyBillSearchByItemComponent } from './pharmacy-bill-search-by-item/pharmacy-bill-search-by-item.component';
+import { PharmacyBillWholesaleSaleNativeComponent } from './pharmacy-bill-wholesale-sale-native/pharmacy-bill-wholesale-sale-native.component';
+import { PharmacyCancelBillRetailComponent } from './pharmacy-cancel-bill-retail/pharmacy-cancel-bill-retail.component';
+import { PharmacyCancelBillRetailCashComponent } from './pharmacy-cancel-bill-retail-cash/pharmacy-cancel-bill-retail-cash.component';
+import { PharmacyCancelBillReturnCashComponent } from './pharmacy-cancel-bill-return-cash/pharmacy-cancel-bill-return-cash.component';
+import { PharmacyCancelBillReturnPreComponent } from './pharmacy-cancel-bill-return-pre/pharmacy-cancel-bill-return-pre.component';
+import { PharmacyCancelBillUnitIssueComponent } from './pharmacy-cancel-bill-unit-issue/pharmacy-cancel-bill-unit-issue.component';
+import { PharmacyCancelGrnComponent } from './pharmacy-cancel-grn/pharmacy-cancel-grn.component';
+import { PharmacyCancelGrnBillComponent } from './pharmacy-cancel-grn-bill/pharmacy-cancel-grn-bill.component';
+import { PharmacyCancelGrnReturnComponent } from './pharmacy-cancel-grn-return/pharmacy-cancel-grn-return.component';
+import { PharmacyCancelPoComponent } from './pharmacy-cancel-po/pharmacy-cancel-po.component';
+import { PharmacyCancelPoRequestComponent } from './pharmacy-cancel-po-request/pharmacy-cancel-po-request.component';
+import { PharmacyCancelPurchaseComponent } from './pharmacy-cancel-purchase/pharmacy-cancel-purchase.component';
+import { PharmacyCancelTransferIssueComponent } from './pharmacy-cancel-transfer-issue/pharmacy-cancel-transfer-issue.component';
+import { PharmacyCancelTransferIssueForInpatientRequestsComponent } from './pharmacy-cancel-transfer-issue-for-inpatient-requests/pharmacy-cancel-transfer-issue-for-inpatient-requests.component';
+import { PharmacyCostRateAdjustmentReprintComponent } from './pharmacy-cost-rate-adjustment-reprint/pharmacy-cost-rate-adjustment-reprint.component';
+import { PharmacyDealerComponent } from './pharmacy-dealer/pharmacy-dealer.component';
+import { PharmacyDepartmentStockComponent } from './pharmacy-department-stock/pharmacy-department-stock.component';
+import { PharmacyDepartmentStockByBatchTouploadComponent } from './pharmacy-department-stock-by-batch-toupload/pharmacy-department-stock-by-batch-toupload.component';
+import { PharmacyDepartmentStockHistoryComponent } from './pharmacy-department-stock-history/pharmacy-department-stock-history.component';
+import { PharmacyDepartmentStockReportByBatchComponent } from './pharmacy-department-stock-report-by-batch/pharmacy-department-stock-report-by-batch.component';
+import { PharmacyDepartmentStockReportByBatchPrintComponent } from './pharmacy-department-stock-report-by-batch-print/pharmacy-department-stock-report-by-batch-print.component';
+import { PharmacyDirectIssueReturnRequestListComponent } from './pharmacy-direct-issue-return-request-list/pharmacy-direct-issue-return-request-list.component';
+import { PharmacyDirectPurchaseListToApproveComponent } from './pharmacy-direct-purchase-list-to-approve/pharmacy-direct-purchase-list-to-approve.component';
+import { PharmacyDirectPurchaseListToFinalizeComponent } from './pharmacy-direct-purchase-list-to-finalize/pharmacy-direct-purchase-list-to-finalize.component';
+import { PharmacyDirectPurchaseReturnFormComponent } from './pharmacy-direct-purchase-return-form/pharmacy-direct-purchase-return-form.component';
+import { PharmacyDirectPurchaseReturnListToApproveComponent } from './pharmacy-direct-purchase-return-list-to-approve/pharmacy-direct-purchase-return-list-to-approve.component';
+import { PharmacyDirectPurchaseReturnListToFinalizeComponent } from './pharmacy-direct-purchase-return-list-to-finalize/pharmacy-direct-purchase-return-list-to-finalize.component';
+import { PharmacyDirectPurchaseReturnRequestComponent } from './pharmacy-direct-purchase-return-request/pharmacy-direct-purchase-return-request.component';
+import { PharmacyDiscardCategoryComponent } from './pharmacy-discard-category/pharmacy-discard-category.component';
+import { PharmacyDischargeMedicineIssueComponent } from './pharmacy-discharge-medicine-issue/pharmacy-discharge-medicine-issue.component';
+import { PharmacyDisposalIssueListToApproveComponent } from './pharmacy-disposal-issue-list-to-approve/pharmacy-disposal-issue-list-to-approve.component';
+import { PharmacyDisposalIssueListToFinalizeComponent } from './pharmacy-disposal-issue-list-to-finalize/pharmacy-disposal-issue-list-to-finalize.component';
+import { PharmacyDisposalReturnApproveComponent } from './pharmacy-disposal-return-approve/pharmacy-disposal-return-approve.component';
+import { PharmacyDisposalReturnCompletedComponent } from './pharmacy-disposal-return-completed/pharmacy-disposal-return-completed.component';
+import { PharmacyDisposalReturnFinalizeComponent } from './pharmacy-disposal-return-finalize/pharmacy-disposal-return-finalize.component';
+import { PharmacyDisposalReturnReprintComponent } from './pharmacy-disposal-return-reprint/pharmacy-disposal-return-reprint.component';
+import { PharmacyErrorCheckingComponent } from './pharmacy-error-checking/pharmacy-error-checking.component';
+import { PharmacyErrorCheckingDateComponent } from './pharmacy-error-checking-date/pharmacy-error-checking-date.component';
+import { PharmacyErrorCheckingDate1Component } from './pharmacy-error-checking-date-1/pharmacy-error-checking-date-1.component';
+import { PharmacyErrorCorrectionComponent } from './pharmacy-error-correction/pharmacy-error-correction.component';
+import { PharmacyExpiryDateAdjustmentReprintComponent } from './pharmacy-expiry-date-adjustment-reprint/pharmacy-expiry-date-adjustment-reprint.component';
+import { PharmacyF9bReportComponent } from './pharmacy-f9b-report/pharmacy-f9b-report.component';
+import { PharmacyFastRetailSaleComponent } from './pharmacy-fast-retail-sale/pharmacy-fast-retail-sale.component';
+import { PharmacyFastRetailSale1Component } from './pharmacy-fast-retail-sale-1/pharmacy-fast-retail-sale-1.component';
+import { PharmacyFastRetailSale2Component } from './pharmacy-fast-retail-sale-2/pharmacy-fast-retail-sale-2.component';
+import { PharmacyFastRetailSale3Component } from './pharmacy-fast-retail-sale-3/pharmacy-fast-retail-sale-3.component';
+import { PharmacyFastRetailSaleForCashierComponent } from './pharmacy-fast-retail-sale-for-cashier/pharmacy-fast-retail-sale-for-cashier.component';
+import { PharmacyFrequencyUnitComponent } from './pharmacy-frequency-unit/pharmacy-frequency-unit.component';
+import { PharmacyGrnApprovalFinalizedComponent } from './pharmacy-grn-approval-finalized/pharmacy-grn-approval-finalized.component';
+import { PharmacyGrnBillComponent } from './pharmacy-grn-bill/pharmacy-grn-bill.component';
+import { PharmacyGrnCostingComponent } from './pharmacy-grn-costing/pharmacy-grn-costing.component';
+import { PharmacyGrnCostingNativeComponent } from './pharmacy-grn-costing-native/pharmacy-grn-costing-native.component';
+import { PharmacyGrnCostingWithSaveApproveComponent } from './pharmacy-grn-costing-with-save-approve/pharmacy-grn-costing-with-save-approve.component';
+import { PharmacyGrnListForReturnComponent } from './pharmacy-grn-list-for-return/pharmacy-grn-list-for-return.component';
+import { PharmacyGrnListToApproveComponent } from './pharmacy-grn-list-to-approve/pharmacy-grn-list-to-approve.component';
+import { PharmacyGrnListToFinalizeComponent } from './pharmacy-grn-list-to-finalize/pharmacy-grn-list-to-finalize.component';
+import { PharmacyGrnNativeComponent } from './pharmacy-grn-native/pharmacy-grn-native.component';
+import { PharmacyGrnReturnApprovalComponent } from './pharmacy-grn-return-approval/pharmacy-grn-return-approval.component';
+import { PharmacyGrnReturnFormComponent } from './pharmacy-grn-return-form/pharmacy-grn-return-form.component';
+import { PharmacyGrnReturnListToApproveComponent } from './pharmacy-grn-return-list-to-approve/pharmacy-grn-return-list-to-approve.component';
+import { PharmacyGrnReturnListToFinalizeComponent } from './pharmacy-grn-return-list-to-finalize/pharmacy-grn-return-list-to-finalize.component';
+import { PharmacyGrnReturnRequestComponent } from './pharmacy-grn-return-request/pharmacy-grn-return-request.component';
+import { PharmacyGrnWhComponent } from './pharmacy-grn-wh/pharmacy-grn-wh.component';
+import { PharmacyGrnWithApprovalComponent } from './pharmacy-grn-with-approval/pharmacy-grn-with-approval.component';
+import { PharmacyGrnWithSaveApproveComponent } from './pharmacy-grn-with-save-approve/pharmacy-grn-with-save-approve.component';
+import { PharmacyImporterComponent } from './pharmacy-importer/pharmacy-importer.component';
+import { PharmacyImporterCategoryComponent } from './pharmacy-importer-category/pharmacy-importer-category.component';
+import { PharmacyIncomeAndCostReportComponent } from './pharmacy-income-and-cost-report/pharmacy-income-and-cost-report.component';
+import { PharmacyIncomeReportComponent } from './pharmacy-income-report/pharmacy-income-report.component';
+import { PharmacyIncomeReportDtoComponent } from './pharmacy-income-report-dto/pharmacy-income-report-dto.component';
+import { PharmacyIncomeReportPrintComponent } from './pharmacy-income-report-print/pharmacy-income-report-print.component';
+import { PharmacyIncomeReportPrintBillTypeDiscountAdmissionViewComponent } from './pharmacy-income-report-print-bill-type-discount-admission-view/pharmacy-income-report-print-bill-type-discount-admission-view.component';
+import { PharmacyIncomeReportPrintBillTypeViewComponent } from './pharmacy-income-report-print-bill-type-view/pharmacy-income-report-print-bill-type-view.component';
+import { PharmacyIncomeReportPrintDiscountAdmissionViewComponent } from './pharmacy-income-report-print-discount-admission-view/pharmacy-income-report-print-discount-admission-view.component';
+import { PharmacyIncomeReportPrintViewComponent } from './pharmacy-income-report-print-view/pharmacy-income-report-print-view.component';
+import { PharmacyIncomeSummaryCategoryComponent } from './pharmacy-income-summary-category/pharmacy-income-summary-category.component';
+import { PharmacyIssueForRequestListToApproveComponent } from './pharmacy-issue-for-request-list-to-approve/pharmacy-issue-for-request-list-to-approve.component';
+import { PharmacyIssueForRequestListToFinalizeComponent } from './pharmacy-issue-for-request-list-to-finalize/pharmacy-issue-for-request-list-to-finalize.component';
+import { PharmacyIssueViewComponent } from './pharmacy-issue-view/pharmacy-issue-view.component';
+import { PharmacyItemByDistributorComponent } from './pharmacy-item-by-distributor/pharmacy-item-by-distributor.component';
+import { PharmacyItemDistributorImportComponent } from './pharmacy-item-distributor-import/pharmacy-item-distributor-import.component';
+import { PharmacyItemImportComponent } from './pharmacy-item-import/pharmacy-item-import.component';
+import { PharmacyItemImportBarcodeComponent } from './pharmacy-item-import-barcode/pharmacy-item-import-barcode.component';
+import { PharmacyItemImportByBarcodeComponent } from './pharmacy-item-import-by-barcode/pharmacy-item-import-by-barcode.component';
+import { PharmacyItemImportStocksByNameComponent } from './pharmacy-item-import-stocks-by-name/pharmacy-item-import-stocks-by-name.component';
+import { PharmacyItemImportWithStockComponent } from './pharmacy-item-import-with-stock/pharmacy-item-import-with-stock.component';
+import { PharmacyItemImportWithoutStockComponent } from './pharmacy-item-import-without-stock/pharmacy-item-import-without-stock.component';
+import { PharmacyItemListComponent } from './pharmacy-item-list/pharmacy-item-list.component';
+import { PharmacyItemMismatchReportComponent } from './pharmacy-item-mismatch-report/pharmacy-item-mismatch-report.component';
+import { PharmacyItemNameFromBarcodeComponent } from './pharmacy-item-name-from-barcode/pharmacy-item-name-from-barcode.component';
+import { PharmacyItemNamesCorrectionBySnapshotComponent } from './pharmacy-item-names-correction-by-snapshot/pharmacy-item-names-correction-by-snapshot.component';
+import { PharmacyItemNamesMissingComponent } from './pharmacy-item-names-missing/pharmacy-item-names-missing.component';
+import { PharmacyItemTransactionsComponent } from './pharmacy-item-transactions/pharmacy-item-transactions.component';
+import { PharmacyItemTransactionsPopupComponent } from './pharmacy-item-transactions-popup/pharmacy-item-transactions-popup.component';
+import { PharmacyItemsDistributorsComponent } from './pharmacy-items-distributors/pharmacy-items-distributors.component';
+import { PharmacyListAmpsComponent } from './pharmacy-list-amps/pharmacy-list-amps.component';
+import { PharmacyManufacturerComponent } from './pharmacy-manufacturer/pharmacy-manufacturer.component';
+import { PharmacyPharmacyBillReturnBhtIssueComponent } from './pharmacy-pharmacy-bill-return-bht-issue/pharmacy-pharmacy-bill-return-bht-issue.component';
+import { PharmacyPharmacyCancelBillRetailBhtComponent } from './pharmacy-pharmacy-cancel-bill-retail-bht/pharmacy-pharmacy-cancel-bill-retail-bht.component';
+import { PharmacyPharmacyCancelBillReturnBhtComponent } from './pharmacy-pharmacy-cancel-bill-return-bht/pharmacy-pharmacy-cancel-bill-return-bht.component';
+import { PharmacyPharmacyGrnComponent } from './pharmacy-pharmacy-grn/pharmacy-pharmacy-grn.component';
+import { PharmacyPharmacyIssueComponent } from './pharmacy-pharmacy-issue/pharmacy-pharmacy-issue.component';
+import { PharmacyPharmacyPurchaseComponent } from './pharmacy-pharmacy-purchase/pharmacy-pharmacy-purchase.component';
+import { PharmacyPharmacyPurchaseOpenningStockComponent } from './pharmacy-pharmacy-purchase-openning-stock/pharmacy-pharmacy-purchase-openning-stock.component';
+import { PharmacyPharmacyReprintBillReturnBhtComponent } from './pharmacy-pharmacy-reprint-bill-return-bht/pharmacy-pharmacy-reprint-bill-return-bht.component';
+import { PharmacyPharmacySearchPreBillForReturnItemAndCashComponent } from './pharmacy-pharmacy-search-pre-bill-for-return-item-and-cash/pharmacy-pharmacy-search-pre-bill-for-return-item-and-cash.component';
+import { PharmacyPharmacySearchPreBillForReturnItemOnlyComponent } from './pharmacy-pharmacy-search-pre-bill-for-return-item-only/pharmacy-pharmacy-search-pre-bill-for-return-item-only.component';
+import { PharmacyPharmacySearchPreBillNotPaidComponent } from './pharmacy-pharmacy-search-pre-bill-not-paid/pharmacy-pharmacy-search-pre-bill-not-paid.component';
+import { PharmacyPharmacySearchReturnBillPreComponent } from './pharmacy-pharmacy-search-return-bill-pre/pharmacy-pharmacy-search-return-bill-pre.component';
+import { PharmacyPharmacySearchSaleBillComponent } from './pharmacy-pharmacy-search-sale-bill/pharmacy-pharmacy-search-sale-bill.component';
+import { PharmacyPharmacySearchSaleBillItemComponent } from './pharmacy-pharmacy-search-sale-bill-item/pharmacy-pharmacy-search-sale-bill-item.component';
+import { PharmacyPharmacySearchSalePreBillComponent } from './pharmacy-pharmacy-search-sale-pre-bill/pharmacy-pharmacy-search-sale-pre-bill.component';
+import { PharmacyPhysicalCountPendingComponent } from './pharmacy-physical-count-pending/pharmacy-physical-count-pending.component';
+import { PharmacyPreBillViewComponent } from './pharmacy-pre-bill-view/pharmacy-pre-bill-view.component';
+import { PharmacyProcurementReportComponent } from './pharmacy-procurement-report/pharmacy-procurement-report.component';
+import { PharmacyPurchaseOrderListForRecieveComponent } from './pharmacy-purchase-order-list-for-recieve/pharmacy-purchase-order-list-for-recieve.component';
+import { PharmacyPurchaseOrderListForRecieveDtoComponent } from './pharmacy-purchase-order-list-for-recieve-dto/pharmacy-purchase-order-list-for-recieve-dto.component';
+import { PharmacyPurchaseOrderListForRecieveWithApprovalComponent } from './pharmacy-purchase-order-list-for-recieve-with-approval/pharmacy-purchase-order-list-for-recieve-with-approval.component';
+import { PharmacyPurchaseOrderReportDetailComponent } from './pharmacy-purchase-order-report-detail/pharmacy-purchase-order-report-detail.component';
+import { PharmacyPurchaseRateAdjustmentReprintComponent } from './pharmacy-purchase-rate-adjustment-reprint/pharmacy-purchase-rate-adjustment-reprint.component';
+import { PharmacyPurhcaseOrderApprovingComponent } from './pharmacy-purhcase-order-approving/pharmacy-purhcase-order-approving.component';
+import { PharmacyPurhcaseOrderApprovingNativeComponent } from './pharmacy-purhcase-order-approving-native/pharmacy-purhcase-order-approving-native.component';
+import { PharmacyPurhcaseOrderListComponent } from './pharmacy-purhcase-order-list/pharmacy-purhcase-order-list.component';
+import { PharmacyPurhcaseOrderListToApproveComponent } from './pharmacy-purhcase-order-list-to-approve/pharmacy-purhcase-order-list-to-approve.component';
+import { PharmacyPurhcaseOrderListToApproveDtoComponent } from './pharmacy-purhcase-order-list-to-approve-dto/pharmacy-purhcase-order-list-to-approve-dto.component';
+import { PharmacyPurhcaseOrderListToCancelComponent } from './pharmacy-purhcase-order-list-to-cancel/pharmacy-purhcase-order-list-to-cancel.component';
+import { PharmacyPurhcaseOrderListToFinalizeComponent } from './pharmacy-purhcase-order-list-to-finalize/pharmacy-purhcase-order-list-to-finalize.component';
+import { PharmacyPurhcaseOrderRequestComponent } from './pharmacy-purhcase-order-request/pharmacy-purhcase-order-request.component';
+import { PharmacyPurhcaseOrderRequestNativeComponent } from './pharmacy-purhcase-order-request-native/pharmacy-purhcase-order-request-native.component';
+import { PharmacyReceiveListToApproveComponent } from './pharmacy-receive-list-to-approve/pharmacy-receive-list-to-approve.component';
+import { PharmacyReceiveListToFinalizeComponent } from './pharmacy-receive-list-to-finalize/pharmacy-receive-list-to-finalize.component';
+import { PharmacyReportAdjustmentBillForStockTakingComponent } from './pharmacy-report-adjustment-bill-for-stock-taking/pharmacy-report-adjustment-bill-for-stock-taking.component';
+import { PharmacyReportAdjustmentBillItemComponent } from './pharmacy-report-adjustment-bill-item/pharmacy-report-adjustment-bill-item.component';
+import { PharmacyReportAdjustmentExpiryDateComponent } from './pharmacy-report-adjustment-expiry-date/pharmacy-report-adjustment-expiry-date.component';
+import { PharmacyReportAfterStockTakingComponent } from './pharmacy-report-after-stock-taking/pharmacy-report-after-stock-taking.component';
+import { PharmacyReportAllStaffStockByBatchComponent } from './pharmacy-report-all-staff-stock-by-batch/pharmacy-report-all-staff-stock-by-batch.component';
+import { PharmacyReportAllSupplierStockComponent } from './pharmacy-report-all-supplier-stock/pharmacy-report-all-supplier-stock.component';
+import { PharmacyReportBeforeStockTakingComponent } from './pharmacy-report-before-stock-taking/pharmacy-report-before-stock-taking.component';
+import { PharmacyReportBhtIssueBillComponent } from './pharmacy-report-bht-issue-bill/pharmacy-report-bht-issue-bill.component';
+import { PharmacyReportBhtIssueBillItemComponent } from './pharmacy-report-bht-issue-bill-item/pharmacy-report-bht-issue-bill-item.component';
+import { PharmacyReportBhtIssueBillPrintComponent } from './pharmacy-report-bht-issue-bill-print/pharmacy-report-bht-issue-bill-print.component';
+import { PharmacyReportBhtIssueByItemComponent } from './pharmacy-report-bht-issue-by-item/pharmacy-report-bht-issue-by-item.component';
+import { PharmacyReportBhtIssueItemWithMarginComponent } from './pharmacy-report-bht-issue-item-with-margin/pharmacy-report-bht-issue-item-with-margin.component';
+import { PharmacyReportCashierDetailedByDepartmentComponent } from './pharmacy-report-cashier-detailed-by-department/pharmacy-report-cashier-detailed-by-department.component';
+import { PharmacyReportCashierDetailedByUserComponent } from './pharmacy-report-cashier-detailed-by-user/pharmacy-report-cashier-detailed-by-user.component';
+import { PharmacyReportCashierSummeryAllComponent } from './pharmacy-report-cashier-summery-all/pharmacy-report-cashier-summery-all.component';
+import { PharmacyReportCashierSummeryAllTotalOnlyComponent } from './pharmacy-report-cashier-summery-all-total-only/pharmacy-report-cashier-summery-all-total-only.component';
+import { PharmacyReportCashierSummeryByUserComponent } from './pharmacy-report-cashier-summery-by-user/pharmacy-report-cashier-summery-by-user.component';
+import { PharmacyReportCategoryStockByBatchComponent } from './pharmacy-report-category-stock-by-batch/pharmacy-report-category-stock-by-batch.component';
+import { PharmacyReportCategoryStockByCategoryComponent } from './pharmacy-report-category-stock-by-category/pharmacy-report-category-stock-by-category.component';
+import { PharmacyReportCategoryViceMovementComponent } from './pharmacy-report-category-vice-movement/pharmacy-report-category-vice-movement.component';
+import { PharmacyReportCategoryViceMovementItemBatchComponent } from './pharmacy-report-category-vice-movement-item-batch/pharmacy-report-category-vice-movement-item-batch.component';
+import { PharmacyReportCreditComponent } from './pharmacy-report-credit/pharmacy-report-credit.component';
+import { PharmacyReportDepartmentErrorComponent } from './pharmacy-report-department-error/pharmacy-report-department-error.component';
+import { PharmacyReportDepartmentFastMovingComponent } from './pharmacy-report-department-fast-moving/pharmacy-report-department-fast-moving.component';
+import { PharmacyReportDepartmentNonMovingComponent } from './pharmacy-report-department-non-moving/pharmacy-report-department-non-moving.component';
+import { PharmacyReportDepartmentNonMovingPrintComponent } from './pharmacy-report-department-non-moving-print/pharmacy-report-department-non-moving-print.component';
+import { PharmacyReportDepartmentSlowMovingComponent } from './pharmacy-report-department-slow-moving/pharmacy-report-department-slow-moving.component';
+import { PharmacyReportDepartmentStockByBatchComponent } from './pharmacy-report-department-stock-by-batch/pharmacy-report-department-stock-by-batch.component';
+import { PharmacyReportDepartmentStockByBatchDtoComponent } from './pharmacy-report-department-stock-by-batch-dto/pharmacy-report-department-stock-by-batch-dto.component';
+import { PharmacyReportDepartmentStockByBatchDtoPrintComponent } from './pharmacy-report-department-stock-by-batch-dto-print/pharmacy-report-department-stock-by-batch-dto-print.component';
+import { PharmacyReportDepartmentStockByBatchExpiaryComponent } from './pharmacy-report-department-stock-by-batch-expiary/pharmacy-report-department-stock-by-batch-expiary.component';
+import { PharmacyReportDepartmentStockByBatchExpiaryPrintComponent } from './pharmacy-report-department-stock-by-batch-expiary-print/pharmacy-report-department-stock-by-batch-expiary-print.component';
+import { PharmacyReportDepartmentStockByBatchForExportComponent } from './pharmacy-report-department-stock-by-batch-for-export/pharmacy-report-department-stock-by-batch-for-export.component';
+import { PharmacyReportDepartmentStockByBatchMinusComponent } from './pharmacy-report-department-stock-by-batch-minus/pharmacy-report-department-stock-by-batch-minus.component';
+import { PharmacyReportDepartmentStockByItemComponent } from './pharmacy-report-department-stock-by-item/pharmacy-report-department-stock-by-item.component';
+import { PharmacyReportDepartmentStockByItemDtoComponent } from './pharmacy-report-department-stock-by-item-dto/pharmacy-report-department-stock-by-item-dto.component';
+import { PharmacyReportDepartmentStockByItemOrderByVmpComponent } from './pharmacy-report-department-stock-by-item-order-by-vmp/pharmacy-report-department-stock-by-item-order-by-vmp.component';
+import { PharmacyReportDepartmentStockByProductComponent } from './pharmacy-report-department-stock-by-product/pharmacy-report-department-stock-by-product.component';
+import { PharmacyReportDepartmentStockBySingleProductComponent } from './pharmacy-report-department-stock-by-single-product/pharmacy-report-department-stock-by-single-product.component';
+import { PharmacyReportDepartmentStockByVmpDtoComponent } from './pharmacy-report-department-stock-by-vmp-dto/pharmacy-report-department-stock-by-vmp-dto.component';
+import { PharmacyReportDepartmentStockByZeroItemComponent } from './pharmacy-report-department-stock-by-zero-item/pharmacy-report-department-stock-by-zero-item.component';
+import { PharmacyReportDepartmentStockByZeroItemPrintComponent } from './pharmacy-report-department-stock-by-zero-item-print/pharmacy-report-department-stock-by-zero-item-print.component';
+import { PharmacyReportDepartmentStockOverviewComponent } from './pharmacy-report-department-stock-overview/pharmacy-report-department-stock-overview.component';
+import { PharmacyReportDepartmentViceStockComponent } from './pharmacy-report-department-vice-stock/pharmacy-report-department-vice-stock.component';
+import { PharmacyReportGrnAndPurchaseDetailComponent } from './pharmacy-report-grn-and-purchase-detail/pharmacy-report-grn-and-purchase-detail.component';
+import { PharmacyReportGrnBillitemComponent } from './pharmacy-report-grn-billitem/pharmacy-report-grn-billitem.component';
+import { PharmacyReportGrnBillitemPrintComponent } from './pharmacy-report-grn-billitem-print/pharmacy-report-grn-billitem-print.component';
+import { PharmacyReportGrnDetailComponent } from './pharmacy-report-grn-detail/pharmacy-report-grn-detail.component';
+import { PharmacyReportGrnDetailBySupplierComponent } from './pharmacy-report-grn-detail-by-supplier/pharmacy-report-grn-detail-by-supplier.component';
+import { PharmacyReportGrnDetailPrintComponent } from './pharmacy-report-grn-detail-print/pharmacy-report-grn-detail-print.component';
+import { PharmacyReportGrnFreeItemsBySupplierComponent } from './pharmacy-report-grn-free-items-by-supplier/pharmacy-report-grn-free-items-by-supplier.component';
+import { PharmacyReportGrnPaymentDetailComponent } from './pharmacy-report-grn-payment-detail/pharmacy-report-grn-payment-detail.component';
+import { PharmacyReportGrnPaymentDetailBySupplierComponent } from './pharmacy-report-grn-payment-detail-by-supplier/pharmacy-report-grn-payment-detail-by-supplier.component';
+import { PharmacyReportGrnPaymentDetailBySupplier1Component } from './pharmacy-report-grn-payment-detail-by-supplier-1/pharmacy-report-grn-payment-detail-by-supplier-1.component';
+import { PharmacyReportGrnRegistoryComponent } from './pharmacy-report-grn-registory/pharmacy-report-grn-registory.component';
+import { PharmacyReportGrnReturnDetailComponent } from './pharmacy-report-grn-return-detail/pharmacy-report-grn-return-detail.component';
+import { PharmacyReportInstitutionMovementComponent } from './pharmacy-report-institution-movement/pharmacy-report-institution-movement.component';
+import { PharmacyReportInstitutionMovementByPersentageComponent } from './pharmacy-report-institution-movement-by-persentage/pharmacy-report-institution-movement-by-persentage.component';
+import { PharmacyReportIssueByDateSummeryComponent } from './pharmacy-report-issue-by-date-summery/pharmacy-report-issue-by-date-summery.component';
+import { PharmacyReportItemStockSaleComponent } from './pharmacy-report-item-stock-sale/pharmacy-report-item-stock-sale.component';
+import { PharmacyReportListAmpsWithOutDistributorComponent } from './pharmacy-report-list-amps-with-out-distributor/pharmacy-report-list-amps-with-out-distributor.component';
+import { PharmacyReportListDistributorWithDistributorItemsComponent } from './pharmacy-report-list-distributor-with-distributor-items/pharmacy-report-list-distributor-with-distributor-items.component';
+import { PharmacyReportListGraterThanOneDistributorComponent } from './pharmacy-report-list-grater-than-one-distributor/pharmacy-report-list-grater-than-one-distributor.component';
+import { PharmacyReportListItemWithMultipleDealorComponent } from './pharmacy-report-list-item-with-multiple-dealor/pharmacy-report-list-item-with-multiple-dealor.component';
+import { PharmacyReportNonMovingItemsComponent } from './pharmacy-report-non-moving-items/pharmacy-report-non-moving-items.component';
+import { PharmacyReportPossibleDuplicateItemsComponent } from './pharmacy-report-possible-duplicate-items/pharmacy-report-possible-duplicate-items.component';
+import { PharmacyReportPurchaseBillsByDepartmentComponent } from './pharmacy-report-purchase-bills-by-department/pharmacy-report-purchase-bills-by-department.component';
+import { PharmacyReportPurchaseDetailComponent } from './pharmacy-report-purchase-detail/pharmacy-report-purchase-detail.component';
+import { PharmacyReportPurchaseDetailBySupplierComponent } from './pharmacy-report-purchase-detail-by-supplier/pharmacy-report-purchase-detail-by-supplier.component';
+import { PharmacyReportReturnWithoutTracingReceiptListComponent } from './pharmacy-report-return-without-tracing-receipt-list/pharmacy-report-return-without-tracing-receipt-list.component';
+import { PharmacyReportSaleByBillItemsComponent } from './pharmacy-report-sale-by-bill-items/pharmacy-report-sale-by-bill-items.component';
+import { PharmacyReportSaleByDateDetailComponent } from './pharmacy-report-sale-by-date-detail/pharmacy-report-sale-by-date-detail.component';
+import { PharmacyReportSaleByDateDetailByPaymentSchemeComponent } from './pharmacy-report-sale-by-date-detail-by-payment-scheme/pharmacy-report-sale-by-date-detail-by-payment-scheme.component';
+import { PharmacyReportSaleByDateDetailByPaymentScheme1Component } from './pharmacy-report-sale-by-date-detail-by-payment-scheme-1/pharmacy-report-sale-by-date-detail-by-payment-scheme-1.component';
+import { PharmacyReportSaleByDateDetailPaymentMethodComponent } from './pharmacy-report-sale-by-date-detail-payment-method/pharmacy-report-sale-by-date-detail-payment-method.component';
+import { PharmacyReportSaleByDateDetailPaymentMethodByBillItemsComponent } from './pharmacy-report-sale-by-date-detail-payment-method-by-bill-items/pharmacy-report-sale-by-date-detail-payment-method-by-bill-items.component';
+import { PharmacyReportSaleByDateSummeryComponent } from './pharmacy-report-sale-by-date-summery/pharmacy-report-sale-by-date-summery.component';
+import { PharmacyReportSaleByDateSummeryPaymentMethodComponent } from './pharmacy-report-sale-by-date-summery-payment-method/pharmacy-report-sale-by-date-summery-payment-method.component';
+import { PharmacyReportSaleByDateSummeryPaymentMethodByBillComponent } from './pharmacy-report-sale-by-date-summery-payment-method-by-bill/pharmacy-report-sale-by-date-summery-payment-method-by-bill.component';
+import { PharmacyReportShortExpiryByAmpPeriodComponent } from './pharmacy-report-short-expiry-by-amp-period/pharmacy-report-short-expiry-by-amp-period.component';
+import { PharmacyReportShortExpiryByAmpPeriodPrintComponent } from './pharmacy-report-short-expiry-by-amp-period-print/pharmacy-report-short-expiry-by-amp-period-print.component';
+import { PharmacyReportStaffIssueBillComponent } from './pharmacy-report-staff-issue-bill/pharmacy-report-staff-issue-bill.component';
+import { PharmacyReportStaffStockByBatchComponent } from './pharmacy-report-staff-stock-by-batch/pharmacy-report-staff-stock-by-batch.component';
+import { PharmacyReportStockReportWithSupplierComponent } from './pharmacy-report-stock-report-with-supplier/pharmacy-report-stock-report-with-supplier.component';
+import { PharmacyReportStockReportWithSupplierPrintComponent } from './pharmacy-report-stock-report-with-supplier-print/pharmacy-report-stock-report-with-supplier-print.component';
+import { PharmacyReportSummeryComponent } from './pharmacy-report-summery/pharmacy-report-summery.component';
+import { PharmacyReportSummery1Component } from './pharmacy-report-summery-1/pharmacy-report-summery-1.component';
+import { PharmacyReportSummeryAllComponent } from './pharmacy-report-summery-all/pharmacy-report-summery-all.component';
+import { PharmacyReportSupplierExpiaryStockByBatchComponent } from './pharmacy-report-supplier-expiary-stock-by-batch/pharmacy-report-supplier-expiary-stock-by-batch.component';
+import { PharmacyReportSupplierExpiaryStockByBatchPrintComponent } from './pharmacy-report-supplier-expiary-stock-by-batch-print/pharmacy-report-supplier-expiary-stock-by-batch-print.component';
+import { PharmacyReportSupplierStockByBatchComponent } from './pharmacy-report-supplier-stock-by-batch/pharmacy-report-supplier-stock-by-batch.component';
+import { PharmacyReportTransferComponent } from './pharmacy-report-transfer/pharmacy-report-transfer.component';
+import { PharmacyReportTransferIssueBillComponent } from './pharmacy-report-transfer-issue-bill/pharmacy-report-transfer-issue-bill.component';
+import { PharmacyReportTransferIssueBill1Component } from './pharmacy-report-transfer-issue-bill-1/pharmacy-report-transfer-issue-bill-1.component';
+import { PharmacyReportTransferIssueBillDtoComponent } from './pharmacy-report-transfer-issue-bill-dto/pharmacy-report-transfer-issue-bill-dto.component';
+import { PharmacyReportTransferIssueBillDtoPrintComponent } from './pharmacy-report-transfer-issue-bill-dto-print/pharmacy-report-transfer-issue-bill-dto-print.component';
+import { PharmacyReportTransferIssueBillItemComponent } from './pharmacy-report-transfer-issue-bill-item/pharmacy-report-transfer-issue-bill-item.component';
+import { PharmacyReportTransferIssueBillItem1Component } from './pharmacy-report-transfer-issue-bill-item-1/pharmacy-report-transfer-issue-bill-item-1.component';
+import { PharmacyReportTransferIssueBillItemReportPrintComponent } from './pharmacy-report-transfer-issue-bill-item-report-print/pharmacy-report-transfer-issue-bill-item-report-print.component';
+import { PharmacyReportTransferIssueBillPrintComponent } from './pharmacy-report-transfer-issue-bill-print/pharmacy-report-transfer-issue-bill-print.component';
+import { PharmacyReportTransferIssueBillSummeryComponent } from './pharmacy-report-transfer-issue-bill-summery/pharmacy-report-transfer-issue-bill-summery.component';
+import { PharmacyReportTransferIssueBillSummeryPrintComponent } from './pharmacy-report-transfer-issue-bill-summery-print/pharmacy-report-transfer-issue-bill-summery-print.component';
+import { PharmacyReportTransferReceiveBillComponent } from './pharmacy-report-transfer-receive-bill/pharmacy-report-transfer-receive-bill.component';
+import { PharmacyReportTransferReceiveBillItemComponent } from './pharmacy-report-transfer-receive-bill-item/pharmacy-report-transfer-receive-bill-item.component';
+import { PharmacyReportTransferReceiveBillItem1Component } from './pharmacy-report-transfer-receive-bill-item-1/pharmacy-report-transfer-receive-bill-item-1.component';
+import { PharmacyReportTransferReceiveBillItemPrintComponent } from './pharmacy-report-transfer-receive-bill-item-print/pharmacy-report-transfer-receive-bill-item-print.component';
+import { PharmacyReportTransferReceiveBillPrintComponent } from './pharmacy-report-transfer-receive-bill-print/pharmacy-report-transfer-receive-bill-print.component';
+import { PharmacyReportTransferReceiveBillSummeryComponent } from './pharmacy-report-transfer-receive-bill-summery/pharmacy-report-transfer-receive-bill-summery.component';
+import { PharmacyReportTransferReceiveBillSummeryPrintComponent } from './pharmacy-report-transfer-receive-bill-summery-print/pharmacy-report-transfer-receive-bill-summery-print.component';
+import { PharmacyReportTransferReceiveItemCountBhtIssueCountComponent } from './pharmacy-report-transfer-receive-item-count-bht-issue-count/pharmacy-report-transfer-receive-item-count-bht-issue-count.component';
+import { PharmacyReportUnitIssueBillComponent } from './pharmacy-report-unit-issue-bill/pharmacy-report-unit-issue-bill.component';
+import { PharmacyReportUnitIssueBill1Component } from './pharmacy-report-unit-issue-bill-1/pharmacy-report-unit-issue-bill-1.component';
+import { PharmacyReportUnitIssueDepartmentComponent } from './pharmacy-report-unit-issue-department/pharmacy-report-unit-issue-department.component';
+import { PharmacyReportUnitIssueDepartmentByDepartmentComponent } from './pharmacy-report-unit-issue-department-by-department/pharmacy-report-unit-issue-department-by-department.component';
+import { PharmacyReportsInpatientPharmacyItemListComponent } from './pharmacy-reports-inpatient-pharmacy-item-list/pharmacy-reports-inpatient-pharmacy-item-list.component';
+import { PharmacyReprintAdjustmentComponent } from './pharmacy-reprint-adjustment/pharmacy-reprint-adjustment.component';
+import { PharmacyReprintBillComponent } from './pharmacy-reprint-bill/pharmacy-reprint-bill.component';
+import { PharmacyReprintBillIssueComponent } from './pharmacy-reprint-bill-issue/pharmacy-reprint-bill-issue.component';
+import { PharmacyReprintBillPreComponent } from './pharmacy-reprint-bill-pre/pharmacy-reprint-bill-pre.component';
+import { PharmacyReprintBillReturnCashComponent } from './pharmacy-reprint-bill-return-cash/pharmacy-reprint-bill-return-cash.component';
+import { PharmacyReprintBillReturnPreComponent } from './pharmacy-reprint-bill-return-pre/pharmacy-reprint-bill-return-pre.component';
+import { PharmacyReprintBillSaleComponent } from './pharmacy-reprint-bill-sale/pharmacy-reprint-bill-sale.component';
+import { PharmacyReprintBillSaleBhtComponent } from './pharmacy-reprint-bill-sale-bht/pharmacy-reprint-bill-sale-bht.component';
+import { PharmacyReprintBillSaleBhtBillComponent } from './pharmacy-reprint-bill-sale-bht-bill/pharmacy-reprint-bill-sale-bht-bill.component';
+import { PharmacyReprintBillSaleCashierComponent } from './pharmacy-reprint-bill-sale-cashier/pharmacy-reprint-bill-sale-cashier.component';
+import { PharmacyReprintBillUnitIssueComponent } from './pharmacy-reprint-bill-unit-issue/pharmacy-reprint-bill-unit-issue.component';
+import { PharmacyReprintBillUnitIssueReturnComponent } from './pharmacy-reprint-bill-unit-issue-return/pharmacy-reprint-bill-unit-issue-return.component';
+import { PharmacyReprintDirectPurchaseReturnComponent } from './pharmacy-reprint-direct-purchase-return/pharmacy-reprint-direct-purchase-return.component';
+import { PharmacyReprintDonationComponent } from './pharmacy-reprint-donation/pharmacy-reprint-donation.component';
+import { PharmacyReprintGrnComponent } from './pharmacy-reprint-grn/pharmacy-reprint-grn.component';
+import { PharmacyReprintGrnReturnComponent } from './pharmacy-reprint-grn-return/pharmacy-reprint-grn-return.component';
+import { PharmacyReprintGrnReturnBillComponent } from './pharmacy-reprint-grn-return-bill/pharmacy-reprint-grn-return-bill.component';
+import { PharmacyReprintGrnWithCostingComponent } from './pharmacy-reprint-grn-with-costing/pharmacy-reprint-grn-with-costing.component';
+import { PharmacyReprintOrderRequestComponent } from './pharmacy-reprint-order-request/pharmacy-reprint-order-request.component';
+import { PharmacyReprintPoComponent } from './pharmacy-reprint-po/pharmacy-reprint-po.component';
+import { PharmacyReprintPoBillComponent } from './pharmacy-reprint-po-bill/pharmacy-reprint-po-bill.component';
+import { PharmacyReprintPoNativeComponent } from './pharmacy-reprint-po-native/pharmacy-reprint-po-native.component';
+import { PharmacyReprintPrebillSaleComponent } from './pharmacy-reprint-prebill-sale/pharmacy-reprint-prebill-sale.component';
+import { PharmacyReprintPurchaseComponent } from './pharmacy-reprint-purchase/pharmacy-reprint-purchase.component';
+import { PharmacyReprintPurchaseReturnComponent } from './pharmacy-reprint-purchase-return/pharmacy-reprint-purchase-return.component';
+import { PharmacyReprintRetailCancelltionBillComponent } from './pharmacy-reprint-retail-cancelltion-bill/pharmacy-reprint-retail-cancelltion-bill.component';
+import { PharmacyReprintTransferIsssueComponent } from './pharmacy-reprint-transfer-isssue/pharmacy-reprint-transfer-isssue.component';
+import { PharmacyReprintTransferIssueForInpatientRequestsComponent } from './pharmacy-reprint-transfer-issue-for-inpatient-requests/pharmacy-reprint-transfer-issue-for-inpatient-requests.component';
+import { PharmacyReprintTransferReceiveComponent } from './pharmacy-reprint-transfer-receive/pharmacy-reprint-transfer-receive.component';
+import { PharmacyReprintTransferRequestComponent } from './pharmacy-reprint-transfer-request/pharmacy-reprint-transfer-request.component';
+import { PharmacyReprintVariantReportComponent } from './pharmacy-reprint-variant-report/pharmacy-reprint-variant-report.component';
+import { PharmacyRetailRateAdjustmentReprintComponent } from './pharmacy-retail-rate-adjustment-reprint/pharmacy-retail-rate-adjustment-reprint.component';
+import { PharmacyRetailSaleReturnRequestApprovelComponent } from './pharmacy-retail-sale-return-request-approvel/pharmacy-retail-sale-return-request-approvel.component';
+import { PharmacyReturnFromWardReceiveComponent } from './pharmacy-return-from-ward-receive/pharmacy-return-from-ward-receive.component';
+import { PharmacyReturnFromWardReceiveListComponent } from './pharmacy-return-from-ward-receive-list/pharmacy-return-from-ward-receive-list.component';
+import { PharmacyReturnGoodComponent } from './pharmacy-return-good/pharmacy-return-good.component';
+import { PharmacyReturnPurchaseComponent } from './pharmacy-return-purchase/pharmacy-return-purchase.component';
+import { PharmacyReturnWithouttresingComponent } from './pharmacy-return-withouttresing/pharmacy-return-withouttresing.component';
+import { PharmacySaleReportComponent } from './pharmacy-sale-report/pharmacy-sale-report.component';
+import { PharmacySaleWithoutStockComponent } from './pharmacy-sale-without-stock/pharmacy-sale-without-stock.component';
+import { PharmacySearchComponent } from './pharmacy-search/pharmacy-search.component';
+import { PharmacySearchAdjustmentBillItemComponent } from './pharmacy-search-adjustment-bill-item/pharmacy-search-adjustment-bill-item.component';
+import { PharmacySearchBillFullPaidComponent } from './pharmacy-search-bill-full-paid/pharmacy-search-bill-full-paid.component';
+import { PharmacySearchBillFullPaidBillsComponent } from './pharmacy-search-bill-full-paid-bills/pharmacy-search-bill-full-paid-bills.component';
+import { PharmacySearchBillToPayComponent } from './pharmacy-search-bill-to-pay/pharmacy-search-bill-to-pay.component';
+import { PharmacySearchByBillTypeAtomicComponent } from './pharmacy-search-by-bill-type-atomic/pharmacy-search-by-bill-type-atomic.component';
+import { PharmacySearchGrnSupplierComponent } from './pharmacy-search-grn-supplier/pharmacy-search-grn-supplier.component';
+import { PharmacySearchIssueBillComponent } from './pharmacy-search-issue-bill/pharmacy-search-issue-bill.component';
+import { PharmacySearchIssueBillForReturnComponent } from './pharmacy-search-issue-bill-for-return/pharmacy-search-issue-bill-for-return.component';
+import { PharmacySearchIssueBillItemComponent } from './pharmacy-search-issue-bill-item/pharmacy-search-issue-bill-item.component';
+import { PharmacySearchIssueBillReturnComponent } from './pharmacy-search-issue-bill-return/pharmacy-search-issue-bill-return.component';
+import { PharmacySearchPreBillComponent } from './pharmacy-search-pre-bill/pharmacy-search-pre-bill.component';
+import { PharmacySearchPreRefundBillForReturnCashComponent } from './pharmacy-search-pre-refund-bill-for-return-cash/pharmacy-search-pre-refund-bill-for-return-cash.component';
+import { PharmacySearchPurcharseBillComponent } from './pharmacy-search-purcharse-bill/pharmacy-search-purcharse-bill.component';
+import { PharmacySearchPurcharseBill1Component } from './pharmacy-search-purcharse-bill-1/pharmacy-search-purcharse-bill-1.component';
+import { PharmacySearchPurcharseGrnBillComponent } from './pharmacy-search-purcharse-grn-bill/pharmacy-search-purcharse-grn-bill.component';
+import { PharmacySearchReturnBillBhtComponent } from './pharmacy-search-return-bill-bht/pharmacy-search-return-bill-bht.component';
+import { PharmacySearchSaleBillBhtComponent } from './pharmacy-search-sale-bill-bht/pharmacy-search-sale-bill-bht.component';
+import { PharmacySearchSaleBillItemBhtComponent } from './pharmacy-search-sale-bill-item-bht/pharmacy-search-sale-bill-item-bht.component';
+import { PharmacySetReorderComponent } from './pharmacy-set-reorder/pharmacy-set-reorder.component';
+import { PharmacySetReorderManageComponent } from './pharmacy-set-reorder-manage/pharmacy-set-reorder-manage.component';
+import { PharmacyStaffStockAdjustmentReprintComponent } from './pharmacy-staff-stock-adjustment-reprint/pharmacy-staff-stock-adjustment-reprint.component';
+import { PharmacyStockAdjustmentReprintComponent } from './pharmacy-stock-adjustment-reprint/pharmacy-stock-adjustment-reprint.component';
+import { PharmacyStockMovementTimelineComponent } from './pharmacy-stock-movement-timeline/pharmacy-stock-movement-timeline.component';
+import { PharmacyStockSummaryWithSupplierComponent } from './pharmacy-stock-summary-with-supplier/pharmacy-stock-summary-with-supplier.component';
+import { PharmacyStockSummaryWithSupplierPrintComponent } from './pharmacy-stock-summary-with-supplier-print/pharmacy-stock-summary-with-supplier-print.component';
+import { PharmacyStockTakeComponent } from './pharmacy-stock-take/pharmacy-stock-take.component';
+import { PharmacyStockTakeListComponent } from './pharmacy-stock-take-list/pharmacy-stock-take-list.component';
+import { PharmacyStockTakePrintComponent } from './pharmacy-stock-take-print/pharmacy-stock-take-print.component';
+import { PharmacyStockTakeProgressComponent } from './pharmacy-stock-take-progress/pharmacy-stock-take-progress.component';
+import { PharmacyStockTakeReviewComponent } from './pharmacy-stock-take-review/pharmacy-stock-take-review.component';
+import { PharmacyStockTakeSettleComponent } from './pharmacy-stock-take-settle/pharmacy-stock-take-settle.component';
+import { PharmacyStockTakeUploadComponent } from './pharmacy-stock-take-upload/pharmacy-stock-take-upload.component';
+import { PharmacyStockTakeUploadReviewComponent } from './pharmacy-stock-take-upload-review/pharmacy-stock-take-upload-review.component';
+import { PharmacyStockTakeVarianceComponent } from './pharmacy-stock-take-variance/pharmacy-stock-take-variance.component';
+import { PharmacyStockTakeVarianceDetailedComponent } from './pharmacy-stock-take-variance-detailed/pharmacy-stock-take-variance-detailed.component';
+import { PharmacyTokenPrintComponent } from './pharmacy-token-print/pharmacy-token-print.component';
+import { PharmacyTokensComponent } from './pharmacy-tokens/pharmacy-tokens.component';
+import { PharmacyTokensCalledComponent } from './pharmacy-tokens-called/pharmacy-tokens-called.component';
+import { PharmacyTokensCalledCounterWiseComponent } from './pharmacy-tokens-called-counter-wise/pharmacy-tokens-called-counter-wise.component';
+import { PharmacyTokensCalledSaleForCashierComponent } from './pharmacy-tokens-called-sale-for-cashier/pharmacy-tokens-called-sale-for-cashier.component';
+import { PharmacyTokensCompletedComponent } from './pharmacy-tokens-completed/pharmacy-tokens-completed.component';
+import { PharmacyTranserRequestReportDetailComponent } from './pharmacy-transer-request-report-detail/pharmacy-transer-request-report-detail.component';
+import { PharmacyTransferIssueComponent } from './pharmacy-transfer-issue/pharmacy-transfer-issue.component';
+import { PharmacyTransferIssueCancelComponent } from './pharmacy-transfer-issue-cancel/pharmacy-transfer-issue-cancel.component';
+import { PharmacyTransferIssueDirectComponent } from './pharmacy-transfer-issue-direct/pharmacy-transfer-issue-direct.component';
+import { PharmacyTransferIssueDirectDepartmentComponent } from './pharmacy-transfer-issue-direct-department/pharmacy-transfer-issue-direct-department.component';
+import { PharmacyTransferIssueNativeComponent } from './pharmacy-transfer-issue-native/pharmacy-transfer-issue-native.component';
+import { PharmacyTransferIssuedListComponent } from './pharmacy-transfer-issued-list/pharmacy-transfer-issued-list.component';
+import { PharmacyTransferIssuedListReportComponent } from './pharmacy-transfer-issued-list-report/pharmacy-transfer-issued-list-report.component';
+import { PharmacyTransferIssuedListReportPrintComponent } from './pharmacy-transfer-issued-list-report-print/pharmacy-transfer-issued-list-report-print.component';
+import { PharmacyTransferReceiveComponent } from './pharmacy-transfer-receive/pharmacy-transfer-receive.component';
+import { PharmacyTransferReceiveApprovalComponent } from './pharmacy-transfer-receive-approval/pharmacy-transfer-receive-approval.component';
+import { PharmacyTransferReceiveCancelComponent } from './pharmacy-transfer-receive-cancel/pharmacy-transfer-receive-cancel.component';
+import { PharmacyTransferReceiveNativeComponent } from './pharmacy-transfer-receive-native/pharmacy-transfer-receive-native.component';
+import { PharmacyTransferReceiveNativeApprovalComponent } from './pharmacy-transfer-receive-native-approval/pharmacy-transfer-receive-native-approval.component';
+import { PharmacyTransferReceiveNativeWithApprovalComponent } from './pharmacy-transfer-receive-native-with-approval/pharmacy-transfer-receive-native-with-approval.component';
+import { PharmacyTransferReceiveWithApprovalComponent } from './pharmacy-transfer-receive-with-approval/pharmacy-transfer-receive-with-approval.component';
+import { PharmacyTransferReportComponent } from './pharmacy-transfer-report/pharmacy-transfer-report.component';
+import { PharmacyTransferRequestComponent } from './pharmacy-transfer-request/pharmacy-transfer-request.component';
+import { PharmacyTransferRequestAllComponent } from './pharmacy-transfer-request-all/pharmacy-transfer-request-all.component';
+import { PharmacyTransferRequestApprovalComponent } from './pharmacy-transfer-request-approval/pharmacy-transfer-request-approval.component';
+import { PharmacyTransferRequestApprovalViewComponent } from './pharmacy-transfer-request-approval-view/pharmacy-transfer-request-approval-view.component';
+import { PharmacyTransferRequestForApprovelComponent } from './pharmacy-transfer-request-for-approvel/pharmacy-transfer-request-for-approvel.component';
+import { PharmacyTransferRequestListComponent } from './pharmacy-transfer-request-list/pharmacy-transfer-request-list.component';
+import { PharmacyTransferRequestListApprovedComponent } from './pharmacy-transfer-request-list-approved/pharmacy-transfer-request-list-approved.component';
+import { PharmacyTransferRequestListSearchForApprovalComponent } from './pharmacy-transfer-request-list-search-for-approval/pharmacy-transfer-request-list-search-for-approval.component';
+import { PharmacyTransferRequestListToApproveComponent } from './pharmacy-transfer-request-list-to-approve/pharmacy-transfer-request-list-to-approve.component';
+import { PharmacyTransferRequestListToFinalizeComponent } from './pharmacy-transfer-request-list-to-finalize/pharmacy-transfer-request-list-to-finalize.component';
+import { PharmacyUpdateCategeryBulkComponent } from './pharmacy-update-categery-bulk/pharmacy-update-categery-bulk.component';
+import { PharmacyVariantAdjustmentComponent } from './pharmacy-variant-adjustment/pharmacy-variant-adjustment.component';
+import { PharmacyWholeBillReportComponent } from './pharmacy-whole-bill-report/pharmacy-whole-bill-report.component';
+import { PharmacyWholesalePharmacyGrnComponent } from './pharmacy-wholesale-pharmacy-grn/pharmacy-wholesale-pharmacy-grn.component';
+import { PharmacyWholesalePharmacyPurchaseComponent } from './pharmacy-wholesale-pharmacy-purchase/pharmacy-wholesale-pharmacy-purchase.component';
+import { PharmacyWholesalePharmacyPurchaseOpenningStockComponent } from './pharmacy-wholesale-pharmacy-purchase-openning-stock/pharmacy-wholesale-pharmacy-purchase-openning-stock.component';
+import { PharmacyWholesalePharmacySearchPreBillForReturnItemAndCashComponent } from './pharmacy-wholesale-pharmacy-search-pre-bill-for-return-item-and-cash/pharmacy-wholesale-pharmacy-search-pre-bill-for-return-item-and-cash.component';
+import { PharmacyWholesalePharmacySearchPreBillForReturnItemOnlyComponent } from './pharmacy-wholesale-pharmacy-search-pre-bill-for-return-item-only/pharmacy-wholesale-pharmacy-search-pre-bill-for-return-item-only.component';
+import { PharmacyWholesalePharmacySearchPreBillNotPaidComponent } from './pharmacy-wholesale-pharmacy-search-pre-bill-not-paid/pharmacy-wholesale-pharmacy-search-pre-bill-not-paid.component';
+import { PharmacyWholesalePharmacySearchReturnBillPreComponent } from './pharmacy-wholesale-pharmacy-search-return-bill-pre/pharmacy-wholesale-pharmacy-search-return-bill-pre.component';
+import { PharmacyWholesalePharmacySearchSaleBillComponent } from './pharmacy-wholesale-pharmacy-search-sale-bill/pharmacy-wholesale-pharmacy-search-sale-bill.component';
+import { PharmacyWholesalePharmacySearchSaleBillItemComponent } from './pharmacy-wholesale-pharmacy-search-sale-bill-item/pharmacy-wholesale-pharmacy-search-sale-bill-item.component';
+import { PharmacyWholesalePharmacySearchSalePreBillComponent } from './pharmacy-wholesale-pharmacy-search-sale-pre-bill/pharmacy-wholesale-pharmacy-search-sale-pre-bill.component';
+import { PharmacyWholesaleRateAdjustmentReprintComponent } from './pharmacy-wholesale-rate-adjustment-reprint/pharmacy-wholesale-rate-adjustment-reprint.component';
+import { PhoneNumberConverterComponent } from './phone-number-converter/phone-number-converter.component';
+import { PhotoComponent } from './photo/photo.component';
+import { PlansComponent } from './plans/plans.component';
+import { PoStatusReportComponent } from './po-status-report/po-status-report.component';
+import { PortalLoginComponent } from './portal-login/portal-login.component';
+import { PostDischargeReportsComponent } from './post-discharge-reports/post-discharge-reports.component';
+import { PrescriptionListComponent } from './prescription-list/prescription-list.component';
+import { PrescriptionSummaryReportComponent } from './prescription-summary-report/prescription-summary-report.component';
+import { PretentiveMaintainanceReportComponent } from './pretentive-maintainance-report/pretentive-maintainance-report.component';
+import { PriComponent } from './pri/pri.component';
+import { PricingMembershipSchemeDiscountChannellingByDepartmentComponent } from './pricing-membership-scheme-discount-channelling-by-department/pricing-membership-scheme-discount-channelling-by-department.component';
+import { PricingMembershipSchemeDiscountInwardComponent } from './pricing-membership-scheme-discount-inward/pricing-membership-scheme-discount-inward.component';
+import { PricingMembershipSchemeDiscountOpdByCategoryComponent } from './pricing-membership-scheme-discount-opd-by-category/pricing-membership-scheme-discount-opd-by-category.component';
+import { PricingMembershipSchemeDiscountOpdByDepartmentComponent } from './pricing-membership-scheme-discount-opd-by-department/pricing-membership-scheme-discount-opd-by-department.component';
+import { PricingMembershipSchemePaymentMethodAllowedComponent } from './pricing-membership-scheme-payment-method-allowed/pricing-membership-scheme-payment-method-allowed.component';
+import { PricingPaymentSchemeComponent } from './pricing-payment-scheme/pricing-payment-scheme.component';
+import { PricingPaymentSchemeDiscountPharmacyByCategoryComponent } from './pricing-payment-scheme-discount-pharmacy-by-category/pricing-payment-scheme-discount-pharmacy-by-category.component';
+import { PricingPaymentSchemePaymentMethodAllowedComponent } from './pricing-payment-scheme-payment-method-allowed/pricing-payment-scheme-payment-method-allowed.component';
+import { PricingReportInwardComponent } from './pricing-report-inward/pricing-report-inward.component';
+import { PricingReportOpdComponent } from './pricing-report-opd/pricing-report-opd.component';
+import { PrintReportsComponent } from './print-reports/print-reports.component';
+import { PrintWorksheetComponent } from './print-worksheet/print-worksheet.component';
+import { ProceduresComponent } from './procedures/procedures.component';
+import { ProcessComponent } from './process/process.component';
+import { ProcessAdminIndexComponent } from './process-admin-index/process-admin-index.component';
+import { ProcessProcessDefinitionsComponent } from './process-process-definitions/process-process-definitions.component';
+import { ProcessProcessStepActionDefinitionsComponent } from './process-process-step-action-definitions/process-process-step-action-definitions.component';
+import { ProcessProcessStepDefinitionsComponent } from './process-process-step-definitions/process-process-step-definitions.component';
+import { ProcessesComponent } from './processes/processes.component';
+import { ProcurementIndexComponent } from './procurement-index/procurement-index.component';
+import { ProductCatalogComponent } from './product-catalog/product-catalog.component';
+import { ProfessionalFeePaymentComponent } from './professional-fee-payment/professional-fee-payment.component';
+import { ProfessionalFeePaymentsOpdComponent } from './professional-fee-payments-opd/professional-fee-payments-opd.component';
+import { ProfessionalFeePaymentsOpdPrintComponent } from './professional-fee-payments-opd-print/professional-fee-payments-opd-print.component';
+import { ProfessionalFeesOpdComponent } from './professional-fees-opd/professional-fees-opd.component';
+import { ProfessionalPaymentListComponent } from './professional-payment-list/professional-payment-list.component';
+import { ProfessionalPaymentReportsProfessionalPaymentsOpdComponent } from './professional-payment-reports-professional-payments-opd/professional-payment-reports-professional-payments-opd.component';
+import { ProfessionalPaymentsOpdPrintComponent } from './professional-payments-opd-print/professional-payments-opd-print.component';
+import { ProfessionalPaymentsOpdSearchProfessionalPaymentDoneComponent } from './professional-payments-opd-search-professional-payment-done/professional-payments-opd-search-professional-payment-done.component';
+import { ProfessionalPaymentsOpdSearchProfessionalPaymentDueComponent } from './professional-payments-opd-search-professional-payment-due/professional-payments-opd-search-professional-payment-due.component';
+import { ProfessionalPaymentsOpdSearchProfessionalPaymentDue1Component } from './professional-payments-opd-search-professional-payment-due-1/professional-payments-opd-search-professional-payment-due-1.component';
+import { ProfessionalPaymentsPaymentBillReprintComponent } from './professional-payments-payment-bill-reprint/professional-payments-payment-bill-reprint.component';
+import { ProfessionalPaymentsPaymentStaffBillCancelComponent } from './professional-payments-payment-staff-bill-cancel/professional-payments-payment-staff-bill-cancel.component';
+import { ProfitMatrixReportComponent } from './profit-matrix-report/profit-matrix-report.component';
+import { ProfitMatrixReportPrintComponent } from './profit-matrix-report-print/profit-matrix-report-print.component';
+import { PublicChannelBookingDisplayComponent } from './public-channel-booking-display/public-channel-booking-display.component';
+import { PurchaseItemListComponent } from './purchase-item-list/purchase-item-list.component';
+import { PurchaseOrderStatusReportComponent } from './purchase-order-status-report/purchase-order-status-report.component';
+import { PurchaseReturnPrintComponent } from './purchase-return-print/purchase-return-print.component';
+import { PvcCardLayoutComponent } from './pvc-card-layout/pvc-card-layout.component';
+import { QbImportReportComponent } from './qb-import-report/qb-import-report.component';
+import { QbImportsComponent } from './qb-imports/qb-imports.component';
+import { QueueComponent } from './queue/queue.component';
+import { RaportAllItemTransactionSummeryComponent } from './raport-all-item-transaction-summery/raport-all-item-transaction-summery.component';
+import { RealizeChequesComponent } from './realize-cheques/realize-cheques.component';
+import { ReceiveOldComponent } from './receive-old/receive-old.component';
+import { ReceiveSearchComponent } from './receive-search/receive-search.component';
+import { RecentReportsOrderedByMysqlfComponent } from './recent-reports-ordered-by-mysqlf/recent-reports-ordered-by-mysqlf.component';
+import { RecieveIndexComponent } from './recieve-index/recieve-index.component';
+import { RecordShiftExcessComponent } from './record-shift-excess/record-shift-excess.component';
+import { RecordShiftExcessPrintComponent } from './record-shift-excess-print/record-shift-excess-print.component';
+import { RecordShiftShortageComponent } from './record-shift-shortage/record-shift-shortage.component';
+import { RecordShiftShortagePrintComponent } from './record-shift-shortage-print/record-shift-shortage-print.component';
+import { ReferringDoctorSaleReportComponent } from './referring-doctor-sale-report/referring-doctor-sale-report.component';
+import { ReferringDoctorWiseRevenueComponent } from './referring-doctor-wise-revenue/referring-doctor-wise-revenue.component';
+import { ReferringDoctorWiseRevenueDetailedViewComponent } from './referring-doctor-wise-revenue-detailed-view/referring-doctor-wise-revenue-detailed-view.component';
+import { ReferringDoctorWiseRevenueDtoComponent } from './referring-doctor-wise-revenue-dto/referring-doctor-wise-revenue-dto.component';
+import { ReferringDoctorWiseRevenueSummaryViewComponent } from './referring-doctor-wise-revenue-summary-view/referring-doctor-wise-revenue-summary-view.component';
+import { RegisterEmailComponent } from './register-email/register-email.component';
+import { RegisterKioskComponent } from './register-kiosk/register-kiosk.component';
+import { RegisterPhoneComponent } from './register-phone/register-phone.component';
+import { RegisterUserComponent } from './register-user/register-user.component';
+import { RejectSamplesComponent } from './reject-samples/reject-samples.component';
+import { RelationCreateComponent } from './relation-create/relation-create.component';
+import { RelationEditComponent } from './relation-edit/relation-edit.component';
+import { RelationListComponent } from './relation-list/relation-list.component';
+import { RelationViewComponent } from './relation-view/relation-view.component';
+import { ReligionComponent } from './religion/religion.component';
+import { ReorderManagementComponent } from './reorder-management/reorder-management.component';
+import { RepairBillComponent } from './repair-bill/repair-bill.component';
+import { RepairManagementComponent } from './repair-management/repair-management.component';
+import { ReplaceableIxComponent } from './replaceable-ix/replaceable-ix.component';
+import { ReportAdmissionByConsultantComponent } from './report-admission-by-consultant/report-admission-by-consultant.component';
+import { ReportAdmissionsComponent } from './report-admissions/report-admissions.component';
+import { ReportAgencyBalanceComponent } from './report-agency-balance/report-agency-balance.component';
+import { ReportAgencyPaymentBillComponent } from './report-agency-payment-bill/report-agency-payment-bill.component';
+import { ReportAgencyRefereceBookComponent } from './report-agency-referece-book/report-agency-referece-book.component';
+import { ReportAllDoctorsComponent } from './report-all-doctors/report-all-doctors.component';
+import { ReportAnalyticsComponent } from './report-analytics/report-analytics.component';
+import { ReportBhtIssueByBillComponent } from './report-bht-issue-by-bill/report-bht-issue-by-bill.component';
+import { ReportBhtIssueByBillItemComponent } from './report-bht-issue-by-bill-item/report-bht-issue-by-bill-item.component';
+import { ReportBhtIssueByItemComponent } from './report-bht-issue-by-item/report-bht-issue-by-item.component';
+import { ReportByCollectionCentreAllComponent } from './report-by-collection-centre-all/report-by-collection-centre-all.component';
+import { ReportByOutsideInstitutionComponent } from './report-by-outside-institution/report-by-outside-institution.component';
+import { ReportCancelledBillSearchComponent } from './report-cancelled-bill-search/report-cancelled-bill-search.component';
+import { ReportCashCategoryComponent } from './report-cash-category/report-cash-category.component';
+import { ReportCashCategorySummeryComponent } from './report-cash-category-summery/report-cash-category-summery.component';
+import { ReportCashCategorySummeryWithoutProComponent } from './report-cash-category-summery-without-pro/report-cash-category-summery-without-pro.component';
+import { ReportCashCategoryWithProDayComponent } from './report-cash-category-with-pro-day/report-cash-category-with-pro-day.component';
+import { ReportCashCategoryWithProDayDtoComponent } from './report-cash-category-with-pro-day-dto/report-cash-category-with-pro-day-dto.component';
+import { ReportCashCategoryWithProMonthComponent } from './report-cash-category-with-pro-month/report-cash-category-with-pro-month.component';
+import { ReportCashCategoryWithoutProComponent } from './report-cash-category-without-pro/report-cash-category-without-pro.component';
+import { ReportCashCategoryWithoutProDayComponent } from './report-cash-category-without-pro-day/report-cash-category-without-pro-day.component';
+import { ReportCashCategoryWithoutProExcelComponent } from './report-cash-category-without-pro-excel/report-cash-category-without-pro-excel.component';
+import { ReportCashCategoryWithoutProMonthComponent } from './report-cash-category-without-pro-month/report-cash-category-without-pro-month.component';
+import { ReportCashCatogorySummeryComponent } from './report-cash-catogory-summery/report-cash-catogory-summery.component';
+import { ReportCashDepartmentComponent } from './report-cash-department/report-cash-department.component';
+import { ReportCashDepartmentSummeryComponent } from './report-cash-department-summery/report-cash-department-summery.component';
+import { ReportCashierBillFeePaymentReportCashierDetailedByUserComponent } from './report-cashier-bill-fee-payment-report-cashier-detailed-by-user/report-cashier-bill-fee-payment-report-cashier-detailed-by-user.component';
+import { ReportCashierBillFeePaymentReportCashierSummeryAllComponent } from './report-cashier-bill-fee-payment-report-cashier-summery-all/report-cashier-bill-fee-payment-report-cashier-summery-all.component';
+import { ReportCashierBillFeePaymentReportCashierSummeryAllTotalOnlyComponent } from './report-cashier-bill-fee-payment-report-cashier-summery-all-total-only/report-cashier-bill-fee-payment-report-cashier-summery-all-total-only.component';
+import { ReportCashierBillFeePaymentReportCashierSummeryByUserComponent } from './report-cashier-bill-fee-payment-report-cashier-summery-by-user/report-cashier-bill-fee-payment-report-cashier-summery-by-user.component';
+import { ReportCashierDayEndSummeryComponent } from './report-cashier-day-end-summery/report-cashier-day-end-summery.component';
+import { ReportCashierDetailedByUserByReciptnoComponent } from './report-cashier-detailed-by-user-by-reciptno/report-cashier-detailed-by-user-by-reciptno.component';
+import { ReportCashierDetailedByUserPaymentComponent } from './report-cashier-detailed-by-user-payment/report-cashier-detailed-by-user-payment.component';
+import { ReportCashierDetailedInstitutionByBillType1Component } from './report-cashier-detailed-institution-by-bill-type-1/report-cashier-detailed-institution-by-bill-type-1.component';
+import { ReportCashierDetailedUserByBillTypeComponent } from './report-cashier-detailed-user-by-bill-type/report-cashier-detailed-user-by-bill-type.component';
+import { ReportCashierItemCountByUserComponent } from './report-cashier-item-count-by-user/report-cashier-item-count-by-user.component';
+import { ReportCashierReportCashierComponent } from './report-cashier-report-cashier/report-cashier-report-cashier.component';
+import { ReportCashierReportCashierDetailedByDepartmentComponent } from './report-cashier-report-cashier-detailed-by-department/report-cashier-report-cashier-detailed-by-department.component';
+import { ReportCashierReportCashierDetailedByUserComponent } from './report-cashier-report-cashier-detailed-by-user/report-cashier-report-cashier-detailed-by-user.component';
+import { ReportCashierReportCashierSummeryAllComponent } from './report-cashier-report-cashier-summery-all/report-cashier-report-cashier-summery-all.component';
+import { ReportCashierReportCashierSummeryAllTotalOnlyComponent } from './report-cashier-report-cashier-summery-all-total-only/report-cashier-report-cashier-summery-all-total-only.component';
+import { ReportCashierReportIncomeWithoutCreditByInstitutionComponent } from './report-cashier-report-income-without-credit-by-institution/report-cashier-report-income-without-credit-by-institution.component';
+import { ReportCashierReportOpdBillsForVatComponent } from './report-cashier-report-opd-bills-for-vat/report-cashier-report-opd-bills-for-vat.component';
+import { ReportCashierSummeryAllByReciptnoComponent } from './report-cashier-summery-all-by-reciptno/report-cashier-summery-all-by-reciptno.component';
+import { ReportCashierSummeryAllTotalOnly1Component } from './report-cashier-summery-all-total-only-1/report-cashier-summery-all-total-only-1.component';
+import { ReportCashierSummeryAllTotalOnlyByReciptnoComponent } from './report-cashier-summery-all-total-only-by-reciptno/report-cashier-summery-all-total-only-by-reciptno.component';
+import { ReportCashierSummeryAllTotalOnlyWithoutProComponent } from './report-cashier-summery-all-total-only-without-pro/report-cashier-summery-all-total-only-without-pro.component';
+import { ReportCashierSummeryByUserPaymentComponent } from './report-cashier-summery-by-user-payment/report-cashier-summery-by-user-payment.component';
+import { ReportCashierSummeryDepartmentwiseComponent } from './report-cashier-summery-departmentwise/report-cashier-summery-departmentwise.component';
+import { ReportCashierSummeryWithFeeTypeComponent } from './report-cashier-summery-with-fee-type/report-cashier-summery-with-fee-type.component';
+import { ReportCashierTestComponent } from './report-cashier-test/report-cashier-test.component';
+import { ReportCashierViseCountComponent } from './report-cashier-vise-count/report-cashier-vise-count.component';
+import { ReportCashierViseCount1Component } from './report-cashier-vise-count-1/report-cashier-vise-count-1.component';
+import { ReportCollectingCenterBalanceComponent } from './report-collecting-center-balance/report-collecting-center-balance.component';
+import { ReportCollectingCenterPaymentBillComponent } from './report-collecting-center-payment-bill/report-collecting-center-payment-bill.component';
+import { ReportCollectingCenterRefereceBookComponent } from './report-collecting-center-referece-book/report-collecting-center-referece-book.component';
+import { ReportCreditCategoryComponent } from './report-credit-category/report-credit-category.component';
+import { ReportCreditCategoryWithoutProDayComponent } from './report-credit-category-without-pro-day/report-credit-category-without-pro-day.component';
+import { ReportCreditCategoryWithoutProMonthComponent } from './report-credit-category-without-pro-month/report-credit-category-without-pro-month.component';
+import { ReportCreditCompanyComponent } from './report-credit-company/report-credit-company.component';
+import { ReportDoctorPaymentComponent } from './report-doctor-payment/report-doctor-payment.component';
+import { ReportDoctorPaymentByBillComponent } from './report-doctor-payment-by-bill/report-doctor-payment-by-bill.component';
+import { ReportDoctorPaymentOpdComponent } from './report-doctor-payment-opd/report-doctor-payment-opd.component';
+import { ReportDoctorPaymentOpdByBillComponent } from './report-doctor-payment-opd-by-bill/report-doctor-payment-opd-by-bill.component';
+import { ReportDoctorPaymentSummeryComponent } from './report-doctor-payment-summery/report-doctor-payment-summery.component';
+import { ReportDoctorPaymentSummeryDischargedAndNotdischargedComponent } from './report-doctor-payment-summery-discharged-and-notdischarged/report-doctor-payment-summery-discharged-and-notdischarged.component';
+import { ReportDoctorPaymentSummeryDischargedAndNotdischargedWithBhtComponent } from './report-doctor-payment-summery-discharged-and-notdischarged-with-bht/report-doctor-payment-summery-discharged-and-notdischarged-with-bht.component';
+import { ReportDynamicLablesComponent } from './report-dynamic-lables/report-dynamic-lables.component';
+import { ReportEnteredDataComponent } from './report-entered-data/report-entered-data.component';
+import { ReportExecutionLogsComponent } from './report-execution-logs/report-execution-logs.component';
+import { ReportFixedAssetAdditionFormComponent } from './report-fixed-asset-addition-form/report-fixed-asset-addition-form.component';
+import { ReportForOpdPrintComponent } from './report-for-opd-print/report-for-opd-print.component';
+import { ReportIncomeComponent } from './report-income/report-income.component';
+import { ReportIncomeBillListComponent } from './report-income-bill-list/report-income-bill-list.component';
+import { ReportIncomeBillListCancelledComponent } from './report-income-bill-list-cancelled/report-income-bill-list-cancelled.component';
+import { ReportIncomeByCaregoriesAndBhtComponent } from './report-income-by-caregories-and-bht/report-income-by-caregories-and-bht.component';
+import { ReportIncomeByProfessionalFeesAndBhtComponent } from './report-income-by-professional-fees-and-bht/report-income-by-professional-fees-and-bht.component';
+import { ReportIncomeReportIncomeWithoutCreditByInstitutionComponent } from './report-income-report-income-without-credit-by-institution/report-income-report-income-without-credit-by-institution.component';
+import { ReportIncomeRoomComponent } from './report-income-room/report-income-room.component';
+import { ReportIncomeWithCreditByDepartmentComponent } from './report-income-with-credit-by-department/report-income-with-credit-by-department.component';
+import { ReportIncomeWithCreditByDepartmentBilledComponent } from './report-income-with-credit-by-department-billed/report-income-with-credit-by-department-billed.component';
+import { ReportIncomeWithCreditByDepartmentBilledBillItemComponent } from './report-income-with-credit-by-department-billed-bill-item/report-income-with-credit-by-department-billed-bill-item.component';
+import { ReportIncomeWithCreditByInstitutionComponent } from './report-income-with-credit-by-institution/report-income-with-credit-by-institution.component';
+import { ReportIncomeWithCreditByInstitutionForBuildBillsComponent } from './report-income-with-credit-by-institution-for-build-bills/report-income-with-credit-by-institution-for-build-bills.component';
+import { ReportIncomeWithoutCreditByDepartmentComponent } from './report-income-without-credit-by-department/report-income-without-credit-by-department.component';
+import { ReportInstitutionBillListComponent } from './report-institution-bill-list/report-institution-bill-list.component';
+import { ReportInstitutionBillListCancelledComponent } from './report-institution-bill-list-cancelled/report-institution-bill-list-cancelled.component';
+import { ReportInstitutionDetailedByBillTypeComponent } from './report-institution-detailed-by-bill-type/report-institution-detailed-by-bill-type.component';
+import { ReportInstitutionDetailedInstitutionComponent } from './report-institution-detailed-institution/report-institution-detailed-institution.component';
+import { ReportInstitutionReportOpdBillsForVatComponent } from './report-institution-report-opd-bills-for-vat/report-institution-report-opd-bills-for-vat.component';
+import { ReportInstitutionReportOpdServiceSummeryComponent } from './report-institution-report-opd-service-summery/report-institution-report-opd-service-summery.component';
+import { ReportInvestigationServiceSummeryComponent } from './report-investigation-service-summery/report-investigation-service-summery.component';
+import { ReportInvestigationSummeryByDateInwardOpdComponent } from './report-investigation-summery-by-date-inward-opd/report-investigation-summery-by-date-inward-opd.component';
+import { ReportInvestigationSummeryByFeetypeWithCreditComponent } from './report-investigation-summery-by-feetype-with-credit/report-investigation-summery-by-feetype-with-credit.component';
+import { ReportInvestigationSummeryByFeetype2Component } from './report-investigation-summery-by-feetype2/report-investigation-summery-by-feetype2.component';
+import { ReportInvestigationSummeryByInwardComponent } from './report-investigation-summery-by-inward/report-investigation-summery-by-inward.component';
+import { ReportInvestigationSummeryByInwardOpdComponent } from './report-investigation-summery-by-inward-opd/report-investigation-summery-by-inward-opd.component';
+import { ReportInvestigationSummeryByInwardOpdCountComponent } from './report-investigation-summery-by-inward-opd-count/report-investigation-summery-by-inward-opd-count.component';
+import { ReportInvestigationSummeryByRegentFeeComponent } from './report-investigation-summery-by-regent-fee/report-investigation-summery-by-regent-fee.component';
+import { ReportInvestigationSummeryByRegentFeeByPayMethodComponent } from './report-investigation-summery-by-regent-fee-by-pay-method/report-investigation-summery-by-regent-fee-by-pay-method.component';
+import { ReportInvestigationSummeryByRegentFeeWithCreditComponent } from './report-investigation-summery-by-regent-fee-with-credit/report-investigation-summery-by-regent-fee-with-credit.component';
+import { ReportInwardCashByPaymentMethodComponent } from './report-inward-cash-by-payment-method/report-inward-cash-by-payment-method.component';
+import { ReportInwardCashByPaymentMethodMemberShipComponent } from './report-inward-cash-by-payment-method-member-ship/report-inward-cash-by-payment-method-member-ship.component';
+import { ReportInwardDiscountSchemeByCreditInstitutionComponent } from './report-inward-discount-scheme-by-credit-institution/report-inward-discount-scheme-by-credit-institution.component';
+import { ReportInwardMemberSchemeByCreditInstitutionComponent } from './report-inward-member-scheme-by-credit-institution/report-inward-member-scheme-by-credit-institution.component';
+import { ReportInwardPaymentByBillComponent } from './report-inward-payment-by-bill/report-inward-payment-by-bill.component';
+import { ReportInwardPaymentByBillItemComponent } from './report-inward-payment-by-bill-item/report-inward-payment-by-bill-item.component';
+import { ReportInwardServiceDetailAddedComponent } from './report-inward-service-detail-added/report-inward-service-detail-added.component';
+import { ReportInwardServiceDetailAddedLabComponent } from './report-inward-service-detail-added-lab/report-inward-service-detail-added-lab.component';
+import { ReportInwardServiceDetailAddedLabFeeMarginComponent } from './report-inward-service-detail-added-lab-fee-margin/report-inward-service-detail-added-lab-fee-margin.component';
+import { ReportInwardServiceDetailDischargedComponent } from './report-inward-service-detail-discharged/report-inward-service-detail-discharged.component';
+import { ReportInwardServiceSummeryByCategoryComponent } from './report-inward-service-summery-by-category/report-inward-service-summery-by-category.component';
+import { ReportInwardServiceSummeryByCategoryAddedComponent } from './report-inward-service-summery-by-category-added/report-inward-service-summery-by-category-added.component';
+import { ReportInwardServiceSummeryByCategoryDischargedComponent } from './report-inward-service-summery-by-category-discharged/report-inward-service-summery-by-category-discharged.component';
+import { ReportItemVicePurchaseAndGoodReceiveComponent } from './report-item-vice-purchase-and-good-receive/report-item-vice-purchase-and-good-receive.component';
+import { ReportLabComponent } from './report-lab/report-lab.component';
+import { ReportLabBillListComponent } from './report-lab-bill-list/report-lab-bill-list.component';
+import { ReportLabByBilledDepartmentComponent } from './report-lab-by-billed-department/report-lab-by-billed-department.component';
+import { ReportLabByBilledInstitutionComponent } from './report-lab-by-billed-institution/report-lab-by-billed-institution.component';
+import { ReportLabByCollectionCentreCreditOwnComponent } from './report-lab-by-collection-centre-credit-own/report-lab-by-collection-centre-credit-own.component';
+import { ReportLabByCollectionCentreInvestigationCountComponent } from './report-lab-by-collection-centre-investigation-count/report-lab-by-collection-centre-investigation-count.component';
+import { ReportLabByCollectionCentreInvestigationCountSummeryComponent } from './report-lab-by-collection-centre-investigation-count-summery/report-lab-by-collection-centre-investigation-count-summery.component';
+import { ReportLabByCollectionCentreInvestigationItemComponent } from './report-lab-by-collection-centre-investigation-item/report-lab-by-collection-centre-investigation-item.component';
+import { ReportLabByDateSummeryComponent } from './report-lab-by-date-summery/report-lab-by-date-summery.component';
+import { ReportLabByDateSummeryCashCreditComponent } from './report-lab-by-date-summery-cash-credit/report-lab-by-date-summery-cash-credit.component';
+import { ReportLabByDateSummeryCashCreditCountsComponent } from './report-lab-by-date-summery-cash-credit-counts/report-lab-by-date-summery-cash-credit-counts.component';
+import { ReportLabByDateSummeryCashCreditOldComponent } from './report-lab-by-date-summery-cash-credit-old/report-lab-by-date-summery-cash-credit-old.component';
+import { ReportLabByDateSummeryCashCreditOnlyTotalComponent } from './report-lab-by-date-summery-cash-credit-only-total/report-lab-by-date-summery-cash-credit-only-total.component';
+import { ReportLabByDateSummeryInwardComponent } from './report-lab-by-date-summery-inward/report-lab-by-date-summery-inward.component';
+import { ReportLabByReferingDoctorIncomeComponent } from './report-lab-by-refering-doctor-income/report-lab-by-refering-doctor-income.component';
+import { ReportLabByReferingDoctorSummeryComponent } from './report-lab-by-refering-doctor-summery/report-lab-by-refering-doctor-summery.component';
+import { ReportLabByReportedDepartmentComponent } from './report-lab-by-reported-department/report-lab-by-reported-department.component';
+import { ReportLabByReportedInstitutionComponent } from './report-lab-by-reported-institution/report-lab-by-reported-institution.component';
+import { ReportLabCollectionCentreComponent } from './report-lab-collection-centre/report-lab-collection-centre.component';
+import { ReportLabCollectionCentreSummeryComponent } from './report-lab-collection-centre-summery/report-lab-collection-centre-summery.component';
+import { ReportLabHandOverByDateSummeryComponent } from './report-lab-hand-over-by-date-summery/report-lab-hand-over-by-date-summery.component';
+import { ReportLabInvestigationBillListComponent } from './report-lab-investigation-bill-list/report-lab-investigation-bill-list.component';
+import { ReportLabInvestigationMonthEndDetailComponent } from './report-lab-investigation-month-end-detail/report-lab-investigation-month-end-detail.component';
+import { ReportLabInvestigationMonthEndDetailWithoutCreditComponent } from './report-lab-investigation-month-end-detail-without-credit/report-lab-investigation-month-end-detail-without-credit.component';
+import { ReportLabInvestigationMonthEndSummeryWithoutCreditComponent } from './report-lab-investigation-month-end-summery-without-credit/report-lab-investigation-month-end-summery-without-credit.component';
+import { ReportLabReportCashierComponent } from './report-lab-report-cashier/report-lab-report-cashier.component';
+import { ReportLabReportCashierDetailedByDepartmentComponent } from './report-lab-report-cashier-detailed-by-department/report-lab-report-cashier-detailed-by-department.component';
+import { ReportLabReportInvestigationSummeryByFeetypeComponent } from './report-lab-report-investigation-summery-by-feetype/report-lab-report-investigation-summery-by-feetype.component';
+import { ReportLabReportLabByReferingDoctorComponent } from './report-lab-report-lab-by-refering-doctor/report-lab-report-lab-by-refering-doctor.component';
+import { ReportLabReportOpdServiceSummeryComponent } from './report-lab-report-opd-service-summery/report-lab-report-opd-service-summery.component';
+import { ReportListComponent } from './report-list/report-list.component';
+import { ReportListLabTestsComponent } from './report-list-lab-tests/report-list-lab-tests.component';
+import { ReportMdInwardBillComponent } from './report-md-inward-bill/report-md-inward-bill.component';
+import { ReportMdInwardItemComponent } from './report-md-inward-item/report-md-inward-item.component';
+import { ReportMdInwardItem1Component } from './report-md-inward-item-1/report-md-inward-item-1.component';
+import { ReportMdInwardItemWithBillComponent } from './report-md-inward-item-with-bill/report-md-inward-item-with-bill.component';
+import { ReportMdOpdBillComponent } from './report-md-opd-bill/report-md-opd-bill.component';
+import { ReportMdOpdItemComponent } from './report-md-opd-item/report-md-opd-item.component';
+import { ReportOnlinePaymentsComponent } from './report-online-payments/report-online-payments.component';
+import { ReportOpdBillPaymentSheameComponent } from './report-opd-bill-payment-sheame/report-opd-bill-payment-sheame.component';
+import { ReportOpdCashCreditByInstitutionComponent } from './report-opd-cash-credit-by-institution/report-opd-cash-credit-by-institution.component';
+import { ReportOpdCreditBillByCreditCompanyWithLetterComponent } from './report-opd-credit-bill-by-credit-company-with-letter/report-opd-credit-bill-by-credit-company-with-letter.component';
+import { ReportOpdDailySummeryCreditDepartmentComponent } from './report-opd-daily-summery-credit-department/report-opd-daily-summery-credit-department.component';
+import { ReportOpdDailySummeryCreditDepartmentByBillComponent } from './report-opd-daily-summery-credit-department-by-bill/report-opd-daily-summery-credit-department-by-bill.component';
+import { ReportOpdInvestigationSummeryByCategoryComponent } from './report-opd-investigation-summery-by-category/report-opd-investigation-summery-by-category.component';
+import { ReportOpdMemberShipDiscountComponent } from './report-opd-member-ship-discount/report-opd-member-ship-discount.component';
+import { ReportOpdPackageComponent } from './report-opd-package/report-opd-package.component';
+import { ReportOpdPackageBillComponent } from './report-opd-package-bill/report-opd-package-bill.component';
+import { ReportOpdPharmacyStaffWelfareComponent } from './report-opd-pharmacy-staff-welfare/report-opd-pharmacy-staff-welfare.component';
+import { ReportOpdPharmacyStaffWelfarePaymentsComponent } from './report-opd-pharmacy-staff-welfare-payments/report-opd-pharmacy-staff-welfare-payments.component';
+import { ReportOpdPharmacyStaffWelfarePaymentsSummaryComponent } from './report-opd-pharmacy-staff-welfare-payments-summary/report-opd-pharmacy-staff-welfare-payments-summary.component';
+import { ReportOpdPharmacyStaffWelfarePrintComponent } from './report-opd-pharmacy-staff-welfare-print/report-opd-pharmacy-staff-welfare-print.component';
+import { ReportOpdPharmacyStaffWelfareSummaryComponent } from './report-opd-pharmacy-staff-welfare-summary/report-opd-pharmacy-staff-welfare-summary.component';
+import { ReportOpdServiceSummeryByBillTypesComponent } from './report-opd-service-summery-by-bill-types/report-opd-service-summery-by-bill-types.component';
+import { ReportOpdServiceSummeryByCategoryComponent } from './report-opd-service-summery-by-category/report-opd-service-summery-by-category.component';
+import { ReportOutSideInwardBillComponent } from './report-out-side-inward-bill/report-out-side-inward-bill.component';
+import { ReportOwnComponent } from './report-own/report-own.component';
+import { ReportPharmacyRetailSaleBillListComponent } from './report-pharmacy-retail-sale-bill-list/report-pharmacy-retail-sale-bill-list.component';
+import { ReportPharmacySaleBillSummaryComponent } from './report-pharmacy-sale-bill-summary/report-pharmacy-sale-bill-summary.component';
+import { ReportPharmacySaleBillSummaryDateComponent } from './report-pharmacy-sale-bill-summary-date/report-pharmacy-sale-bill-summary-date.component';
+import { ReportPrescreptionComponent } from './report-prescreption/report-prescreption.component';
+import { ReportPrintComponent } from './report-print/report-print.component';
+import { ReportQbDayIncomeWithOutProfessionalComponent } from './report-qb-day-income-with-out-professional/report-qb-day-income-with-out-professional.component';
+import { ReportQbInwardIncomeByCreditCompanyComponent } from './report-qb-inward-income-by-credit-company/report-qb-inward-income-by-credit-company.component';
+import { ReportQbItemListComponent } from './report-qb-item-list/report-qb-item-list.component';
+import { ReportQueueComponent } from './report-queue/report-queue.component';
+import { ReportReferralDoctorDetailsComponent } from './report-referral-doctor-details/report-referral-doctor-details.component';
+import { ReportReferralInstitutionDetailComponent } from './report-referral-institution-detail/report-referral-institution-detail.component';
+import { ReportReferralInstitutionDetailByBillItemComponent } from './report-referral-institution-detail-by-bill-item/report-referral-institution-detail-by-bill-item.component';
+import { ReportReferralSummaryChannellingBillComponent } from './report-referral-summary-channelling-bill/report-referral-summary-channelling-bill.component';
+import { ReportReferralSummaryInpatientBillComponent } from './report-referral-summary-inpatient-bill/report-referral-summary-inpatient-bill.component';
+import { ReportReferralSummaryOpdBillComponent } from './report-referral-summary-opd-bill/report-referral-summary-opd-bill.component';
+import { ReportReferralsIndexComponent } from './report-referrals-index/report-referrals-index.component';
+import { ReportSamplesComponent } from './report-samples/report-samples.component';
+import { ReportSearchComponent } from './report-search/report-search.component';
+import { ReportStaffDetailsComponent } from './report-staff-details/report-staff-details.component';
+import { ReportStaffWelfareComponent } from './report-staff-welfare/report-staff-welfare.component';
+import { ReportTemplateAvailabilityComponent } from './report-template-availability/report-template-availability.component';
+import { ReportTemplateImageUploadComponent } from './report-template-image-upload/report-template-image-upload.component';
+import { ReportTemplateListComponent } from './report-template-list/report-template-list.component';
+import { ReportTemplateNamesComponent } from './report-template-names/report-template-names.component';
+import { ReportValuesComponent } from './report-values/report-values.component';
+import { ReportViewComponent } from './report-view/report-view.component';
+import { Report1Component } from './report1/report1.component';
+import { ReportsCustomerViewComponent } from './reports-customer-view/reports-customer-view.component';
+import { ReportsCustomerViewNewComponent } from './reports-customer-view-new/reports-customer-view-new.component';
+import { ReportsCustomerViewNew1Component } from './reports-customer-view-new-1/reports-customer-view-new-1.component';
+import { ReportsDiagnosesComponent } from './reports-diagnoses/reports-diagnoses.component';
+import { ReportsIndexComponent } from './reports-index/reports-index.component';
+import { ReportsInventoryReportsGrnComponent } from './reports-inventory-reports-grn/reports-inventory-reports-grn.component';
+import { ReportsInventoryReportsPurchaseReturnComponent } from './reports-inventory-reports-purchase-return/reports-inventory-reports-purchase-return.component';
+import { ReportsInventoryReportsTransferIssueComponent } from './reports-inventory-reports-transfer-issue/reports-inventory-reports-transfer-issue.component';
+import { ReportsInventoryReportsTransferReceiveComponent } from './reports-inventory-reports-transfer-receive/reports-inventory-reports-transfer-receive.component';
+import { ReportsListComponent } from './reports-list/reports-list.component';
+import { ReportsListNewComponent } from './reports-list-new/reports-list-new.component';
+import { ReportsListNew1Component } from './reports-list-new-1/reports-list-new-1.component';
+import { ReportsNewComponent } from './reports-new/reports-new.component';
+import { ReportsNew1Component } from './reports-new-1/reports-new-1.component';
+import { ReportsOpdIndexComponent } from './reports-opd-index/reports-opd-index.component';
+import { ReportsSummaryReportsBillsComponent } from './reports-summary-reports-bills/reports-summary-reports-bills.component';
+import { ReprintAdjustmentComponent } from './reprint-adjustment/reprint-adjustment.component';
+import { ReprintBillDealorComponent } from './reprint-bill-dealor/reprint-bill-dealor.component';
+import { RequestStatusComponent } from './request-status/request-status.component';
+import { RequestsPoComponent } from './requests-po/requests-po.component';
+import { RequestsReportComponent } from './requests-report/requests-report.component';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { RetailSaleComponent } from './retail-sale/retail-sale.component';
+import { RetailSaleForCashierComponent } from './retail-sale-for-cashier/retail-sale-for-cashier.component';
+import { RetailSaleForCashier1Component } from './retail-sale-for-cashier-1/retail-sale-for-cashier-1.component';
+import { RetailSaleForCashier2Component } from './retail-sale-for-cashier-2/retail-sale-for-cashier-2.component';
+import { RetailSaleForCashier3Component } from './retail-sale-for-cashier-3/retail-sale-for-cashier-3.component';
+import { RetireAllCollectingCentreItemFeesComponent } from './retire-all-collecting-centre-item-fees/retire-all-collecting-centre-item-fees.component';
+import { RetirePaymentsForIndividualOpdBillsComponent } from './retire-payments-for-individual-opd-bills/retire-payments-for-individual-opd-bills.component';
+import { RetiredChannelShedulesComponent } from './retired-channel-shedules/retired-channel-shedules.component';
+import { ReturnBillDealorComponent } from './return-bill-dealor/return-bill-dealor.component';
+import { ReturnBillsComponent } from './return-bills/return-bills.component';
+import { ReturnsAndCancellationsIndexComponent } from './returns-and-cancellations-index/returns-and-cancellations-index.component';
+import { RevenueReportComponent } from './revenue-report/revenue-report.component';
+import { RevenueSummeryComponent } from './revenue-summery/revenue-summery.component';
+import { RevertSamplesComponent } from './revert-samples/revert-samples.component';
+import { RoomChangeComponent } from './room-change/room-change.component';
+import { RoomChangePrintComponent } from './room-change-print/room-change-print.component';
+import { RoomOccupancyComponent } from './room-occupancy/room-occupancy.component';
+import { RoomOccupancyPrintComponent } from './room-occupancy-print/room-occupancy-print.component';
+import { RoomOccupancyReportComponent } from './room-occupancy-report/room-occupancy-report.component';
+import { RosterTabelVerifyTimeComponent } from './roster-tabel-verify-time/roster-tabel-verify-time.component';
+import { RouteComponent } from './route/route.component';
+import { RouteAnalysisReportComponent } from './route-analysis-report/route-analysis-report.component';
+import { RouteAnalysisReportViewComponent } from './route-analysis-report-view/route-analysis-report-view.component';
+import { RouteUploadComponent } from './route-upload/route-upload.component';
+import { RoutesComponent } from './routes/routes.component';
+import { S500Component } from './s-500/s-500.component';
+import { SampleAtLabIndexComponent } from './sample-at-lab-index/sample-at-lab-index.component';
+import { SampleBarcodePrintingComponent } from './sample-barcode-printing/sample-barcode-printing.component';
+import { SampleCarrierComponent } from './sample-carrier/sample-carrier.component';
+import { SampleCarrierViewComponent } from './sample-carrier-view/sample-carrier-view.component';
+import { SampleComponentComponent } from './sample-component/sample-component.component';
+import { SampleIndexComponent } from './sample-index/sample-index.component';
+import { SampleManagementComponent } from './sample-management/sample-management.component';
+import { SampleSeparateComponent } from './sample-separate/sample-separate.component';
+import { SamplebillComponent } from './samplebill/samplebill.component';
+import { SamplesToCollectComponent } from './samples-to-collect/samples-to-collect.component';
+import { ScanBillByBarcodeScannerComponent } from './scan-bill-by-barcode-scanner/scan-bill-by-barcode-scanner.component';
+import { ScheduleComponent } from './schedule/schedule.component';
+import { ScheduleCalendarComponent } from './schedule-calendar/schedule-calendar.component';
+import { ScheduledProcessConfigurationsComponent } from './scheduled-process-configurations/scheduled-process-configurations.component';
+import { SearchAdjustmentBillComponent } from './search-adjustment-bill/search-adjustment-bill.component';
+import { SearchAllComponent } from './search-all/search-all.component';
+import { SearchBillComponent } from './search-bill/search-bill.component';
+import { SearchCashInBillComponent } from './search-cash-in-bill/search-cash-in-bill.component';
+import { SearchCashOutBillComponent } from './search-cash-out-bill/search-cash-out-bill.component';
+import { SearchDealorPaymentComponent } from './search-dealor-payment/search-dealor-payment.component';
+import { SearchDealorPaymentOldComponent } from './search-dealor-payment-old/search-dealor-payment-old.component';
+import { SearchDealorPaymentPharmacyComponent } from './search-dealor-payment-pharmacy/search-dealor-payment-pharmacy.component';
+import { SearchFamilyComponent } from './search-family/search-family.component';
+import { SearchForReportingComponent } from './search-for-reporting/search-for-reporting.component';
+import { SearchForReporting1Component } from './search-for-reporting-1/search-for-reporting-1.component';
+import { SearchForReportingOndemandComponent } from './search-for-reporting-ondemand/search-for-reporting-ondemand.component';
+import { SearchForReportingPatientComponent } from './search-for-reporting-patient/search-for-reporting-patient.component';
+import { SearchForReportingToApproveComponent } from './search-for-reporting-to-approve/search-for-reporting-to-approve.component';
+import { SearchForReportingToDataenterComponent } from './search-for-reporting-to-dataenter/search-for-reporting-to-dataenter.component';
+import { SearchForReportingToPrintComponent } from './search-for-reporting-to-print/search-for-reporting-to-print.component';
+import { SearchOpdBilldOfLoggedDepartmentComponent } from './search-opd-billd-of-logged-department/search-opd-billd-of-logged-department.component';
+import { SendComponent } from './send/send.component';
+import { SendBulkSmsNumbersComponent } from './send-bulk-sms-numbers/send-bulk-sms-numbers.component';
+import { SendBulkSmsPatientsComponent } from './send-bulk-sms-patients/send-bulk-sms-patients.component';
+import { SentBulkSmsToBillsComponent } from './sent-bulk-sms-to-bills/sent-bulk-sms-to-bills.component';
+import { SentPaymentToCollectingCentreComponent } from './sent-payment-to-collecting-centre/sent-payment-to-collecting-centre.component';
+import { SentToLabComponent } from './sent-to-lab/sent-to-lab.component';
+import { ServiceCategoryListByUserShiftComponent } from './service-category-list-by-user-shift/service-category-list-by-user-shift.component';
+import { ServiceCategoryWiseBillDetailComponent } from './service-category-wise-bill-detail/service-category-wise-bill-detail.component';
+import { ServiceCategoryWiseBillDetailOpdComponent } from './service-category-wise-bill-detail-opd/service-category-wise-bill-detail-opd.component';
+import { ServiceCountComponent } from './service-count/service-count.component';
+import { ServiceCountDoctorWiseComponent } from './service-count-doctor-wise/service-count-doctor-wise.component';
+import { ServicesComponent } from './services/services.component';
+import { SessionDataComponent } from './session-data/session-data.component';
+import { SessionInstanceComponent } from './session-instance/session-instance.component';
+import { SessionInstanceByMonthComponent } from './session-instance-by-month/session-instance-by-month.component';
+import { SessionInstanceManagementComponent } from './session-instance-management/session-instance-management.component';
+import { SessionsComponent } from './sessions/sessions.component';
+import { SetDrawerToOtherUserComponent } from './set-drawer-to-other-user/set-drawer-to-other-user.component';
+import { SetDrawerToUserComponent } from './set-drawer-to-user/set-drawer-to-user.component';
+import { SettleApprovedSupplierPaymentComponent } from './settle-approved-supplier-payment/settle-approved-supplier-payment.component';
+import { SettleChannelBookingComponent } from './settle-channel-booking/settle-channel-booking.component';
+import { SettleHandoverProofMissingComponent } from './settle-handover-proof-missing/settle-handover-proof-missing.component';
+import { SettleHandoverProofMissingPrintComponent } from './settle-handover-proof-missing-print/settle-handover-proof-missing-print.component';
+import { SettleIouComponent } from './settle-iou/settle-iou.component';
+import { SettleNonCashComponent } from './settle-non-cash/settle-non-cash.component';
+import { SettleRetailSaleForCashierComponent } from './settle-retail-sale-for-cashier/settle-retail-sale-for-cashier.component';
+import { SettleShiftShortageBillComponent } from './settle-shift-shortage-bill/settle-shift-shortage-bill.component';
+import { SettleShiftShortagePrintComponent } from './settle-shift-shortage-print/settle-shift-shortage-print.component';
+import { SettleSupplierPaymentComponent } from './settle-supplier-payment/settle-supplier-payment.component';
+import { SettleSupplierPaymentForApprovedPaymentComponent } from './settle-supplier-payment-for-approved-payment/settle-supplier-payment-for-approved-payment.component';
+import { SettledBillsComponent } from './settled-bills/settled-bills.component';
+import { SetupComponent } from './setup/setup.component';
+import { ShiftBalanceTransferReceiveBillComponent } from './shift-balance-transfer-receive-bill/shift-balance-transfer-receive-bill.component';
+import { ShiftBalanceTransferReceiveBillPrintComponent } from './shift-balance-transfer-receive-bill-print/shift-balance-transfer-receive-bill-print.component';
+import { ShiftEndCashInHandComponent } from './shift-end-cash-in-hand/shift-end-cash-in-hand.component';
+import { ShiftEndCashListComponent } from './shift-end-cash-list/shift-end-cash-list.component';
+import { ShiftEndForHandoverComponent } from './shift-end-for-handover/shift-end-for-handover.component';
+import { ShiftEndPrintComponent } from './shift-end-print/shift-end-print.component';
+import { ShiftEndReportBillOfSelectedUserComponent } from './shift-end-report-bill-of-selected-user/shift-end-report-bill-of-selected-user.component';
+import { ShiftEndReportBillOfSelectedUserOpdComponent } from './shift-end-report-bill-of-selected-user-opd/shift-end-report-bill-of-selected-user-opd.component';
+import { ShiftEndSummaryBillListComponent } from './shift-end-summary-bill-list/shift-end-summary-bill-list.component';
+import { ShiftEndSummeryComponent } from './shift-end-summery/shift-end-summery.component';
+import { ShiftEndSummeryBillComponent } from './shift-end-summery-bill/shift-end-summery-bill.component';
+import { ShiftEndSummeryBillByBillsComponent } from './shift-end-summery-bill-by-bills/shift-end-summery-bill-by-bills.component';
+import { ShiftEndSummeryBillOfSelectedUserComponent } from './shift-end-summery-bill-of-selected-user/shift-end-summery-bill-of-selected-user.component';
+import { ShiftEndSummeryBillPrintComponent } from './shift-end-summery-bill-print/shift-end-summery-bill-print.component';
+import { ShiftShortageBillCancellationPrintComponent } from './shift-shortage-bill-cancellation-print/shift-shortage-bill-cancellation-print.component';
+import { ShiftShortageBillReprintComponent } from './shift-shortage-bill-reprint/shift-shortage-bill-reprint.component';
+import { ShiftStartAndEndsComponent } from './shift-start-and-ends/shift-start-and-ends.component';
+import { ShiftStartAndEndsPrintComponent } from './shift-start-and-ends-print/shift-start-and-ends-print.component';
+import { ShiftStatsAndEndsComponent } from './shift-stats-and-ends/shift-stats-and-ends.component';
+import { ShortComponent } from './short/short.component';
+import { SignsComponent } from './signs/signs.component';
+import { SingleWorksheetComponent } from './single-worksheet/single-worksheet.component';
+import { SiteManagementComponent } from './site-management/site-management.component';
+import { SlowFastNoneMovementComponent } from './slow-fast-none-movement/slow-fast-none-movement.component';
+import { SlowFastNoneMovementPrintComponent } from './slow-fast-none-movement-print/slow-fast-none-movement-print.component';
+import { SmsFaildComponent } from './sms-faild/sms-faild.component';
+import { SmsListComponent } from './sms-list/sms-list.component';
+import { SmsReportComponent } from './sms-report/sms-report.component';
+import { SmsSendComponent } from './sms-send/sms-send.component';
+import { SpecialityCreateComponent } from './speciality-create/speciality-create.component';
+import { SpecialityEditComponent } from './speciality-edit/speciality-edit.component';
+import { SpecialityListComponent } from './speciality-list/speciality-list.component';
+import { SpecialityViewComponent } from './speciality-view/speciality-view.component';
+import { SpecialityWiseDemographicDataComponent } from './speciality-wise-demographic-data/speciality-wise-demographic-data.component';
+import { SpecialityWiseDemographicDataPrintComponent } from './speciality-wise-demographic-data-print/speciality-wise-demographic-data-print.component';
+import { SpecialtyDoctorWiseIncomeReportPrintComponent } from './specialty-doctor-wise-income-report-print/specialty-doctor-wise-income-report-print.component';
+import { SpecilityDoctorWiseIncomeReportComponent } from './specility-doctor-wise-income-report/specility-doctor-wise-income-report.component';
+import { SpecimanComponent } from './speciman/speciman.component';
+import { SpecimanListComponent } from './speciman-list/speciman-list.component';
+import { StaffAdminStaffSignatureComponent } from './staff-admin-staff-signature/staff-admin-staff-signature.component';
+import { StaffAssistedRegistrationComponent } from './staff-assisted-registration/staff-assisted-registration.component';
+import { StaffBulkDeleteComponent } from './staff-bulk-delete/staff-bulk-delete.component';
+import { StaffCreditBillListComponent } from './staff-credit-bill-list/staff-credit-bill-list.component';
+import { StaffCreditSettleComponent } from './staff-credit-settle/staff-credit-settle.component';
+import { StaffGratuityComponent } from './staff-gratuity/staff-gratuity.component';
+import { StaffHrStaffAdminComponent } from './staff-hr-staff-admin/staff-hr-staff-admin.component';
+import { StaffListComponent } from './staff-list/staff-list.component';
+import { StaffOverTimeReportComponent } from './staff-over-time-report/staff-over-time-report.component';
+import { StaffPayrollAccountantComponent } from './staff-payroll-accountant/staff-payroll-accountant.component';
+import { StaffPayrollByDepartmentByRosterComponent } from './staff-payroll-by-department-by-roster/staff-payroll-by-department-by-roster.component';
+import { StaffPayrollReportComponent } from './staff-payroll-report/staff-payroll-report.component';
+import { StaffPayrollSelectedStaffComponent } from './staff-payroll-selected-staff/staff-payroll-selected-staff.component';
+import { StaffPaysheetComponentListComponent } from './staff-paysheet-component-list/staff-paysheet-component-list.component';
+import { StaffSalaryBankWiseComponent } from './staff-salary-bank-wise/staff-salary-bank-wise.component';
+import { StaffSalaryComponentBankWiseReportComponent } from './staff-salary-component-bank-wise-report/staff-salary-component-bank-wise-report.component';
+import { StaffSalaryComponentBetweenToSalaryCyclesComponent } from './staff-salary-component-between-to-salary-cycles/staff-salary-component-between-to-salary-cycles.component';
+import { StaffSalaryComponentReportComponent } from './staff-salary-component-report/staff-salary-component-report.component';
+import { StaffSalaryGenerateOrDeleteDetailReportComponent } from './staff-salary-generate-or-delete-detail-report/staff-salary-generate-or-delete-detail-report.component';
+import { StaffSalaryGenerateOrNotReportComponent } from './staff-salary-generate-or-not-report/staff-salary-generate-or-not-report.component';
+import { StaffSalaryPaymentToBankComponent } from './staff-salary-payment-to-bank/staff-salary-payment-to-bank.component';
+import { StaffSalaryPaymentToBankPayPastComponent } from './staff-salary-payment-to-bank-pay-past/staff-salary-payment-to-bank-pay-past.component';
+import { StaffSalaryPaymentToBankSlipComponent } from './staff-salary-payment-to-bank-slip/staff-salary-payment-to-bank-slip.component';
+import { StaffShiftDetailsByStaffComponent } from './staff-shift-details-by-staff/staff-shift-details-by-staff.component';
+import { StaffShiftReportComponent } from './staff-shift-report/staff-shift-report.component';
+import { StaffStaffComponent } from './staff-staff/staff-staff.component';
+import { StaffWelfareEligibilityAdjustmentListComponent } from './staff-welfare-eligibility-adjustment-list/staff-welfare-eligibility-adjustment-list.component';
+import { StockAdjustmentIssueComponent } from './stock-adjustment-issue/stock-adjustment-issue.component';
+import { StockAdjustmentIssuePrintComponent } from './stock-adjustment-issue-print/stock-adjustment-issue-print.component';
+import { StockAdjustmentReceiveComponent } from './stock-adjustment-receive/stock-adjustment-receive.component';
+import { StockAdjustmentReceivePrintComponent } from './stock-adjustment-receive-print/stock-adjustment-receive-print.component';
+import { StockByBatchComponent } from './stock-by-batch/stock-by-batch.component';
+import { StockConsumptionComponent } from './stock-consumption/stock-consumption.component';
+import { StockConsumptionDtoComponent } from './stock-consumption-dto/stock-consumption-dto.component';
+import { StockConsumptionPrintComponent } from './stock-consumption-print/stock-consumption-print.component';
+import { StockCorrectionComponent } from './stock-correction/stock-correction.component';
+import { StockHistoryComponent } from './stock-history/stock-history.component';
+import { StockLedgerComponent } from './stock-ledger/stock-ledger.component';
+import { StockLedgerDtoComponent } from './stock-ledger-dto/stock-ledger-dto.component';
+import { StockLedgerDtoPrintComponent } from './stock-ledger-dto-print/stock-ledger-dto-print.component';
+import { StockManagementComponent } from './stock-management/stock-management.component';
+import { StockTransferReportComponent } from './stock-transfer-report/stock-transfer-report.component';
+import { StockTransferReportPrintComponent } from './stock-transfer-report-print/stock-transfer-report-print.component';
+import { StoreAdjustmentDepartmentComponent } from './store-adjustment-department/store-adjustment-department.component';
+import { StoreAdjustmentPurchaseRateComponent } from './store-adjustment-purchase-rate/store-adjustment-purchase-rate.component';
+import { StoreAdjustmentRetailSaleRateComponent } from './store-adjustment-retail-sale-rate/store-adjustment-retail-sale-rate.component';
+import { StoreAdjustmentStaffComponent } from './store-adjustment-staff/store-adjustment-staff.component';
+import { StoreAdminComponent } from './store-admin/store-admin.component';
+import { StoreAmpComponent } from './store-amp/store-amp.component';
+import { StoreAmpAuditEventsComponent } from './store-amp-audit-events/store-amp-audit-events.component';
+import { StoreAmpListComponent } from './store-amp-list/store-amp-list.component';
+import { StoreAmppComponent } from './store-ampp/store-ampp.component';
+import { StoreAmppAuditEventsComponent } from './store-ampp-audit-events/store-ampp-audit-events.component';
+import { StoreAmppListComponent } from './store-ampp-list/store-ampp-list.component';
+import { StoreAssetRegistryComponent } from './store-asset-registry/store-asset-registry.component';
+import { StoreAtmComponent } from './store-atm/store-atm.component';
+import { StoreAtmAuditEventsComponent } from './store-atm-audit-events/store-atm-audit-events.component';
+import { StoreAtmListComponent } from './store-atm-list/store-atm-list.component';
+import { StoreBillReturnBhtIssueComponent } from './store-bill-return-bht-issue/store-bill-return-bht-issue.component';
+import { StoreBillReturnIssueComponent } from './store-bill-return-issue/store-bill-return-issue.component';
+import { StoreCancelBillRetailBhtComponent } from './store-cancel-bill-retail-bht/store-cancel-bill-retail-bht.component';
+import { StoreCancelBillReturnBhtComponent } from './store-cancel-bill-return-bht/store-cancel-bill-return-bht.component';
+import { StoreCancelBillUnitIssueComponent } from './store-cancel-bill-unit-issue/store-cancel-bill-unit-issue.component';
+import { StoreCancelGrnComponent } from './store-cancel-grn/store-cancel-grn.component';
+import { StoreCancelGrnReturnComponent } from './store-cancel-grn-return/store-cancel-grn-return.component';
+import { StoreCancelPoComponent } from './store-cancel-po/store-cancel-po.component';
+import { StoreCancelPurchaseComponent } from './store-cancel-purchase/store-cancel-purchase.component';
+import { StoreCancelTransferIssueComponent } from './store-cancel-transfer-issue/store-cancel-transfer-issue.component';
+import { StoreCancelTransferReceiveComponent } from './store-cancel-transfer-receive/store-cancel-transfer-receive.component';
+import { StoreDealerComponent } from './store-dealer/store-dealer.component';
+import { StoreDepartmentStockReportByBatchComponent } from './store-department-stock-report-by-batch/store-department-stock-report-by-batch.component';
+import { StoreDirectPurchaseReturnComponent } from './store-direct-purchase-return/store-direct-purchase-return.component';
+import { StoreErrorCheckingComponent } from './store-error-checking/store-error-checking.component';
+import { StoreErrorCheckingDateComponent } from './store-error-checking-date/store-error-checking-date.component';
+import { StoreFrequencyUnitComponent } from './store-frequency-unit/store-frequency-unit.component';
+import { StoreGrnComponent } from './store-grn/store-grn.component';
+import { StoreGrnListForReturnComponent } from './store-grn-list-for-return/store-grn-list-for-return.component';
+import { StoreInventryItemMasterComponent } from './store-inventry-item-master/store-inventry-item-master.component';
+import { StoreIssueComponent } from './store-issue/store-issue.component';
+import { StoreIssue2Component } from './store-issue-2/store-issue-2.component';
+import { StoreItemByDistributorComponent } from './store-item-by-distributor/store-item-by-distributor.component';
+import { StoreItemCategoryComponent } from './store-item-category/store-item-category.component';
+import { StoreItemImportComponent } from './store-item-import/store-item-import.component';
+import { StoreItemImportWithCategoryComponent } from './store-item-import-with-category/store-item-import-with-category.component';
+import { StoreItemImportWithStockComponent } from './store-item-import-with-stock/store-item-import-with-stock.component';
+import { StoreItemListComponent } from './store-item-list/store-item-list.component';
+import { StoreItemsDistributorsComponent } from './store-items-distributors/store-items-distributors.component';
+import { StoreMeasurementUnitComponent } from './store-measurement-unit/store-measurement-unit.component';
+import { StorePurchaseComponent } from './store-purchase/store-purchase.component';
+import { StorePurchaseOrderListForRecieveComponent } from './store-purchase-order-list-for-recieve/store-purchase-order-list-for-recieve.component';
+import { StorePurhcaseOrderApprovingComponent } from './store-purhcase-order-approving/store-purhcase-order-approving.component';
+import { StorePurhcaseOrderListToApproveComponent } from './store-purhcase-order-list-to-approve/store-purhcase-order-list-to-approve.component';
+import { StorePurhcaseOrderRequestComponent } from './store-purhcase-order-request/store-purhcase-order-request.component';
+import { StoreReportAdjustmentBillForStockTakingComponent } from './store-report-adjustment-bill-for-stock-taking/store-report-adjustment-bill-for-stock-taking.component';
+import { StoreReportAfterStockTakingComponent } from './store-report-after-stock-taking/store-report-after-stock-taking.component';
+import { StoreReportAllSupplierStockComponent } from './store-report-all-supplier-stock/store-report-all-supplier-stock.component';
+import { StoreReportAmpByCodeComponent } from './store-report-amp-by-code/store-report-amp-by-code.component';
+import { StoreReportAmpByNameComponent } from './store-report-amp-by-name/store-report-amp-by-name.component';
+import { StoreReportAssetIssueSummeryComponent } from './store-report-asset-issue-summery/store-report-asset-issue-summery.component';
+import { StoreReportAssetTransferListComponent } from './store-report-asset-transfer-list/store-report-asset-transfer-list.component';
+import { StoreReportBeforeStockTakingComponent } from './store-report-before-stock-taking/store-report-before-stock-taking.component';
+import { StoreReportBhtIssueByItemComponent } from './store-report-bht-issue-by-item/store-report-bht-issue-by-item.component';
+import { StoreReportCashierDetailedByUserComponent } from './store-report-cashier-detailed-by-user/store-report-cashier-detailed-by-user.component';
+import { StoreReportCashierSummeryByUserComponent } from './store-report-cashier-summery-by-user/store-report-cashier-summery-by-user.component';
+import { StoreReportCashierSummeryByUser1Component } from './store-report-cashier-summery-by-user-1/store-report-cashier-summery-by-user-1.component';
+import { StoreReportCategoryStockByBatchComponent } from './store-report-category-stock-by-batch/store-report-category-stock-by-batch.component';
+import { StoreReportDepartmentFastMovingComponent } from './store-report-department-fast-moving/store-report-department-fast-moving.component';
+import { StoreReportDepartmentNonMovingComponent } from './store-report-department-non-moving/store-report-department-non-moving.component';
+import { StoreReportDepartmentSlowMovingComponent } from './store-report-department-slow-moving/store-report-department-slow-moving.component';
+import { StoreReportDepartmentStockByBatchComponent } from './store-report-department-stock-by-batch/store-report-department-stock-by-batch.component';
+import { StoreReportDepartmentStockByBatchExpiaryComponent } from './store-report-department-stock-by-batch-expiary/store-report-department-stock-by-batch-expiary.component';
+import { StoreReportDepartmentStockByBatchMinusComponent } from './store-report-department-stock-by-batch-minus/store-report-department-stock-by-batch-minus.component';
+import { StoreReportDepartmentStockByBatchMinus1Component } from './store-report-department-stock-by-batch-minus-1/store-report-department-stock-by-batch-minus-1.component';
+import { StoreReportDepartmentStockByItemComponent } from './store-report-department-stock-by-item/store-report-department-stock-by-item.component';
+import { StoreReportGrnBillitemStoreComponent } from './store-report-grn-billitem-store/store-report-grn-billitem-store.component';
+import { StoreReportGrnBillitemStoreAssetComponent } from './store-report-grn-billitem-store-asset/store-report-grn-billitem-store-asset.component';
+import { StoreReportGrnDetailComponent } from './store-report-grn-detail/store-report-grn-detail.component';
+import { StoreReportGrnDetailBySupplierComponent } from './store-report-grn-detail-by-supplier/store-report-grn-detail-by-supplier.component';
+import { StoreReportGrnDetailExpencessComponent } from './store-report-grn-detail-expencess/store-report-grn-detail-expencess.component';
+import { StoreReportGrnPaymentDetailComponent } from './store-report-grn-payment-detail/store-report-grn-payment-detail.component';
+import { StoreReportGrnPaymentDetailBySupplierComponent } from './store-report-grn-payment-detail-by-supplier/store-report-grn-payment-detail-by-supplier.component';
+import { StoreReportInstitutionMovementComponent } from './store-report-institution-movement/store-report-institution-movement.component';
+import { StoreReportIssueByDateSummeryComponent } from './store-report-issue-by-date-summery/store-report-issue-by-date-summery.component';
+import { StoreReportPurchaseDetailComponent } from './store-report-purchase-detail/store-report-purchase-detail.component';
+import { StoreReportPurchaseDetailBySupplierComponent } from './store-report-purchase-detail-by-supplier/store-report-purchase-detail-by-supplier.component';
+import { StoreReportPurchaseExpensesComponent } from './store-report-purchase-expenses/store-report-purchase-expenses.component';
+import { StoreReportSaleByDateDetailComponent } from './store-report-sale-by-date-detail/store-report-sale-by-date-detail.component';
+import { StoreReportSaleByDateDetailPaymentMethodComponent } from './store-report-sale-by-date-detail-payment-method/store-report-sale-by-date-detail-payment-method.component';
+import { StoreReportSaleByDateSummeryComponent } from './store-report-sale-by-date-summery/store-report-sale-by-date-summery.component';
+import { StoreReportSaleByDateSummeryPaymentMethodComponent } from './store-report-sale-by-date-summery-payment-method/store-report-sale-by-date-summery-payment-method.component';
+import { StoreReportStaffStockByBatchComponent } from './store-report-staff-stock-by-batch/store-report-staff-stock-by-batch.component';
+import { StoreReportSupplierStockByBatchComponent } from './store-report-supplier-stock-by-batch/store-report-supplier-stock-by-batch.component';
+import { StoreReportTransferComponent } from './store-report-transfer/store-report-transfer.component';
+import { StoreReportTransferIssueBillComponent } from './store-report-transfer-issue-bill/store-report-transfer-issue-bill.component';
+import { StoreReportTransferIssueBillItemComponent } from './store-report-transfer-issue-bill-item/store-report-transfer-issue-bill-item.component';
+import { StoreReportTransferReceiveBillComponent } from './store-report-transfer-receive-bill/store-report-transfer-receive-bill.component';
+import { StoreReportTransferReceiveBillItemComponent } from './store-report-transfer-receive-bill-item/store-report-transfer-receive-bill-item.component';
+import { StoreReportUnitIssueBillComponent } from './store-report-unit-issue-bill/store-report-unit-issue-bill.component';
+import { StoreReportUnitIssueBill1Component } from './store-report-unit-issue-bill-1/store-report-unit-issue-bill-1.component';
+import { StoreReportUnitIssueBillItemComponent } from './store-report-unit-issue-bill-item/store-report-unit-issue-bill-item.component';
+import { StoreReportUnitIssueDepartmentComponent } from './store-report-unit-issue-department/store-report-unit-issue-department.component';
+import { StoreReportUnitIssueDepartmentByDepartmaentComponent } from './store-report-unit-issue-department-by-departmaent/store-report-unit-issue-department-by-departmaent.component';
+import { StoreReportUnitIssueDepartmentByDepartmaentItemViceComponent } from './store-report-unit-issue-department-by-departmaent-item-vice/store-report-unit-issue-department-by-departmaent-item-vice.component';
+import { StoreReportsIndexComponent } from './store-reports-index/store-reports-index.component';
+import { StoreReprintAdjustmentComponent } from './store-reprint-adjustment/store-reprint-adjustment.component';
+import { StoreReprintBillComponent } from './store-reprint-bill/store-reprint-bill.component';
+import { StoreReprintBillDealorComponent } from './store-reprint-bill-dealor/store-reprint-bill-dealor.component';
+import { StoreReprintBillItemUnitIssueComponent } from './store-reprint-bill-item-unit-issue/store-reprint-bill-item-unit-issue.component';
+import { StoreReprintBillSaleComponent } from './store-reprint-bill-sale/store-reprint-bill-sale.component';
+import { StoreReprintBillUnitIssueComponent } from './store-reprint-bill-unit-issue/store-reprint-bill-unit-issue.component';
+import { StoreReprintBillUnitIssueReturnComponent } from './store-reprint-bill-unit-issue-return/store-reprint-bill-unit-issue-return.component';
+import { StoreReprintGrnComponent } from './store-reprint-grn/store-reprint-grn.component';
+import { StoreReprintGrnReturnComponent } from './store-reprint-grn-return/store-reprint-grn-return.component';
+import { StoreReprintOrderRequestComponent } from './store-reprint-order-request/store-reprint-order-request.component';
+import { StoreReprintPoComponent } from './store-reprint-po/store-reprint-po.component';
+import { StoreReprintPurchaseComponent } from './store-reprint-purchase/store-reprint-purchase.component';
+import { StoreReprintPurchaseReturnComponent } from './store-reprint-purchase-return/store-reprint-purchase-return.component';
+import { StoreReprintTransferIsssueComponent } from './store-reprint-transfer-isssue/store-reprint-transfer-isssue.component';
+import { StoreReprintTransferReceiveComponent } from './store-reprint-transfer-receive/store-reprint-transfer-receive.component';
+import { StoreReprintTransferRequestComponent } from './store-reprint-transfer-request/store-reprint-transfer-request.component';
+import { StoreRetailSaleBhtComponent } from './store-retail-sale-bht/store-retail-sale-bht.component';
+import { StoreReturnGoodComponent } from './store-return-good/store-return-good.component';
+import { StoreReturnPurchaseComponent } from './store-return-purchase/store-return-purchase.component';
+import { StoreSearchComponent } from './store-search/store-search.component';
+import { StoreSearchAdjustmentBillItemComponent } from './store-search-adjustment-bill-item/store-search-adjustment-bill-item.component';
+import { StoreSearchIssueBillComponent } from './store-search-issue-bill/store-search-issue-bill.component';
+import { StoreSearchIssueBillItemComponent } from './store-search-issue-bill-item/store-search-issue-bill-item.component';
+import { StoreSearchIssueBillItemErrorComponent } from './store-search-issue-bill-item-error/store-search-issue-bill-item-error.component';
+import { StoreSearchIssueBillReturnComponent } from './store-search-issue-bill-return/store-search-issue-bill-return.component';
+import { StoreSearchSaleBillBhtComponent } from './store-search-sale-bill-bht/store-search-sale-bill-bht.component';
+import { StoreSearchSaleBillIssueComponent } from './store-search-sale-bill-issue/store-search-sale-bill-issue.component';
+import { StoreSearchSaleBillItemBhtComponent } from './store-search-sale-bill-item-bht/store-search-sale-bill-item-bht.component';
+import { StoreSearchSaleBillItemIssueComponent } from './store-search-sale-bill-item-issue/store-search-sale-bill-item-issue.component';
+import { StoreStoreReprintBillReturnBhtComponent } from './store-store-reprint-bill-return-bht/store-store-reprint-bill-return-bht.component';
+import { StoreStoreReprintBillSaleBhtComponent } from './store-store-reprint-bill-sale-bht/store-store-reprint-bill-sale-bht.component';
+import { StoreSummeryIndexComponent } from './store-summery-index/store-summery-index.component';
+import { StoreTransferIssueComponent } from './store-transfer-issue/store-transfer-issue.component';
+import { StoreTransferIssuedListComponent } from './store-transfer-issued-list/store-transfer-issued-list.component';
+import { StoreTransferIssuedListNotApproveReportComponent } from './store-transfer-issued-list-not-approve-report/store-transfer-issued-list-not-approve-report.component';
+import { StoreTransferIssuedListReportComponent } from './store-transfer-issued-list-report/store-transfer-issued-list-report.component';
+import { StoreTransferReceiveComponent } from './store-transfer-receive/store-transfer-receive.component';
+import { StoreTransferRequestComponent } from './store-transfer-request/store-transfer-request.component';
+import { StoreTransferRequestListComponent } from './store-transfer-request-list/store-transfer-request-list.component';
+import { StoreUnitReportByItemComponent } from './store-unit-report-by-item/store-unit-report-by-item.component';
+import { StoreUnitReportByItem1Component } from './store-unit-report-by-item-1/store-unit-report-by-item-1.component';
+import { StoreVariantAjustmentPreListComponent } from './store-variant-ajustment-pre-list/store-variant-ajustment-pre-list.component';
+import { StoreVariantCategoryStockByItemComponent } from './store-variant-category-stock-by-item/store-variant-category-stock-by-item.component';
+import { StoreVariantCategoryStockByItemAfterComponent } from './store-variant-category-stock-by-item-after/store-variant-category-stock-by-item-after.component';
+import { StoreVmpComponent } from './store-vmp/store-vmp.component';
+import { StoreVmpAuditEventsComponent } from './store-vmp-audit-events/store-vmp-audit-events.component';
+import { StoreVmpListComponent } from './store-vmp-list/store-vmp-list.component';
+import { StoreVmppComponent } from './store-vmpp/store-vmpp.component';
+import { StoreVmppAuditEventsComponent } from './store-vmpp-audit-events/store-vmpp-audit-events.component';
+import { StoreVmppListComponent } from './store-vmpp-list/store-vmpp-list.component';
+import { StoreVtmComponent } from './store-vtm/store-vtm.component';
+import { StoreVtmAuditEventsComponent } from './store-vtm-audit-events/store-vtm-audit-events.component';
+import { StoreVtmListComponent } from './store-vtm-list/store-vtm-list.component';
+import { SummaryReportsComponent } from './summary-reports/summary-reports.component';
+import { SupplierComponent } from './supplier/supplier.component';
+import { SupplierBillApprovalManagementComponent } from './supplier-bill-approval-management/supplier-bill-approval-management.component';
+import { SupplierBillPaymentCompletionManagementComponent } from './supplier-bill-payment-completion-management/supplier-bill-payment-completion-management.component';
+import { SupplierBillSettleManagementComponent } from './supplier-bill-settle-management/supplier-bill-settle-management.component';
+import { SupplierUploadComponent } from './supplier-upload/supplier-upload.component';
+import { SupplierUploadExtendedComponent } from './supplier-upload-extended/supplier-upload-extended.component';
+import { SurgeriesUploadComponent } from './surgeries-upload/surgeries-upload.component';
+import { SurgeryAddComponent } from './surgery-add/surgery-add.component';
+import { SurgeryBillSummaryComponent } from './surgery-bill-summary/surgery-bill-summary.component';
+import { SurgeryClinicalDetailsComponent } from './surgery-clinical-details/surgery-clinical-details.component';
+import { SurgeryCostEstimationComponent } from './surgery-cost-estimation/surgery-cost-estimation.component';
+import { SurgeryCountDoctorWiseComponent } from './surgery-count-doctor-wise/surgery-count-doctor-wise.component';
+import { SurgeryCountDoctorWisePrintComponent } from './surgery-count-doctor-wise-print/surgery-count-doctor-wise-print.component';
+import { SurgeryCountTypeComponent } from './surgery-count-type/surgery-count-type.component';
+import { SurgeryEditComponent } from './surgery-edit/surgery-edit.component';
+import { SurgeryProfessionalFeesComponent } from './surgery-professional-fees/surgery-professional-fees.component';
+import { SurgeryProfessionalFeesCancelComponent } from './surgery-professional-fees-cancel/surgery-professional-fees-cancel.component';
+import { SurgeryProfessionalFeesListComponent } from './surgery-professional-fees-list/surgery-professional-fees-list.component';
+import { SurgeryStatusComponent } from './surgery-status/surgery-status.component';
+import { SurgerySurveyComponent } from './surgery-survey/surgery-survey.component';
+import { SurgerySurveyPrintComponent } from './surgery-survey-print/surgery-survey-print.component';
+import { SurgeryWiseCountComponent } from './surgery-wise-count/surgery-wise-count.component';
+import { SymptomsComponent } from './symptoms/symptoms.component';
+import { TemComponent } from './tem/tem.component';
+import { TempComponent } from './temp/temp.component';
+import { TemplateComponentComponent } from './template-component/template-component.component';
+import { TemplateComponentsComponent } from './template-components/template-components.component';
+import { TemplatesComponent } from './templates/templates.component';
+import { Test1Component } from './test-1/test-1.component';
+import { TestCountComponent } from './test-count/test-count.component';
+import { TestCountViewComponent } from './test-count-view/test-count-view.component';
+import { TestResultsSingleComponent } from './test-results-single/test-results-single.component';
+import { TestWiseCountComponent } from './test-wise-count/test-wise-count.component';
+import { TestWiseCountDtoComponent } from './test-wise-count-dto/test-wise-count-dto.component';
+import { TestWiseCountPrintComponent } from './test-wise-count-print/test-wise-count-print.component';
+import { TestWiseCountReportComponent } from './test-wise-count-report/test-wise-count-report.component';
+import { TestWiseCountReportViewComponent } from './test-wise-count-report-view/test-wise-count-report-view.component';
+import { TestWiseRegentCostReportComponent } from './test-wise-regent-cost-report/test-wise-regent-cost-report.component';
+import { TestWiseRegentCostReportPrintComponent } from './test-wise-regent-cost-report-print/test-wise-regent-cost-report-print.component';
+import { TheaterInwardTimedServiceConsumeSurgeryComponent } from './theater-inward-timed-service-consume-surgery/theater-inward-timed-service-consume-surgery.component';
+import { TheaterTransferRequestComponent } from './theater-transfer-request/theater-transfer-request.component';
+import { TheatreComponent } from './theatre/theatre.component';
+import { TheatreDashboardComponent } from './theatre-dashboard/theatre-dashboard.component';
+import { TheatrePatientAcceptComponent } from './theatre-patient-accept/theatre-patient-accept.component';
+import { TheatreScheduleCalendarComponent } from './theatre-schedule-calendar/theatre-schedule-calendar.component';
+import { TheatreServiceComponent } from './theatre-service/theatre-service.component';
+import { ThemesHtml5upHyperspaceIndexComponent } from './themes-html5up-hyperspace-index/themes-html5up-hyperspace-index.component';
+import { TimeoutComponent } from './timeout/timeout.component';
+import { TmpComponent } from './tmp/tmp.component';
+import { TmpTestComponent } from './tmp-test/tmp-test.component';
+import { ToDeleteMembershipSchemeComponent } from './to-delete-membership-scheme/to-delete-membership-scheme.component';
+import { TokenOpdTokenComponent } from './token-opd-token/token-opd-token.component';
+import { TokenPharmacyTokenComponent } from './token-pharmacy-token/token-pharmacy-token.component';
+import { TotalCashierSummaryComponent } from './total-cashier-summary/total-cashier-summary.component';
+import { TraceIncomeExpensesComponent } from './trace-income-expenses/trace-income-expenses.component';
+import { TransferIssuePrintComponent } from './transfer-issue-print/transfer-issue-print.component';
+import { TransferReceivePrintComponent } from './transfer-receive-print/transfer-receive-print.component';
+import { TubeComponent } from './tube/tube.component';
+import { TubeListComponent } from './tube-list/tube-list.component';
+import { TurnAroundTimeDetailsComponent } from './turn-around-time-details/turn-around-time-details.component';
+import { TurnAroundTimeHourlyComponent } from './turn-around-time-hourly/turn-around-time-hourly.component';
+import { TurnOverTimeComponent } from './turn-over-time/turn-over-time.component';
+import { TurnOverTimeBillsComponent } from './turn-over-time-bills/turn-over-time-bills.component';
+import { UnitComponent } from './unit/unit.component';
+import { UnitReportByItemComponent } from './unit-report-by-item/unit-report-by-item.component';
+import { UnitReportByItem1Component } from './unit-report-by-item-1/unit-report-by-item-1.component';
+import { UnitsComponent } from './units/units.component';
+import { UpdateEnteredDataComponent } from './update-entered-data/update-entered-data.component';
+import { UpdateStaffZonecodeComponent } from './update-staff-zonecode/update-staff-zonecode.component';
+import { UploadAddProfessionalFeesComponent } from './upload-add-professional-fees/upload-add-professional-fees.component';
+import { UploadAmpsComponent } from './upload-amps/upload-amps.component';
+import { UploadAmpsMinimalComponent } from './upload-amps-minimal/upload-amps-minimal.component';
+import { UploadAtmsComponent } from './upload-atms/upload-atms.component';
+import { UploadChangedItemFeesComponent } from './upload-changed-item-fees/upload-changed-item-fees.component';
+import { UploadConsultantsComponent } from './upload-consultants/upload-consultants.component';
+import { UploadDiagnosesComponent } from './upload-diagnoses/upload-diagnoses.component';
+import { UploadDoctorsComponent } from './upload-doctors/upload-doctors.component';
+import { UploadInvestigationsComponent } from './upload-investigations/upload-investigations.component';
+import { UploadLabItemsComponent } from './upload-lab-items/upload-lab-items.component';
+import { UploadMembersComponent } from './upload-members/upload-members.component';
+import { UploadPatientReportComponent } from './upload-patient-report/upload-patient-report.component';
+import { UploadPatientsComponent } from './upload-patients/upload-patients.component';
+import { UploadStaffComponent } from './upload-staff/upload-staff.component';
+import { UploadToAddCcFeesByItemCodeComponent } from './upload-to-add-cc-fees-by-item-code/upload-to-add-cc-fees-by-item-code.component';
+import { UploadToAddDepartmentFeesByItemCodeComponent } from './upload-to-add-department-fees-by-item-code/upload-to-add-department-fees-by-item-code.component';
+import { UploadToAddSiteFeesByItemCodeComponent } from './upload-to-add-site-fees-by-item-code/upload-to-add-site-fees-by-item-code.component';
+import { UploadToReplaceSiteFeesByItemCodeComponent } from './upload-to-replace-site-fees-by-item-code/upload-to-replace-site-fees-by-item-code.component';
+import { UploadViewComponent } from './upload-view/upload-view.component';
+import { UploadVisitsComponent } from './upload-visits/upload-visits.component';
+import { UploadVmpsComponent } from './upload-vmps/upload-vmps.component';
+import { UploadVtmsComponent } from './upload-vtms/upload-vtms.component';
+import { UserComponent } from './user/user.component';
+import { UserAddNewComponent } from './user-add-new/user-add-new.component';
+import { UserApiKeyComponent } from './user-api-key/user-api-key.component';
+import { UserAuthenticatorComponent } from './user-authenticator/user-authenticator.component';
+import { UserChangePasswordComponent } from './user-change-password/user-change-password.component';
+import { UserDashboardComponent } from './user-dashboard/user-dashboard.component';
+import { UserDepartmentComponent } from './user-department/user-department.component';
+import { UserFinancialTransactionSummaryByBillComponent } from './user-financial-transaction-summary-by-bill/user-financial-transaction-summary-by-bill.component';
+import { UserIconsComponent } from './user-icons/user-icons.component';
+import { UserIconsTreeComponent } from './user-icons-tree/user-icons-tree.component';
+import { UserListComponent } from './user-list/user-list.component';
+import { UserListRetiredComponent } from './user-list-retired/user-list-retired.component';
+import { UserListWithoutStaffComponent } from './user-list-without-staff/user-list-without-staff.component';
+import { UserLoginsComponent } from './user-logins/user-logins.component';
+import { UserNotificationsComponent } from './user-notifications/user-notifications.component';
+import { UserOwnPreferancesComponent } from './user-own-preferances/user-own-preferances.component';
+import { UserPasswordResetReportComponent } from './user-password-reset-report/user-password-reset-report.component';
+import { UserPaymentSchemesComponent } from './user-payment-schemes/user-payment-schemes.component';
+import { UserPreferencesComponent } from './user-preferences/user-preferences.component';
+import { UserPrivilegesComponent } from './user-privileges/user-privileges.component';
+import { UserRemoveMultipleComponent } from './user-remove-multiple/user-remove-multiple.component';
+import { UserRoleBulkOperationsComponent } from './user-role-bulk-operations/user-role-bulk-operations.component';
+import { UserRoleIconsComponent } from './user-role-icons/user-role-icons.component';
+import { UserRolePrivilegesComponent } from './user-role-privileges/user-role-privileges.component';
+import { UserRoleSubscriptionComponent } from './user-role-subscription/user-role-subscription.component';
+import { UserRoleUsersComponent } from './user-role-users/user-role-users.component';
+import { UserRoleUsers1Component } from './user-role-users-1/user-role-users-1.component';
+import { UserRolesComponent } from './user-roles/user-roles.component';
+import { UserRoutesComponent } from './user-routes/user-routes.component';
+import { UserSubscriptionComponent } from './user-subscription/user-subscription.component';
+import { UserThemeComponent } from './user-theme/user-theme.component';
+import { UsersChangePasswordComponent } from './users-change-password/users-change-password.component';
+import { UsersDrawerComponent } from './users-drawer/users-drawer.component';
+import { ValueSetsComponent } from './value-sets/value-sets.component';
+import { VerifiedReportComponent } from './verified-report/verified-report.component';
+import { ViewAllOnlineBookingsComponent } from './view-all-online-bookings/view-all-online-bookings.component';
+import { ViewAllOutsideBillsComponent } from './view-all-outside-bills/view-all-outside-bills.component';
+import { ViewAppointmentComponent } from './view-appointment/view-appointment.component';
+import { ViewBillCancelComponent } from './view-bill-cancel/view-bill-cancel.component';
+import { ViewBillReportsComponent } from './view-bill-reports/view-bill-reports.component';
+import { ViewDrawerUsersComponent } from './view-drawer-users/view-drawer-users.component';
+import { ViewIncomeBillComponent } from './view-income-bill/view-income-bill.component';
+import { ViewIouConversionComponent } from './view-iou-conversion/view-iou-conversion.component';
+import { ViewOpdBillComponent } from './view-opd-bill/view-opd-bill.component';
+import { ViewOpdProfessionalPaymentComponent } from './view-opd-professional-payment/view-opd-professional-payment.component';
+import { ViewPaymentComponent } from './view-payment/view-payment.component';
+import { ViewPaymentReportsComponent } from './view-payment-reports/view-payment-reports.component';
+import { ViewPurchaseBillComponent } from './view-purchase-bill/view-purchase-bill.component';
+import { ViewReportComponent } from './view-report/view-report.component';
+import { ViewReportsComponent } from './view-reports/view-reports.component';
+import { ViewRequestComponent } from './view-request/view-request.component';
+import { ViewStatisticsComponent } from './view-statistics/view-statistics.component';
+import { ViewSupplierPaymentComponent } from './view-supplier-payment/view-supplier-payment.component';
+import { ViewSupplierPaymentVoucherComponent } from './view-supplier-payment-voucher/view-supplier-payment-voucher.component';
+import { ViewUserDrawersComponent } from './view-user-drawers/view-user-drawers.component';
+import { ViewsBillCancelComponent } from './views-bill-cancel/views-bill-cancel.component';
+import { ViewsBillReprintComponent } from './views-bill-reprint/views-bill-reprint.component';
+import { VisitsComponent } from './visits/visits.component';
+import { VmpComponent } from './vmp/vmp.component';
+import { VmpAuditEventsComponent } from './vmp-audit-events/vmp-audit-events.component';
+import { VmpListComponent } from './vmp-list/vmp-list.component';
+import { VmpMultipleComponent } from './vmp-multiple/vmp-multiple.component';
+import { VmppAuditEventsComponent } from './vmpp-audit-events/vmpp-audit-events.component';
+import { VmppDtoComponent } from './vmpp-dto/vmpp-dto.component';
+import { VmppListComponent } from './vmpp-list/vmpp-list.component';
+import { VmppMultipleComponent } from './vmpp-multiple/vmpp-multiple.component';
+import { VmpsComponent } from './vmps/vmps.component';
+import { VocabulariesComponent } from './vocabularies/vocabularies.component';
+import { VtmComponent } from './vtm/vtm.component';
+import { VtmAuditEventsComponent } from './vtm-audit-events/vtm-audit-events.component';
+import { VtmDtoComponent } from './vtm-dto/vtm-dto.component';
+import { VtmListComponent } from './vtm-list/vtm-list.component';
+import { VtmMultipleComponent } from './vtm-multiple/vtm-multiple.component';
+import { VtmsComponent } from './vtms/vtms.component';
+import { WardDirectIssueReturnRequestComponent } from './ward-direct-issue-return-request/ward-direct-issue-return-request.component';
+import { WardMedicationAdministrationSettleComponent } from './ward-medication-administration-settle/ward-medication-administration-settle.component';
+import { WardPharmacyBhtIssueComponent } from './ward-pharmacy-bht-issue/ward-pharmacy-bht-issue.component';
+import { WardPharmacyBhtIssueReceiveComponent } from './ward-pharmacy-bht-issue-receive/ward-pharmacy-bht-issue-receive.component';
+import { WardPharmacyBhtIssueReceiveListComponent } from './ward-pharmacy-bht-issue-receive-list/ward-pharmacy-bht-issue-receive-list.component';
+import { WardPharmacyBhtIssueReceiveListForAdmissionComponent } from './ward-pharmacy-bht-issue-receive-list-for-admission/ward-pharmacy-bht-issue-receive-list-for-admission.component';
+import { WardPharmacyBhtIssueRequestBillComponent } from './ward-pharmacy-bht-issue-request-bill/ward-pharmacy-bht-issue-request-bill.component';
+import { WardPharmacyBhtIssueRequestBillSearchComponent } from './ward-pharmacy-bht-issue-request-bill-search/ward-pharmacy-bht-issue-request-bill-search.component';
+import { WardPharmacyBhtIssueRequestDraftsSearchComponent } from './ward-pharmacy-bht-issue-request-drafts-search/ward-pharmacy-bht-issue-request-drafts-search.component';
+import { WardPharmacyBhtIssueRequestEditComponent } from './ward-pharmacy-bht-issue-request-edit/ward-pharmacy-bht-issue-request-edit.component';
+import { WardPharmacyBhtIssueRequestListForIssueComponent } from './ward-pharmacy-bht-issue-request-list-for-issue/ward-pharmacy-bht-issue-request-list-for-issue.component';
+import { WardPharmacyReprintBhtIssueBillReprintComponent } from './ward-pharmacy-reprint-bht-issue-bill-reprint/ward-pharmacy-reprint-bht-issue-bill-reprint.component';
+import { WardPharmacyReprintBhtIssueRequestComponent } from './ward-pharmacy-reprint-bht-issue-request/ward-pharmacy-reprint-bht-issue-request.component';
+import { WardPharmacyRequestsListComponent } from './ward-pharmacy-requests-list/ward-pharmacy-requests-list.component';
+import { WardPharmacyReturnToPharmacyComponent } from './ward-pharmacy-return-to-pharmacy/ward-pharmacy-return-to-pharmacy.component';
+import { WebContentComponent } from './web-content/web-content.component';
+import { WebContentsComponent } from './web-contents/web-contents.component';
+import { WebLanguageComponent } from './web-language/web-language.component';
+import { WebLanguagesComponent } from './web-languages/web-languages.component';
+import { WebappAgencyManagementBillComponent } from './webapp-agency-management-bill/webapp-agency-management-bill.component';
+import { WebappAgencyManagementIndexComponent } from './webapp-agency-management-index/webapp-agency-management-index.component';
+import { WebappAgentBillComponent } from './webapp-agent-bill/webapp-agent-bill.component';
+import { WebappAnalyticsBillsComponent } from './webapp-analytics-bills/webapp-analytics-bills.component';
+import { WebappAnalyticsIndexComponent } from './webapp-analytics-index/webapp-analytics-index.component';
+import { WebappBankComponent } from './webapp-bank/webapp-bank.component';
+import { WebappBillPrintComponent } from './webapp-bill-print/webapp-bill-print.component';
+import { WebappCashTransactionCashInComponent } from './webapp-cash-transaction-cash-in/webapp-cash-transaction-cash-in.component';
+import { WebappCashTransactionCashOutComponent } from './webapp-cash-transaction-cash-out/webapp-cash-transaction-cash-out.component';
+import { WebappCashierIndexComponent } from './webapp-cashier-index/webapp-cashier-index.component';
+import { WebappCategoryComponent } from './webapp-category/webapp-category.component';
+import { WebappChannelBookingDisplayComponent } from './webapp-channel-booking-display/webapp-channel-booking-display.component';
+import { WebappCollectingCentreBillComponent } from './webapp-collecting-centre-bill/webapp-collecting-centre-bill.component';
+import { WebappCollectingCentreIndexComponent } from './webapp-collecting-centre-index/webapp-collecting-centre-index.component';
+import { WebappDealerPaymentIndexComponent } from './webapp-dealer-payment-index/webapp-dealer-payment-index.component';
+import { WebappDevIndexComponent } from './webapp-dev-index/webapp-dev-index.component';
+import { WebappEmrEditPatientComponent } from './webapp-emr-edit-patient/webapp-emr-edit-patient.component';
+import { WebappEmrPatientComponent } from './webapp-emr-patient/webapp-emr-patient.component';
+import { WebappFormsIndexComponent } from './webapp-forms-index/webapp-forms-index.component';
+import { WebappHomeComponent } from './webapp-home/webapp-home.component';
+import { WebappLabIndexComponent } from './webapp-lab-index/webapp-lab-index.component';
+import { WebappLabMicrobiologyPatientReportComponent } from './webapp-lab-microbiology-patient-report/webapp-lab-microbiology-patient-report.component';
+import { WebappMembershipPatientComponent } from './webapp-membership-patient/webapp-membership-patient.component';
+import { WebappNotificationIndexComponent } from './webapp-notification-index/webapp-notification-index.component';
+import { WebappNurseIndexComponent } from './webapp-nurse-index/webapp-nurse-index.component';
+import { WebappOnlineBookingAgentManagementIndexComponent } from './webapp-online-booking-agent-management-index/webapp-online-booking-agent-management-index.component';
+import { WebappOpdPatientComponent } from './webapp-opd-patient/webapp-opd-patient.component';
+import { WebappOpdSearchProfessionalPaymentDoneComponent } from './webapp-opd-search-professional-payment-done/webapp-opd-search-professional-payment-done.component';
+import { WebappOpdSearchProfessionalPaymentDueComponent } from './webapp-opd-search-professional-payment-due/webapp-opd-search-professional-payment-due.component';
+import { WebappOpdSearchProfessionalPaymentDue1Component } from './webapp-opd-search-professional-payment-due-1/webapp-opd-search-professional-payment-due-1.component';
+import { WebappOpdServiceListToRemoveComponent } from './webapp-opd-service-list-to-remove/webapp-opd-service-list-to-remove.component';
+import { WebappOpticianPurchaseComponent } from './webapp-optician-purchase/webapp-optician-purchase.component';
+import { WebappPatientDepositIndexComponent } from './webapp-patient-deposit-index/webapp-patient-deposit-index.component';
+import { WebappPayComponent } from './webapp-pay/webapp-pay.component';
+import { WebappPaymentBillReprintComponent } from './webapp-payment-bill-reprint/webapp-payment-bill-reprint.component';
+import { WebappPaymentStaffBillCancelComponent } from './webapp-payment-staff-bill-cancel/webapp-payment-staff-bill-cancel.component';
+import { WebappPharmacySaleReportComponent } from './webapp-pharmacy-sale-report/webapp-pharmacy-sale-report.component';
+import { WebappProcessIndexComponent } from './webapp-process-index/webapp-process-index.component';
+import { WebappReportLabByReferingDoctorComponent } from './webapp-report-lab-by-refering-doctor/webapp-report-lab-by-refering-doctor.component';
+import { WebappReportsComponent } from './webapp-reports/webapp-reports.component';
+import { WebappReportsIndexComponent } from './webapp-reports-index/webapp-reports-index.component';
+import { WebappRequestsBillComponent } from './webapp-requests-bill/webapp-requests-bill.component';
+import { WebappRevenueReportsIndexComponent } from './webapp-revenue-reports-index/webapp-revenue-reports-index.component';
+import { WebappTokenIndexComponent } from './webapp-token-index/webapp-token-index.component';
+import { WebappWebcontentIndexComponent } from './webapp-webcontent-index/webapp-webcontent-index.component';
+import { WebcontentListComponent } from './webcontent-list/webcontent-list.component';
+import { WebcontentSelectDataEntryFormComponent } from './webcontent-select-data-entry-form/webcontent-select-data-entry-form.component';
+import { WebcontentTemplateComponent } from './webcontent-template/webcontent-template.component';
+import { WebcontentUploadComponent } from './webcontent-upload/webcontent-upload.component';
+import { WebcontentUploadsComponent } from './webcontent-uploads/webcontent-uploads.component';
+import { WhtComponent } from './wht/wht.component';
+import { WhtPrintComponent } from './wht-print/wht-print.component';
+import { WorkOrderReportComponent } from './work-order-report/work-order-report.component';
+import { WorkTimeComponent } from './work-time/work-time.component';
+import { WorkTimesComponent } from './work-times/work-times.component';
+import { WorksheetFormatComponent } from './worksheet-format/worksheet-format.component';
+
+const routesPart1: Routes = [
+  { path: 'aaa-important-code-blocks', component: AaaImportantCodeBlocksComponent, title: 'Facelet Title' },
+  { path: 'about-software', component: AboutSoftwareComponent },
+  { path: 'accept-samples', component: AcceptSamplesComponent },
+  { path: 'activate-institutions', component: ActivateInstitutionsComponent },
+  { path: 'active-shifts', component: ActiveShiftsComponent },
+  { path: 'add', component: AddComponent },
+  { path: 'add-booking', component: AddBookingComponent },
+  { path: 'add-default-service-department', component: AddDefaultServiceDepartmentComponent },
+  { path: 'add-family', component: AddFamilyComponent },
+  { path: 'add-many-ix', component: AddManyIxComponent },
+  { path: 'add-to-stock-bills', component: AddToStockBillsComponent },
+  { path: 'additional-form-report-veification', component: AdditionalFormReportVeificationComponent },
+  { path: 'admin-all-bill-type-bills', component: AdminAllBillTypeBillsComponent },
+  { path: 'admin-all-bill-type-bills-1', component: AdminAllBillTypeBills1Component },
+  { path: 'admin-amp', component: AdminAmpComponent },
+  { path: 'admin-bulk-delete', component: AdminBulkDeleteComponent },
+  { path: 'admin-change-paymentmethod', component: AdminChangePaymentmethodComponent },
+  { path: 'admin-data-administration', component: AdminDataAdministrationComponent },
+  { path: 'admin-diagnoses', component: AdminDiagnosesComponent },
+  { path: 'admin-discounts', component: AdminDiscountsComponent },
+  { path: 'admin-doctor-consultant', component: AdminDoctorConsultantComponent },
+  { path: 'admin-doctor-consultant-1', component: AdminDoctorConsultant1Component },
+  { path: 'admin-doctor-speciality', component: AdminDoctorSpecialityComponent },
+  { path: 'admin-edit-staff-balance', component: AdminEditStaffBalanceComponent },
+  { path: 'admin-fees', component: AdminFeesComponent },
+  { path: 'admin-functions', component: AdminFunctionsComponent },
+  { path: 'admin-inpatients-index', component: AdminInpatientsIndexComponent },
+  { path: 'admin-institutions-index', component: AdminInstitutionsIndexComponent },
+  { path: 'admin-items', component: AdminItemsComponent },
+  { path: 'admin-items-index', component: AdminItemsIndexComponent },
+  { path: 'admin-items-items', component: AdminItemsItemsComponent },
+  { path: 'admin-lims-index', component: AdminLimsIndexComponent },
+  { path: 'admin-manage-dashboards', component: AdminManageDashboardsComponent },
+  { path: 'admin-manage-staff-index', component: AdminManageStaffIndexComponent },
+  { path: 'admin-mange-application-options', component: AdminMangeApplicationOptionsComponent },
+  { path: 'admin-mange-application-preferences', component: AdminMangeApplicationPreferencesComponent },
+  { path: 'admin-mange-department-options', component: AdminMangeDepartmentOptionsComponent },
+  { path: 'admin-mange-department-preferences', component: AdminMangeDepartmentPreferencesComponent },
+  { path: 'admin-mange-institution-options', component: AdminMangeInstitutionOptionsComponent },
+  { path: 'admin-mange-institutions-preferences', component: AdminMangeInstitutionsPreferencesComponent },
+  { path: 'admin-mange-user-options', component: AdminMangeUserOptionsComponent },
+  { path: 'admin-membership-scheme', component: AdminMembershipSchemeComponent },
+  { path: 'admin-opd-bill-discount', component: AdminOpdBillDiscountComponent },
+  { path: 'admin-pricing-index', component: AdminPricingIndexComponent },
+  { path: 'admin-process-definitions', component: AdminProcessDefinitionsComponent },
+  { path: 'admin-process-step-action-definitions', component: AdminProcessStepActionDefinitionsComponent },
+  { path: 'admin-process-step-definitions', component: AdminProcessStepDefinitionsComponent },
+  { path: 'admin-relationships', component: AdminRelationshipsComponent },
+  { path: 'admin-speciality', component: AdminSpecialityComponent },
+  { path: 'admin-staff-convert-specialities', component: AdminStaffConvertSpecialitiesComponent },
+  { path: 'admin-staff-list', component: AdminStaffListComponent },
+  { path: 'admin-staff-signature-url', component: AdminStaffSignatureUrlComponent },
+  { path: 'admin-staff-view-signature', component: AdminStaffViewSignatureComponent },
+  { path: 'admin-user-staff', component: AdminUserStaffComponent },
+  { path: 'admin-users-index', component: AdminUsersIndexComponent },
+  { path: 'admission-book', component: AdmissionBookComponent },
+  { path: 'admission-book-all', component: AdmissionBookAllComponent },
+  { path: 'admission-category-wise-admission', component: AdmissionCategoryWiseAdmissionComponent },
+  { path: 'admission-category-wise-admission-print-view', component: AdmissionCategoryWiseAdmissionPrintViewComponent },
+  { path: 'admission-count-consultant-wise', component: AdmissionCountConsultantWiseComponent },
+  { path: 'admission-count-consultant-wise-print', component: AdmissionCountConsultantWisePrintComponent },
+  { path: 'admission-count-payment-type-wise', component: AdmissionCountPaymentTypeWiseComponent },
+  { path: 'admission-discharge-report', component: AdmissionDischargeReportComponent },
+  { path: 'admission-discharge-report-print', component: AdmissionDischargeReportPrintComponent },
+  { path: 'admission-documents', component: AdmissionDocumentsComponent },
+  { path: 'admission-event-history', component: AdmissionEventHistoryComponent },
+  { path: 'admission-forms', component: AdmissionFormsComponent },
+  { path: 'admission-profile', component: AdmissionProfileComponent },
+  { path: 'admission-sent-emails', component: AdmissionSentEmailsComponent },
+  { path: 'admit-room', component: AdmitRoomComponent },
+  { path: 'after-stock-taking', component: AfterStockTakingComponent },
+  { path: 'agency', component: AgencyComponent },
+  { path: 'agency-bill-search-own', component: AgencyBillSearchOwnComponent },
+  { path: 'agency-credit-note-bill', component: AgencyCreditNoteBillComponent },
+  { path: 'agency-credit-note-bill-cancel', component: AgencyCreditNoteBillCancelComponent },
+  { path: 'agency-credit-note-bill-reprint', component: AgencyCreditNoteBillReprintComponent },
+  { path: 'agency-credit-note-bill-search-own', component: AgencyCreditNoteBillSearchOwnComponent },
+  { path: 'agency-debit-note-bill', component: AgencyDebitNoteBillComponent },
+  { path: 'agency-debit-note-bill-cancel', component: AgencyDebitNoteBillCancelComponent },
+  { path: 'agency-debit-note-bill-reprint', component: AgencyDebitNoteBillReprintComponent },
+  { path: 'agency-deposit-bill', component: AgencyDepositBillComponent },
+  { path: 'agency-deposit-bill-cancellation', component: AgencyDepositBillCancellationComponent },
+  { path: 'agency-deposit-bill-reprint', component: AgencyDepositBillReprintComponent },
+  { path: 'agency-direct-fund-bill-reprint', component: AgencyDirectFundBillReprintComponent },
+  { path: 'agency-management', component: AgencyManagementComponent },
+  { path: 'agency-management-agency-statement', component: AgencyManagementAgencyStatementComponent },
+  { path: 'agency-management-bill-cancel', component: AgencyManagementBillCancelComponent },
+  { path: 'agency-management-bill-print', component: AgencyManagementBillPrintComponent },
+  { path: 'agency-management-bill-refund', component: AgencyManagementBillRefundComponent },
+  { path: 'agency-management-bill-reprint', component: AgencyManagementBillReprintComponent },
+  { path: 'agency-management-view-cc-bill-cancellation-view', component: AgencyManagementViewCcBillCancellationViewComponent },
+  { path: 'agency-management-view-cc-bill-refund-view', component: AgencyManagementViewCcBillRefundViewComponent },
+  { path: 'agency-management-view-cc-bill-view', component: AgencyManagementViewCcBillViewComponent },
+  { path: 'agency-management-view-cc-credit-note-cancellation-view', component: AgencyManagementViewCcCreditNoteCancellationViewComponent },
+  { path: 'agency-management-view-cc-credit-note-view', component: AgencyManagementViewCcCreditNoteViewComponent },
+  { path: 'agency-management-view-cc-debit-note-cancellation-view', component: AgencyManagementViewCcDebitNoteCancellationViewComponent },
+  { path: 'agency-management-view-cc-debit-note-view', component: AgencyManagementViewCcDebitNoteViewComponent },
+  { path: 'agency-management-view-cc-payment-cancellation-bill-view', component: AgencyManagementViewCcPaymentCancellationBillViewComponent },
+  { path: 'agency-management-view-cc-payment-made-bill-view', component: AgencyManagementViewCcPaymentMadeBillViewComponent },
+  { path: 'agency-management-view-cc-payment-made-cancellation-bill-view', component: AgencyManagementViewCcPaymentMadeCancellationBillViewComponent },
+  { path: 'agency-management-view-cc-payment-received-bill-view', component: AgencyManagementViewCcPaymentReceivedBillViewComponent },
+  { path: 'agency-note-bill-search-own', component: AgencyNoteBillSearchOwnComponent },
+  { path: 'agency-referece-book', component: AgencyRefereceBookComponent },
+  { path: 'agency-report-agent-history', component: AgencyReportAgentHistoryComponent },
+  { path: 'agency-search-bill-own', component: AgencySearchBillOwnComponent },
+  { path: 'agency-update-credit-limit', component: AgencyUpdateCreditLimitComponent },
+  { path: 'agency-upload', component: AgencyUploadComponent },
+  { path: 'agent-bill-cancel', component: AgentBillCancelComponent },
+  { path: 'agent-bill-reprint', component: AgentBillReprintComponent },
+  { path: 'agent-bill-search-own', component: AgentBillSearchOwnComponent },
+  { path: 'agent-channel-bookings', component: AgentChannelBookingsComponent },
+  { path: 'agent-channel-bookings-print', component: AgentChannelBookingsPrintComponent },
+  { path: 'agent-referece-book', component: AgentRefereceBookComponent },
+  { path: 'ai-chat', component: AiChatComponent },
+  { path: 'all-audit-events', component: AllAuditEventsComponent },
+  { path: 'all-bills', component: AllBillsComponent },
+  { path: 'all-cashier-shifts', component: AllCashierShiftsComponent },
+  { path: 'all-cashier-summary', component: AllCashierSummaryComponent },
+  { path: 'all-cashier-summary-preview', component: AllCashierSummaryPreviewComponent },
+  { path: 'all-cashier-summary-print', component: AllCashierSummaryPrintComponent },
+  { path: 'all-department-sale-report', component: AllDepartmentSaleReportComponent },
+  { path: 'all-doctor-channel', component: AllDoctorChannelComponent },
+  { path: 'all-drawers', component: AllDrawersComponent },
+  { path: 'all-financial-transaction-summary', component: AllFinancialTransactionSummaryComponent },
+  { path: 'all-financial-transaction-summary-by-user', component: AllFinancialTransactionSummaryByUserComponent },
+  { path: 'all-item-movement-summary', component: AllItemMovementSummaryComponent },
+  { path: 'all-payment-by-created-date-discharged-only', component: AllPaymentByCreatedDateDischargedOnlyComponent },
+  { path: 'all-transaction-summery', component: AllTransactionSummeryComponent },
+  { path: 'all-users-drawer-history', component: AllUsersDrawerHistoryComponent },
+  { path: 'alternative-report-selector', component: AlternativeReportSelectorComponent },
+  { path: 'amc-report', component: AmcReportComponent },
+  { path: 'amp-audit-events', component: AmpAuditEventsComponent },
+  { path: 'amp-list', component: AmpListComponent },
+  { path: 'amp-multiple', component: AmpMultipleComponent },
+  { path: 'ampp', component: AmppComponent },
+  { path: 'ampp-audit-events', component: AmppAuditEventsComponent },
+  { path: 'ampp-list', component: AmppListComponent },
+  { path: 'ampp-multiple', component: AmppMultipleComponent },
+  { path: 'amps', component: AmpsComponent },
+  { path: 'analytics-bill-fees', component: AnalyticsBillFeesComponent },
+  { path: 'analytics-common-filters', component: AnalyticsCommonFiltersComponent },
+  { path: 'analytics-day-end-summery', component: AnalyticsDayEndSummeryComponent },
+  { path: 'analytics-income-breakdown-by-category', component: AnalyticsIncomeBreakdownByCategoryComponent },
+  { path: 'analytics-opd-index', component: AnalyticsOpdIndexComponent },
+  { path: 'analytics-patient-investigations', component: AnalyticsPatientInvestigationsComponent },
+  { path: 'analytics-payments', component: AnalyticsPaymentsComponent },
+  { path: 'analytics-shift-end-summary-breakdown', component: AnalyticsShiftEndSummaryBreakdownComponent },
+  { path: 'analyzer-test', component: AnalyzerTestComponent },
+  { path: 'annual-test-statistics', component: AnnualTestStatisticsComponent },
+  { path: 'appointment-admit', component: AppointmentAdmitComponent },
+  { path: 'appointment-deposit-conversion', component: AppointmentDepositConversionComponent },
+  { path: 'appointment-management', component: AppointmentManagementComponent },
+  { path: 'appointment-schedule-date-overrides', component: AppointmentScheduleDateOverridesComponent },
+  { path: 'appointment-schedule-templates', component: AppointmentScheduleTemplatesComponent },
+  { path: 'approve-bill-for-payment', component: ApproveBillForPaymentComponent },
+  { path: 'approve-supplier-payment', component: ApproveSupplierPaymentComponent },
+  { path: 'archive-item-batch', component: ArchiveItemBatchComponent },
+  { path: 'archive-stock-history', component: ArchiveStockHistoryComponent },
+  { path: 'area', component: AreaComponent },
+  { path: 'assest-amc-expiry-report', component: AssestAmcExpiryReportComponent },
+  { path: 'assest-transfer-report', component: AssestTransferReportComponent },
+  { path: 'asset-category-create', component: AssetCategoryCreateComponent },
+  { path: 'asset-category-edit', component: AssetCategoryEditComponent },
+  { path: 'asset-category-list', component: AssetCategoryListComponent },
+  { path: 'asset-category-view', component: AssetCategoryViewComponent },
+  { path: 'asset-grn-report', component: AssetGrnReportComponent },
+  { path: 'asset-register', component: AssetRegisterComponent },
+  { path: 'asset-warranty-expire-report', component: AssetWarrantyExpireReportComponent },
+  { path: 'assign-fee-lists-to-collecting-centres', component: AssignFeeListsToCollectingCentresComponent },
+  { path: 'atc', component: AtcComponent },
+  { path: 'atc-multiple', component: AtcMultipleComponent },
+  { path: 'atm', component: AtmComponent },
+  { path: 'atm-audit-events', component: AtmAuditEventsComponent },
+  { path: 'atm-dto', component: AtmDtoComponent },
+  { path: 'atm-list', component: AtmListComponent },
+  { path: 'atm-multiple', component: AtmMultipleComponent },
+  { path: 'atms', component: AtmsComponent },
+  { path: 'attendance-report', component: AttendanceReportComponent },
+  { path: 'audit-event-list', component: AuditEventListComponent },
+  { path: 'auto-ordering-by-all-items', component: AutoOrderingByAllItemsComponent },
+  { path: 'auto-ordering-by-distributor', component: AutoOrderingByDistributorComponent },
+  { path: 'auto-ordering-by-items-below-rol', component: AutoOrderingByItemsBelowRolComponent },
+  { path: 'auto-ordering-by-selected-items', component: AutoOrderingBySelectedItemsComponent },
+  { path: 'bank-account', component: BankAccountComponent },
+  { path: 'banking-branch', component: BankingBranchComponent },
+  { path: 'batch-bill-cancel', component: BatchBillCancelComponent },
+  { path: 'batch-bill-list', component: BatchBillListComponent },
+  { path: 'bed-occupency-dashboard', component: BedOccupencyDashboardComponent },
+  { path: 'before-stock-taking', component: BeforeStockTakingComponent },
+  { path: 'before-stock-taking-print', component: BeforeStockTakingPrintComponent },
+  { path: 'bht-bill-cancel', component: BhtBillCancelComponent },
+  { path: 'bht-deposit-by-created-date-all', component: BhtDepositByCreatedDateAllComponent },
+  { path: 'bht-deposit-by-created-date-discharged', component: BhtDepositByCreatedDateDischargedComponent },
+  { path: 'bht-deposit-by-created-date-discharged-above', component: BhtDepositByCreatedDateDischargedAboveComponent },
+  { path: 'bht-deposit-by-created-date-discharged-all', component: BhtDepositByCreatedDateDischargedAllComponent },
+  { path: 'bht-deposit-by-created-date-not-discharge', component: BhtDepositByCreatedDateNotDischargeComponent },
+  { path: 'bht-deposit-by-discharge-date', component: BhtDepositByDischargeDateComponent },
+  { path: 'bht-deposit-by-discharge-date-and-created-date', component: BhtDepositByDischargeDateAndCreatedDateComponent },
+  { path: 'bht-deposit-of-admitted-patient', component: BhtDepositOfAdmittedPatientComponent },
+  { path: 'bht-deposit-of-not-discharged-patient', component: BhtDepositOfNotDischargedPatientComponent },
+  { path: 'bht-deposit-of-not-discharged-patient-by-bht', component: BhtDepositOfNotDischargedPatientByBhtComponent },
+  { path: 'bht-issue', component: BhtIssueComponent },
+  { path: 'bht-issue-print', component: BhtIssuePrintComponent },
+  { path: 'bht-lab-investigation-list', component: BhtLabInvestigationListComponent },
+  { path: 'bht-summery-letter', component: BhtSummeryLetterComponent },
+  { path: 'bill-admin', component: BillAdminComponent },
+  { path: 'bill-all-view', component: BillAllViewComponent },
+  { path: 'bill-cancel-request-approvel', component: BillCancelRequestApprovelComponent },
+  { path: 'bill-cancel-request-cancel', component: BillCancelRequestCancelComponent },
+  { path: 'bill-change-from-institution', component: BillChangeFromInstitutionComponent },
+  { path: 'bill-contact-numbers-1', component: BillContactNumbers1Component },
+  { path: 'bill-count-list', component: BillCountListComponent },
+  { path: 'bill-dealor', component: BillDealorComponent },
+  { path: 'bill-dealor-all', component: BillDealorAllComponent },
+  { path: 'bill-deptid-editor', component: BillDeptidEditorComponent },
+  { path: 'bill-expenses', component: BillExpensesComponent },
+  { path: 'bill-item-list', component: BillItemListComponent },
+  { path: 'bill-item-list-print', component: BillItemListPrintComponent },
+  { path: 'bill-item-report', component: BillItemReportComponent },
+  { path: 'bill-item-report-print', component: BillItemReportPrintComponent },
+  { path: 'bill-items', component: BillItemsComponent },
+  { path: 'bill-payment-opd', component: BillPaymentOpdComponent },
+  { path: 'bill-payments', component: BillPaymentsComponent },
+  { path: 'bill-print-advance', component: BillPrintAdvanceComponent },
+  { path: 'bill-return-print', component: BillReturnPrintComponent },
+  { path: 'bill-summery', component: BillSummeryComponent },
+  { path: 'bill-summery-1', component: BillSummery1Component },
+  { path: 'bill-type-income', component: BillTypeIncomeComponent },
+  { path: 'bill-type-summery', component: BillTypeSummeryComponent },
+  { path: 'bill-types', component: BillTypesComponent },
+  { path: 'bill-view', component: BillViewComponent },
+  { path: 'bill-wise-item-movement-report', component: BillWiseItemMovementReportComponent },
+  { path: 'billfee-type-summery', component: BillfeeTypeSummeryComponent },
+  { path: 'bills-by-item-category', component: BillsByItemCategoryComponent },
+  { path: 'bills-dto', component: BillsDtoComponent },
+  { path: 'bills-with-errors', component: BillsWithErrorsComponent },
+  { path: 'bin-card', component: BinCardComponent },
+  { path: 'bin-card-batch', component: BinCardBatchComponent },
+  { path: 'bin-card-dto', component: BinCardDtoComponent },
+  { path: 'bin-card-item', component: BinCardItemComponent },
+  { path: 'bulk-hospital-fee-edit', component: BulkHospitalFeeEditComponent },
+  { path: 'bulk-update-items-fees', component: BulkUpdateItemsFeesComponent },
+  { path: 'calculation', component: CalculationComponent },
+  { path: 'calendar', component: CalendarComponent },
+  { path: 'cancel-bill-dealor', component: CancelBillDealorComponent },
+  { path: 'cancellation-bills', component: CancellationBillsComponent },
+  { path: 'cancelled-opd-batch-bill', component: CancelledOpdBatchBillComponent },
+  { path: 'cancelled-opd-bill', component: CancelledOpdBillComponent },
+  { path: 'capture-component', component: CaptureComponentComponent },
+  { path: 'capture-components', component: CaptureComponentsComponent },
+];
+
+const routesPart2: Routes = [
+  { path: 'card-payments', component: CardPaymentsComponent },
+  { path: 'cash-book-entry', component: CashBookEntryComponent },
+  { path: 'cash-book-summery-department', component: CashBookSummeryDepartmentComponent },
+  { path: 'cash-book-summery-institution', component: CashBookSummeryInstitutionComponent },
+  { path: 'cash-book-summery-site', component: CashBookSummerySiteComponent },
+  { path: 'cash-in-cancel', component: CashInCancelComponent },
+  { path: 'cash-in-out-ledger', component: CashInOutLedgerComponent },
+  { path: 'cash-in-reprint', component: CashInReprintComponent },
+  { path: 'cash-inward-access', component: CashInwardAccessComponent },
+  { path: 'cash-inward-access-age', component: CashInwardAccessAgeComponent },
+  { path: 'cash-inward-excess', component: CashInwardExcessComponent },
+  { path: 'cash-inward-excess-age', component: CashInwardExcessAgeComponent },
+  { path: 'cash-out-cancel', component: CashOutCancelComponent },
+  { path: 'cash-out-reprint', component: CashOutReprintComponent },
+  { path: 'cash-transaction-administration', component: CashTransactionAdministrationComponent },
+  { path: 'cash-transaction-drawer', component: CashTransactionDrawerComponent },
+  { path: 'cash-transaction-report', component: CashTransactionReportComponent },
+  { path: 'cashier-cashier-summary', component: CashierCashierSummaryComponent },
+  { path: 'cashier-detailed', component: CashierDetailedComponent },
+  { path: 'cashier-drawer-entry-history', component: CashierDrawerEntryHistoryComponent },
+  { path: 'cashier-income-bill', component: CashierIncomeBillComponent },
+  { path: 'cashier-reports-cashier-summary', component: CashierReportsCashierSummaryComponent },
+  { path: 'cashier-reports-shift-end-cash-in-hand-print', component: CashierReportsShiftEndCashInHandPrintComponent },
+  { path: 'cashier-shift-bill-search', component: CashierShiftBillSearchComponent },
+  { path: 'cashier-shift-end-cash-in-hand-print', component: CashierShiftEndCashInHandPrintComponent },
+  { path: 'cashier-shift-end-summary-breakdown', component: CashierShiftEndSummaryBreakdownComponent },
+  { path: 'category-list', component: CategoryListComponent },
+  { path: 'category-session-counts', component: CategorySessionCountsComponent },
+  { path: 'cbss', component: CbssComponent },
+  { path: 'cc-bill-cancel-request', component: CcBillCancelRequestComponent },
+  { path: 'cc-bill-cancel-request-approvel', component: CcBillCancelRequestApprovelComponent },
+  { path: 'cc-bill-cancellation-request-cancel', component: CcBillCancellationRequestCancelComponent },
+  { path: 'cc-bill-item-list', component: CcBillItemListComponent },
+  { path: 'cc-bill-reprint-view', component: CcBillReprintViewComponent },
+  { path: 'cc-bill-return-print', component: CcBillReturnPrintComponent },
+  { path: 'cc-book-edit-history', component: CcBookEditHistoryComponent },
+  { path: 'cc-deposit-bill-admin', component: CcDepositBillAdminComponent },
+  { path: 'cc-deposit-bill-reprint', component: CcDepositBillReprintComponent },
+  { path: 'cc-investigation-list', component: CcInvestigationListComponent },
+  { path: 'cc-original-bill-reprint', component: CcOriginalBillReprintComponent },
+  { path: 'cc-payment-cancel', component: CcPaymentCancelComponent },
+  { path: 'cc-referece-book', component: CcRefereceBookComponent },
+  { path: 'cc-repayment-bill-reprint', component: CcRepaymentBillReprintComponent },
+  { path: 'cc-self-about', component: CcSelfAboutComponent },
+  { path: 'cc-self-authenticator', component: CcSelfAuthenticatorComponent },
+  { path: 'cc-self-bill', component: CcSelfBillComponent },
+  { path: 'cc-self-bill-cancel', component: CcSelfBillCancelComponent },
+  { path: 'cc-self-bill-original-print', component: CcSelfBillOriginalPrintComponent },
+  { path: 'cc-self-bill-print', component: CcSelfBillPrintComponent },
+  { path: 'cc-self-bill-refund', component: CcSelfBillRefundComponent },
+  { path: 'cc-self-bill-reprint', component: CcSelfBillReprintComponent },
+  { path: 'cc-self-change-password', component: CcSelfChangePasswordComponent },
+  { path: 'cc-self-index', component: CcSelfIndexComponent },
+  { path: 'cc-self-receipt-report', component: CcSelfReceiptReportComponent },
+  { path: 'cc-self-receipt-report-print', component: CcSelfReceiptReportPrintComponent },
+  { path: 'cc-self-report-print', component: CcSelfReportPrintComponent },
+  { path: 'cc-self-reports', component: CcSelfReportsComponent },
+  { path: 'cc-self-sample-management', component: CcSelfSampleManagementComponent },
+  { path: 'cc-self-search-bills', component: CcSelfSearchBillsComponent },
+  { path: 'cc-self-statement', component: CcSelfStatementComponent },
+  { path: 'cc-self-unauthorized', component: CcSelfUnauthorizedComponent },
+  { path: 'cc-self-upload-report-print', component: CcSelfUploadReportPrintComponent },
+  { path: 'cc-update-credit-limit', component: CcUpdateCreditLimitComponent },
+  { path: 'change-categories', component: ChangeCategoriesComponent },
+  { path: 'change-membership', component: ChangeMembershipComponent },
+  { path: 'channel-absent-view-today', component: ChannelAbsentViewTodayComponent },
+  { path: 'channel-agent-credit-bulk-update', component: ChannelAgentCreditBulkUpdateComponent },
+  { path: 'channel-agent-referece-book', component: ChannelAgentRefereceBookComponent },
+  { path: 'channel-all-doctor-bookings', component: ChannelAllDoctorBookingsComponent },
+  { path: 'channel-all-doctor-bookings-print', component: ChannelAllDoctorBookingsPrintComponent },
+  { path: 'channel-all-doctor-channel', component: ChannelAllDoctorChannelComponent },
+  { path: 'channel-bill-search', component: ChannelBillSearchComponent },
+  { path: 'channel-bill-session-transfer', component: ChannelBillSessionTransferComponent },
+  { path: 'channel-booked-list', component: ChannelBookedListComponent },
+  { path: 'channel-booking', component: ChannelBookingComponent },
+  { path: 'channel-booking-by-date', component: ChannelBookingByDateComponent },
+  { path: 'channel-booking-by-month', component: ChannelBookingByMonthComponent },
+  { path: 'channel-booking-editing-appoinment-count', component: ChannelBookingEditingAppoinmentCountComponent },
+  { path: 'channel-booking-online-success', component: ChannelBookingOnlineSuccessComponent },
+  { path: 'channel-booking-past', component: ChannelBookingPastComponent },
+  { path: 'channel-booking-past-old', component: ChannelBookingPastOldComponent },
+  { path: 'channel-booking-user-performance', component: ChannelBookingUserPerformanceComponent },
+  { path: 'channel-cancel-view-today', component: ChannelCancelViewTodayComponent },
+  { path: 'channel-card-income-print', component: ChannelCardIncomePrintComponent },
+  { path: 'channel-card-summery-report', component: ChannelCardSummeryReportComponent },
+  { path: 'channel-channel-doctor-view', component: ChannelChannelDoctorViewComponent },
+  { path: 'channel-channel-nurse-view', component: ChannelChannelNurseViewComponent },
+  { path: 'channel-channel-patient-view-today', component: ChannelChannelPatientViewTodayComponent },
+  { path: 'channel-channel-scheduling-index', component: ChannelChannelSchedulingIndexComponent },
+  { path: 'channel-channel-user-view', component: ChannelChannelUserViewComponent },
+  { path: 'channel-channel-views-index', component: ChannelChannelViewsIndexComponent },
+  { path: 'channel-credit-note-bill', component: ChannelCreditNoteBillComponent },
+  { path: 'channel-credit-note-bill-cancel', component: ChannelCreditNoteBillCancelComponent },
+  { path: 'channel-credit-note-bill-reprint', component: ChannelCreditNoteBillReprintComponent },
+  { path: 'channel-credit-note-bill-search-own', component: ChannelCreditNoteBillSearchOwnComponent },
+  { path: 'channel-debit-note-bill', component: ChannelDebitNoteBillComponent },
+  { path: 'channel-debit-note-bill-cancel', component: ChannelDebitNoteBillCancelComponent },
+  { path: 'channel-debit-note-bill-reprint', component: ChannelDebitNoteBillReprintComponent },
+  { path: 'channel-debit-note-bill-search-own', component: ChannelDebitNoteBillSearchOwnComponent },
+  { path: 'channel-display', component: ChannelDisplayComponent },
+  { path: 'channel-doctor', component: ChannelDoctorComponent },
+  { path: 'channel-doctor-leave', component: ChannelDoctorLeaveComponent },
+  { path: 'channel-doctor-leave-by-date', component: ChannelDoctorLeaveByDateComponent },
+  { path: 'channel-doctor-leave-by-service-session', component: ChannelDoctorLeaveByServiceSessionComponent },
+  { path: 'channel-doctor-session-report', component: ChannelDoctorSessionReportComponent },
+  { path: 'channel-doctor-view-past', component: ChannelDoctorViewPastComponent },
+  { path: 'channel-doctor-view-today', component: ChannelDoctorViewTodayComponent },
+  { path: 'channel-doctor-view-today-1', component: ChannelDoctorViewToday1Component },
+  { path: 'channel-doctor-view-today-all', component: ChannelDoctorViewTodayAllComponent },
+  { path: 'channel-doctor-view-today-all-1', component: ChannelDoctorViewTodayAll1Component },
+  { path: 'channel-expenses-bill', component: ChannelExpensesBillComponent },
+  { path: 'channel-expenses-bill-cancel', component: ChannelExpensesBillCancelComponent },
+  { path: 'channel-expenses-bill-reprint', component: ChannelExpensesBillReprintComponent },
+  { path: 'channel-expenses-bill-search-own', component: ChannelExpensesBillSearchOwnComponent },
+  { path: 'channel-fee', component: ChannelFeeComponent },
+  { path: 'channel-fee-change', component: ChannelFeeChangeComponent },
+  { path: 'channel-income', component: ChannelIncomeComponent },
+  { path: 'channel-income-bill', component: ChannelIncomeBillComponent },
+  { path: 'channel-income-bill-cancel', component: ChannelIncomeBillCancelComponent },
+  { path: 'channel-income-bill-print', component: ChannelIncomeBillPrintComponent },
+  { path: 'channel-income-bill-reprint', component: ChannelIncomeBillReprintComponent },
+  { path: 'channel-income-bill-search-own', component: ChannelIncomeBillSearchOwnComponent },
+  { path: 'channel-institutions', component: ChannelInstitutionsComponent },
+  { path: 'channel-institutions-udate-credit-limit', component: ChannelInstitutionsUdateCreditLimitComponent },
+  { path: 'channel-list', component: ChannelListComponent },
+  { path: 'channel-nurse-view-with-items', component: ChannelNurseViewWithItemsComponent },
+  { path: 'channel-payment-agency-bill-search', component: ChannelPaymentAgencyBillSearchComponent },
+  { path: 'channel-payment-agent-bill', component: ChannelPaymentAgentBillComponent },
+  { path: 'channel-payment-bill-reprint', component: ChannelPaymentBillReprintComponent },
+  { path: 'channel-payment-bill-search', component: ChannelPaymentBillSearchComponent },
+  { path: 'channel-payment-report', component: ChannelPaymentReportComponent },
+  { path: 'channel-payment-report-by-date', component: ChannelPaymentReportByDateComponent },
+  { path: 'channel-payment-report-by-session', component: ChannelPaymentReportBySessionComponent },
+  { path: 'channel-payment-session', component: ChannelPaymentSessionComponent },
+  { path: 'channel-payment-session-by-dates', component: ChannelPaymentSessionByDatesComponent },
+  { path: 'channel-payment-staff-bill', component: ChannelPaymentStaffBillComponent },
+  { path: 'channel-payment-staff-bill-cancel', component: ChannelPaymentStaffBillCancelComponent },
+  { path: 'channel-payments-due-agent', component: ChannelPaymentsDueAgentComponent },
+  { path: 'channel-payments-due-search', component: ChannelPaymentsDueSearchComponent },
+  { path: 'channel-phone-view', component: ChannelPhoneViewComponent },
+  { path: 'channel-queue', component: ChannelQueueComponent },
+  { path: 'channel-queue-display', component: ChannelQueueDisplayComponent },
+  { path: 'channel-queue-session', component: ChannelQueueSessionComponent },
+  { path: 'channel-report-absent-patients', component: ChannelReportAbsentPatientsComponent },
+  { path: 'channel-report-absent-patients-print', component: ChannelReportAbsentPatientsPrintComponent },
+  { path: 'channel-report-agent-balance', component: ChannelReportAgentBalanceComponent },
+  { path: 'channel-report-agent-channels', component: ChannelReportAgentChannelsComponent },
+  { path: 'channel-report-agent-details', component: ChannelReportAgentDetailsComponent },
+  { path: 'channel-report-agent-history', component: ChannelReportAgentHistoryComponent },
+  { path: 'channel-report-agent-history-1', component: ChannelReportAgentHistory1Component },
+  { path: 'channel-report-agent-history-2', component: ChannelReportAgentHistory2Component },
+  { path: 'channel-report-agent-payment-bill', component: ChannelReportAgentPaymentBillComponent },
+  { path: 'channel-report-agent-referece-book', component: ChannelReportAgentRefereceBookComponent },
+  { path: 'channel-report-agent-referece-book-1', component: ChannelReportAgentRefereceBook1Component },
+  { path: 'channel-report-agent-referece-book-bulk-delete', component: ChannelReportAgentRefereceBookBulkDeleteComponent },
+  { path: 'channel-report-agent-wise-channel-total', component: ChannelReportAgentWiseChannelTotalComponent },
+  { path: 'channel-report-agent-wise-channel-total-summery', component: ChannelReportAgentWiseChannelTotalSummeryComponent },
+  { path: 'channel-report-all-bills', component: ChannelReportAllBillsComponent },
+  { path: 'channel-report-all-bills-for-vat', component: ChannelReportAllBillsForVatComponent },
+  { path: 'channel-report-all-bills-for-vat-1', component: ChannelReportAllBillsForVat1Component },
+  { path: 'channel-report-all-booking', component: ChannelReportAllBookingComponent },
+  { path: 'channel-report-all-booking-special', component: ChannelReportAllBookingSpecialComponent },
+  { path: 'channel-report-area-with-count', component: ChannelReportAreaWithCountComponent },
+  { path: 'channel-report-bill-session-1', component: ChannelReportBillSession1Component },
+  { path: 'channel-report-by-bill-class', component: ChannelReportByBillClassComponent },
+  { path: 'channel-report-by-bill-class-all', component: ChannelReportByBillClassAllComponent },
+  { path: 'channel-report-by-bill-class-by-user', component: ChannelReportByBillClassByUserComponent },
+  { path: 'channel-report-by-bill-class-by-user-by-payment-methord', component: ChannelReportByBillClassByUserByPaymentMethordComponent },
+  { path: 'channel-report-by-consultant', component: ChannelReportByConsultantComponent },
+  { path: 'channel-report-by-counts-for-doctors-daily', component: ChannelReportByCountsForDoctorsDailyComponent },
+  { path: 'channel-report-by-counts-for-doctors-ordered', component: ChannelReportByCountsForDoctorsOrderedComponent },
+  { path: 'channel-report-by-fee', component: ChannelReportByFeeComponent },
+  { path: 'channel-report-by-fee-1', component: ChannelReportByFee1Component },
+  { path: 'channel-report-cashier-all-summery', component: ChannelReportCashierAllSummeryComponent },
+  { path: 'channel-report-cashier-summery', component: ChannelReportCashierSummeryComponent },
+  { path: 'channel-report-cashier-summery-all', component: ChannelReportCashierSummeryAllComponent },
+  { path: 'channel-report-cashier-summery-all-total-only', component: ChannelReportCashierSummeryAllTotalOnlyComponent },
+  { path: 'channel-report-cashier-summery-by-user', component: ChannelReportCashierSummeryByUserComponent },
+  { path: 'channel-report-cashier-summery-date', component: ChannelReportCashierSummeryDateComponent },
+  { path: 'channel-report-cashier-summery-date-created', component: ChannelReportCashierSummeryDateCreatedComponent },
+  { path: 'channel-report-cashier-summery-date-created-summery', component: ChannelReportCashierSummeryDateCreatedSummeryComponent },
+  { path: 'channel-report-channel-shedule', component: ChannelReportChannelSheduleComponent },
+  { path: 'channel-report-channel-shedule-sumery', component: ChannelReportChannelSheduleSumeryComponent },
+  { path: 'channel-report-consultant-month-count', component: ChannelReportConsultantMonthCountComponent },
+  { path: 'channel-report-consultant-month-count-1', component: ChannelReportConsultantMonthCount1Component },
+  { path: 'channel-report-daily-channel-and-scan-count-bar-chart', component: ChannelReportDailyChannelAndScanCountBarChartComponent },
+  { path: 'channel-report-department-wise-bills', component: ChannelReportDepartmentWiseBillsComponent },
+  { path: 'channel-report-doctor-leave', component: ChannelReportDoctorLeaveComponent },
+  { path: 'channel-report-investigation-summery-by-feetype', component: ChannelReportInvestigationSummeryByFeetypeComponent },
+  { path: 'channel-report-monthly-all-vat', component: ChannelReportMonthlyAllVatComponent },
+  { path: 'channel-report-patient-count', component: ChannelReportPatientCountComponent },
+  { path: 'channel-report-patient-count-income', component: ChannelReportPatientCountIncomeComponent },
+  { path: 'channel-report-patient-count-income-with-doc', component: ChannelReportPatientCountIncomeWithDocComponent },
+  { path: 'channel-report-scan-channel-count', component: ChannelReportScanChannelCountComponent },
+  { path: 'channel-report-speciality-wise', component: ChannelReportSpecialityWiseComponent },
+  { path: 'channel-report-specility-month-count', component: ChannelReportSpecilityMonthCountComponent },
+  { path: 'channel-report-staff-booking-detail', component: ChannelReportStaffBookingDetailComponent },
+  { path: 'channel-report-staff-booking-summery', component: ChannelReportStaffBookingSummeryComponent },
+  { path: 'channel-report-staff-wise-patient-count', component: ChannelReportStaffWisePatientCountComponent },
+  { path: 'channel-reports', component: ChannelReportsComponent },
+  { path: 'channel-reports-index', component: ChannelReportsIndexComponent },
+  { path: 'channel-scanning-income-print', component: ChannelScanningIncomePrintComponent },
+  { path: 'channel-scheduling-appointment-activity-management', component: ChannelSchedulingAppointmentActivityManagementComponent },
+  { path: 'channel-session-activities', component: ChannelSessionActivitiesComponent },
+  { path: 'channel-session-view', component: ChannelSessionViewComponent },
+  { path: 'channel-shedule', component: ChannelSheduleComponent },
+  { path: 'channel-unpaid-report', component: ChannelUnpaidReportComponent },
+  { path: 'channel-user-wise-summery', component: ChannelUserWiseSummeryComponent },
+  { path: 'channel-views-channel-doctor-view', component: ChannelViewsChannelDoctorViewComponent },
+  { path: 'channel-views-channel-nurse-view', component: ChannelViewsChannelNurseViewComponent },
+  { path: 'channel-views-channel-patient-view-today', component: ChannelViewsChannelPatientViewTodayComponent },
+  { path: 'channel-views-channel-user-view', component: ChannelViewsChannelUserViewComponent },
+  { path: 'channelling', component: ChannellingComponent },
+  { path: 'channelling-payment-fee-list', component: ChannellingPaymentFeeListComponent },
+  { path: 'channelling-payment-list', component: ChannellingPaymentListComponent },
+  { path: 'chart', component: ChartComponent, title: 'Facelet Title' },
+  { path: 'check-sms', component: CheckSmsComponent },
+  { path: 'check-supplier-payment', component: CheckSupplierPaymentComponent },
+  { path: 'cheque-print', component: ChequePrintComponent },
+  { path: 'client-list', component: ClientListComponent },
+  { path: 'client-portal-home', component: ClientPortalHomeComponent, title: 'Client Portal - Home' },
+  { path: 'client-portal-login', component: ClientPortalLoginComponent, title: 'Client Portal Login' },
+  { path: 'clinic-appointment-activity-management', component: ClinicAppointmentActivityManagementComponent },
+  { path: 'clinic-reports', component: ClinicReportsComponent },
+  { path: 'clinic-shedule', component: ClinicSheduleComponent },
+  { path: 'clinical-administration', component: ClinicalAdministrationComponent },
+  { path: 'clinical-data', component: ClinicalDataComponent },
+  { path: 'clinical-data-diagnosis-card', component: ClinicalDataDiagnosisCardComponent },
+  { path: 'clinical-data-images', component: ClinicalDataImagesComponent },
+  { path: 'clinical-data-investigations', component: ClinicalDataInvestigationsComponent },
+  { path: 'clinical-diagnosis', component: ClinicalDiagnosisComponent },
+  { path: 'clinical-entities', component: ClinicalEntitiesComponent },
+  { path: 'clinical-favourite-diagnosis', component: ClinicalFavouriteDiagnosisComponent },
+  { path: 'clinical-favourite-item', component: ClinicalFavouriteItemComponent },
+  { path: 'clinical-favourite-item-by-age', component: ClinicalFavouriteItemByAgeComponent },
+  { path: 'clinical-favourite-item-by-weight', component: ClinicalFavouriteItemByWeightComponent },
+  { path: 'clinical-finding-item', component: ClinicalFindingItemComponent },
+  { path: 'clinical-investigations', component: ClinicalInvestigationsComponent },
+  { path: 'clinical-new-opd-visit', component: ClinicalNewOpdVisitComponent },
+  { path: 'clinical-pharmacy-sale', component: ClinicalPharmacySaleComponent },
+  { path: 'clinical-print-barcode', component: ClinicalPrintBarcodeComponent },
+  { path: 'clinical-procedures', component: ClinicalProceduresComponent },
+  { path: 'clinical-queue', component: ClinicalQueueComponent },
+  { path: 'clinical-reports-all-opd-visits', component: ClinicalReportsAllOpdVisitsComponent },
+  { path: 'clinical-reports-index', component: ClinicalReportsIndexComponent },
+  { path: 'clinical-result-values', component: ClinicalResultValuesComponent },
+  { path: 'clinical-signs', component: ClinicalSignsComponent },
+  { path: 'clinical-symptoms', component: ClinicalSymptomsComponent },
+  { path: 'clinical-treatment', component: ClinicalTreatmentComponent },
+  { path: 'clinical-vocabulary', component: ClinicalVocabularyComponent },
+];
+
+const routesPart3: Routes = [
+  { path: 'closing-stock-report', component: ClosingStockReportComponent },
+  { path: 'closing-stock-report-legacy', component: ClosingStockReportLegacyComponent },
+  { path: 'closing-stock-report-print', component: ClosingStockReportPrintComponent },
+  { path: 'collecting-bill-search-all', component: CollectingBillSearchAllComponent },
+  { path: 'collecting-billitem-search-all', component: CollectingBillitemSearchAllComponent },
+  { path: 'collecting-center-credit-note-bill', component: CollectingCenterCreditNoteBillComponent },
+  { path: 'collecting-center-credit-note-bill-cancel', component: CollectingCenterCreditNoteBillCancelComponent },
+  { path: 'collecting-center-credit-note-bill-reprint', component: CollectingCenterCreditNoteBillReprintComponent },
+  { path: 'collecting-center-credit-note-bill-search-own', component: CollectingCenterCreditNoteBillSearchOwnComponent },
+  { path: 'collecting-center-debit-note-bill', component: CollectingCenterDebitNoteBillComponent },
+  { path: 'collecting-center-debit-note-bill-cancel', component: CollectingCenterDebitNoteBillCancelComponent },
+  { path: 'collecting-center-debit-note-bill-reprint', component: CollectingCenterDebitNoteBillReprintComponent },
+  { path: 'collecting-center-note-bill-search-own', component: CollectingCenterNoteBillSearchOwnComponent },
+  { path: 'collecting-center-report-history-1', component: CollectingCenterReportHistory1Component },
+  { path: 'collecting-centre', component: CollectingCentreComponent },
+  { path: 'collecting-centre-bill-cancel', component: CollectingCentreBillCancelComponent },
+  { path: 'collecting-centre-bill-print', component: CollectingCentreBillPrintComponent },
+  { path: 'collecting-centre-bill-refund', component: CollectingCentreBillRefundComponent },
+  { path: 'collecting-centre-bill-reprint', component: CollectingCentreBillReprintComponent },
+  { path: 'collecting-centre-bill-return', component: CollectingCentreBillReturnComponent },
+  { path: 'collecting-centre-bill-search-own', component: CollectingCentreBillSearchOwnComponent },
+  { path: 'collecting-centre-cc-statement', component: CollectingCentreCcStatementComponent },
+  { path: 'collecting-centre-courier-index', component: CollectingCentreCourierIndexComponent },
+  { path: 'collecting-centre-deposit-bill', component: CollectingCentreDepositBillComponent },
+  { path: 'collecting-centre-price-list-upload', component: CollectingCentrePriceListUploadComponent },
+  { path: 'collecting-centre-repayment-bill-search', component: CollectingCentreRepaymentBillSearchComponent },
+  { path: 'collecting-centre-report-agent-history', component: CollectingCentreReportAgentHistoryComponent },
+  { path: 'collecting-centre-search-bill-own', component: CollectingCentreSearchBillOwnComponent },
+  { path: 'collecting-centre-special-fee-upload', component: CollectingCentreSpecialFeeUploadComponent },
+  { path: 'collecting-centre-upload', component: CollectingCentreUploadComponent },
+  { path: 'collecting-centre-view-cc-bill-cancellation-view', component: CollectingCentreViewCcBillCancellationViewComponent },
+  { path: 'collecting-centre-view-cc-bill-refund-view', component: CollectingCentreViewCcBillRefundViewComponent },
+  { path: 'collecting-centre-view-cc-bill-view', component: CollectingCentreViewCcBillViewComponent },
+  { path: 'collecting-centre-view-cc-credit-note-cancellation-view', component: CollectingCentreViewCcCreditNoteCancellationViewComponent },
+  { path: 'collecting-centre-view-cc-credit-note-view', component: CollectingCentreViewCcCreditNoteViewComponent },
+  { path: 'collecting-centre-view-cc-debit-note-cancellation-view', component: CollectingCentreViewCcDebitNoteCancellationViewComponent },
+  { path: 'collecting-centre-view-cc-debit-note-view', component: CollectingCentreViewCcDebitNoteViewComponent },
+  { path: 'collecting-centre-view-cc-payment-cancellation-bill-view', component: CollectingCentreViewCcPaymentCancellationBillViewComponent },
+  { path: 'collecting-centre-view-cc-payment-made-bill-view', component: CollectingCentreViewCcPaymentMadeBillViewComponent },
+  { path: 'collecting-centre-view-cc-payment-made-cancellation-bill-view', component: CollectingCentreViewCcPaymentMadeCancellationBillViewComponent },
+  { path: 'collecting-centre-view-cc-payment-received-bill-view', component: CollectingCentreViewCcPaymentReceivedBillViewComponent },
+  { path: 'collection-center-balance-report', component: CollectionCenterBalanceReportComponent },
+  { path: 'collection-center-balance-report-view', component: CollectionCenterBalanceReportViewComponent },
+  { path: 'collection-center-bill-wise-detail-report', component: CollectionCenterBillWiseDetailReportComponent },
+  { path: 'collection-center-bill-wise-detail-report-print', component: CollectionCenterBillWiseDetailReportPrintComponent },
+  { path: 'collection-center-book-report', component: CollectionCenterBookReportComponent },
+  { path: 'collection-center-book-report-view', component: CollectionCenterBookReportViewComponent },
+  { path: 'collection-center-book-wise-detail-view', component: CollectionCenterBookWiseDetailViewComponent },
+  { path: 'collection-center-current-balance-report', component: CollectionCenterCurrentBalanceReportComponent },
+  { path: 'collection-center-receipt-report', component: CollectionCenterReceiptReportComponent },
+  { path: 'collection-center-recipt-report-view', component: CollectionCenterReciptReportViewComponent },
+  { path: 'collection-center-recipt-reports', component: CollectionCenterReciptReportsComponent },
+  { path: 'collection-center-recipt-reports-c', component: CollectionCenterReciptReportsCComponent },
+  { path: 'collection-center-report-print', component: CollectionCenterReportPrintComponent },
+  { path: 'collection-center-report-print-view', component: CollectionCenterReportPrintViewComponent },
+  { path: 'collection-center-statement', component: CollectionCenterStatementComponent },
+  { path: 'collection-center-statement-report', component: CollectionCenterStatementReportComponent },
+  { path: 'collection-center-statement-view', component: CollectionCenterStatementViewComponent },
+  { path: 'collection-center-test-wise-count-report', component: CollectionCenterTestWiseCountReportComponent },
+  { path: 'collection-center-wise-income', component: CollectionCenterWiseIncomeComponent },
+  { path: 'collection-center-wise-invoice-list-report', component: CollectionCenterWiseInvoiceListReportComponent },
+  { path: 'collection-center-wise-invoice-list-report-view', component: CollectionCenterWiseInvoiceListReportViewComponent },
+  { path: 'collection-center-wise-summary-report', component: CollectionCenterWiseSummaryReportComponent },
+  { path: 'collection-center-wise-summary-report-view', component: CollectionCenterWiseSummaryReportViewComponent },
+  { path: 'collection-centre-book-wise-detail', component: CollectionCentreBookWiseDetailComponent },
+  { path: 'company-opd-credit-settle-bills', component: CompanyOpdCreditSettleBillsComponent },
+  { path: 'complete-approved-and-settled-supplier-payment', component: CompleteApprovedAndSettledSupplierPaymentComponent },
+  { path: 'complete-bill-payment', component: CompleteBillPaymentComponent },
+  { path: 'config-option-changes', component: ConfigOptionChangesComponent },
+  { path: 'config-option-duplicates', component: ConfigOptionDuplicatesComponent },
+  { path: 'config-option-events', component: ConfigOptionEventsComponent },
+  { path: 'consolidated-income-report', component: ConsolidatedIncomeReportComponent },
+  { path: 'consultant', component: ConsultantComponent },
+  { path: 'consultant-create', component: ConsultantCreateComponent },
+  { path: 'consultant-edit', component: ConsultantEditComponent },
+  { path: 'consultant-list', component: ConsultantListComponent },
+  { path: 'consultant-view', component: ConsultantViewComponent },
+  { path: 'consumable-category-create', component: ConsumableCategoryCreateComponent },
+  { path: 'consumable-category-edit', component: ConsumableCategoryEditComponent },
+  { path: 'consumable-category-list', component: ConsumableCategoryListComponent },
+  { path: 'consumable-category-view', component: ConsumableCategoryViewComponent },
+  { path: 'consumption', component: ConsumptionComponent },
+  { path: 'consumption-dto', component: ConsumptionDtoComponent },
+  { path: 'contact', component: ContactComponent },
+  { path: 'contact-us', component: ContactUsComponent },
+  { path: 'contact-us-2', component: ContactUs2Component },
+  { path: 'contact-us-3', component: ContactUs3Component },
+  { path: 'convert-inward-admission', component: ConvertInwardAdmissionComponent },
+  { path: 'convert-iou-to-cash', component: ConvertIouToCashComponent },
+  { path: 'corporate-membership-new', component: CorporateMembershipNewComponent },
+  { path: 'corporate-membership-search', component: CorporateMembershipSearchComponent },
+  { path: 'cost-of-goods-sold', component: CostOfGoodsSoldComponent },
+  { path: 'cost-of-goods-sold-print', component: CostOfGoodsSoldPrintComponent },
+  { path: 'count-by-machine', component: CountByMachineComponent },
+  { path: 'count-by-machine-and-bill-type', component: CountByMachineAndBillTypeComponent },
+  { path: 'count-by-machine-and-item', component: CountByMachineAndItemComponent },
+  { path: 'courier-collect-samples', component: CourierCollectSamplesComponent },
+  { path: 'courier-lab-report-print', component: CourierLabReportPrintComponent },
+  { path: 'courier-patient-report-print', component: CourierPatientReportPrintComponent },
+  { path: 'courier-report-index', component: CourierReportIndexComponent },
+  { path: 'courier-upload-patient-report-print', component: CourierUploadPatientReportPrintComponent },
+  { path: 'covering-letter-batch', component: CoveringLetterBatchComponent },
+  { path: 'covering-letter-list', component: CoveringLetterListComponent },
+  { path: 'covering-letter-print', component: CoveringLetterPrintComponent },
+  { path: 'create-items-for-new-institution', component: CreateItemsForNewInstitutionComponent },
+  { path: 'credit-bill-all', component: CreditBillAllComponent },
+  { path: 'credit-companies', component: CreditCompaniesComponent },
+  { path: 'credit-company', component: CreditCompanyComponent },
+  { path: 'credit-company-bill-cancel', component: CreditCompanyBillCancelComponent },
+  { path: 'credit-company-bill-item-list', component: CreditCompanyBillItemListComponent },
+  { path: 'credit-company-bill-item-list-print', component: CreditCompanyBillItemListPrintComponent },
+  { path: 'credit-company-bill-opd-combined', component: CreditCompanyBillOpdCombinedComponent },
+  { path: 'credit-company-bill-reprint', component: CreditCompanyBillReprintComponent },
+  { path: 'credit-company-bill-search', component: CreditCompanyBillSearchComponent },
+  { path: 'credit-company-bill-search-bill-items', component: CreditCompanyBillSearchBillItemsComponent },
+  { path: 'credit-company-inward-access', component: CreditCompanyInwardAccessComponent },
+  { path: 'credit-company-inward-access-age', component: CreditCompanyInwardAccessAgeComponent },
+  { path: 'credit-company-inward-excess', component: CreditCompanyInwardExcessComponent },
+  { path: 'credit-company-inward-excess-age', component: CreditCompanyInwardExcessAgeComponent },
+  { path: 'credit-company-opd-access', component: CreditCompanyOpdAccessComponent },
+  { path: 'credit-company-opd-access-age', component: CreditCompanyOpdAccessAgeComponent },
+  { path: 'credit-company-opd-due', component: CreditCompanyOpdDueComponent },
+  { path: 'credit-company-opd-due-age', component: CreditCompanyOpdDueAgeComponent },
+  { path: 'credit-company-opd-due-by-bill-item', component: CreditCompanyOpdDueByBillItemComponent },
+  { path: 'credit-company-opd-due-print', component: CreditCompanyOpdDuePrintComponent },
+  { path: 'credit-company-pay-index', component: CreditCompanyPayIndexComponent },
+  { path: 'credit-company-pharmacy-due', component: CreditCompanyPharmacyDueComponent },
+  { path: 'credit-company-pharmacy-due-age', component: CreditCompanyPharmacyDueAgeComponent },
+  { path: 'credit-company-upload', component: CreditCompanyUploadComponent },
+  { path: 'credit-compnay-bill-inward', component: CreditCompnayBillInwardComponent },
+  { path: 'credit-compnay-bill-inward-all', component: CreditCompnayBillInwardAllComponent },
+  { path: 'credit-compnay-bill-opd', component: CreditCompnayBillOpdComponent },
+  { path: 'credit-compnay-bill-opd-all', component: CreditCompnayBillOpdAllComponent },
+  { path: 'credit-compnay-bill-opd-all-by-voucher', component: CreditCompnayBillOpdAllByVoucherComponent },
+  { path: 'credit-compnay-bill-opd-all-voucher', component: CreditCompnayBillOpdAllVoucherComponent },
+  { path: 'credit-compnay-bill-opd-all-voucher-approve', component: CreditCompnayBillOpdAllVoucherApproveComponent },
+  { path: 'credit-compnay-bill-payment-inward', component: CreditCompnayBillPaymentInwardComponent },
+  { path: 'credit-compnay-bill-pharmacy', component: CreditCompnayBillPharmacyComponent },
+  { path: 'credit-compnay-bill-pharmacy-all', component: CreditCompnayBillPharmacyAllComponent },
+  { path: 'credit-compnay-package-bill-opd', component: CreditCompnayPackageBillOpdComponent },
+  { path: 'credit-invoice-dispatch-report', component: CreditInvoiceDispatchReportComponent },
+  { path: 'credit-inward-due-age', component: CreditInwardDueAgeComponent },
+  { path: 'credit-inward-due-age-credit-company', component: CreditInwardDueAgeCreditCompanyComponent },
+  { path: 'credit-inward-due-age-credit-company-detail', component: CreditInwardDueAgeCreditCompanyDetailComponent },
+  { path: 'credit-inward-due-search', component: CreditInwardDueSearchComponent },
+  { path: 'credit-inward-due-search-credit-company', component: CreditInwardDueSearchCreditCompanyComponent },
+  { path: 'credit-reports', component: CreditReportsComponent },
+  { path: 'daily-bill-type-counts', component: DailyBillTypeCountsComponent },
+  { path: 'daily-doctor-counts', component: DailyDoctorCountsComponent },
+  { path: 'daily-inward-fee-summery', component: DailyInwardFeeSummeryComponent },
+  { path: 'daily-inward-fee-summery-counts', component: DailyInwardFeeSummeryCountsComponent },
+  { path: 'daily-refund-bill-report', component: DailyRefundBillReportComponent },
+  { path: 'daily-return', component: DailyReturnComponent },
+  { path: 'daily-return-dto', component: DailyReturnDtoComponent },
+  { path: 'daily-session-counts', component: DailySessionCountsComponent },
+  { path: 'daily-stock-values-drill-down-level1', component: DailyStockValuesDrillDownLevel1Component },
+  { path: 'daily-stock-values-drill-down-level1-print', component: DailyStockValuesDrillDownLevel1PrintComponent },
+  { path: 'daily-stock-values-drill-down-level2', component: DailyStockValuesDrillDownLevel2Component },
+  { path: 'daily-stock-values-drill-down-level2-print', component: DailyStockValuesDrillDownLevel2PrintComponent },
+  { path: 'daily-stock-values-report', component: DailyStockValuesReportComponent },
+  { path: 'daily-stock-values-report-optimized', component: DailyStockValuesReportOptimizedComponent },
+  { path: 'daily-stock-values-report-print', component: DailyStockValuesReportPrintComponent },
+  { path: 'daily-summary-by-department', component: DailySummaryByDepartmentComponent },
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'data-admin-downloads', component: DataAdminDownloadsComponent },
+  { path: 'data-admin-investigation-list', component: DataAdminInvestigationListComponent },
+  { path: 'data-admin-list-amps', component: DataAdminListAmpsComponent },
+  { path: 'data-admin-report', component: DataAdminReportComponent },
+  { path: 'data-admin-report-template', component: DataAdminReportTemplateComponent },
+  { path: 'data-entry-forms', component: DataEntryFormsComponent },
+  { path: 'data-entry-item', component: DataEntryItemComponent },
+  { path: 'data-entry-items', component: DataEntryItemsComponent },
+  { path: 'database-migration', component: DatabaseMigrationComponent },
+  { path: 'dataentry', component: DataentryComponent },
+  { path: 'dataentry-1', component: Dataentry1Component },
+  { path: 'day-end-report', component: DayEndReportComponent },
+  { path: 'dealor-due', component: DealorDueComponent },
+  { path: 'dealor-due-age', component: DealorDueAgeComponent },
+  { path: 'dealor-due-pharmacy', component: DealorDuePharmacyComponent },
+  { path: 'dealor-payment-done', component: DealorPaymentDoneComponent },
+  { path: 'dealor-payment-done-search', component: DealorPaymentDoneSearchComponent },
+  { path: 'debtor-balance-report', component: DebtorBalanceReportComponent },
+  { path: 'debtor-settlement', component: DebtorSettlementComponent },
+  { path: 'deleted-admission-book', component: DeletedAdmissionBookComponent },
+  { path: 'deleted-distributors', component: DeletedDistributorsComponent },
+  { path: 'department-audit-events', component: DepartmentAuditEventsComponent },
+  { path: 'department-bulk-delete', component: DepartmentBulkDeleteComponent },
+  { path: 'department-by-department-type', component: DepartmentByDepartmentTypeComponent },
+  { path: 'department-duplicates', component: DepartmentDuplicatesComponent },
+  { path: 'department-machine', component: DepartmentMachineComponent },
+  { path: 'department-management', component: DepartmentManagementComponent },
+  { path: 'department-management-all', component: DepartmentManagementAllComponent },
+  { path: 'department-preferences', component: DepartmentPreferencesComponent },
+  { path: 'department-report', component: DepartmentReportComponent },
+  { path: 'department-revenue-report', component: DepartmentRevenueReportComponent },
+  { path: 'department-upload', component: DepartmentUploadComponent },
+  { path: 'departments', component: DepartmentsComponent },
+  { path: 'deposit-bill-cancellation', component: DepositBillCancellationComponent },
+  { path: 'deposit-funds', component: DepositFundsComponent },
+  { path: 'deposit-funds-print', component: DepositFundsPrintComponent },
+  { path: 'depts', component: DeptsComponent, title: 'Facelet Title' },
+  { path: 'design-component-assignment', component: DesignComponentAssignmentComponent },
+  { path: 'design-component-assignment-list', component: DesignComponentAssignmentListComponent },
+  { path: 'direct-purchase', component: DirectPurchaseComponent },
+  { path: 'direct-purchase-return', component: DirectPurchaseReturnComponent },
+  { path: 'direct-purchase-summery-report', component: DirectPurchaseSummeryReportComponent },
+  { path: 'direct-purchase-summery-report-print', component: DirectPurchaseSummeryReportPrintComponent },
+  { path: 'disbursement-index', component: DisbursementIndexComponent },
+  { path: 'discharge-book', component: DischargeBookComponent },
+  { path: 'discharge-book-no-changes-due', component: DischargeBookNoChangesDueComponent },
+  { path: 'discharge-book-no-changes-due-with-letter', component: DischargeBookNoChangesDueWithLetterComponent },
+  { path: 'discharge-conditions', component: DischargeConditionsComponent },
+  { path: 'discount', component: DiscountComponent },
+  { path: 'discount-dashboard', component: DiscountDashboardComponent },
+  { path: 'display', component: DisplayComponent },
+  { path: 'disposal-index', component: DisposalIndexComponent },
+  { path: 'divide-samples', component: DivideSamplesComponent },
+  { path: 'doctor-card', component: DoctorCardComponent },
+  { path: 'doctor-create', component: DoctorCreateComponent },
+  { path: 'doctor-edit', component: DoctorEditComponent },
+  { path: 'doctor-list', component: DoctorListComponent },
+  { path: 'doctor-speciality-create', component: DoctorSpecialityCreateComponent },
+  { path: 'doctor-speciality-edit', component: DoctorSpecialityEditComponent },
+  { path: 'doctor-speciality-list', component: DoctorSpecialityListComponent },
+  { path: 'doctor-speciality-view', component: DoctorSpecialityViewComponent },
+  { path: 'doctor-view', component: DoctorViewComponent },
+  { path: 'doctors-excluding-consultants', component: DoctorsExcludingConsultantsComponent },
+  { path: 'doctors-including-consultants', component: DoctorsIncludingConsultantsComponent },
+  { path: 'document-template', component: DocumentTemplateComponent },
+  { path: 'document-templates', component: DocumentTemplatesComponent },
+  { path: 'donation', component: DonationComponent },
+  { path: 'donation-bill-list', component: DonationBillListComponent },
+  { path: 'donation-bill-list-print', component: DonationBillListPrintComponent },
+  { path: 'dosage-forms', component: DosageFormsComponent },
+  { path: 'dosage-forms-multiple', component: DosageFormsMultipleComponent },
+  { path: 'download-base-item-fees', component: DownloadBaseItemFeesComponent },
+  { path: 'download-bills', component: DownloadBillsComponent },
+  { path: 'download-bills-and-items', component: DownloadBillsAndItemsComponent },
+  { path: 'download-item-fees-for-collecting-centres', component: DownloadItemFeesForCollectingCentresComponent },
+  { path: 'download-item-fees-for-lists', component: DownloadItemFeesForListsComponent },
+  { path: 'download-item-fees-for-sites', component: DownloadItemFeesForSitesComponent },
+  { path: 'download-items', component: DownloadItemsComponent },
+  { path: 'download-log-files', component: DownloadLogFilesComponent },
+  { path: 'drawer-adjustment-admin', component: DrawerAdjustmentAdminComponent },
+  { path: 'drawer-adjustment-approve', component: DrawerAdjustmentApproveComponent },
+  { path: 'drawer-adjustment-cash', component: DrawerAdjustmentCashComponent },
+  { path: 'drawer-adjustment-cheque', component: DrawerAdjustmentChequeComponent },
+  { path: 'drawer-adjustment-credit-card', component: DrawerAdjustmentCreditCardComponent },
+  { path: 'drawer-adjustment-request', component: DrawerAdjustmentRequestComponent },
+  { path: 'drawer-adjustment-slip', component: DrawerAdjustmentSlipComponent },
+];
+
+const routesPart4: Routes = [
+  { path: 'drawer-adjustments', component: DrawerAdjustmentsComponent },
+  { path: 'drawer-history', component: DrawerHistoryComponent },
+  { path: 'dto-patient-sample-list', component: DtoPatientSampleListComponent },
+  { path: 'duration-service-report', component: DurationServiceReportComponent },
+  { path: 'duration-service-report-view', component: DurationServiceReportViewComponent },
+  { path: 'dynamic-report-summary', component: DynamicReportSummaryComponent },
+  { path: 'dynamic-reports', component: DynamicReportsComponent },
+  { path: 'edit-bht', component: EditBhtComponent },
+  { path: 'edit-default-service-department', component: EditDefaultServiceDepartmentComponent },
+  { path: 'edit-history-record', component: EditHistoryRecordComponent },
+  { path: 'edit-payment', component: EditPaymentComponent },
+  { path: 'email-failed-list', component: EmailFailedListComponent },
+  { path: 'email-list', component: EmailListComponent },
+  { path: 'email-send', component: EmailSendComponent },
+  { path: 'email-view', component: EmailViewComponent },
+  { path: 'employee-asset-issue', component: EmployeeAssetIssueComponent },
+  { path: 'employee-details', component: EmployeeDetailsComponent },
+  { path: 'employee-end-of-probation', component: EmployeeEndOfProbationComponent },
+  { path: 'employee-to-retired', component: EmployeeToRetiredComponent },
+  { path: 'employee-worked-day-report', component: EmployeeWorkedDayReportComponent },
+  { path: 'employee-worked-day-report-salary-cycle', component: EmployeeWorkedDayReportSalaryCycleComponent },
+  { path: 'emr-admin-index', component: EmrAdminIndexComponent },
+  { path: 'emr-data-entry-form', component: EmrDataEntryFormComponent },
+  { path: 'emr-opd-visit', component: EmrOpdVisitComponent },
+  { path: 'emr-opd-visit-print', component: EmrOpdVisitPrintComponent },
+  { path: 'emr-opd-visit-view', component: EmrOpdVisitViewComponent },
+  { path: 'emr-patient-profile', component: EmrPatientProfileComponent },
+  { path: 'emr-patient-report', component: EmrPatientReportComponent },
+  { path: 'emr-patient-search', component: EmrPatientSearchComponent },
+  { path: 'emr-reports-index', component: EmrReportsIndexComponent },
+  { path: 'emr-select-data-entry-form', component: EmrSelectDataEntryFormComponent },
+  { path: 'emr-settings-index', component: EmrSettingsIndexComponent },
+  { path: 'epf', component: EpfComponent },
+  { path: 'etf', component: EtfComponent },
+  { path: 'expense-bill', component: ExpenseBillComponent },
+  { path: 'expense-bill-cancel', component: ExpenseBillCancelComponent },
+  { path: 'expense-bill-cancellation-print', component: ExpenseBillCancellationPrintComponent },
+  { path: 'expense-bill-cancelled-reprint', component: ExpenseBillCancelledReprintComponent },
+  { path: 'expense-bill-print', component: ExpenseBillPrintComponent },
+  { path: 'expense-bill-reprint', component: ExpenseBillReprintComponent },
+  { path: 'expiry-item', component: ExpiryItemComponent },
+  { path: 'expiry-item-print', component: ExpiryItemPrintComponent },
+  { path: 'export', component: ExportComponent },
+  { path: 'external-laboratory-workload', component: ExternalLaboratoryWorkloadComponent },
+  { path: 'facelet-error', component: FaceletErrorComponent },
+  { path: 'facilities', component: FacilitiesComponent },
+  { path: 'families', component: FamiliesComponent },
+  { path: 'family-membership-manage', component: FamilyMembershipManageComponent },
+  { path: 'family-membership-new', component: FamilyMembershipNewComponent },
+  { path: 'family-membership-search', component: FamilyMembershipSearchComponent },
+  { path: 'favourite-index', component: FavouriteIndexComponent },
+  { path: 'fee-list-types', component: FeeListTypesComponent },
+  { path: 'feelist-item-fees-upload', component: FeelistItemFeesUploadComponent },
+  { path: 'feelist-type-upload-to-replace', component: FeelistTypeUploadToReplaceComponent },
+  { path: 'fill-missing-dept-bill-number', component: FillMissingDeptBillNumberComponent },
+  { path: 'financial-reports-income-breakdown-by-category', component: FinancialReportsIncomeBreakdownByCategoryComponent },
+  { path: 'financial-reports-inward-due-age', component: FinancialReportsInwardDueAgeComponent },
+  { path: 'financial-reports-inward-due-age-credit-company', component: FinancialReportsInwardDueAgeCreditCompanyComponent },
+  { path: 'financial-reports-inward-due-age-credit-company-detail', component: FinancialReportsInwardDueAgeCreditCompanyDetailComponent },
+  { path: 'financial-reports-inward-due-search', component: FinancialReportsInwardDueSearchComponent },
+  { path: 'financial-reports-inward-due-search-credit-company', component: FinancialReportsInwardDueSearchCreditCompanyComponent },
+  { path: 'financial-reports-petty-cash-payment', component: FinancialReportsPettyCashPaymentComponent },
+  { path: 'financial-reports-staff-welfare', component: FinancialReportsStaffWelfareComponent },
+  { path: 'financial-transaction-summary-department', component: FinancialTransactionSummaryDepartmentComponent },
+  { path: 'financial-transaction-summary-payment-method', component: FinancialTransactionSummaryPaymentMethodComponent },
+  { path: 'financial-transaction-summary-users', component: FinancialTransactionSummaryUsersComponent },
+  { path: 'financial-transaction-summary-users-payment-method', component: FinancialTransactionSummaryUsersPaymentMethodComponent },
+  { path: 'finger-analysis-report-by-salary-cycle', component: FingerAnalysisReportBySalaryCycleComponent },
+  { path: 'fingerprint-approve', component: FingerprintApproveComponent },
+  { path: 'fingerprint-record-by-logged', component: FingerprintRecordByLoggedComponent },
+  { path: 'fingerprint-record-by-verified', component: FingerprintRecordByVerifiedComponent },
+  { path: 'fingerprint-record-no-shift-settled', component: FingerprintRecordNoShiftSettledComponent },
+  { path: 'fix', component: FixComponent, title: 'Facelet Title' },
+  { path: 'fix-item-categories-by-code', component: FixItemCategoriesByCodeComponent },
+  { path: 'fixed-asset-issue', component: FixedAssetIssueComponent },
+  { path: 'flags', component: FlagsComponent },
+  { path: 'float-transfer-report', component: FloatTransferReportComponent },
+  { path: 'form-format', component: FormFormatComponent },
+  { path: 'form-format-category', component: FormFormatCategoryComponent },
+  { path: 'forms-data-entry-form', component: FormsDataEntryFormComponent },
+  { path: 'fund-add', component: FundAddComponent },
+  { path: 'fund-transfer-bill', component: FundTransferBillComponent },
+  { path: 'fund-transfer-bill-cancel', component: FundTransferBillCancelComponent },
+  { path: 'fund-transfer-bill-cancel-print', component: FundTransferBillCancelPrintComponent },
+  { path: 'fund-transfer-bill-decline', component: FundTransferBillDeclineComponent },
+  { path: 'fund-transfer-bill-print', component: FundTransferBillPrintComponent },
+  { path: 'fund-transfer-bills-for-me-to-receive', component: FundTransferBillsForMeToReceiveComponent },
+  { path: 'fund-transfer-bills-my-float-ins', component: FundTransferBillsMyFloatInsComponent },
+  { path: 'fund-transfer-bills-my-float-outs', component: FundTransferBillsMyFloatOutsComponent },
+  { path: 'fund-transfer-my-requests', component: FundTransferMyRequestsComponent },
+  { path: 'fund-transfer-receive-bill', component: FundTransferReceiveBillComponent },
+  { path: 'fund-transfer-receive-bill-print', component: FundTransferReceiveBillPrintComponent },
+  { path: 'fund-transfer-request-bill', component: FundTransferRequestBillComponent },
+  { path: 'fund-transfer-request-bill-print', component: FundTransferRequestBillPrintComponent },
+  { path: 'fund-transfer-request-bills-for-me', component: FundTransferRequestBillsForMeComponent },
+  { path: 'fund-withdrawal-bill', component: FundWithdrawalBillComponent },
+  { path: 'fund-withdrawal-bill-print', component: FundWithdrawalBillPrintComponent },
+  { path: 'general-credit-bill-list', component: GeneralCreditBillListComponent },
+  { path: 'general-error', component: GeneralErrorComponent },
+  { path: 'generate-barcode-p', component: GenerateBarcodePComponent },
+  { path: 'generate-barcode-p-cup', component: GenerateBarcodePCupComponent },
+  { path: 'generate-barcodes-for-lab', component: GenerateBarcodesForLabComponent },
+  { path: 'generate-supplier-payment', component: GenerateSupplierPaymentComponent },
+  { path: 'good-in-transit', component: GoodInTransitComponent },
+  { path: 'good-in-transit-print', component: GoodInTransitPrintComponent },
+  { path: 'grn-cash', component: GrnCashComponent },
+  { path: 'grn-cash-print', component: GrnCashPrintComponent },
+  { path: 'grn-credit', component: GrnCreditComponent },
+  { path: 'grn-credit-print', component: GrnCreditPrintComponent },
+  { path: 'grn-detailed-view', component: GrnDetailedViewComponent },
+  { path: 'grn-report', component: GrnReportComponent },
+  { path: 'grn-report-cancel-print', component: GrnReportCancelPrintComponent },
+  { path: 'grn-report-detail-print', component: GrnReportDetailPrintComponent },
+  { path: 'grn-report-print', component: GrnReportPrintComponent },
+  { path: 'grn-report-return-print', component: GrnReportReturnPrintComponent },
+  { path: 'grn-return-variance-report', component: GrnReturnVarianceReportComponent },
+  { path: 'grn-return-variance-report-print', component: GrnReturnVarianceReportPrintComponent },
+  { path: 'grn-return-with-costing', component: GrnReturnWithCostingComponent },
+  { path: 'grn-summary-report', component: GrnSummaryReportComponent },
+  { path: 'grn-summary-view', component: GrnSummaryViewComponent },
+  { path: 'handover-accept', component: HandoverAcceptComponent },
+  { path: 'handover-accept-bill-print', component: HandoverAcceptBillPrintComponent },
+  { path: 'handover-accept-row-detail', component: HandoverAcceptRowDetailComponent },
+  { path: 'handover-accept-select', component: HandoverAcceptSelectComponent },
+  { path: 'handover-accept-view', component: HandoverAcceptViewComponent },
+  { path: 'handover-bills-for-me-to-receive', component: HandoverBillsForMeToReceiveComponent },
+  { path: 'handover-bills-from-me', component: HandoverBillsFromMeComponent },
+  { path: 'handover-creation-print-details', component: HandoverCreationPrintDetailsComponent },
+  { path: 'handover-creation-print-summary', component: HandoverCreationPrintSummaryComponent },
+  { path: 'handover-receive-bill-print', component: HandoverReceiveBillPrintComponent },
+  { path: 'handover-reprint', component: HandoverReprintComponent },
+  { path: 'handover-samples-to-lab', component: HandoverSamplesToLabComponent },
+  { path: 'handover-start', component: HandoverStartComponent },
+  { path: 'handover-start-all', component: HandoverStartAllComponent },
+  { path: 'handover-start-all-bill-type-details', component: HandoverStartAllBillTypeDetailsComponent },
+  { path: 'handover-start-for-period', component: HandoverStartForPeriodComponent },
+  { path: 'handover-start-select', component: HandoverStartSelectComponent },
+  { path: 'handover-status-report', component: HandoverStatusReportComponent },
+  { path: 'handover-view', component: HandoverViewComponent },
+  { path: 'handover-view-print-details', component: HandoverViewPrintDetailsComponent },
+  { path: 'handover-view-print-summary', component: HandoverViewPrintSummaryComponent },
+  { path: 'head-count', component: HeadCountComponent },
+  { path: 'historical-record-generate', component: HistoricalRecordGenerateComponent },
+  { path: 'historical-record-list', component: HistoricalRecordListComponent },
+  { path: 'hospital-census', component: HospitalCensusComponent },
+  { path: 'hospital-census-report', component: HospitalCensusReportComponent },
+  { path: 'hospital-doctor-fee-report', component: HospitalDoctorFeeReportComponent },
+  { path: 'hospital-doctor-fee-report-print', component: HospitalDoctorFeeReportPrintComponent },
+  { path: 'hr-admin', component: HrAdminComponent },
+  { path: 'hr-change-staff', component: HrChangeStaffComponent },
+  { path: 'hr-dashboard', component: HrDashboardComponent },
+  { path: 'hr-form-staff-additional-extra', component: HrFormStaffAdditionalExtraComponent },
+  { path: 'hr-form-staff-additional-report', component: HrFormStaffAdditionalReportComponent },
+  { path: 'hr-form-staff-additional-report-1', component: HrFormStaffAdditionalReport1Component },
+  { path: 'hr-form-staff-additional-shift', component: HrFormStaffAdditionalShiftComponent },
+  { path: 'hr-form-staff-additional-shift-day-off', component: HrFormStaffAdditionalShiftDayOffComponent },
+  { path: 'hr-form-staff-amendment', component: HrFormStaffAmendmentComponent },
+  { path: 'hr-form-staff-amendment-1', component: HrFormStaffAmendment1Component },
+  { path: 'hr-form-staff-form-report', component: HrFormStaffFormReportComponent },
+  { path: 'hr-form-staff-leave', component: HrFormStaffLeaveComponent },
+  { path: 'hr-form-staff-leave-from-attendance', component: HrFormStaffLeaveFromAttendanceComponent },
+  { path: 'hr-form-staff-leave-report', component: HrFormStaffLeaveReportComponent },
+  { path: 'hr-form-staff-shift-late-in-approved', component: HrFormStaffShiftLateInApprovedComponent },
+  { path: 'hr-form-staff-shift-report', component: HrFormStaffShiftReportComponent },
+  { path: 'hr-form-staff-transfer', component: HrFormStaffTransferComponent },
+  { path: 'hr-hr-staff-admin', component: HrHrStaffAdminComponent },
+  { path: 'hr-hrm-variables', component: HrHrmVariablesComponent },
+  { path: 'hr-paysheet-component', component: HrPaysheetComponentComponent },
+  { path: 'hr-paysheet-component-system', component: HrPaysheetComponentSystemComponent },
+  { path: 'hr-ph-date', component: HrPhDateComponent },
+  { path: 'hr-report-all-staff-salary', component: HrReportAllStaffSalaryComponent },
+  { path: 'hr-report-attendance', component: HrReportAttendanceComponent },
+  { path: 'hr-report-attendance-early-in', component: HrReportAttendanceEarlyInComponent },
+  { path: 'hr-report-attendance-early-out', component: HrReportAttendanceEarlyOutComponent },
+  { path: 'hr-report-attendance-late-in', component: HrReportAttendanceLateInComponent },
+  { path: 'hr-report-attendance-late-in-early-out', component: HrReportAttendanceLateInEarlyOutComponent },
+  { path: 'hr-report-attendance-late-out', component: HrReportAttendanceLateOutComponent },
+  { path: 'hr-report-department', component: HrReportDepartmentComponent },
+  { path: 'hr-report-employee-detail', component: HrReportEmployeeDetailComponent },
+  { path: 'hr-report-employee-detail-1', component: HrReportEmployeeDetail1Component },
+  { path: 'hr-report-employee-detail-import', component: HrReportEmployeeDetailImportComponent },
+  { path: 'hr-report-employee-detail-zone-code', component: HrReportEmployeeDetailZoneCodeComponent },
+  { path: 'hr-report-epf-detail', component: HrReportEpfDetailComponent },
+  { path: 'hr-report-finger-print-history', component: HrReportFingerPrintHistoryComponent },
+  { path: 'hr-report-finger-print-record-approved', component: HrReportFingerPrintRecordApprovedComponent },
+  { path: 'hr-report-finger-print-record-logged', component: HrReportFingerPrintRecordLoggedComponent },
+  { path: 'hr-report-finger-print-record-no-shift-setted', component: HrReportFingerPrintRecordNoShiftSettedComponent },
+  { path: 'hr-report-finger-print-record-verified', component: HrReportFingerPrintRecordVerifiedComponent },
+  { path: 'hr-report-grativity', component: HrReportGrativityComponent },
+  { path: 'hr-report-head-count', component: HrReportHeadCountComponent },
+  { path: 'hr-report-leave', component: HrReportLeaveComponent },
+  { path: 'hr-report-leave-summery', component: HrReportLeaveSummeryComponent },
+  { path: 'hr-report-leave-summery-by-staff', component: HrReportLeaveSummeryByStaffComponent },
+  { path: 'hr-report-leave-system', component: HrReportLeaveSystemComponent },
+  { path: 'hr-report-leave-system-1', component: HrReportLeaveSystem1Component },
+  { path: 'hr-report-month-end-employee-date', component: HrReportMonthEndEmployeeDateComponent },
+  { path: 'hr-report-month-end-employee-date-1', component: HrReportMonthEndEmployeeDate1Component },
+  { path: 'hr-report-month-end-staff-shift-data', component: HrReportMonthEndStaffShiftDataComponent },
+  { path: 'hr-report-month-end-work-time', component: HrReportMonthEndWorkTimeComponent },
+  { path: 'hr-report-month-end-work-time-miniuts', component: HrReportMonthEndWorkTimeMiniutsComponent },
+  { path: 'hr-report-month-end-work-time-miniuts-summery', component: HrReportMonthEndWorkTimeMiniutsSummeryComponent },
+  { path: 'hr-report-month-end-work-time-no-pay', component: HrReportMonthEndWorkTimeNoPayComponent },
+  { path: 'hr-report-over-time', component: HrReportOverTimeComponent },
+  { path: 'hr-report-ph-date', component: HrReportPhDateComponent },
+  { path: 'hr-report-shift', component: HrReportShiftComponent },
+  { path: 'hr-report-shift-table', component: HrReportShiftTableComponent },
+  { path: 'hr-report-staff-epf-etf', component: HrReportStaffEpfEtfComponent },
+  { path: 'hr-report-staff-epf-etf-1', component: HrReportStaffEpfEtf1Component },
+  { path: 'hr-report-staff-epf-etf-to-export', component: HrReportStaffEpfEtfToExportComponent },
+  { path: 'hr-report-staff-no-pay-and-late', component: HrReportStaffNoPayAndLateComponent },
+  { path: 'hr-report-staff-over-time', component: HrReportStaffOverTimeComponent },
+  { path: 'hr-report-staff-payroll', component: HrReportStaffPayrollComponent },
+  { path: 'hr-report-staff-payroll-1', component: HrReportStaffPayroll1Component },
+  { path: 'hr-report-staff-payroll-data-table', component: HrReportStaffPayrollDataTableComponent },
+  { path: 'hr-report-staff-payroll-department', component: HrReportStaffPayrollDepartmentComponent },
+  { path: 'hr-report-staff-payroll-roster', component: HrReportStaffPayrollRosterComponent },
+  { path: 'hr-report-staff-salary', component: HrReportStaffSalaryComponent },
+  { path: 'hr-report-staff-salary-by-department', component: HrReportStaffSalaryByDepartmentComponent },
+  { path: 'hr-report-staff-salary-component', component: HrReportStaffSalaryComponentComponent },
+  { path: 'hr-report-staff-salary-component-summery-bank-vise', component: HrReportStaffSalaryComponentSummeryBankViseComponent },
+  { path: 'hr-report-staff-salary-deleted-report', component: HrReportStaffSalaryDeletedReportComponent },
+  { path: 'hr-report-staff-salary-generate-or-not', component: HrReportStaffSalaryGenerateOrNotComponent },
+  { path: 'hr-report-staff-salary-payment-bank', component: HrReportStaffSalaryPaymentBankComponent },
+  { path: 'hr-report-staff-salary-payment-bank-summery', component: HrReportStaffSalaryPaymentBankSummeryComponent },
+  { path: 'hr-report-staff-shift', component: HrReportStaffShiftComponent },
+  { path: 'hr-report-staff-shift-detail', component: HrReportStaffShiftDetailComponent },
+  { path: 'hr-report-staff-shift-extra', component: HrReportStaffShiftExtraComponent },
+  { path: 'hr-report-staff-shift-history', component: HrReportStaffShiftHistoryComponent },
+  { path: 'hr-report-summery-by-staff', component: HrReportSummeryByStaffComponent },
+  { path: 'hr-report-working-time', component: HrReportWorkingTimeComponent },
+  { path: 'hr-reports', component: HrReportsComponent },
+  { path: 'hr-roster', component: HrRosterComponent },
+  { path: 'hr-salary-cycle', component: HrSalaryCycleComponent },
+  { path: 'hr-shift', component: HrShiftComponent },
+  { path: 'hr-shift-ammendment', component: HrShiftAmmendmentComponent },
+  { path: 'hr-shift-replace', component: HrShiftReplaceComponent },
+  { path: 'hr-shift-report', component: HrShiftReportComponent },
+  { path: 'hr-shift-staff-edit-search', component: HrShiftStaffEditSearchComponent },
+  { path: 'hr-shift-table', component: HrShiftTableComponent },
+  { path: 'hr-shift-table-by-staff', component: HrShiftTableByStaffComponent },
+  { path: 'hr-shift-table-finger-print', component: HrShiftTableFingerPrintComponent },
+  { path: 'hr-shift-table-finger-print-by-staff', component: HrShiftTableFingerPrintByStaffComponent },
+  { path: 'hr-staff-basic-individual', component: HrStaffBasicIndividualComponent },
+  { path: 'hr-staff-category', component: HrStaffCategoryComponent },
+  { path: 'hr-staff-designation', component: HrStaffDesignationComponent },
+  { path: 'hr-staff-finger-edit', component: HrStaffFingerEditComponent },
+  { path: 'hr-staff-finger-edit-search', component: HrStaffFingerEditSearchComponent },
+  { path: 'hr-staff-grade', component: HrStaffGradeComponent },
+  { path: 'hr-staff-leave', component: HrStaffLeaveComponent },
+  { path: 'hr-staff-leave-edit', component: HrStaffLeaveEditComponent },
+];
+
+const routesPart5: Routes = [
+  { path: 'hr-staff-leave-edit-search', component: HrStaffLeaveEditSearchComponent },
+  { path: 'hr-staff-leave-entitle', component: HrStaffLeaveEntitleComponent },
+  { path: 'hr-staff-loan-1', component: HrStaffLoan1Component },
+  { path: 'hr-staff-loan-installment', component: HrStaffLoanInstallmentComponent },
+  { path: 'hr-staff-paysheet-component-all', component: HrStaffPaysheetComponentAllComponent },
+  { path: 'hr-staff-paysheet-component-all-performace-allovance-percentatge', component: HrStaffPaysheetComponentAllPerformaceAllovancePercentatgeComponent },
+  { path: 'hr-staff-paysheet-component-all-performance-allovance', component: HrStaffPaysheetComponentAllPerformanceAllovanceComponent },
+  { path: 'hr-staff-paysheet-component-individual', component: HrStaffPaysheetComponentIndividualComponent },
+  { path: 'hr-staff-paysheet-component-list', component: HrStaffPaysheetComponentListComponent },
+  { path: 'hr-staff-roster', component: HrStaffRosterComponent },
+  { path: 'hr-staff-salary', component: HrStaffSalaryComponent },
+  { path: 'hr-staff-salary-1', component: HrStaffSalary1Component },
+  { path: 'hr-staff-salary-advance', component: HrStaffSalaryAdvanceComponent },
+  { path: 'hr-staff-salary-checking', component: HrStaffSalaryCheckingComponent },
+  { path: 'hr-staff-salary-print', component: HrStaffSalaryPrintComponent },
+  { path: 'hr-staff-salary-special', component: HrStaffSalarySpecialComponent },
+  { path: 'hr-staff-shift-edit', component: HrStaffShiftEditComponent },
+  { path: 'hr-staff-without-doctors-admin', component: HrStaffWithoutDoctorsAdminComponent },
+  { path: 'hr-upload-attendance', component: HrUploadAttendanceComponent },
+  { path: 'image', component: ImageComponent },
+  { path: 'import-bill', component: ImportBillComponent },
+  { path: 'import-report-format', component: ImportReportFormatComponent },
+  { path: 'importer', component: ImporterComponent },
+  { path: 'inactive-patients', component: InactivePatientsComponent },
+  { path: 'income-bill-cancel', component: IncomeBillCancelComponent },
+  { path: 'income-bill-cancellation-print', component: IncomeBillCancellationPrintComponent },
+  { path: 'income-bill-cancelled-reprint', component: IncomeBillCancelledReprintComponent },
+  { path: 'income-bill-counts', component: IncomeBillCountsComponent },
+  { path: 'income-bill-print', component: IncomeBillPrintComponent },
+  { path: 'income-bill-reprint', component: IncomeBillReprintComponent },
+  { path: 'income-for-scanning-bookings', component: IncomeForScanningBookingsComponent },
+  { path: 'income-from-card-payments', component: IncomeFromCardPaymentsComponent },
+  { path: 'income-summery', component: IncomeSummeryComponent },
+  { path: 'income-with-agent-bookings', component: IncomeWithAgentBookingsComponent },
+  { path: 'income-with-agent-bookings-print', component: IncomeWithAgentBookingsPrintComponent },
+  { path: 'income-with-summery-by-user', component: IncomeWithSummeryByUserComponent },
+  { path: 'income-with-summery-by-user-print', component: IncomeWithSummeryByUserPrintComponent },
+  { path: 'index-inward-due-access', component: IndexInwardDueAccessComponent },
+  { path: 'index-opd-due-access', component: IndexOpdDueAccessComponent },
+  { path: 'index-pharmacy-due-access', component: IndexPharmacyDueAccessComponent },
+  { path: 'index1', component: Index1Component },
+  { path: 'indexweb', component: IndexwebComponent, title: 'Facelets Template' },
+  { path: 'individual-membership-new', component: IndividualMembershipNewComponent },
+  { path: 'individual-membership-search', component: IndividualMembershipSearchComponent },
+  { path: 'initial-fund-bill', component: InitialFundBillComponent },
+  { path: 'initial-fund-bill-list', component: InitialFundBillListComponent },
+  { path: 'initial-fund-bill-print', component: InitialFundBillPrintComponent },
+  { path: 'inpatient-credit-company-bill-cancel', component: InpatientCreditCompanyBillCancelComponent },
+  { path: 'inpatient-credit-company-bill-reprint', component: InpatientCreditCompanyBillReprintComponent },
+  { path: 'inpatient-direct-issue-report', component: InpatientDirectIssueReportComponent },
+  { path: 'inpatient-lab-investigation-item-list', component: InpatientLabInvestigationItemListComponent },
+  { path: 'inpatient-payment-bill-list-dto', component: InpatientPaymentBillListDtoComponent },
+  { path: 'inpatient-pharmacy-and-service-item-list-dto', component: InpatientPharmacyAndServiceItemListDtoComponent },
+  { path: 'inpatient-pharmacy-direct-issues-list', component: InpatientPharmacyDirectIssuesListComponent },
+  { path: 'inpatient-pharmacy-item-list-dto', component: InpatientPharmacyItemListDtoComponent },
+  { path: 'inpatient-pharmacy-item-movement-summary', component: InpatientPharmacyItemMovementSummaryComponent },
+  { path: 'inpatient-pharmacy-net-summary-dto', component: InpatientPharmacyNetSummaryDtoComponent },
+  { path: 'inpatient-pharmacy-request-drafts-list', component: InpatientPharmacyRequestDraftsListComponent },
+  { path: 'inpatient-pharmacy-requested-item-overview-by-bill', component: InpatientPharmacyRequestedItemOverviewByBillComponent },
+  { path: 'inpatient-pharmacy-requests-list', component: InpatientPharmacyRequestsListComponent },
+  { path: 'inpatient-pharmacy-returns-list', component: InpatientPharmacyReturnsListComponent },
+  { path: 'inpatient-pharmacy-unaccepted-issues-list', component: InpatientPharmacyUnacceptedIssuesListComponent },
+  { path: 'inpatient-search', component: InpatientSearchComponent },
+  { path: 'inpatient-send-email', component: InpatientSendEmailComponent },
+  { path: 'inpatient-service-bill-list-dto', component: InpatientServiceBillListDtoComponent },
+  { path: 'inpatient-service-item-list-dto', component: InpatientServiceItemListDtoComponent },
+  { path: 'institution-audit-events', component: InstitutionAuditEventsComponent },
+  { path: 'institution-branch', component: InstitutionBranchComponent },
+  { path: 'institution-bulk-delete', component: InstitutionBulkDeleteComponent },
+  { path: 'institution-duplicates', component: InstitutionDuplicatesComponent },
+  { path: 'institution-item-fee-upload', component: InstitutionItemFeeUploadComponent },
+  { path: 'institution-management', component: InstitutionManagementComponent },
+  { path: 'institutions-admin-staff-signature', component: InstitutionsAdminStaffSignatureComponent },
+  { path: 'institutions-bank', component: InstitutionsBankComponent },
+  { path: 'institutions-department', component: InstitutionsDepartmentComponent },
+  { path: 'institutions-institution', component: InstitutionsInstitutionComponent },
+  { path: 'institutions-institutions', component: InstitutionsInstitutionsComponent },
+  { path: 'instituton-by-institution-type', component: InstitutonByInstitutionTypeComponent },
+  { path: 'inventory-report-department-assets', component: InventoryReportDepartmentAssetsComponent },
+  { path: 'inventory-reports-opd-credit', component: InventoryReportsOpdCreditComponent },
+  { path: 'investigation-bulk-un-delete', component: InvestigationBulkUnDeleteComponent },
+  { path: 'investigation-categories', component: InvestigationCategoriesComponent },
+  { path: 'investigation-counts', component: InvestigationCountsComponent },
+  { path: 'investigation-fee', component: InvestigationFeeComponent },
+  { path: 'investigation-format', component: InvestigationFormatComponent },
+  { path: 'investigation-format-multiple', component: InvestigationFormatMultipleComponent },
+  { path: 'investigation-format-pastdata', component: InvestigationFormatPastdataComponent },
+  { path: 'investigation-item-validator', component: InvestigationItemValidatorComponent },
+  { path: 'investigation-links', component: InvestigationLinksComponent },
+  { path: 'investigation-list-by-category', component: InvestigationListByCategoryComponent },
+  { path: 'investigation-list-for-export', component: InvestigationListForExportComponent },
+  { path: 'investigation-list-to-remove', component: InvestigationListToRemoveComponent },
+  { path: 'investigation-month-end-detailed', component: InvestigationMonthEndDetailedComponent },
+  { path: 'investigation-month-end-summery', component: InvestigationMonthEndSummeryComponent },
+  { path: 'investigation-price-list', component: InvestigationPriceListComponent },
+  { path: 'investigation-search-for-reporting-bht', component: InvestigationSearchForReportingBhtComponent },
+  { path: 'investigation-single', component: InvestigationSingleComponent },
+  { path: 'investigation-speciman', component: InvestigationSpecimanComponent },
+  { path: 'investigation-summery', component: InvestigationSummeryComponent },
+  { path: 'investigation-upload-json', component: InvestigationUploadJsonComponent },
+  { path: 'investigation-value-component', component: InvestigationValueComponentComponent },
+  { path: 'investigation-values', component: InvestigationValuesComponent },
+  { path: 'investigation-values-to-delete', component: InvestigationValuesToDeleteComponent },
+  { path: 'investigation-wise-report', component: InvestigationWiseReportComponent },
+  { path: 'investigation-with-fee', component: InvestigationWithFeeComponent },
+  { path: 'investigations', component: InvestigationsComponent },
+  { path: 'investigations-services-list', component: InvestigationsServicesListComponent },
+  { path: 'invoice-and-recipt-report-serial-wise', component: InvoiceAndReciptReportSerialWiseComponent },
+  { path: 'inward-add-guardian-room', component: InwardAddGuardianRoomComponent },
+  { path: 'inward-add-room', component: InwardAddRoomComponent },
+  { path: 'inward-administration', component: InwardAdministrationComponent },
+  { path: 'inward-admission', component: InwardAdmissionComponent },
+  { path: 'inward-admission-charge-item', component: InwardAdmissionChargeItemComponent },
+  { path: 'inward-admission-child', component: InwardAdmissionChildComponent },
+  { path: 'inward-admission-edit', component: InwardAdmissionEditComponent },
+  { path: 'inward-admission-items-and-fees', component: InwardAdmissionItemsAndFeesComponent },
+  { path: 'inward-admission-number-management', component: InwardAdmissionNumberManagementComponent },
+  { path: 'inward-admission-type', component: InwardAdmissionTypeComponent },
+  { path: 'inward-appointment', component: InwardAppointmentComponent },
+  { path: 'inward-appointment-bill-refund', component: InwardAppointmentBillRefundComponent },
+  { path: 'inward-appointment-edit', component: InwardAppointmentEditComponent },
+  { path: 'inward-assessment-discharge-medicines', component: InwardAssessmentDischargeMedicinesComponent },
+  { path: 'inward-assessment-inward-medicines', component: InwardAssessmentInwardMedicinesComponent },
+  { path: 'inward-bed-board', component: InwardBedBoardComponent },
+  { path: 'inward-bht-credit-payment-report', component: InwardBhtCreditPaymentReportComponent },
+  { path: 'inward-bill-cancel-request', component: InwardBillCancelRequestComponent },
+  { path: 'inward-bill-deposit', component: InwardBillDepositComponent },
+  { path: 'inward-bill-final', component: InwardBillFinalComponent },
+  { path: 'inward-bill-final-break-down', component: InwardBillFinalBreakDownComponent },
+  { path: 'inward-bill-final-break-down-error', component: InwardBillFinalBreakDownErrorComponent },
+  { path: 'inward-bill-intrim', component: InwardBillIntrimComponent },
+  { path: 'inward-bill-intrim-estimate', component: InwardBillIntrimEstimateComponent },
+  { path: 'inward-bill-intrim-finalized', component: InwardBillIntrimFinalizedComponent },
+  { path: 'inward-bill-intrim-finalized-error-correction', component: InwardBillIntrimFinalizedErrorCorrectionComponent },
+  { path: 'inward-bill-intrim-finalized-xhtml', component: InwardBillIntrimFinalizedXhtmlComponent },
+  { path: 'inward-bill-intrim-print', component: InwardBillIntrimPrintComponent },
+  { path: 'inward-bill-outside-charge', component: InwardBillOutsideChargeComponent },
+  { path: 'inward-bill-payment', component: InwardBillPaymentComponent },
+  { path: 'inward-bill-payment-1', component: InwardBillPayment1Component },
+  { path: 'inward-bill-post-final-payment', component: InwardBillPostFinalPaymentComponent },
+  { path: 'inward-bill-post-final-payment-refund', component: InwardBillPostFinalPaymentRefundComponent },
+  { path: 'inward-bill-professional', component: InwardBillProfessionalComponent },
+  { path: 'inward-bill-professional-estimate', component: InwardBillProfessionalEstimateComponent },
+  { path: 'inward-bill-professional-payment', component: InwardBillProfessionalPaymentComponent },
+  { path: 'inward-bill-refund', component: InwardBillRefundComponent },
+  { path: 'inward-bill-service', component: InwardBillServiceComponent },
+  { path: 'inward-bill-service-investigation-label-print', component: InwardBillServiceInvestigationLabelPrintComponent },
+  { path: 'inward-bill-service-refund', component: InwardBillServiceRefundComponent },
+  { path: 'inward-bill-staff-payment', component: InwardBillStaffPaymentComponent },
+  { path: 'inward-bill-staff-payment-cancel', component: InwardBillStaffPaymentCancelComponent },
+  { path: 'inward-bill-surgery-issue', component: InwardBillSurgeryIssueComponent },
+  { path: 'inward-bill-surgery-list', component: InwardBillSurgeryListComponent },
+  { path: 'inward-bill-surgery-payment', component: InwardBillSurgeryPaymentComponent },
+  { path: 'inward-bill-surgery-service', component: InwardBillSurgeryServiceComponent },
+  { path: 'inward-cancel-admission', component: InwardCancelAdmissionComponent },
+  { path: 'inward-cancel-bill-deposit', component: InwardCancelBillDepositComponent },
+  { path: 'inward-cancel-bill-final', component: InwardCancelBillFinalComponent },
+  { path: 'inward-cancel-bill-payment', component: InwardCancelBillPaymentComponent },
+  { path: 'inward-cancel-bill-professional', component: InwardCancelBillProfessionalComponent },
+  { path: 'inward-cancel-bill-provisional', component: InwardCancelBillProvisionalComponent },
+  { path: 'inward-cancel-bill-refund', component: InwardCancelBillRefundComponent },
+  { path: 'inward-cancel-bill-service', component: InwardCancelBillServiceComponent },
+  { path: 'inward-change-patient', component: InwardChangePatientComponent },
+  { path: 'inward-charge', component: InwardChargeComponent },
+  { path: 'inward-charge-type-labels', component: InwardChargeTypeLabelsComponent },
+  { path: 'inward-clinical-assessment', component: InwardClinicalAssessmentComponent },
+  { path: 'inward-clinical-assessment-list', component: InwardClinicalAssessmentListComponent },
+  { path: 'inward-clinical-discharge', component: InwardClinicalDischargeComponent },
+  { path: 'inward-credit-company-commitment-report', component: InwardCreditCompanyCommitmentReportComponent },
+  { path: 'inward-credit-company-debtor-grouped-report', component: InwardCreditCompanyDebtorGroupedReportComponent },
+  { path: 'inward-credit-company-debtor-report', component: InwardCreditCompanyDebtorReportComponent },
+  { path: 'inward-credit-company-payment-report', component: InwardCreditCompanyPaymentReportComponent },
+  { path: 'inward-deposit-cancel-bill-payment', component: InwardDepositCancelBillPaymentComponent },
+  { path: 'inward-diagnosis-cards', component: InwardDiagnosisCardsComponent },
+  { path: 'inward-discharge', component: InwardDischargeComponent },
+  { path: 'inward-discount-matrix-pharmacy', component: InwardDiscountMatrixPharmacyComponent },
+  { path: 'inward-discount-matrix-room-charges', component: InwardDiscountMatrixRoomChargesComponent },
+  { path: 'inward-discount-matrix-service-investigation', component: InwardDiscountMatrixServiceInvestigationComponent },
+  { path: 'inward-edit-admission-payment', component: InwardEditAdmissionPaymentComponent },
+  { path: 'inward-edit-bht', component: InwardEditBhtComponent },
+  { path: 'inward-edit-bill-item', component: InwardEditBillItemComponent },
+  { path: 'inward-edit-bill-item-view', component: InwardEditBillItemViewComponent },
+  { path: 'inward-fee-list', component: InwardFeeListComponent },
+  { path: 'inward-fee-margin-allowed', component: InwardFeeMarginAllowedComponent },
+  { path: 'inward-final-bill-approve', component: InwardFinalBillApproveComponent },
+  { path: 'inward-final-bill-email', component: InwardFinalBillEmailComponent },
+  { path: 'inward-final-bill-list', component: InwardFinalBillListComponent },
+  { path: 'inward-inpatient-package', component: InwardInpatientPackageComponent },
+  { path: 'inward-inpatient-package-item', component: InwardInpatientPackageItemComponent },
+  { path: 'inward-inward-search-service', component: InwardInwardSearchServiceComponent },
+  { path: 'inward-inward-timed-service-consume-surgery', component: InwardInwardTimedServiceConsumeSurgeryComponent },
+  { path: 'inward-itemized-service-summary-dto', component: InwardItemizedServiceSummaryDtoComponent },
+  { path: 'inward-lab-dashboard', component: InwardLabDashboardComponent },
+  { path: 'inward-letters', component: InwardLettersComponent },
+  { path: 'inward-manage-allergies', component: InwardManageAllergiesComponent },
+  { path: 'inward-nursing-discharge', component: InwardNursingDischargeComponent },
+  { path: 'inward-outstanding-summary', component: InwardOutstandingSummaryComponent },
+  { path: 'inward-package-change', component: InwardPackageChangeComponent },
+  { path: 'inward-patient-accept', component: InwardPatientAcceptComponent },
+  { path: 'inward-patient-accept-single', component: InwardPatientAcceptSingleComponent },
+  { path: 'inward-patient-copay-due-age', component: InwardPatientCopayDueAgeComponent },
+  { path: 'inward-patient-copay-due-search', component: InwardPatientCopayDueSearchComponent },
+  { path: 'inward-patient-copay-payment', component: InwardPatientCopayPaymentComponent },
+  { path: 'inward-patient-history', component: InwardPatientHistoryComponent },
+  { path: 'inward-patient-report-print', component: InwardPatientReportPrintComponent },
+  { path: 'inward-patient-room-details', component: InwardPatientRoomDetailsComponent },
+  { path: 'inward-pay', component: InwardPayComponent },
+  { path: 'inward-payment-bill-list-department-dto', component: InwardPaymentBillListDepartmentDtoComponent },
+  { path: 'inward-payment-bill-list-department-dto-print', component: InwardPaymentBillListDepartmentDtoPrintComponent },
+  { path: 'inward-payment-bill-reprint', component: InwardPaymentBillReprintComponent },
+  { path: 'inward-payment-staff-bill-cancel', component: InwardPaymentStaffBillCancelComponent },
+  { path: 'inward-pharmacy-bill-return-bht-issue', component: InwardPharmacyBillReturnBhtIssueComponent },
+  { path: 'inward-pharmacy-cancel-bill-retail-bht', component: InwardPharmacyCancelBillRetailBhtComponent },
+  { path: 'inward-pharmacy-cancel-bill-return-bht', component: InwardPharmacyCancelBillReturnBhtComponent },
+  { path: 'inward-pharmacy-reprint-bill-return-bht', component: InwardPharmacyReprintBillReturnBhtComponent },
+  { path: 'inward-physical-discharge', component: InwardPhysicalDischargeComponent },
+  { path: 'inward-price-adjustment-investigation', component: InwardPriceAdjustmentInvestigationComponent },
+  { path: 'inward-price-adjustment-pharmacy', component: InwardPriceAdjustmentPharmacyComponent },
+  { path: 'inward-price-adjustment-room-category', component: InwardPriceAdjustmentRoomCategoryComponent },
+  { path: 'inward-price-adjustment-service', component: InwardPriceAdjustmentServiceComponent },
+  { path: 'inward-price-adjustment-service-all', component: InwardPriceAdjustmentServiceAllComponent },
+  { path: 'inward-price-adjustment-store', component: InwardPriceAdjustmentStoreComponent },
+  { path: 'inward-professional-fee-hold', component: InwardProfessionalFeeHoldComponent },
+  { path: 'inward-professional-payment-and-opd-payment-due', component: InwardProfessionalPaymentAndOpdPaymentDueComponent },
+  { path: 'inward-professional-payment-discharged-or-notdischarged', component: InwardProfessionalPaymentDischargedOrNotdischargedComponent },
+  { path: 'inward-professional-payment-discharged-or-notdischarged-print', component: InwardProfessionalPaymentDischargedOrNotdischargedPrintComponent },
+  { path: 'inward-professional-payment-due', component: InwardProfessionalPaymentDueComponent },
+  { path: 'inward-professional-payment-hold', component: InwardProfessionalPaymentHoldComponent },
+  { path: 'inward-professional-payment-report-dto', component: InwardProfessionalPaymentReportDtoComponent },
+  { path: 'inward-provisional-bill-edit', component: InwardProvisionalBillEditComponent },
+  { path: 'inward-report-bht-bil', component: InwardReportBhtBilComponent },
+  { path: 'inward-report-bht-deposit-detail', component: InwardReportBhtDepositDetailComponent },
+  { path: 'inward-report-bht-deposit-detail-with-credit-companies', component: InwardReportBhtDepositDetailWithCreditCompaniesComponent },
+  { path: 'inward-report-bht-income-by-caregories', component: InwardReportBhtIncomeByCaregoriesComponent },
+  { path: 'inward-report-bht-income-by-caregories-bht', component: InwardReportBhtIncomeByCaregoriesBhtComponent },
+  { path: 'inward-report-bht-income-by-caregories-bht-bill-item', component: InwardReportBhtIncomeByCaregoriesBhtBillItemComponent },
+  { path: 'inward-report-bht-inward-charge-category', component: InwardReportBhtInwardChargeCategoryComponent },
+  { path: 'inward-report-bht-inward-vat', component: InwardReportBhtInwardVatComponent },
+  { path: 'inward-report-bht-payment-detail', component: InwardReportBhtPaymentDetailComponent },
+  { path: 'inward-report-bht-payment-summary', component: InwardReportBhtPaymentSummaryComponent },
+  { path: 'inward-report-bht-room-detail', component: InwardReportBhtRoomDetailComponent },
+  { path: 'inward-report-bht-vice-income-by-caregories', component: InwardReportBhtViceIncomeByCaregoriesComponent },
+  { path: 'inward-report-combined-payments', component: InwardReportCombinedPaymentsComponent },
+  { path: 'inward-report-discharge-bht-summery', component: InwardReportDischargeBhtSummeryComponent },
+  { path: 'inward-report-discount', component: InwardReportDiscountComponent },
+  { path: 'inward-report-invoice-journal', component: InwardReportInvoiceJournalComponent },
+  { path: 'inward-report-inward-charge-type-breakdown', component: InwardReportInwardChargeTypeBreakdownComponent },
+  { path: 'inward-report-inward-charge-type-detail', component: InwardReportInwardChargeTypeDetailComponent },
+  { path: 'inward-report-professional-done-payment', component: InwardReportProfessionalDonePaymentComponent },
+  { path: 'inward-report-professional-fee-summary', component: InwardReportProfessionalFeeSummaryComponent },
+];
+
+const routesPart6: Routes = [
+  { path: 'inward-report-professional-payment', component: InwardReportProfessionalPaymentComponent },
+  { path: 'inward-report-professional-payment-due', component: InwardReportProfessionalPaymentDueComponent },
+  { path: 'inward-report-room', component: InwardReportRoomComponent },
+  { path: 'inward-report-room-detail', component: InwardReportRoomDetailComponent },
+  { path: 'inward-report-timed-service', component: InwardReportTimedServiceComponent },
+  { path: 'inward-reports', component: InwardReportsComponent },
+  { path: 'inward-reports-inpatient-pharmacy-item-list', component: InwardReportsInpatientPharmacyItemListComponent },
+  { path: 'inward-reprint-bill', component: InwardReprintBillComponent },
+  { path: 'inward-reprint-bill-deposit', component: InwardReprintBillDepositComponent },
+  { path: 'inward-reprint-bill-final', component: InwardReprintBillFinalComponent },
+  { path: 'inward-reprint-bill-intrim', component: InwardReprintBillIntrimComponent },
+  { path: 'inward-reprint-bill-payment', component: InwardReprintBillPaymentComponent },
+  { path: 'inward-reprint-bill-post-final-payment', component: InwardReprintBillPostFinalPaymentComponent },
+  { path: 'inward-reprint-bill-professional', component: InwardReprintBillProfessionalComponent },
+  { path: 'inward-reprint-bill-refund', component: InwardReprintBillRefundComponent },
+  { path: 'inward-reprint-bill-service', component: InwardReprintBillServiceComponent },
+  { path: 'inward-reprint-staff-payment', component: InwardReprintStaffPaymentComponent },
+  { path: 'inward-reservations-schedule-calendar', component: InwardReservationsScheduleCalendarComponent },
+  { path: 'inward-room', component: InwardRoomComponent },
+  { path: 'inward-room-category', component: InwardRoomCategoryComponent },
+  { path: 'inward-room-change', component: InwardRoomChangeComponent },
+  { path: 'inward-room-change-guardian', component: InwardRoomChangeGuardianComponent },
+  { path: 'inward-room-discharge-receipt', component: InwardRoomDischargeReceiptComponent },
+  { path: 'inward-room-facility', component: InwardRoomFacilityComponent },
+  { path: 'inward-room-facility-1', component: InwardRoomFacility1Component },
+  { path: 'inward-room-occupancy', component: InwardRoomOccupancyComponent },
+  { path: 'inward-room-vacant', component: InwardRoomVacantComponent },
+  { path: 'inward-search-balance-payment', component: InwardSearchBalancePaymentComponent },
+  { path: 'inward-search-balance-payment-1', component: InwardSearchBalancePayment1Component },
+  { path: 'inward-search-deposit', component: InwardSearchDepositComponent },
+  { path: 'inward-search-final', component: InwardSearchFinalComponent },
+  { path: 'inward-search-final-check', component: InwardSearchFinalCheckComponent },
+  { path: 'inward-search-intrim', component: InwardSearchIntrimComponent },
+  { path: 'inward-search-payment', component: InwardSearchPaymentComponent },
+  { path: 'inward-search-professional', component: InwardSearchProfessionalComponent },
+  { path: 'inward-search-professional-estimate', component: InwardSearchProfessionalEstimateComponent },
+  { path: 'inward-search-professional-payment-done', component: InwardSearchProfessionalPaymentDoneComponent },
+  { path: 'inward-search-professional-payment-due', component: InwardSearchProfessionalPaymentDueComponent },
+  { path: 'inward-search-provisional', component: InwardSearchProvisionalComponent },
+  { path: 'inward-search-refund', component: InwardSearchRefundComponent },
+  { path: 'inward-search-service-with-payment-methord', component: InwardSearchServiceWithPaymentMethordComponent },
+  { path: 'inward-search-surgery', component: InwardSearchSurgeryComponent },
+  { path: 'inward-search-surgery-1', component: InwardSearchSurgery1Component },
+  { path: 'inward-send-to-theatre', component: InwardSendToTheatreComponent },
+  { path: 'inward-service', component: InwardServiceComponent },
+  { path: 'inward-service-batch-bill-print', component: InwardServiceBatchBillPrintComponent },
+  { path: 'inward-service-bill', component: InwardServiceBillComponent },
+  { path: 'inward-service-bill-ac', component: InwardServiceBillAcComponent },
+  { path: 'inward-store-reprint-bill-return-bht', component: InwardStoreReprintBillReturnBhtComponent },
+  { path: 'inward-store-reprint-bill-sale-bht', component: InwardStoreReprintBillSaleBhtComponent },
+  { path: 'inward-surgery-type', component: InwardSurgeryTypeComponent },
+  { path: 'inward-theatre-status', component: InwardTheatreStatusComponent },
+  { path: 'inward-timed-item', component: InwardTimedItemComponent },
+  { path: 'inward-timed-item-category', component: InwardTimedItemCategoryComponent },
+  { path: 'inward-timed-item-fee', component: InwardTimedItemFeeComponent },
+  { path: 'inward-timed-item-theatre-only', component: InwardTimedItemTheatreOnlyComponent },
+  { path: 'inward-timed-service-consume', component: InwardTimedServiceConsumeComponent },
+  { path: 'inward-transfer-initiate', component: InwardTransferInitiateComponent },
+  { path: 'inward-upload', component: InwardUploadComponent },
+  { path: 'inward-upload-patient-report-print', component: InwardUploadPatientReportPrintComponent },
+  { path: 'inward-uploads', component: InwardUploadsComponent },
+  { path: 'inward-view-appointment-bill-receipt', component: InwardViewAppointmentBillReceiptComponent },
+  { path: 'inward-ward-medicines', component: InwardWardMedicinesComponent },
+  { path: 'inward-ward-medicines-timeline', component: InwardWardMedicinesTimelineComponent },
+  { path: 'iou-bill', component: IouBillComponent },
+  { path: 'iou-bill-reprint', component: IouBillReprintComponent },
+  { path: 'iou-conversion-bill-report', component: IouConversionBillReportComponent },
+  { path: 'iou-conversion-payment-report', component: IouConversionPaymentReportComponent },
+  { path: 'iou-settle-bill-reprint', component: IouSettleBillReprintComponent },
+  { path: 'iou-track', component: IouTrackComponent },
+  { path: 'ip-admission-report', component: IpAdmissionReportComponent },
+  { path: 'ip-drug-return', component: IpDrugReturnComponent },
+  { path: 'ip-drug-return-print', component: IpDrugReturnPrintComponent },
+  { path: 'ip-income-category-wise-report', component: IpIncomeCategoryWiseReportComponent },
+  { path: 'ip-service-report', component: IpServiceReportComponent },
+  { path: 'ip-unsettled-invoices', component: IpUnsettledInvoicesComponent },
+  { path: 'issue-for-bht-request-list', component: IssueForBhtRequestListComponent },
+  { path: 'issue-index', component: IssueIndexComponent },
+  { path: 'issue-rate-margin-manager', component: IssueRateMarginManagerComponent },
+  { path: 'issue-rate-margin-manager-1', component: IssueRateMarginManager1Component },
+  { path: 'item-and-fee-upload-for-collecting-centres', component: ItemAndFeeUploadForCollectingCentresComponent },
+  { path: 'item-and-fee-upload-for-outsource-investigation', component: ItemAndFeeUploadForOutsourceInvestigationComponent },
+  { path: 'item-and-fees-upload', component: ItemAndFeesUploadComponent },
+  { path: 'item-and-fees-upload-with-foreigner-fee', component: ItemAndFeesUploadWithForeignerFeeComponent },
+  { path: 'item-bulk-un-delete', component: ItemBulkUnDeleteComponent },
+  { path: 'item-counts-by-department', component: ItemCountsByDepartmentComponent },
+  { path: 'item-counts-by-institution', component: ItemCountsByInstitutionComponent },
+  { path: 'item-fee-list', component: ItemFeeListComponent },
+  { path: 'item-fee-list-collecting-centre', component: ItemFeeListCollectingCentreComponent },
+  { path: 'item-fee-upload-collecting-centre', component: ItemFeeUploadCollectingCentreComponent },
+  { path: 'item-fee-upload-to-replace', component: ItemFeeUploadToReplaceComponent },
+  { path: 'item-fee-value-list', component: ItemFeeValueListComponent },
+  { path: 'item-list', component: ItemListComponent },
+  { path: 'item-list-for-vat', component: ItemListForVatComponent },
+  { path: 'item-request-pending-list', component: ItemRequestPendingListComponent },
+  { path: 'item-stock-history', component: ItemStockHistoryComponent },
+  { path: 'item-supplier-prices', component: ItemSupplierPricesComponent },
+  { path: 'itemized-sale-report', component: ItemizedSaleReportComponent },
+  { path: 'itemized-sale-summary', component: ItemizedSaleSummaryComponent },
+  { path: 'itemized-sale-summary-dto', component: ItemizedSaleSummaryDtoComponent },
+  { path: 'itemized-sale-summary-print-1', component: ItemizedSaleSummaryPrint1Component },
+  { path: 'items-and-fees', component: ItemsAndFeesComponent },
+  { path: 'items-category', component: ItemsCategoryComponent },
+  { path: 'items-downloads', component: ItemsDownloadsComponent },
+  { path: 'items-investigation-category', component: ItemsInvestigationCategoryComponent },
+  { path: 'items-investigation-upload', component: ItemsInvestigationUploadComponent },
+  { path: 'items-list', component: ItemsListComponent },
+  { path: 'items-multiple', component: ItemsMultipleComponent },
+  { path: 'items-opd-service-list-to-remove', component: ItemsOpdServiceListToRemoveComponent },
+  { path: 'ix', component: IxComponent },
+  { path: 'ix-count-by-billed-institution', component: IxCountByBilledInstitutionComponent },
+  { path: 'ix-count-by-institution-and-collecting-centre', component: IxCountByInstitutionAndCollectingCentreComponent },
+  { path: 'ix-for-ix', component: IxForIxComponent },
+  { path: 'kiosk-registration', component: KioskRegistrationComponent, title: 'Patient Self-Registration — Kiosk' },
+  { path: 'kitchen', component: KitchenComponent },
+  { path: 'lab-administration', component: LabAdministrationComponent },
+  { path: 'lab-amp', component: LabAmpComponent },
+  { path: 'lab-amp-audit-events', component: LabAmpAuditEventsComponent },
+  { path: 'lab-amp-list', component: LabAmpListComponent },
+  { path: 'lab-ampp', component: LabAmppComponent },
+  { path: 'lab-ampp-audit-events', component: LabAmppAuditEventsComponent },
+  { path: 'lab-ampp-list', component: LabAmppListComponent },
+  { path: 'lab-atm', component: LabAtmComponent },
+  { path: 'lab-atm-audit-events', component: LabAtmAuditEventsComponent },
+  { path: 'lab-atm-list', component: LabAtmListComponent },
+  { path: 'lab-bill-edit', component: LabBillEditComponent },
+  { path: 'lab-bill-item-list', component: LabBillItemListComponent },
+  { path: 'lab-bill-wise-income', component: LabBillWiseIncomeComponent },
+  { path: 'lab-cancelled-bill-list', component: LabCancelledBillListComponent },
+  { path: 'lab-cancelled-bill-list-print', component: LabCancelledBillListPrintComponent },
+  { path: 'lab-collect-samples', component: LabCollectSamplesComponent },
+  { path: 'lab-daily-summary-by-department', component: LabDailySummaryByDepartmentComponent },
+  { path: 'lab-daily-summary-by-department-dto', component: LabDailySummaryByDepartmentDtoComponent },
+  { path: 'lab-dynamic-labels', component: LabDynamicLabelsComponent },
+  { path: 'lab-institution', component: LabInstitutionComponent },
+  { path: 'lab-institutions-udate-credit-limit', component: LabInstitutionsUdateCreditLimitComponent },
+  { path: 'lab-investigation', component: LabInvestigationComponent },
+  { path: 'lab-investigation-list-fee', component: LabInvestigationListFeeComponent },
+  { path: 'lab-investigation-list-fee-1', component: LabInvestigationListFee1Component },
+  { path: 'lab-investigation-list-for-developers', component: LabInvestigationListForDevelopersComponent },
+  { path: 'lab-investigation-upload', component: LabInvestigationUploadComponent },
+  { path: 'lab-inward-order-report', component: LabInwardOrderReportComponent },
+  { path: 'lab-inward-order-report-print', component: LabInwardOrderReportPrintComponent },
+  { path: 'lab-inward-search-service', component: LabInwardSearchServiceComponent },
+  { path: 'lab-other', component: LabOtherComponent },
+  { path: 'lab-patient-report', component: LabPatientReportComponent },
+  { path: 'lab-patient-report-print', component: LabPatientReportPrintComponent },
+  { path: 'lab-patient-sample', component: LabPatientSampleComponent },
+  { path: 'lab-receive', component: LabReceiveComponent },
+  { path: 'lab-register', component: LabRegisterComponent },
+  { path: 'lab-report-collecting-center-referece-book', component: LabReportCollectingCenterRefereceBookComponent },
+  { path: 'lab-reports', component: LabReportsComponent },
+  { path: 'lab-search-for-remove-enterd-report', component: LabSearchForRemoveEnterdReportComponent },
+  { path: 'lab-summeries-index', component: LabSummeriesIndexComponent },
+  { path: 'lab-test-history', component: LabTestHistoryComponent },
+  { path: 'lab-upload-patient-report-print', component: LabUploadPatientReportPrintComponent },
+  { path: 'lab-vmp', component: LabVmpComponent },
+  { path: 'lab-vmp-audit-events', component: LabVmpAuditEventsComponent },
+  { path: 'lab-vmp-list', component: LabVmpListComponent },
+  { path: 'lab-vmpp', component: LabVmppComponent },
+  { path: 'lab-vmpp-audit-events', component: LabVmppAuditEventsComponent },
+  { path: 'lab-vmpp-list', component: LabVmppListComponent },
+  { path: 'lab-vtm', component: LabVtmComponent },
+  { path: 'lab-vtm-audit-events', component: LabVtmAuditEventsComponent },
+  { path: 'lab-vtm-list', component: LabVtmListComponent },
+  { path: 'laboratary-card-income-report', component: LaborataryCardIncomeReportComponent },
+  { path: 'laboratary-card-income-report-print', component: LaborataryCardIncomeReportPrintComponent },
+  { path: 'laboratary-income-report', component: LaborataryIncomeReportComponent },
+  { path: 'laboratary-income-report-dto', component: LaborataryIncomeReportDtoComponent },
+  { path: 'laboratary-income-report-print', component: LaborataryIncomeReportPrintComponent },
+  { path: 'laboratary-summary', component: LaboratarySummaryComponent },
+  { path: 'laboratary-summary-print', component: LaboratarySummaryPrintComponent },
+  { path: 'laboratory-all-income-summary', component: LaboratoryAllIncomeSummaryComponent },
+  { path: 'laboratory-doctor-dashboard', component: LaboratoryDoctorDashboardComponent },
+  { path: 'laboratory-management-dashboard', component: LaboratoryManagementDashboardComponent },
+  { path: 'laboratory-workload', component: LaboratoryWorkloadComponent },
+  { path: 'laboratory-workload-view', component: LaboratoryWorkloadViewComponent },
+  { path: 'late-in-and-early-out', component: LateInAndEarlyOutComponent },
+  { path: 'late-leave-details', component: LateLeaveDetailsComponent },
+  { path: 'leave-form', component: LeaveFormComponent },
+  { path: 'leave-report', component: LeaveReportComponent },
+  { path: 'leave-report-summery', component: LeaveReportSummeryComponent },
+  { path: 'leave-summery-report', component: LeaveSummeryReportComponent },
+  { path: 'lims-category', component: LimsCategoryComponent },
+  { path: 'lims-dynamic-labels', component: LimsDynamicLabelsComponent },
+  { path: 'lims-investigation', component: LimsInvestigationComponent },
+  { path: 'lims-investigation-category', component: LimsInvestigationCategoryComponent },
+  { path: 'lims-investigation-list', component: LimsInvestigationListComponent },
+  { path: 'lims-report-template', component: LimsReportTemplateComponent },
+  { path: 'list-all-grns', component: ListAllGrnsComponent },
+  { path: 'list-bank-accounts', component: ListBankAccountsComponent },
+  { path: 'list-banks', component: ListBanksComponent },
+  { path: 'list-bills', component: ListBillsComponent },
+  { path: 'list-bills-to-approve-supplier-payments', component: ListBillsToApproveSupplierPaymentsComponent },
+  { path: 'list-bills-to-complete-supplier-payments', component: ListBillsToCompleteSupplierPaymentsComponent },
+  { path: 'list-bills-to-generate-supplier-payments', component: ListBillsToGenerateSupplierPaymentsComponent },
+  { path: 'list-bills-to-settle-supplier-payments', component: ListBillsToSettleSupplierPaymentsComponent },
+  { path: 'list-cheques', component: ListChequesComponent },
+  { path: 'list-default-service-departments', component: ListDefaultServiceDepartmentsComponent },
+  { path: 'list-grn-returns-to-generate-supplier-payments', component: ListGrnReturnsToGenerateSupplierPaymentsComponent },
+  { path: 'list-medicines', component: ListMedicinesComponent },
+  { path: 'list-of-all-sale-bills', component: ListOfAllSaleBillsComponent },
+  { path: 'list-payments', component: ListPaymentsComponent },
+  { path: 'list-store', component: ListStoreComponent },
+  { path: 'list-supplier-payments', component: ListSupplierPaymentsComponent },
+  { path: 'list-to-cash-recieve', component: ListToCashRecieveComponent },
+  { path: 'logout', component: LogoutComponent, title: 'Logged Out' },
+  { path: 'long', component: LongComponent },
+  { path: 'maage-opd-tokens', component: MaageOpdTokensComponent },
+  { path: 'machine', component: MachineComponent },
+  { path: 'main-webapp-edit-patient', component: MainWebappEditPatientComponent },
+  { path: 'main-webapp-index', component: MainWebappIndexComponent },
+  { path: 'make-create', component: MakeCreateComponent },
+  { path: 'make-edit', component: MakeEditComponent },
+  { path: 'make-list', component: MakeListComponent },
+  { path: 'make-view', component: MakeViewComponent },
+  { path: 'manage-antibiotics', component: ManageAntibioticsComponent },
+  { path: 'manage-banks', component: ManageBanksComponent },
+  { path: 'manage-booking', component: ManageBookingComponent },
+  { path: 'manage-booking-by-date', component: ManageBookingByDateComponent },
+  { path: 'manage-booking-by-month', component: ManageBookingByMonthComponent },
+  { path: 'manage-booking-past', component: ManageBookingPastComponent },
+  { path: 'manage-categories', component: ManageCategoriesComponent },
+  { path: 'manage-collecting-centre-item-fees', component: ManageCollectingCentreItemFeesComponent },
+  { path: 'manage-containers', component: ManageContainersComponent },
+  { path: 'manage-department-item-mappings', component: ManageDepartmentItemMappingsComponent },
+  { path: 'manage-fee-list-item-fees', component: ManageFeeListItemFeesComponent },
+  { path: 'manage-fees', component: ManageFeesComponent },
+  { path: 'manage-for-department-item-fees', component: ManageForDepartmentItemFeesComponent },
+  { path: 'manage-for-site-item-fees', component: ManageForSiteItemFeesComponent },
+  { path: 'manage-institution-item-mappings', component: ManageInstitutionItemMappingsComponent },
+  { path: 'manage-investigation', component: ManageInvestigationComponent },
+  { path: 'manage-item-fees', component: ManageItemFeesComponent },
+  { path: 'manage-item-fees-bulk', component: ManageItemFeesBulkComponent },
+  { path: 'manage-item-fees-multiple', component: ManageItemFeesMultipleComponent },
+  { path: 'manage-outside-charge-item-mappings', component: ManageOutsideChargeItemMappingsComponent },
+  { path: 'manage-patients', component: ManagePatientsComponent },
+  { path: 'manage-routes', component: ManageRoutesComponent },
+  { path: 'manage-specimens', component: ManageSpecimensComponent },
+  { path: 'manage-staff-mappings', component: ManageStaffMappingsComponent },
+  { path: 'manage-unit', component: ManageUnitComponent },
+  { path: 'manage-user-signature', component: ManageUserSignatureComponent },
+  { path: 'manage-users', component: ManageUsersComponent },
+  { path: 'management-index', component: ManagementIndexComponent },
+  { path: 'manufacturer', component: ManufacturerComponent },
+  { path: 'mark-in', component: MarkInComponent },
+  { path: 'marked-ins-current', component: MarkedInsCurrentComponent },
+  { path: 'members', component: MembersComponent },
+  { path: 'membership-admin-index', component: MembershipAdminIndexComponent },
+  { path: 'membership-analytics-index', component: MembershipAnalyticsIndexComponent },
+];
+
+const routesPart7: Routes = [
+  { path: 'membership-membership-scheme', component: MembershipMembershipSchemeComponent },
+  { path: 'membership-membership-scheme-discount-channelling-by-department', component: MembershipMembershipSchemeDiscountChannellingByDepartmentComponent },
+  { path: 'membership-membership-scheme-discount-inward', component: MembershipMembershipSchemeDiscountInwardComponent },
+  { path: 'membership-membership-scheme-discount-opd-by-category', component: MembershipMembershipSchemeDiscountOpdByCategoryComponent },
+  { path: 'membership-membership-scheme-discount-opd-by-department', component: MembershipMembershipSchemeDiscountOpdByDepartmentComponent },
+  { path: 'membership-membership-scheme-payment-method-allowed', component: MembershipMembershipSchemePaymentMethodAllowedComponent },
+  { path: 'membership-payment-scheme-discount-pharmacy-by-category', component: MembershipPaymentSchemeDiscountPharmacyByCategoryComponent },
+  { path: 'membership-payment-scheme-payment-method-allowed', component: MembershipPaymentSchemePaymentMethodAllowedComponent },
+  { path: 'membership-pharmacy-items-discountable-bulk', component: MembershipPharmacyItemsDiscountableBulkComponent },
+  { path: 'membership-report-inward', component: MembershipReportInwardComponent },
+  { path: 'membership-report-opd', component: MembershipReportOpdComponent },
+  { path: 'membership-scheme-discount-pharmacy-by-department-and-category', component: MembershipSchemeDiscountPharmacyByDepartmentAndCategoryComponent },
+  { path: 'metadata-super-category', component: MetadataSuperCategoryComponent },
+  { path: 'mf', component: MfComponent, title: 'Add Missing Fields' },
+  { path: 'miscellaneous-bill-report', component: MiscellaneousBillReportComponent },
+  { path: 'miscellaneous-fee-report', component: MiscellaneousFeeReportComponent },
+  { path: 'miscellaneous-staff-fee', component: MiscellaneousStaffFeeComponent },
+  { path: 'missing-cc-cancellation-bills', component: MissingCcCancellationBillsComponent },
+  { path: 'missing-database-fields', component: MissingDatabaseFieldsComponent },
+  { path: 'mobile-template', component: MobileTemplateComponent, title: 'HIMS' },
+  { path: 'modality-downtime', component: ModalityDowntimeComponent },
+  { path: 'month-end-employee-nopay-report-by-minutes', component: MonthEndEmployeeNopayReportByMinutesComponent },
+  { path: 'month-end-employee-summery', component: MonthEndEmployeeSummeryComponent },
+  { path: 'monthend-employee-working-time-and-overtime', component: MonthendEmployeeWorkingTimeAndOvertimeComponent },
+  { path: 'movement-out-by-sale-issue-and-consumption-with-current-stock-report', component: MovementOutBySaleIssueAndConsumptionWithCurrentStockReportComponent },
+  { path: 'multiple-investigation-update', component: MultipleInvestigationUpdateComponent },
+  { path: 'multiple-item-edit', component: MultipleItemEditComponent },
+  { path: 'mwapi', component: MwapiComponent },
+  { path: 'my-cashier-detailed', component: MyCashierDetailedComponent },
+  { path: 'my-cashier-summary', component: MyCashierSummaryComponent },
+  { path: 'my-department-all-cashier-summary', component: MyDepartmentAllCashierSummaryComponent },
+  { path: 'my-drawer', component: MyDrawerComponent },
+  { path: 'my-drawer-entry-history', component: MyDrawerEntryHistoryComponent },
+  { path: 'my-float-transfer-report', component: MyFloatTransferReportComponent },
+  { path: 'my-iou-conversions', component: MyIouConversionsComponent },
+  { path: 'my-lab-reports', component: MyLabReportsComponent },
+  { path: 'my-professional-payments', component: MyProfessionalPaymentsComponent },
+  { path: 'my-service-department-revenue-report-by-period', component: MyServiceDepartmentRevenueReportByPeriodComponent },
+  { path: 'my-shifts', component: MyShiftsComponent },
+  { path: 'name-to-code', component: NameToCodeComponent },
+  { path: 'nationality', component: NationalityComponent },
+  { path: 'new-investigation-wizard', component: NewInvestigationWizardComponent },
+  { path: 'newjsf', component: NewjsfComponent, title: 'Facelet Title' },
+  { path: 'non-cash-settlement-approvals', component: NonCashSettlementApprovalsComponent },
+  { path: 'nopay-and-salary-allowance-report', component: NopayAndSalaryAllowanceReportComponent },
+  { path: 'ob-agency-direct-fund-bill-search', component: ObAgencyDirectFundBillSearchComponent },
+  { path: 'ob-agent-direct-funds', component: ObAgentDirectFundsComponent },
+  { path: 'ob-agent-management', component: ObAgentManagementComponent },
+  { path: 'ob-agent-paid-bill-reprint', component: ObAgentPaidBillReprintComponent },
+  { path: 'ob-payment-bill-search', component: ObPaymentBillSearchComponent },
+  { path: 'ob-payment-handle', component: ObPaymentHandleComponent },
+  { path: 'online-booking-agency-analytics', component: OnlineBookingAgencyAnalyticsComponent },
+  { path: 'online-form-status', component: OnlineFormStatusComponent },
+  { path: 'online-session-booking-count', component: OnlineSessionBookingCountComponent },
+  { path: 'online-session-booking-count-print', component: OnlineSessionBookingCountPrintComponent },
+  { path: 'op-drug-return', component: OpDrugReturnComponent },
+  { path: 'op-drug-return-dto', component: OpDrugReturnDtoComponent },
+  { path: 'op-drug-return-print', component: OpDrugReturnPrintComponent },
+  { path: 'opd-administration', component: OpdAdministrationComponent },
+  { path: 'opd-analytics-index', component: OpdAnalyticsIndexComponent },
+  { path: 'opd-analytics-sale-report', component: OpdAnalyticsSaleReportComponent },
+  { path: 'opd-and-inward-due-report', component: OpdAndInwardDueReportComponent },
+  { path: 'opd-batch-bill', component: OpdBatchBillComponent },
+  { path: 'opd-batch-bill-print', component: OpdBatchBillPrintComponent },
+  { path: 'opd-batch-bill-search', component: OpdBatchBillSearchComponent },
+  { path: 'opd-bill-ac', component: OpdBillAcComponent },
+  { path: 'opd-bill-admin', component: OpdBillAdminComponent },
+  { path: 'opd-bill-awaiting-cancellation', component: OpdBillAwaitingCancellationComponent },
+  { path: 'opd-bill-batch-pre-settle', component: OpdBillBatchPreSettleComponent },
+  { path: 'opd-bill-cancel', component: OpdBillCancelComponent },
+  { path: 'opd-bill-cancel-request', component: OpdBillCancelRequestComponent },
+  { path: 'opd-bill-item-list', component: OpdBillItemListComponent },
+  { path: 'opd-bill-list', component: OpdBillListComponent },
+  { path: 'opd-bill-package', component: OpdBillPackageComponent },
+  { path: 'opd-bill-payments', component: OpdBillPaymentsComponent },
+  { path: 'opd-bill-pre-settle', component: OpdBillPreSettleComponent },
+  { path: 'opd-bill-print-last', component: OpdBillPrintLastComponent },
+  { path: 'opd-bill-refund', component: OpdBillRefundComponent },
+  { path: 'opd-bill-report', component: OpdBillReportComponent },
+  { path: 'opd-bill-reprint', component: OpdBillReprintComponent },
+  { path: 'opd-bill-return', component: OpdBillReturnComponent },
+  { path: 'opd-bill-search', component: OpdBillSearchComponent },
+  { path: 'opd-bills-and-bill-items', component: OpdBillsAndBillItemsComponent },
+  { path: 'opd-cancel-batch-bill-print', component: OpdCancelBatchBillPrintComponent },
+  { path: 'opd-cancellation-bill-admin', component: OpdCancellationBillAdminComponent },
+  { path: 'opd-cancellation-bill-list', component: OpdCancellationBillListComponent },
+  { path: 'opd-credit-payment-report', component: OpdCreditPaymentReportComponent },
+  { path: 'opd-credit-print', component: OpdCreditPrintComponent },
+  { path: 'opd-doctor-payment-index', component: OpdDoctorPaymentIndexComponent },
+  { path: 'opd-doctor-payments-done', component: OpdDoctorPaymentsDoneComponent },
+  { path: 'opd-income', component: OpdIncomeComponent },
+  { path: 'opd-income-daily-summary', component: OpdIncomeDailySummaryComponent },
+  { path: 'opd-income-report', component: OpdIncomeReportComponent },
+  { path: 'opd-income-report-dto', component: OpdIncomeReportDtoComponent },
+  { path: 'opd-income-report-print', component: OpdIncomeReportPrintComponent },
+  { path: 'opd-income-report-print1', component: OpdIncomeReportPrint1Component },
+  { path: 'opd-items-and-doctor-fee-upload', component: OpdItemsAndDoctorFeeUploadComponent },
+  { path: 'opd-items-and-hospital-fee-upload', component: OpdItemsAndHospitalFeeUploadComponent },
+  { path: 'opd-items-upload-to-correct-code', component: OpdItemsUploadToCorrectCodeComponent },
+  { path: 'opd-medical-package-item', component: OpdMedicalPackageItemComponent },
+  { path: 'opd-medical-package-item-prices', component: OpdMedicalPackageItemPricesComponent },
+  { path: 'opd-medical-package-name', component: OpdMedicalPackageNameComponent },
+  { path: 'opd-opd-bill', component: OpdOpdBillComponent },
+  { path: 'opd-order', component: OpdOrderComponent },
+  { path: 'opd-package-batch-bill-cancel', component: OpdPackageBatchBillCancelComponent },
+  { path: 'opd-package-batch-bill-print', component: OpdPackageBatchBillPrintComponent },
+  { path: 'opd-package-bill-cancel', component: OpdPackageBillCancelComponent },
+  { path: 'opd-package-bill-search', component: OpdPackageBillSearchComponent },
+  { path: 'opd-patient-edit', component: OpdPatientEditComponent },
+  { path: 'opd-patient-search', component: OpdPatientSearchComponent },
+  { path: 'opd-payment-fee-list', component: OpdPaymentFeeListComponent },
+  { path: 'opd-payment-list', component: OpdPaymentListComponent },
+  { path: 'opd-pre-bill', component: OpdPreBillComponent },
+  { path: 'opd-prebill-for-tab', component: OpdPrebillForTabComponent },
+  { path: 'opd-professional-payment-due', component: OpdProfessionalPaymentDueComponent },
+  { path: 'opd-queue', component: OpdQueueComponent },
+  { path: 'opd-refund-bill', component: OpdRefundBillComponent },
+  { path: 'opd-refund-bill-admin', component: OpdRefundBillAdminComponent },
+  { path: 'opd-report-by-refering-doctor-all', component: OpdReportByReferingDoctorAllComponent },
+  { path: 'opd-revenue-dashboard', component: OpdRevenueDashboardComponent },
+  { path: 'opd-sale', component: OpdSaleComponent },
+  { path: 'opd-sale-cash', component: OpdSaleCashComponent },
+  { path: 'opd-search-bill-change-payment', component: OpdSearchBillChangePaymentComponent },
+  { path: 'opd-search-bill-fee-payment', component: OpdSearchBillFeePaymentComponent },
+  { path: 'opd-search-bill-full-paid', component: OpdSearchBillFullPaidComponent },
+  { path: 'opd-search-bill-full-paid-bills', component: OpdSearchBillFullPaidBillsComponent },
+  { path: 'opd-search-bill-own', component: OpdSearchBillOwnComponent },
+  { path: 'opd-search-bill-to-pay', component: OpdSearchBillToPayComponent },
+  { path: 'opd-search-billitem-own', component: OpdSearchBillitemOwnComponent },
+  { path: 'opd-search-pre-batch-bill', component: OpdSearchPreBatchBillComponent },
+  { path: 'opd-search-pre-bill', component: OpdSearchPreBillComponent },
+  { path: 'opd-search-pre-refund-bill-for-return-cash', component: OpdSearchPreRefundBillForReturnCashComponent },
+  { path: 'opd-search-user-bills', component: OpdSearchUserBillsComponent },
+  { path: 'opd-service', component: OpdServiceComponent },
+  { path: 'opd-service-and-investgation-department-list', component: OpdServiceAndInvestgationDepartmentListComponent },
+  { path: 'opd-service-category', component: OpdServiceCategoryComponent },
+  { path: 'opd-service-department-list', component: OpdServiceDepartmentListComponent },
+  { path: 'opd-service-fee', component: OpdServiceFeeComponent },
+  { path: 'opd-service-inactive', component: OpdServiceInactiveComponent },
+  { path: 'opd-service-list', component: OpdServiceListComponent },
+  { path: 'opd-service-list-to-vatable', component: OpdServiceListToVatableComponent },
+  { path: 'opd-service-subcategory', component: OpdServiceSubcategoryComponent },
+  { path: 'opd-staff-payment-report-own', component: OpdStaffPaymentReportOwnComponent },
+  { path: 'opd-summary-by-item', component: OpdSummaryByItemComponent },
+  { path: 'opd-token-index', component: OpdTokenIndexComponent },
+  { path: 'opd-token-print', component: OpdTokenPrintComponent },
+  { path: 'opd-tokens-called', component: OpdTokensCalledComponent, title: 'OPD Token Board' },
+  { path: 'opd-tokens-completed', component: OpdTokensCompletedComponent },
+  { path: 'opd-tokens-waiting', component: OpdTokensWaitingComponent, title: 'OPD Token Board' },
+  { path: 'opd-weekly', component: OpdWeeklyComponent },
+  { path: 'optician-amp', component: OpticianAmpComponent },
+  { path: 'optician-opd-visit', component: OpticianOpdVisitComponent },
+  { path: 'optician-opd-visit-print', component: OpticianOpdVisitPrintComponent },
+  { path: 'optician-opd-visit-view', component: OpticianOpdVisitViewComponent },
+  { path: 'optician-patient-edit', component: OpticianPatientEditComponent },
+  { path: 'optician-patient-profile', component: OpticianPatientProfileComponent },
+  { path: 'ordering-data', component: OrderingDataComponent },
+  { path: 'ordering-requirement-report', component: OrderingRequirementReportComponent },
+  { path: 'organism-antibiotic-sensitivity', component: OrganismAntibioticSensitivityComponent },
+  { path: 'original-bill-reprint', component: OriginalBillReprintComponent },
+  { path: 'ot-room-wise-surgery-count', component: OtRoomWiseSurgeryCountComponent },
+  { path: 'other-institution-bills', component: OtherInstitutionBillsComponent },
+  { path: 'outside-bill-service-report', component: OutsideBillServiceReportComponent },
+  { path: 'outside-payment', component: OutsidePaymentComponent },
+  { path: 'package-admit', component: PackageAdmitComponent },
+  { path: 'package-bill-reprint', component: PackageBillReprintComponent },
+  { path: 'package-item', component: PackageItemComponent },
+  { path: 'package-item-prices', component: PackageItemPricesComponent },
+  { path: 'package-name', component: PackageNameComponent },
+  { path: 'package-report', component: PackageReportComponent },
+  { path: 'page-configuration-view', component: PageConfigurationViewComponent },
+  { path: 'page-specific-config-management', component: PageSpecificConfigManagementComponent },
+  { path: 'page-specific-department-config-management', component: PageSpecificDepartmentConfigManagementComponent },
+  { path: 'page-specific-privilege-management', component: PageSpecificPrivilegeManagementComponent },
+  { path: 'password', component: PasswordComponent, title: 'Facelet Title' },
+  { path: 'past-channel-booking', component: PastChannelBookingComponent },
+  { path: 'pathology-format', component: PathologyFormatComponent },
+  { path: 'patient-accept-payment', component: PatientAcceptPaymentComponent },
+  { path: 'patient-basic-info', component: PatientBasicInfoComponent },
+  { path: 'patient-data-management', component: PatientDataManagementComponent },
+  { path: 'patient-deposit-balance-report', component: PatientDepositBalanceReportComponent },
+  { path: 'patient-deposit-bill', component: PatientDepositBillComponent },
+  { path: 'patient-deposit-bill-reprint', component: PatientDepositBillReprintComponent },
+  { path: 'patient-deposit-cancel-reprint', component: PatientDepositCancelReprintComponent },
+  { path: 'patient-deposit-histories-report', component: PatientDepositHistoriesReportComponent },
+  { path: 'patient-deposit-history', component: PatientDepositHistoryComponent },
+  { path: 'patient-deposit-patient-deposit-search', component: PatientDepositPatientDepositSearchComponent },
+  { path: 'patient-deposit-pay', component: PatientDepositPayComponent },
+  { path: 'patient-deposit-receive', component: PatientDepositReceiveComponent },
+  { path: 'patient-deposit-return-reprint', component: PatientDepositReturnReprintComponent },
+  { path: 'patient-deposit-return-search', component: PatientDepositReturnSearchComponent },
+  { path: 'patient-history', component: PatientHistoryComponent },
+  { path: 'patient-indications-report', component: PatientIndicationsReportComponent },
+  { path: 'patient-investigations-to-collect', component: PatientInvestigationsToCollectComponent },
+  { path: 'patient-journey', component: PatientJourneyComponent },
+  { path: 'patient-lab-investigation-list', component: PatientLabInvestigationListComponent },
+  { path: 'patient-lab-reports', component: PatientLabReportsComponent },
+  { path: 'patient-management', component: PatientManagementComponent },
+  { path: 'patient-patient-deposit-search', component: PatientPatientDepositSearchComponent },
+  { path: 'patient-photo-capture', component: PatientPhotoCaptureComponent },
+  { path: 'patient-portal', component: PatientPortalComponent, title: 'Channelling' },
+  { path: 'patient-portal-channelling-payment-status', component: PatientPortalChannellingPaymentStatusComponent, title: 'Channelling' },
+  { path: 'patient-portal-channelling-payment-successful', component: PatientPortalChannellingPaymentSuccessfulComponent },
+  { path: 'patient-portal-channelling-payment-unsuccessful', component: PatientPortalChannellingPaymentUnsuccessfulComponent },
+  { path: 'patient-portal-pay', component: PatientPortalPayComponent },
+  { path: 'patient-receive', component: PatientReceiveComponent },
+  { path: 'patient-refund-payment', component: PatientRefundPaymentComponent },
+  { path: 'patient-report-print-email-pfd', component: PatientReportPrintEmailPfdComponent },
+  { path: 'patient-report-without-sample-sending-process', component: PatientReportWithoutSampleSendingProcessComponent },
+  { path: 'patient-reports-search', component: PatientReportsSearchComponent },
+  { path: 'patient-sample-edit', component: PatientSampleEditComponent },
+  { path: 'patient-sample-list', component: PatientSampleListComponent },
+  { path: 'patient-sample-print', component: PatientSamplePrintComponent },
+  { path: 'patient-samples', component: PatientSamplesComponent },
+  { path: 'patient-specific-deposit-balance-report', component: PatientSpecificDepositBalanceReportComponent },
+  { path: 'patient-specific-deposit-histories-report', component: PatientSpecificDepositHistoriesReportComponent },
+  { path: 'patient-surgery', component: PatientSurgeryComponent },
+  { path: 'patients-pastbookings-channel', component: PatientsPastbookingsChannelComponent },
+  { path: 'patients-relationships', component: PatientsRelationshipsComponent },
+  { path: 'pay-agency', component: PayAgencyComponent },
+  { path: 'pay-cheques', component: PayChequesComponent },
+  { path: 'pay-collecting-centre', component: PayCollectingCentreComponent },
+  { path: 'pay-doctor', component: PayDoctorComponent },
+  { path: 'pay-doctor-bills', component: PayDoctorBillsComponent },
+  { path: 'pay-index', component: PayIndexComponent },
+  { path: 'pay-supplier', component: PaySupplierComponent },
+  { path: 'payment-items', component: PaymentItemsComponent },
+  { path: 'payment-method-discount-opd-by-category', component: PaymentMethodDiscountOpdByCategoryComponent },
+  { path: 'payment-method-discount-opd-by-item', component: PaymentMethodDiscountOpdByItemComponent },
+  { path: 'payment-method-discount-pharmacy-by-category', component: PaymentMethodDiscountPharmacyByCategoryComponent },
+  { path: 'payment-scheme-discount-channel', component: PaymentSchemeDiscountChannelComponent },
+  { path: 'payment-scheme-discount-credit-company', component: PaymentSchemeDiscountCreditCompanyComponent },
+  { path: 'payment-scheme-discount-credit-company-items', component: PaymentSchemeDiscountCreditCompanyItemsComponent },
+  { path: 'payment-scheme-discount-opd-by-category', component: PaymentSchemeDiscountOpdByCategoryComponent },
+  { path: 'payment-scheme-discount-opd-by-department', component: PaymentSchemeDiscountOpdByDepartmentComponent },
+  { path: 'payment-scheme-discount-opd-by-item', component: PaymentSchemeDiscountOpdByItemComponent },
+  { path: 'payment-scheme-discount-opd-by-site', component: PaymentSchemeDiscountOpdBySiteComponent },
+  { path: 'payment-scheme-payment-method-allowed-1', component: PaymentSchemePaymentMethodAllowed1Component },
+  { path: 'payment-scheme-payment-method-restricted', component: PaymentSchemePaymentMethodRestrictedComponent },
+  { path: 'payment-settlement-report', component: PaymentSettlementReportComponent },
+  { path: 'payment-staff-bill', component: PaymentStaffBillComponent },
+  { path: 'peak-hour-statistics', component: PeakHourStatisticsComponent },
+  { path: 'person-institution', component: PersonInstitutionComponent },
+  { path: 'person-search', component: PersonSearchComponent },
+  { path: 'petty-cash-bill', component: PettyCashBillComponent },
+  { path: 'petty-cash-bill-cancel', component: PettyCashBillCancelComponent },
+  { path: 'petty-cash-bill-cancel-request', component: PettyCashBillCancelRequestComponent },
+  { path: 'petty-cash-bill-cancel-request-approvel', component: PettyCashBillCancelRequestApprovelComponent },
+  { path: 'petty-cash-bill-cancellation-request', component: PettyCashBillCancellationRequestComponent },
+  { path: 'petty-cash-bill-reprint', component: PettyCashBillReprintComponent },
+];
+
+const routesPart8: Routes = [
+  { path: 'petty-cash-bill-request-cancel', component: PettyCashBillRequestCancelComponent },
+  { path: 'petty-cash-bill-return', component: PettyCashBillReturnComponent },
+  { path: 'petty-cash-bill-return-print', component: PettyCashBillReturnPrintComponent },
+  { path: 'petty-cash-bill-search-own', component: PettyCashBillSearchOwnComponent },
+  { path: 'petty-cash-bill-to-approve', component: PettyCashBillToApproveComponent },
+  { path: 'petty-cash-cancel-bill-to-approve', component: PettyCashCancelBillToApproveComponent },
+  { path: 'petty-cash-payment-print', component: PettyCashPaymentPrintComponent },
+  { path: 'petty-cash-prebill-reprint', component: PettyCashPrebillReprintComponent },
+  { path: 'pettycash-bill-return', component: PettycashBillReturnComponent },
+  { path: 'pharmaceutical-bill-items', component: PharmaceuticalBillItemsComponent },
+  { path: 'pharmaceutical-item-category', component: PharmaceuticalItemCategoryComponent },
+  { path: 'pharmacy-add-to-stock-search-bill', component: PharmacyAddToStockSearchBillComponent },
+  { path: 'pharmacy-adjustment-approved-requests', component: PharmacyAdjustmentApprovedRequestsComponent },
+  { path: 'pharmacy-adjustment-batch-change', component: PharmacyAdjustmentBatchChangeComponent },
+  { path: 'pharmacy-adjustment-batch-create', component: PharmacyAdjustmentBatchCreateComponent },
+  { path: 'pharmacy-adjustment-category', component: PharmacyAdjustmentCategoryComponent },
+  { path: 'pharmacy-adjustment-cost-rate', component: PharmacyAdjustmentCostRateComponent },
+  { path: 'pharmacy-adjustment-department', component: PharmacyAdjustmentDepartmentComponent },
+  { path: 'pharmacy-adjustment-department-all', component: PharmacyAdjustmentDepartmentAllComponent },
+  { path: 'pharmacy-adjustment-department-by-item', component: PharmacyAdjustmentDepartmentByItemComponent },
+  { path: 'pharmacy-adjustment-department-by-item-zero', component: PharmacyAdjustmentDepartmentByItemZeroComponent },
+  { path: 'pharmacy-adjustment-expiry-date', component: PharmacyAdjustmentExpiryDateComponent },
+  { path: 'pharmacy-adjustment-index', component: PharmacyAdjustmentIndexComponent },
+  { path: 'pharmacy-adjustment-purchase-rate', component: PharmacyAdjustmentPurchaseRateComponent },
+  { path: 'pharmacy-adjustment-reprint', component: PharmacyAdjustmentReprintComponent },
+  { path: 'pharmacy-adjustment-request-approvel', component: PharmacyAdjustmentRequestApprovelComponent },
+  { path: 'pharmacy-adjustment-retail-sale-rate', component: PharmacyAdjustmentRetailSaleRateComponent },
+  { path: 'pharmacy-adjustment-sale-price-1', component: PharmacyAdjustmentSalePrice1Component },
+  { path: 'pharmacy-adjustment-staff', component: PharmacyAdjustmentStaffComponent },
+  { path: 'pharmacy-adjustment-whole-sale-rate', component: PharmacyAdjustmentWholeSaleRateComponent },
+  { path: 'pharmacy-admin-index', component: PharmacyAdminIndexComponent },
+  { path: 'pharmacy-admin-items', component: PharmacyAdminItemsComponent },
+  { path: 'pharmacy-analytics', component: PharmacyAnalyticsComponent },
+  { path: 'pharmacy-bill-issue-bht', component: PharmacyBillIssueBhtComponent },
+  { path: 'pharmacy-bill-payment-pharmacy', component: PharmacyBillPaymentPharmacyComponent },
+  { path: 'pharmacy-bill-pre-settle', component: PharmacyBillPreSettleComponent },
+  { path: 'pharmacy-bill-report', component: PharmacyBillReportComponent },
+  { path: 'pharmacy-bill-retail-sale', component: PharmacyBillRetailSaleComponent },
+  { path: 'pharmacy-bill-retail-sale-1', component: PharmacyBillRetailSale1Component },
+  { path: 'pharmacy-bill-retail-sale-2', component: PharmacyBillRetailSale2Component },
+  { path: 'pharmacy-bill-retail-sale-3', component: PharmacyBillRetailSale3Component },
+  { path: 'pharmacy-bill-retail-sale-for-cashier', component: PharmacyBillRetailSaleForCashierComponent },
+  { path: 'pharmacy-bill-retail-sale-for-cashier-1', component: PharmacyBillRetailSaleForCashier1Component },
+  { path: 'pharmacy-bill-retail-sale-for-cashier-2', component: PharmacyBillRetailSaleForCashier2Component },
+  { path: 'pharmacy-bill-retail-sale-for-cashier-3', component: PharmacyBillRetailSaleForCashier3Component },
+  { path: 'pharmacy-bill-retail-sale-for-cashier-native', component: PharmacyBillRetailSaleForCashierNativeComponent },
+  { path: 'pharmacy-bill-retail-sale-native', component: PharmacyBillRetailSaleNativeComponent },
+  { path: 'pharmacy-bill-retail-sale-native-1', component: PharmacyBillRetailSaleNative1Component },
+  { path: 'pharmacy-bill-retail-sale-native-2', component: PharmacyBillRetailSaleNative2Component },
+  { path: 'pharmacy-bill-retail-sale-native-3', component: PharmacyBillRetailSaleNative3Component },
+  { path: 'pharmacy-bill-return-issue', component: PharmacyBillReturnIssueComponent },
+  { path: 'pharmacy-bill-return-pre', component: PharmacyBillReturnPreComponent },
+  { path: 'pharmacy-bill-return-pre-cash', component: PharmacyBillReturnPreCashComponent },
+  { path: 'pharmacy-bill-return-retail', component: PharmacyBillReturnRetailComponent },
+  { path: 'pharmacy-bill-return-transfer-issue-for-inpatient-requests', component: PharmacyBillReturnTransferIssueForInpatientRequestsComponent },
+  { path: 'pharmacy-bill-reverse-bht', component: PharmacyBillReverseBhtComponent },
+  { path: 'pharmacy-bill-search-by-item', component: PharmacyBillSearchByItemComponent },
+  { path: 'pharmacy-bill-wholesale-sale-native', component: PharmacyBillWholesaleSaleNativeComponent },
+  { path: 'pharmacy-cancel-bill-retail', component: PharmacyCancelBillRetailComponent },
+  { path: 'pharmacy-cancel-bill-retail-cash', component: PharmacyCancelBillRetailCashComponent },
+  { path: 'pharmacy-cancel-bill-return-cash', component: PharmacyCancelBillReturnCashComponent },
+  { path: 'pharmacy-cancel-bill-return-pre', component: PharmacyCancelBillReturnPreComponent },
+  { path: 'pharmacy-cancel-bill-unit-issue', component: PharmacyCancelBillUnitIssueComponent },
+  { path: 'pharmacy-cancel-grn', component: PharmacyCancelGrnComponent },
+  { path: 'pharmacy-cancel-grn-bill', component: PharmacyCancelGrnBillComponent },
+  { path: 'pharmacy-cancel-grn-return', component: PharmacyCancelGrnReturnComponent },
+  { path: 'pharmacy-cancel-po', component: PharmacyCancelPoComponent },
+  { path: 'pharmacy-cancel-po-request', component: PharmacyCancelPoRequestComponent },
+  { path: 'pharmacy-cancel-purchase', component: PharmacyCancelPurchaseComponent },
+  { path: 'pharmacy-cancel-transfer-issue', component: PharmacyCancelTransferIssueComponent },
+  { path: 'pharmacy-cancel-transfer-issue-for-inpatient-requests', component: PharmacyCancelTransferIssueForInpatientRequestsComponent },
+  { path: 'pharmacy-cost-rate-adjustment-reprint', component: PharmacyCostRateAdjustmentReprintComponent },
+  { path: 'pharmacy-dealer', component: PharmacyDealerComponent },
+  { path: 'pharmacy-department-stock', component: PharmacyDepartmentStockComponent },
+  { path: 'pharmacy-department-stock-by-batch-toupload', component: PharmacyDepartmentStockByBatchTouploadComponent },
+  { path: 'pharmacy-department-stock-history', component: PharmacyDepartmentStockHistoryComponent },
+  { path: 'pharmacy-department-stock-report-by-batch', component: PharmacyDepartmentStockReportByBatchComponent },
+  { path: 'pharmacy-department-stock-report-by-batch-print', component: PharmacyDepartmentStockReportByBatchPrintComponent },
+  { path: 'pharmacy-direct-issue-return-request-list', component: PharmacyDirectIssueReturnRequestListComponent },
+  { path: 'pharmacy-direct-purchase-list-to-approve', component: PharmacyDirectPurchaseListToApproveComponent },
+  { path: 'pharmacy-direct-purchase-list-to-finalize', component: PharmacyDirectPurchaseListToFinalizeComponent },
+  { path: 'pharmacy-direct-purchase-return-form', component: PharmacyDirectPurchaseReturnFormComponent },
+  { path: 'pharmacy-direct-purchase-return-list-to-approve', component: PharmacyDirectPurchaseReturnListToApproveComponent },
+  { path: 'pharmacy-direct-purchase-return-list-to-finalize', component: PharmacyDirectPurchaseReturnListToFinalizeComponent },
+  { path: 'pharmacy-direct-purchase-return-request', component: PharmacyDirectPurchaseReturnRequestComponent },
+  { path: 'pharmacy-discard-category', component: PharmacyDiscardCategoryComponent },
+  { path: 'pharmacy-discharge-medicine-issue', component: PharmacyDischargeMedicineIssueComponent },
+  { path: 'pharmacy-disposal-issue-list-to-approve', component: PharmacyDisposalIssueListToApproveComponent },
+  { path: 'pharmacy-disposal-issue-list-to-finalize', component: PharmacyDisposalIssueListToFinalizeComponent },
+  { path: 'pharmacy-disposal-return-approve', component: PharmacyDisposalReturnApproveComponent },
+  { path: 'pharmacy-disposal-return-completed', component: PharmacyDisposalReturnCompletedComponent },
+  { path: 'pharmacy-disposal-return-finalize', component: PharmacyDisposalReturnFinalizeComponent },
+  { path: 'pharmacy-disposal-return-reprint', component: PharmacyDisposalReturnReprintComponent },
+  { path: 'pharmacy-error-checking', component: PharmacyErrorCheckingComponent },
+  { path: 'pharmacy-error-checking-date', component: PharmacyErrorCheckingDateComponent },
+  { path: 'pharmacy-error-checking-date-1', component: PharmacyErrorCheckingDate1Component },
+  { path: 'pharmacy-error-correction', component: PharmacyErrorCorrectionComponent },
+  { path: 'pharmacy-expiry-date-adjustment-reprint', component: PharmacyExpiryDateAdjustmentReprintComponent },
+  { path: 'pharmacy-f9b-report', component: PharmacyF9bReportComponent },
+  { path: 'pharmacy-fast-retail-sale', component: PharmacyFastRetailSaleComponent },
+  { path: 'pharmacy-fast-retail-sale-1', component: PharmacyFastRetailSale1Component },
+  { path: 'pharmacy-fast-retail-sale-2', component: PharmacyFastRetailSale2Component },
+  { path: 'pharmacy-fast-retail-sale-3', component: PharmacyFastRetailSale3Component },
+  { path: 'pharmacy-fast-retail-sale-for-cashier', component: PharmacyFastRetailSaleForCashierComponent },
+  { path: 'pharmacy-frequency-unit', component: PharmacyFrequencyUnitComponent },
+  { path: 'pharmacy-grn-approval-finalized', component: PharmacyGrnApprovalFinalizedComponent },
+  { path: 'pharmacy-grn-bill', component: PharmacyGrnBillComponent },
+  { path: 'pharmacy-grn-costing', component: PharmacyGrnCostingComponent },
+  { path: 'pharmacy-grn-costing-native', component: PharmacyGrnCostingNativeComponent },
+  { path: 'pharmacy-grn-costing-with-save-approve', component: PharmacyGrnCostingWithSaveApproveComponent },
+  { path: 'pharmacy-grn-list-for-return', component: PharmacyGrnListForReturnComponent },
+  { path: 'pharmacy-grn-list-to-approve', component: PharmacyGrnListToApproveComponent },
+  { path: 'pharmacy-grn-list-to-finalize', component: PharmacyGrnListToFinalizeComponent },
+  { path: 'pharmacy-grn-native', component: PharmacyGrnNativeComponent },
+  { path: 'pharmacy-grn-return-approval', component: PharmacyGrnReturnApprovalComponent },
+  { path: 'pharmacy-grn-return-form', component: PharmacyGrnReturnFormComponent },
+  { path: 'pharmacy-grn-return-list-to-approve', component: PharmacyGrnReturnListToApproveComponent },
+  { path: 'pharmacy-grn-return-list-to-finalize', component: PharmacyGrnReturnListToFinalizeComponent },
+  { path: 'pharmacy-grn-return-request', component: PharmacyGrnReturnRequestComponent },
+  { path: 'pharmacy-grn-wh', component: PharmacyGrnWhComponent },
+  { path: 'pharmacy-grn-with-approval', component: PharmacyGrnWithApprovalComponent },
+  { path: 'pharmacy-grn-with-save-approve', component: PharmacyGrnWithSaveApproveComponent },
+  { path: 'pharmacy-importer', component: PharmacyImporterComponent },
+  { path: 'pharmacy-importer-category', component: PharmacyImporterCategoryComponent },
+  { path: 'pharmacy-income-and-cost-report', component: PharmacyIncomeAndCostReportComponent },
+  { path: 'pharmacy-income-report', component: PharmacyIncomeReportComponent },
+  { path: 'pharmacy-income-report-dto', component: PharmacyIncomeReportDtoComponent },
+  { path: 'pharmacy-income-report-print', component: PharmacyIncomeReportPrintComponent },
+  { path: 'pharmacy-income-report-print-bill-type-discount-admission-view', component: PharmacyIncomeReportPrintBillTypeDiscountAdmissionViewComponent },
+  { path: 'pharmacy-income-report-print-bill-type-view', component: PharmacyIncomeReportPrintBillTypeViewComponent },
+  { path: 'pharmacy-income-report-print-discount-admission-view', component: PharmacyIncomeReportPrintDiscountAdmissionViewComponent },
+  { path: 'pharmacy-income-report-print-view', component: PharmacyIncomeReportPrintViewComponent },
+  { path: 'pharmacy-income-summary-category', component: PharmacyIncomeSummaryCategoryComponent },
+  { path: 'pharmacy-issue-for-request-list-to-approve', component: PharmacyIssueForRequestListToApproveComponent },
+  { path: 'pharmacy-issue-for-request-list-to-finalize', component: PharmacyIssueForRequestListToFinalizeComponent },
+  { path: 'pharmacy-issue-view', component: PharmacyIssueViewComponent },
+  { path: 'pharmacy-item-by-distributor', component: PharmacyItemByDistributorComponent },
+  { path: 'pharmacy-item-distributor-import', component: PharmacyItemDistributorImportComponent },
+  { path: 'pharmacy-item-import', component: PharmacyItemImportComponent },
+  { path: 'pharmacy-item-import-barcode', component: PharmacyItemImportBarcodeComponent },
+  { path: 'pharmacy-item-import-by-barcode', component: PharmacyItemImportByBarcodeComponent },
+  { path: 'pharmacy-item-import-stocks-by-name', component: PharmacyItemImportStocksByNameComponent },
+  { path: 'pharmacy-item-import-with-stock', component: PharmacyItemImportWithStockComponent },
+  { path: 'pharmacy-item-import-without-stock', component: PharmacyItemImportWithoutStockComponent },
+  { path: 'pharmacy-item-list', component: PharmacyItemListComponent },
+  { path: 'pharmacy-item-mismatch-report', component: PharmacyItemMismatchReportComponent },
+  { path: 'pharmacy-item-name-from-barcode', component: PharmacyItemNameFromBarcodeComponent },
+  { path: 'pharmacy-item-names-correction-by-snapshot', component: PharmacyItemNamesCorrectionBySnapshotComponent },
+  { path: 'pharmacy-item-names-missing', component: PharmacyItemNamesMissingComponent },
+  { path: 'pharmacy-item-transactions', component: PharmacyItemTransactionsComponent },
+  { path: 'pharmacy-item-transactions-popup', component: PharmacyItemTransactionsPopupComponent, title: 'Item Transaction Details - HMIS' },
+  { path: 'pharmacy-items-distributors', component: PharmacyItemsDistributorsComponent },
+  { path: 'pharmacy-list-amps', component: PharmacyListAmpsComponent },
+  { path: 'pharmacy-manufacturer', component: PharmacyManufacturerComponent },
+  { path: 'pharmacy-pharmacy-bill-return-bht-issue', component: PharmacyPharmacyBillReturnBhtIssueComponent },
+  { path: 'pharmacy-pharmacy-cancel-bill-retail-bht', component: PharmacyPharmacyCancelBillRetailBhtComponent },
+  { path: 'pharmacy-pharmacy-cancel-bill-return-bht', component: PharmacyPharmacyCancelBillReturnBhtComponent },
+  { path: 'pharmacy-pharmacy-grn', component: PharmacyPharmacyGrnComponent },
+  { path: 'pharmacy-pharmacy-issue', component: PharmacyPharmacyIssueComponent },
+  { path: 'pharmacy-pharmacy-purchase', component: PharmacyPharmacyPurchaseComponent },
+  { path: 'pharmacy-pharmacy-purchase-openning-stock', component: PharmacyPharmacyPurchaseOpenningStockComponent },
+  { path: 'pharmacy-pharmacy-reprint-bill-return-bht', component: PharmacyPharmacyReprintBillReturnBhtComponent },
+  { path: 'pharmacy-pharmacy-search-pre-bill-for-return-item-and-cash', component: PharmacyPharmacySearchPreBillForReturnItemAndCashComponent },
+  { path: 'pharmacy-pharmacy-search-pre-bill-for-return-item-only', component: PharmacyPharmacySearchPreBillForReturnItemOnlyComponent },
+  { path: 'pharmacy-pharmacy-search-pre-bill-not-paid', component: PharmacyPharmacySearchPreBillNotPaidComponent },
+  { path: 'pharmacy-pharmacy-search-return-bill-pre', component: PharmacyPharmacySearchReturnBillPreComponent },
+  { path: 'pharmacy-pharmacy-search-sale-bill', component: PharmacyPharmacySearchSaleBillComponent },
+  { path: 'pharmacy-pharmacy-search-sale-bill-item', component: PharmacyPharmacySearchSaleBillItemComponent },
+  { path: 'pharmacy-pharmacy-search-sale-pre-bill', component: PharmacyPharmacySearchSalePreBillComponent },
+  { path: 'pharmacy-physical-count-pending', component: PharmacyPhysicalCountPendingComponent },
+  { path: 'pharmacy-pre-bill-view', component: PharmacyPreBillViewComponent },
+  { path: 'pharmacy-procurement-report', component: PharmacyProcurementReportComponent },
+  { path: 'pharmacy-purchase-order-list-for-recieve', component: PharmacyPurchaseOrderListForRecieveComponent },
+  { path: 'pharmacy-purchase-order-list-for-recieve-dto', component: PharmacyPurchaseOrderListForRecieveDtoComponent },
+  { path: 'pharmacy-purchase-order-list-for-recieve-with-approval', component: PharmacyPurchaseOrderListForRecieveWithApprovalComponent },
+  { path: 'pharmacy-purchase-order-report-detail', component: PharmacyPurchaseOrderReportDetailComponent },
+  { path: 'pharmacy-purchase-rate-adjustment-reprint', component: PharmacyPurchaseRateAdjustmentReprintComponent },
+  { path: 'pharmacy-purhcase-order-approving', component: PharmacyPurhcaseOrderApprovingComponent },
+  { path: 'pharmacy-purhcase-order-approving-native', component: PharmacyPurhcaseOrderApprovingNativeComponent },
+  { path: 'pharmacy-purhcase-order-list', component: PharmacyPurhcaseOrderListComponent },
+  { path: 'pharmacy-purhcase-order-list-to-approve', component: PharmacyPurhcaseOrderListToApproveComponent },
+  { path: 'pharmacy-purhcase-order-list-to-approve-dto', component: PharmacyPurhcaseOrderListToApproveDtoComponent },
+  { path: 'pharmacy-purhcase-order-list-to-cancel', component: PharmacyPurhcaseOrderListToCancelComponent },
+  { path: 'pharmacy-purhcase-order-list-to-finalize', component: PharmacyPurhcaseOrderListToFinalizeComponent },
+  { path: 'pharmacy-purhcase-order-request', component: PharmacyPurhcaseOrderRequestComponent },
+  { path: 'pharmacy-purhcase-order-request-native', component: PharmacyPurhcaseOrderRequestNativeComponent },
+  { path: 'pharmacy-receive-list-to-approve', component: PharmacyReceiveListToApproveComponent },
+  { path: 'pharmacy-receive-list-to-finalize', component: PharmacyReceiveListToFinalizeComponent },
+  { path: 'pharmacy-report-adjustment-bill-for-stock-taking', component: PharmacyReportAdjustmentBillForStockTakingComponent },
+  { path: 'pharmacy-report-adjustment-bill-item', component: PharmacyReportAdjustmentBillItemComponent },
+  { path: 'pharmacy-report-adjustment-expiry-date', component: PharmacyReportAdjustmentExpiryDateComponent },
+  { path: 'pharmacy-report-after-stock-taking', component: PharmacyReportAfterStockTakingComponent },
+  { path: 'pharmacy-report-all-staff-stock-by-batch', component: PharmacyReportAllStaffStockByBatchComponent },
+  { path: 'pharmacy-report-all-supplier-stock', component: PharmacyReportAllSupplierStockComponent },
+  { path: 'pharmacy-report-before-stock-taking', component: PharmacyReportBeforeStockTakingComponent },
+  { path: 'pharmacy-report-bht-issue-bill', component: PharmacyReportBhtIssueBillComponent },
+  { path: 'pharmacy-report-bht-issue-bill-item', component: PharmacyReportBhtIssueBillItemComponent },
+  { path: 'pharmacy-report-bht-issue-bill-print', component: PharmacyReportBhtIssueBillPrintComponent },
+  { path: 'pharmacy-report-bht-issue-by-item', component: PharmacyReportBhtIssueByItemComponent },
+  { path: 'pharmacy-report-bht-issue-item-with-margin', component: PharmacyReportBhtIssueItemWithMarginComponent },
+  { path: 'pharmacy-report-cashier-detailed-by-department', component: PharmacyReportCashierDetailedByDepartmentComponent },
+  { path: 'pharmacy-report-cashier-detailed-by-user', component: PharmacyReportCashierDetailedByUserComponent },
+  { path: 'pharmacy-report-cashier-summery-all', component: PharmacyReportCashierSummeryAllComponent },
+  { path: 'pharmacy-report-cashier-summery-all-total-only', component: PharmacyReportCashierSummeryAllTotalOnlyComponent },
+  { path: 'pharmacy-report-cashier-summery-by-user', component: PharmacyReportCashierSummeryByUserComponent },
+  { path: 'pharmacy-report-category-stock-by-batch', component: PharmacyReportCategoryStockByBatchComponent },
+  { path: 'pharmacy-report-category-stock-by-category', component: PharmacyReportCategoryStockByCategoryComponent },
+  { path: 'pharmacy-report-category-vice-movement', component: PharmacyReportCategoryViceMovementComponent },
+  { path: 'pharmacy-report-category-vice-movement-item-batch', component: PharmacyReportCategoryViceMovementItemBatchComponent },
+  { path: 'pharmacy-report-credit', component: PharmacyReportCreditComponent },
+  { path: 'pharmacy-report-department-error', component: PharmacyReportDepartmentErrorComponent },
+  { path: 'pharmacy-report-department-fast-moving', component: PharmacyReportDepartmentFastMovingComponent },
+  { path: 'pharmacy-report-department-non-moving', component: PharmacyReportDepartmentNonMovingComponent },
+  { path: 'pharmacy-report-department-non-moving-print', component: PharmacyReportDepartmentNonMovingPrintComponent },
+  { path: 'pharmacy-report-department-slow-moving', component: PharmacyReportDepartmentSlowMovingComponent },
+  { path: 'pharmacy-report-department-stock-by-batch', component: PharmacyReportDepartmentStockByBatchComponent },
+  { path: 'pharmacy-report-department-stock-by-batch-dto', component: PharmacyReportDepartmentStockByBatchDtoComponent },
+  { path: 'pharmacy-report-department-stock-by-batch-dto-print', component: PharmacyReportDepartmentStockByBatchDtoPrintComponent },
+  { path: 'pharmacy-report-department-stock-by-batch-expiary', component: PharmacyReportDepartmentStockByBatchExpiaryComponent },
+  { path: 'pharmacy-report-department-stock-by-batch-expiary-print', component: PharmacyReportDepartmentStockByBatchExpiaryPrintComponent },
+  { path: 'pharmacy-report-department-stock-by-batch-for-export', component: PharmacyReportDepartmentStockByBatchForExportComponent },
+  { path: 'pharmacy-report-department-stock-by-batch-minus', component: PharmacyReportDepartmentStockByBatchMinusComponent },
+  { path: 'pharmacy-report-department-stock-by-item', component: PharmacyReportDepartmentStockByItemComponent },
+  { path: 'pharmacy-report-department-stock-by-item-dto', component: PharmacyReportDepartmentStockByItemDtoComponent },
+  { path: 'pharmacy-report-department-stock-by-item-order-by-vmp', component: PharmacyReportDepartmentStockByItemOrderByVmpComponent },
+  { path: 'pharmacy-report-department-stock-by-product', component: PharmacyReportDepartmentStockByProductComponent },
+  { path: 'pharmacy-report-department-stock-by-single-product', component: PharmacyReportDepartmentStockBySingleProductComponent },
+  { path: 'pharmacy-report-department-stock-by-vmp-dto', component: PharmacyReportDepartmentStockByVmpDtoComponent },
+  { path: 'pharmacy-report-department-stock-by-zero-item', component: PharmacyReportDepartmentStockByZeroItemComponent },
+  { path: 'pharmacy-report-department-stock-by-zero-item-print', component: PharmacyReportDepartmentStockByZeroItemPrintComponent },
+  { path: 'pharmacy-report-department-stock-overview', component: PharmacyReportDepartmentStockOverviewComponent },
+  { path: 'pharmacy-report-department-vice-stock', component: PharmacyReportDepartmentViceStockComponent },
+  { path: 'pharmacy-report-grn-and-purchase-detail', component: PharmacyReportGrnAndPurchaseDetailComponent },
+  { path: 'pharmacy-report-grn-billitem', component: PharmacyReportGrnBillitemComponent },
+  { path: 'pharmacy-report-grn-billitem-print', component: PharmacyReportGrnBillitemPrintComponent },
+  { path: 'pharmacy-report-grn-detail', component: PharmacyReportGrnDetailComponent },
+  { path: 'pharmacy-report-grn-detail-by-supplier', component: PharmacyReportGrnDetailBySupplierComponent },
+  { path: 'pharmacy-report-grn-detail-print', component: PharmacyReportGrnDetailPrintComponent },
+  { path: 'pharmacy-report-grn-free-items-by-supplier', component: PharmacyReportGrnFreeItemsBySupplierComponent },
+  { path: 'pharmacy-report-grn-payment-detail', component: PharmacyReportGrnPaymentDetailComponent },
+  { path: 'pharmacy-report-grn-payment-detail-by-supplier', component: PharmacyReportGrnPaymentDetailBySupplierComponent },
+  { path: 'pharmacy-report-grn-payment-detail-by-supplier-1', component: PharmacyReportGrnPaymentDetailBySupplier1Component },
+  { path: 'pharmacy-report-grn-registory', component: PharmacyReportGrnRegistoryComponent },
+  { path: 'pharmacy-report-grn-return-detail', component: PharmacyReportGrnReturnDetailComponent },
+  { path: 'pharmacy-report-institution-movement', component: PharmacyReportInstitutionMovementComponent },
+  { path: 'pharmacy-report-institution-movement-by-persentage', component: PharmacyReportInstitutionMovementByPersentageComponent },
+  { path: 'pharmacy-report-issue-by-date-summery', component: PharmacyReportIssueByDateSummeryComponent },
+  { path: 'pharmacy-report-item-stock-sale', component: PharmacyReportItemStockSaleComponent },
+  { path: 'pharmacy-report-list-amps-with-out-distributor', component: PharmacyReportListAmpsWithOutDistributorComponent },
+  { path: 'pharmacy-report-list-distributor-with-distributor-items', component: PharmacyReportListDistributorWithDistributorItemsComponent },
+];
+
+const routesPart9: Routes = [
+  { path: 'pharmacy-report-list-grater-than-one-distributor', component: PharmacyReportListGraterThanOneDistributorComponent },
+  { path: 'pharmacy-report-list-item-with-multiple-dealor', component: PharmacyReportListItemWithMultipleDealorComponent },
+  { path: 'pharmacy-report-non-moving-items', component: PharmacyReportNonMovingItemsComponent },
+  { path: 'pharmacy-report-possible-duplicate-items', component: PharmacyReportPossibleDuplicateItemsComponent },
+  { path: 'pharmacy-report-purchase-bills-by-department', component: PharmacyReportPurchaseBillsByDepartmentComponent },
+  { path: 'pharmacy-report-purchase-detail', component: PharmacyReportPurchaseDetailComponent },
+  { path: 'pharmacy-report-purchase-detail-by-supplier', component: PharmacyReportPurchaseDetailBySupplierComponent },
+  { path: 'pharmacy-report-return-without-tracing-receipt-list', component: PharmacyReportReturnWithoutTracingReceiptListComponent },
+  { path: 'pharmacy-report-sale-by-bill-items', component: PharmacyReportSaleByBillItemsComponent },
+  { path: 'pharmacy-report-sale-by-date-detail', component: PharmacyReportSaleByDateDetailComponent },
+  { path: 'pharmacy-report-sale-by-date-detail-by-payment-scheme', component: PharmacyReportSaleByDateDetailByPaymentSchemeComponent },
+  { path: 'pharmacy-report-sale-by-date-detail-by-payment-scheme-1', component: PharmacyReportSaleByDateDetailByPaymentScheme1Component },
+  { path: 'pharmacy-report-sale-by-date-detail-payment-method', component: PharmacyReportSaleByDateDetailPaymentMethodComponent },
+  { path: 'pharmacy-report-sale-by-date-detail-payment-method-by-bill-items', component: PharmacyReportSaleByDateDetailPaymentMethodByBillItemsComponent },
+  { path: 'pharmacy-report-sale-by-date-summery', component: PharmacyReportSaleByDateSummeryComponent },
+  { path: 'pharmacy-report-sale-by-date-summery-payment-method', component: PharmacyReportSaleByDateSummeryPaymentMethodComponent },
+  { path: 'pharmacy-report-sale-by-date-summery-payment-method-by-bill', component: PharmacyReportSaleByDateSummeryPaymentMethodByBillComponent },
+  { path: 'pharmacy-report-short-expiry-by-amp-period', component: PharmacyReportShortExpiryByAmpPeriodComponent },
+  { path: 'pharmacy-report-short-expiry-by-amp-period-print', component: PharmacyReportShortExpiryByAmpPeriodPrintComponent },
+  { path: 'pharmacy-report-staff-issue-bill', component: PharmacyReportStaffIssueBillComponent },
+  { path: 'pharmacy-report-staff-stock-by-batch', component: PharmacyReportStaffStockByBatchComponent },
+  { path: 'pharmacy-report-stock-report-with-supplier', component: PharmacyReportStockReportWithSupplierComponent },
+  { path: 'pharmacy-report-stock-report-with-supplier-print', component: PharmacyReportStockReportWithSupplierPrintComponent },
+  { path: 'pharmacy-report-summery', component: PharmacyReportSummeryComponent },
+  { path: 'pharmacy-report-summery-1', component: PharmacyReportSummery1Component },
+  { path: 'pharmacy-report-summery-all', component: PharmacyReportSummeryAllComponent },
+  { path: 'pharmacy-report-supplier-expiary-stock-by-batch', component: PharmacyReportSupplierExpiaryStockByBatchComponent },
+  { path: 'pharmacy-report-supplier-expiary-stock-by-batch-print', component: PharmacyReportSupplierExpiaryStockByBatchPrintComponent },
+  { path: 'pharmacy-report-supplier-stock-by-batch', component: PharmacyReportSupplierStockByBatchComponent },
+  { path: 'pharmacy-report-transfer', component: PharmacyReportTransferComponent },
+  { path: 'pharmacy-report-transfer-issue-bill', component: PharmacyReportTransferIssueBillComponent },
+  { path: 'pharmacy-report-transfer-issue-bill-1', component: PharmacyReportTransferIssueBill1Component },
+  { path: 'pharmacy-report-transfer-issue-bill-dto', component: PharmacyReportTransferIssueBillDtoComponent },
+  { path: 'pharmacy-report-transfer-issue-bill-dto-print', component: PharmacyReportTransferIssueBillDtoPrintComponent },
+  { path: 'pharmacy-report-transfer-issue-bill-item', component: PharmacyReportTransferIssueBillItemComponent },
+  { path: 'pharmacy-report-transfer-issue-bill-item-1', component: PharmacyReportTransferIssueBillItem1Component },
+  { path: 'pharmacy-report-transfer-issue-bill-item-report-print', component: PharmacyReportTransferIssueBillItemReportPrintComponent },
+  { path: 'pharmacy-report-transfer-issue-bill-print', component: PharmacyReportTransferIssueBillPrintComponent },
+  { path: 'pharmacy-report-transfer-issue-bill-summery', component: PharmacyReportTransferIssueBillSummeryComponent },
+  { path: 'pharmacy-report-transfer-issue-bill-summery-print', component: PharmacyReportTransferIssueBillSummeryPrintComponent },
+  { path: 'pharmacy-report-transfer-receive-bill', component: PharmacyReportTransferReceiveBillComponent },
+  { path: 'pharmacy-report-transfer-receive-bill-item', component: PharmacyReportTransferReceiveBillItemComponent },
+  { path: 'pharmacy-report-transfer-receive-bill-item-1', component: PharmacyReportTransferReceiveBillItem1Component },
+  { path: 'pharmacy-report-transfer-receive-bill-item-print', component: PharmacyReportTransferReceiveBillItemPrintComponent },
+  { path: 'pharmacy-report-transfer-receive-bill-print', component: PharmacyReportTransferReceiveBillPrintComponent },
+  { path: 'pharmacy-report-transfer-receive-bill-summery', component: PharmacyReportTransferReceiveBillSummeryComponent },
+  { path: 'pharmacy-report-transfer-receive-bill-summery-print', component: PharmacyReportTransferReceiveBillSummeryPrintComponent },
+  { path: 'pharmacy-report-transfer-receive-item-count-bht-issue-count', component: PharmacyReportTransferReceiveItemCountBhtIssueCountComponent },
+  { path: 'pharmacy-report-unit-issue-bill', component: PharmacyReportUnitIssueBillComponent },
+  { path: 'pharmacy-report-unit-issue-bill-1', component: PharmacyReportUnitIssueBill1Component },
+  { path: 'pharmacy-report-unit-issue-department', component: PharmacyReportUnitIssueDepartmentComponent },
+  { path: 'pharmacy-report-unit-issue-department-by-department', component: PharmacyReportUnitIssueDepartmentByDepartmentComponent },
+  { path: 'pharmacy-reports-inpatient-pharmacy-item-list', component: PharmacyReportsInpatientPharmacyItemListComponent },
+  { path: 'pharmacy-reprint-adjustment', component: PharmacyReprintAdjustmentComponent },
+  { path: 'pharmacy-reprint-bill', component: PharmacyReprintBillComponent },
+  { path: 'pharmacy-reprint-bill-issue', component: PharmacyReprintBillIssueComponent },
+  { path: 'pharmacy-reprint-bill-pre', component: PharmacyReprintBillPreComponent },
+  { path: 'pharmacy-reprint-bill-return-cash', component: PharmacyReprintBillReturnCashComponent },
+  { path: 'pharmacy-reprint-bill-return-pre', component: PharmacyReprintBillReturnPreComponent },
+  { path: 'pharmacy-reprint-bill-sale', component: PharmacyReprintBillSaleComponent },
+  { path: 'pharmacy-reprint-bill-sale-bht', component: PharmacyReprintBillSaleBhtComponent },
+  { path: 'pharmacy-reprint-bill-sale-bht-bill', component: PharmacyReprintBillSaleBhtBillComponent },
+  { path: 'pharmacy-reprint-bill-sale-cashier', component: PharmacyReprintBillSaleCashierComponent },
+  { path: 'pharmacy-reprint-bill-unit-issue', component: PharmacyReprintBillUnitIssueComponent },
+  { path: 'pharmacy-reprint-bill-unit-issue-return', component: PharmacyReprintBillUnitIssueReturnComponent },
+  { path: 'pharmacy-reprint-direct-purchase-return', component: PharmacyReprintDirectPurchaseReturnComponent },
+  { path: 'pharmacy-reprint-donation', component: PharmacyReprintDonationComponent },
+  { path: 'pharmacy-reprint-grn', component: PharmacyReprintGrnComponent },
+  { path: 'pharmacy-reprint-grn-return', component: PharmacyReprintGrnReturnComponent },
+  { path: 'pharmacy-reprint-grn-return-bill', component: PharmacyReprintGrnReturnBillComponent },
+  { path: 'pharmacy-reprint-grn-with-costing', component: PharmacyReprintGrnWithCostingComponent },
+  { path: 'pharmacy-reprint-order-request', component: PharmacyReprintOrderRequestComponent },
+  { path: 'pharmacy-reprint-po', component: PharmacyReprintPoComponent },
+  { path: 'pharmacy-reprint-po-bill', component: PharmacyReprintPoBillComponent },
+  { path: 'pharmacy-reprint-po-native', component: PharmacyReprintPoNativeComponent },
+  { path: 'pharmacy-reprint-prebill-sale', component: PharmacyReprintPrebillSaleComponent },
+  { path: 'pharmacy-reprint-purchase', component: PharmacyReprintPurchaseComponent },
+  { path: 'pharmacy-reprint-purchase-return', component: PharmacyReprintPurchaseReturnComponent },
+  { path: 'pharmacy-reprint-retail-cancelltion-bill', component: PharmacyReprintRetailCancelltionBillComponent },
+  { path: 'pharmacy-reprint-transfer-isssue', component: PharmacyReprintTransferIsssueComponent },
+  { path: 'pharmacy-reprint-transfer-issue-for-inpatient-requests', component: PharmacyReprintTransferIssueForInpatientRequestsComponent },
+  { path: 'pharmacy-reprint-transfer-receive', component: PharmacyReprintTransferReceiveComponent },
+  { path: 'pharmacy-reprint-transfer-request', component: PharmacyReprintTransferRequestComponent },
+  { path: 'pharmacy-reprint-variant-report', component: PharmacyReprintVariantReportComponent },
+  { path: 'pharmacy-retail-rate-adjustment-reprint', component: PharmacyRetailRateAdjustmentReprintComponent },
+  { path: 'pharmacy-retail-sale-return-request-approvel', component: PharmacyRetailSaleReturnRequestApprovelComponent },
+  { path: 'pharmacy-return-from-ward-receive', component: PharmacyReturnFromWardReceiveComponent },
+  { path: 'pharmacy-return-from-ward-receive-list', component: PharmacyReturnFromWardReceiveListComponent },
+  { path: 'pharmacy-return-good', component: PharmacyReturnGoodComponent },
+  { path: 'pharmacy-return-purchase', component: PharmacyReturnPurchaseComponent },
+  { path: 'pharmacy-return-withouttresing', component: PharmacyReturnWithouttresingComponent },
+  { path: 'pharmacy-sale-report', component: PharmacySaleReportComponent },
+  { path: 'pharmacy-sale-without-stock', component: PharmacySaleWithoutStockComponent },
+  { path: 'pharmacy-search', component: PharmacySearchComponent },
+  { path: 'pharmacy-search-adjustment-bill-item', component: PharmacySearchAdjustmentBillItemComponent },
+  { path: 'pharmacy-search-bill-full-paid', component: PharmacySearchBillFullPaidComponent },
+  { path: 'pharmacy-search-bill-full-paid-bills', component: PharmacySearchBillFullPaidBillsComponent },
+  { path: 'pharmacy-search-bill-to-pay', component: PharmacySearchBillToPayComponent },
+  { path: 'pharmacy-search-by-bill-type-atomic', component: PharmacySearchByBillTypeAtomicComponent },
+  { path: 'pharmacy-search-grn-supplier', component: PharmacySearchGrnSupplierComponent },
+  { path: 'pharmacy-search-issue-bill', component: PharmacySearchIssueBillComponent },
+  { path: 'pharmacy-search-issue-bill-for-return', component: PharmacySearchIssueBillForReturnComponent },
+  { path: 'pharmacy-search-issue-bill-item', component: PharmacySearchIssueBillItemComponent },
+  { path: 'pharmacy-search-issue-bill-return', component: PharmacySearchIssueBillReturnComponent },
+  { path: 'pharmacy-search-pre-bill', component: PharmacySearchPreBillComponent },
+  { path: 'pharmacy-search-pre-refund-bill-for-return-cash', component: PharmacySearchPreRefundBillForReturnCashComponent },
+  { path: 'pharmacy-search-purcharse-bill', component: PharmacySearchPurcharseBillComponent },
+  { path: 'pharmacy-search-purcharse-bill-1', component: PharmacySearchPurcharseBill1Component },
+  { path: 'pharmacy-search-purcharse-grn-bill', component: PharmacySearchPurcharseGrnBillComponent },
+  { path: 'pharmacy-search-return-bill-bht', component: PharmacySearchReturnBillBhtComponent },
+  { path: 'pharmacy-search-sale-bill-bht', component: PharmacySearchSaleBillBhtComponent },
+  { path: 'pharmacy-search-sale-bill-item-bht', component: PharmacySearchSaleBillItemBhtComponent },
+  { path: 'pharmacy-set-reorder', component: PharmacySetReorderComponent },
+  { path: 'pharmacy-set-reorder-manage', component: PharmacySetReorderManageComponent },
+  { path: 'pharmacy-staff-stock-adjustment-reprint', component: PharmacyStaffStockAdjustmentReprintComponent },
+  { path: 'pharmacy-stock-adjustment-reprint', component: PharmacyStockAdjustmentReprintComponent },
+  { path: 'pharmacy-stock-movement-timeline', component: PharmacyStockMovementTimelineComponent },
+  { path: 'pharmacy-stock-summary-with-supplier', component: PharmacyStockSummaryWithSupplierComponent },
+  { path: 'pharmacy-stock-summary-with-supplier-print', component: PharmacyStockSummaryWithSupplierPrintComponent },
+  { path: 'pharmacy-stock-take', component: PharmacyStockTakeComponent },
+  { path: 'pharmacy-stock-take-list', component: PharmacyStockTakeListComponent },
+  { path: 'pharmacy-stock-take-print', component: PharmacyStockTakePrintComponent },
+  { path: 'pharmacy-stock-take-progress', component: PharmacyStockTakeProgressComponent },
+  { path: 'pharmacy-stock-take-review', component: PharmacyStockTakeReviewComponent },
+  { path: 'pharmacy-stock-take-settle', component: PharmacyStockTakeSettleComponent },
+  { path: 'pharmacy-stock-take-upload', component: PharmacyStockTakeUploadComponent },
+  { path: 'pharmacy-stock-take-upload-review', component: PharmacyStockTakeUploadReviewComponent },
+  { path: 'pharmacy-stock-take-variance', component: PharmacyStockTakeVarianceComponent },
+  { path: 'pharmacy-stock-take-variance-detailed', component: PharmacyStockTakeVarianceDetailedComponent },
+  { path: 'pharmacy-token-print', component: PharmacyTokenPrintComponent },
+  { path: 'pharmacy-tokens', component: PharmacyTokensComponent },
+  { path: 'pharmacy-tokens-called', component: PharmacyTokensCalledComponent, title: 'Pharmacy Token Board' },
+  { path: 'pharmacy-tokens-called-counter-wise', component: PharmacyTokensCalledCounterWiseComponent, title: 'Pharmacy Token Board' },
+  { path: 'pharmacy-tokens-called-sale-for-cashier', component: PharmacyTokensCalledSaleForCashierComponent, title: 'Pharmacy Token Board' },
+  { path: 'pharmacy-tokens-completed', component: PharmacyTokensCompletedComponent },
+  { path: 'pharmacy-transer-request-report-detail', component: PharmacyTranserRequestReportDetailComponent },
+  { path: 'pharmacy-transfer-issue', component: PharmacyTransferIssueComponent },
+  { path: 'pharmacy-transfer-issue-cancel', component: PharmacyTransferIssueCancelComponent },
+  { path: 'pharmacy-transfer-issue-direct', component: PharmacyTransferIssueDirectComponent },
+  { path: 'pharmacy-transfer-issue-direct-department', component: PharmacyTransferIssueDirectDepartmentComponent },
+  { path: 'pharmacy-transfer-issue-native', component: PharmacyTransferIssueNativeComponent },
+  { path: 'pharmacy-transfer-issued-list', component: PharmacyTransferIssuedListComponent },
+  { path: 'pharmacy-transfer-issued-list-report', component: PharmacyTransferIssuedListReportComponent },
+  { path: 'pharmacy-transfer-issued-list-report-print', component: PharmacyTransferIssuedListReportPrintComponent },
+  { path: 'pharmacy-transfer-receive', component: PharmacyTransferReceiveComponent },
+  { path: 'pharmacy-transfer-receive-approval', component: PharmacyTransferReceiveApprovalComponent },
+  { path: 'pharmacy-transfer-receive-cancel', component: PharmacyTransferReceiveCancelComponent },
+  { path: 'pharmacy-transfer-receive-native', component: PharmacyTransferReceiveNativeComponent },
+  { path: 'pharmacy-transfer-receive-native-approval', component: PharmacyTransferReceiveNativeApprovalComponent },
+  { path: 'pharmacy-transfer-receive-native-with-approval', component: PharmacyTransferReceiveNativeWithApprovalComponent },
+  { path: 'pharmacy-transfer-receive-with-approval', component: PharmacyTransferReceiveWithApprovalComponent },
+  { path: 'pharmacy-transfer-report', component: PharmacyTransferReportComponent },
+  { path: 'pharmacy-transfer-request', component: PharmacyTransferRequestComponent },
+  { path: 'pharmacy-transfer-request-all', component: PharmacyTransferRequestAllComponent },
+  { path: 'pharmacy-transfer-request-approval', component: PharmacyTransferRequestApprovalComponent },
+  { path: 'pharmacy-transfer-request-approval-view', component: PharmacyTransferRequestApprovalViewComponent },
+  { path: 'pharmacy-transfer-request-for-approvel', component: PharmacyTransferRequestForApprovelComponent },
+  { path: 'pharmacy-transfer-request-list', component: PharmacyTransferRequestListComponent },
+  { path: 'pharmacy-transfer-request-list-approved', component: PharmacyTransferRequestListApprovedComponent },
+  { path: 'pharmacy-transfer-request-list-search-for-approval', component: PharmacyTransferRequestListSearchForApprovalComponent },
+  { path: 'pharmacy-transfer-request-list-to-approve', component: PharmacyTransferRequestListToApproveComponent },
+  { path: 'pharmacy-transfer-request-list-to-finalize', component: PharmacyTransferRequestListToFinalizeComponent },
+  { path: 'pharmacy-update-categery-bulk', component: PharmacyUpdateCategeryBulkComponent },
+  { path: 'pharmacy-variant-adjustment', component: PharmacyVariantAdjustmentComponent },
+  { path: 'pharmacy-whole-bill-report', component: PharmacyWholeBillReportComponent },
+  { path: 'pharmacy-wholesale-pharmacy-grn', component: PharmacyWholesalePharmacyGrnComponent },
+  { path: 'pharmacy-wholesale-pharmacy-purchase', component: PharmacyWholesalePharmacyPurchaseComponent },
+  { path: 'pharmacy-wholesale-pharmacy-purchase-openning-stock', component: PharmacyWholesalePharmacyPurchaseOpenningStockComponent },
+  { path: 'pharmacy-wholesale-pharmacy-search-pre-bill-for-return-item-and-cash', component: PharmacyWholesalePharmacySearchPreBillForReturnItemAndCashComponent },
+  { path: 'pharmacy-wholesale-pharmacy-search-pre-bill-for-return-item-only', component: PharmacyWholesalePharmacySearchPreBillForReturnItemOnlyComponent },
+  { path: 'pharmacy-wholesale-pharmacy-search-pre-bill-not-paid', component: PharmacyWholesalePharmacySearchPreBillNotPaidComponent },
+  { path: 'pharmacy-wholesale-pharmacy-search-return-bill-pre', component: PharmacyWholesalePharmacySearchReturnBillPreComponent },
+  { path: 'pharmacy-wholesale-pharmacy-search-sale-bill', component: PharmacyWholesalePharmacySearchSaleBillComponent },
+  { path: 'pharmacy-wholesale-pharmacy-search-sale-bill-item', component: PharmacyWholesalePharmacySearchSaleBillItemComponent },
+  { path: 'pharmacy-wholesale-pharmacy-search-sale-pre-bill', component: PharmacyWholesalePharmacySearchSalePreBillComponent },
+  { path: 'pharmacy-wholesale-rate-adjustment-reprint', component: PharmacyWholesaleRateAdjustmentReprintComponent },
+  { path: 'phone-number-converter', component: PhoneNumberConverterComponent },
+  { path: 'photo', component: PhotoComponent, title: 'Facelet Title' },
+  { path: 'plans', component: PlansComponent },
+  { path: 'po-status-report', component: PoStatusReportComponent },
+  { path: 'portal-login', component: PortalLoginComponent, title: 'Patient Portal' },
+  { path: 'post-discharge-reports', component: PostDischargeReportsComponent },
+  { path: 'prescription-list', component: PrescriptionListComponent },
+  { path: 'prescription-summary-report', component: PrescriptionSummaryReportComponent },
+  { path: 'pretentive-maintainance-report', component: PretentiveMaintainanceReportComponent },
+  { path: 'pri', component: PriComponent, title: 'Facelet Title' },
+  { path: 'pricing-membership-scheme-discount-channelling-by-department', component: PricingMembershipSchemeDiscountChannellingByDepartmentComponent },
+  { path: 'pricing-membership-scheme-discount-inward', component: PricingMembershipSchemeDiscountInwardComponent },
+  { path: 'pricing-membership-scheme-discount-opd-by-category', component: PricingMembershipSchemeDiscountOpdByCategoryComponent },
+  { path: 'pricing-membership-scheme-discount-opd-by-department', component: PricingMembershipSchemeDiscountOpdByDepartmentComponent },
+  { path: 'pricing-membership-scheme-payment-method-allowed', component: PricingMembershipSchemePaymentMethodAllowedComponent },
+  { path: 'pricing-payment-scheme', component: PricingPaymentSchemeComponent },
+  { path: 'pricing-payment-scheme-discount-pharmacy-by-category', component: PricingPaymentSchemeDiscountPharmacyByCategoryComponent },
+  { path: 'pricing-payment-scheme-payment-method-allowed', component: PricingPaymentSchemePaymentMethodAllowedComponent },
+  { path: 'pricing-report-inward', component: PricingReportInwardComponent },
+  { path: 'pricing-report-opd', component: PricingReportOpdComponent },
+  { path: 'print-reports', component: PrintReportsComponent },
+  { path: 'print-worksheet', component: PrintWorksheetComponent },
+  { path: 'procedures', component: ProceduresComponent },
+  { path: 'process', component: ProcessComponent },
+  { path: 'process-admin-index', component: ProcessAdminIndexComponent },
+  { path: 'process-process-definitions', component: ProcessProcessDefinitionsComponent },
+  { path: 'process-process-step-action-definitions', component: ProcessProcessStepActionDefinitionsComponent },
+  { path: 'process-process-step-definitions', component: ProcessProcessStepDefinitionsComponent },
+  { path: 'processes', component: ProcessesComponent },
+  { path: 'procurement-index', component: ProcurementIndexComponent },
+  { path: 'product-catalog', component: ProductCatalogComponent },
+  { path: 'professional-fee-payment', component: ProfessionalFeePaymentComponent },
+  { path: 'professional-fee-payments-opd', component: ProfessionalFeePaymentsOpdComponent },
+  { path: 'professional-fee-payments-opd-print', component: ProfessionalFeePaymentsOpdPrintComponent },
+  { path: 'professional-fees-opd', component: ProfessionalFeesOpdComponent },
+  { path: 'professional-payment-list', component: ProfessionalPaymentListComponent },
+  { path: 'professional-payment-reports-professional-payments-opd', component: ProfessionalPaymentReportsProfessionalPaymentsOpdComponent },
+  { path: 'professional-payments-opd-print', component: ProfessionalPaymentsOpdPrintComponent },
+  { path: 'professional-payments-opd-search-professional-payment-done', component: ProfessionalPaymentsOpdSearchProfessionalPaymentDoneComponent },
+  { path: 'professional-payments-opd-search-professional-payment-due', component: ProfessionalPaymentsOpdSearchProfessionalPaymentDueComponent },
+  { path: 'professional-payments-opd-search-professional-payment-due-1', component: ProfessionalPaymentsOpdSearchProfessionalPaymentDue1Component },
+  { path: 'professional-payments-payment-bill-reprint', component: ProfessionalPaymentsPaymentBillReprintComponent },
+  { path: 'professional-payments-payment-staff-bill-cancel', component: ProfessionalPaymentsPaymentStaffBillCancelComponent },
+  { path: 'profit-matrix-report', component: ProfitMatrixReportComponent },
+  { path: 'profit-matrix-report-print', component: ProfitMatrixReportPrintComponent },
+  { path: 'public-channel-booking-display', component: PublicChannelBookingDisplayComponent },
+  { path: 'purchase-item-list', component: PurchaseItemListComponent },
+  { path: 'purchase-order-status-report', component: PurchaseOrderStatusReportComponent },
+  { path: 'purchase-return-print', component: PurchaseReturnPrintComponent },
+  { path: 'pvc-card-layout', component: PvcCardLayoutComponent },
+  { path: 'qb-import-report', component: QbImportReportComponent },
+  { path: 'qb-imports', component: QbImportsComponent },
+  { path: 'queue', component: QueueComponent },
+  { path: 'raport-all-item-transaction-summery', component: RaportAllItemTransactionSummeryComponent },
+  { path: 'realize-cheques', component: RealizeChequesComponent },
+  { path: 'receive-old', component: ReceiveOldComponent },
+  { path: 'receive-search', component: ReceiveSearchComponent },
+  { path: 'recent-reports-ordered-by-mysqlf', component: RecentReportsOrderedByMysqlfComponent },
+  { path: 'recieve-index', component: RecieveIndexComponent },
+  { path: 'record-shift-excess', component: RecordShiftExcessComponent },
+  { path: 'record-shift-excess-print', component: RecordShiftExcessPrintComponent },
+  { path: 'record-shift-shortage', component: RecordShiftShortageComponent },
+  { path: 'record-shift-shortage-print', component: RecordShiftShortagePrintComponent },
+  { path: 'referring-doctor-sale-report', component: ReferringDoctorSaleReportComponent },
+  { path: 'referring-doctor-wise-revenue', component: ReferringDoctorWiseRevenueComponent },
+  { path: 'referring-doctor-wise-revenue-detailed-view', component: ReferringDoctorWiseRevenueDetailedViewComponent },
+  { path: 'referring-doctor-wise-revenue-dto', component: ReferringDoctorWiseRevenueDtoComponent },
+  { path: 'referring-doctor-wise-revenue-summary-view', component: ReferringDoctorWiseRevenueSummaryViewComponent },
+  { path: 'register-email', component: RegisterEmailComponent, title: 'Client Portal Registration' },
+  { path: 'register-kiosk', component: RegisterKioskComponent, title: 'Kiosk Registration — Client Portal' },
+  { path: 'register-phone', component: RegisterPhoneComponent, title: 'Client Portal Registration' },
+  { path: 'register-user', component: RegisterUserComponent },
+  { path: 'reject-samples', component: RejectSamplesComponent },
+  { path: 'relation-create', component: RelationCreateComponent },
+];
+
+const routesPart10: Routes = [
+  { path: 'relation-edit', component: RelationEditComponent },
+  { path: 'relation-list', component: RelationListComponent },
+  { path: 'relation-view', component: RelationViewComponent },
+  { path: 'religion', component: ReligionComponent },
+  { path: 'reorder-management', component: ReorderManagementComponent },
+  { path: 'repair-bill', component: RepairBillComponent },
+  { path: 'repair-management', component: RepairManagementComponent },
+  { path: 'replaceable-ix', component: ReplaceableIxComponent },
+  { path: 'report-admission-by-consultant', component: ReportAdmissionByConsultantComponent },
+  { path: 'report-admissions', component: ReportAdmissionsComponent },
+  { path: 'report-agency-balance', component: ReportAgencyBalanceComponent },
+  { path: 'report-agency-payment-bill', component: ReportAgencyPaymentBillComponent },
+  { path: 'report-agency-referece-book', component: ReportAgencyRefereceBookComponent },
+  { path: 'report-all-doctors', component: ReportAllDoctorsComponent },
+  { path: 'report-analytics', component: ReportAnalyticsComponent },
+  { path: 'report-bht-issue-by-bill', component: ReportBhtIssueByBillComponent },
+  { path: 'report-bht-issue-by-bill-item', component: ReportBhtIssueByBillItemComponent },
+  { path: 'report-bht-issue-by-item', component: ReportBhtIssueByItemComponent },
+  { path: 'report-by-collection-centre-all', component: ReportByCollectionCentreAllComponent },
+  { path: 'report-by-outside-institution', component: ReportByOutsideInstitutionComponent },
+  { path: 'report-cancelled-bill-search', component: ReportCancelledBillSearchComponent },
+  { path: 'report-cash-category', component: ReportCashCategoryComponent },
+  { path: 'report-cash-category-summery', component: ReportCashCategorySummeryComponent },
+  { path: 'report-cash-category-summery-without-pro', component: ReportCashCategorySummeryWithoutProComponent },
+  { path: 'report-cash-category-with-pro-day', component: ReportCashCategoryWithProDayComponent },
+  { path: 'report-cash-category-with-pro-day-dto', component: ReportCashCategoryWithProDayDtoComponent },
+  { path: 'report-cash-category-with-pro-month', component: ReportCashCategoryWithProMonthComponent },
+  { path: 'report-cash-category-without-pro', component: ReportCashCategoryWithoutProComponent },
+  { path: 'report-cash-category-without-pro-day', component: ReportCashCategoryWithoutProDayComponent },
+  { path: 'report-cash-category-without-pro-excel', component: ReportCashCategoryWithoutProExcelComponent },
+  { path: 'report-cash-category-without-pro-month', component: ReportCashCategoryWithoutProMonthComponent },
+  { path: 'report-cash-catogory-summery', component: ReportCashCatogorySummeryComponent },
+  { path: 'report-cash-department', component: ReportCashDepartmentComponent },
+  { path: 'report-cash-department-summery', component: ReportCashDepartmentSummeryComponent },
+  { path: 'report-cashier-bill-fee-payment-report-cashier-detailed-by-user', component: ReportCashierBillFeePaymentReportCashierDetailedByUserComponent },
+  { path: 'report-cashier-bill-fee-payment-report-cashier-summery-all', component: ReportCashierBillFeePaymentReportCashierSummeryAllComponent },
+  { path: 'report-cashier-bill-fee-payment-report-cashier-summery-all-total-only', component: ReportCashierBillFeePaymentReportCashierSummeryAllTotalOnlyComponent },
+  { path: 'report-cashier-bill-fee-payment-report-cashier-summery-by-user', component: ReportCashierBillFeePaymentReportCashierSummeryByUserComponent },
+  { path: 'report-cashier-day-end-summery', component: ReportCashierDayEndSummeryComponent },
+  { path: 'report-cashier-detailed-by-user-by-reciptno', component: ReportCashierDetailedByUserByReciptnoComponent },
+  { path: 'report-cashier-detailed-by-user-payment', component: ReportCashierDetailedByUserPaymentComponent },
+  { path: 'report-cashier-detailed-institution-by-bill-type-1', component: ReportCashierDetailedInstitutionByBillType1Component },
+  { path: 'report-cashier-detailed-user-by-bill-type', component: ReportCashierDetailedUserByBillTypeComponent },
+  { path: 'report-cashier-item-count-by-user', component: ReportCashierItemCountByUserComponent },
+  { path: 'report-cashier-report-cashier', component: ReportCashierReportCashierComponent },
+  { path: 'report-cashier-report-cashier-detailed-by-department', component: ReportCashierReportCashierDetailedByDepartmentComponent },
+  { path: 'report-cashier-report-cashier-detailed-by-user', component: ReportCashierReportCashierDetailedByUserComponent },
+  { path: 'report-cashier-report-cashier-summery-all', component: ReportCashierReportCashierSummeryAllComponent },
+  { path: 'report-cashier-report-cashier-summery-all-total-only', component: ReportCashierReportCashierSummeryAllTotalOnlyComponent },
+  { path: 'report-cashier-report-income-without-credit-by-institution', component: ReportCashierReportIncomeWithoutCreditByInstitutionComponent },
+  { path: 'report-cashier-report-opd-bills-for-vat', component: ReportCashierReportOpdBillsForVatComponent },
+  { path: 'report-cashier-summery-all-by-reciptno', component: ReportCashierSummeryAllByReciptnoComponent },
+  { path: 'report-cashier-summery-all-total-only-1', component: ReportCashierSummeryAllTotalOnly1Component },
+  { path: 'report-cashier-summery-all-total-only-by-reciptno', component: ReportCashierSummeryAllTotalOnlyByReciptnoComponent },
+  { path: 'report-cashier-summery-all-total-only-without-pro', component: ReportCashierSummeryAllTotalOnlyWithoutProComponent },
+  { path: 'report-cashier-summery-by-user-payment', component: ReportCashierSummeryByUserPaymentComponent },
+  { path: 'report-cashier-summery-departmentwise', component: ReportCashierSummeryDepartmentwiseComponent },
+  { path: 'report-cashier-summery-with-fee-type', component: ReportCashierSummeryWithFeeTypeComponent },
+  { path: 'report-cashier-test', component: ReportCashierTestComponent },
+  { path: 'report-cashier-vise-count', component: ReportCashierViseCountComponent },
+  { path: 'report-cashier-vise-count-1', component: ReportCashierViseCount1Component },
+  { path: 'report-collecting-center-balance', component: ReportCollectingCenterBalanceComponent },
+  { path: 'report-collecting-center-payment-bill', component: ReportCollectingCenterPaymentBillComponent },
+  { path: 'report-collecting-center-referece-book', component: ReportCollectingCenterRefereceBookComponent },
+  { path: 'report-credit-category', component: ReportCreditCategoryComponent },
+  { path: 'report-credit-category-without-pro-day', component: ReportCreditCategoryWithoutProDayComponent },
+  { path: 'report-credit-category-without-pro-month', component: ReportCreditCategoryWithoutProMonthComponent },
+  { path: 'report-credit-company', component: ReportCreditCompanyComponent },
+  { path: 'report-doctor-payment', component: ReportDoctorPaymentComponent },
+  { path: 'report-doctor-payment-by-bill', component: ReportDoctorPaymentByBillComponent },
+  { path: 'report-doctor-payment-opd', component: ReportDoctorPaymentOpdComponent },
+  { path: 'report-doctor-payment-opd-by-bill', component: ReportDoctorPaymentOpdByBillComponent },
+  { path: 'report-doctor-payment-summery', component: ReportDoctorPaymentSummeryComponent },
+  { path: 'report-doctor-payment-summery-discharged-and-notdischarged', component: ReportDoctorPaymentSummeryDischargedAndNotdischargedComponent },
+  { path: 'report-doctor-payment-summery-discharged-and-notdischarged-with-bht', component: ReportDoctorPaymentSummeryDischargedAndNotdischargedWithBhtComponent },
+  { path: 'report-dynamic-lables', component: ReportDynamicLablesComponent },
+  { path: 'report-entered-data', component: ReportEnteredDataComponent },
+  { path: 'report-execution-logs', component: ReportExecutionLogsComponent },
+  { path: 'report-fixed-asset-addition-form', component: ReportFixedAssetAdditionFormComponent },
+  { path: 'report-for-opd-print', component: ReportForOpdPrintComponent },
+  { path: 'report-income', component: ReportIncomeComponent },
+  { path: 'report-income-bill-list', component: ReportIncomeBillListComponent },
+  { path: 'report-income-bill-list-cancelled', component: ReportIncomeBillListCancelledComponent },
+  { path: 'report-income-by-caregories-and-bht', component: ReportIncomeByCaregoriesAndBhtComponent },
+  { path: 'report-income-by-professional-fees-and-bht', component: ReportIncomeByProfessionalFeesAndBhtComponent },
+  { path: 'report-income-report-income-without-credit-by-institution', component: ReportIncomeReportIncomeWithoutCreditByInstitutionComponent },
+  { path: 'report-income-room', component: ReportIncomeRoomComponent },
+  { path: 'report-income-with-credit-by-department', component: ReportIncomeWithCreditByDepartmentComponent },
+  { path: 'report-income-with-credit-by-department-billed', component: ReportIncomeWithCreditByDepartmentBilledComponent },
+  { path: 'report-income-with-credit-by-department-billed-bill-item', component: ReportIncomeWithCreditByDepartmentBilledBillItemComponent },
+  { path: 'report-income-with-credit-by-institution', component: ReportIncomeWithCreditByInstitutionComponent },
+  { path: 'report-income-with-credit-by-institution-for-build-bills', component: ReportIncomeWithCreditByInstitutionForBuildBillsComponent },
+  { path: 'report-income-without-credit-by-department', component: ReportIncomeWithoutCreditByDepartmentComponent },
+  { path: 'report-institution-bill-list', component: ReportInstitutionBillListComponent },
+  { path: 'report-institution-bill-list-cancelled', component: ReportInstitutionBillListCancelledComponent },
+  { path: 'report-institution-detailed-by-bill-type', component: ReportInstitutionDetailedByBillTypeComponent },
+  { path: 'report-institution-detailed-institution', component: ReportInstitutionDetailedInstitutionComponent },
+  { path: 'report-institution-report-opd-bills-for-vat', component: ReportInstitutionReportOpdBillsForVatComponent },
+  { path: 'report-institution-report-opd-service-summery', component: ReportInstitutionReportOpdServiceSummeryComponent },
+  { path: 'report-investigation-service-summery', component: ReportInvestigationServiceSummeryComponent },
+  { path: 'report-investigation-summery-by-date-inward-opd', component: ReportInvestigationSummeryByDateInwardOpdComponent },
+  { path: 'report-investigation-summery-by-feetype-with-credit', component: ReportInvestigationSummeryByFeetypeWithCreditComponent },
+  { path: 'report-investigation-summery-by-feetype2', component: ReportInvestigationSummeryByFeetype2Component },
+  { path: 'report-investigation-summery-by-inward', component: ReportInvestigationSummeryByInwardComponent },
+  { path: 'report-investigation-summery-by-inward-opd', component: ReportInvestigationSummeryByInwardOpdComponent },
+  { path: 'report-investigation-summery-by-inward-opd-count', component: ReportInvestigationSummeryByInwardOpdCountComponent },
+  { path: 'report-investigation-summery-by-regent-fee', component: ReportInvestigationSummeryByRegentFeeComponent },
+  { path: 'report-investigation-summery-by-regent-fee-by-pay-method', component: ReportInvestigationSummeryByRegentFeeByPayMethodComponent },
+  { path: 'report-investigation-summery-by-regent-fee-with-credit', component: ReportInvestigationSummeryByRegentFeeWithCreditComponent },
+  { path: 'report-inward-cash-by-payment-method', component: ReportInwardCashByPaymentMethodComponent },
+  { path: 'report-inward-cash-by-payment-method-member-ship', component: ReportInwardCashByPaymentMethodMemberShipComponent },
+  { path: 'report-inward-discount-scheme-by-credit-institution', component: ReportInwardDiscountSchemeByCreditInstitutionComponent },
+  { path: 'report-inward-member-scheme-by-credit-institution', component: ReportInwardMemberSchemeByCreditInstitutionComponent },
+  { path: 'report-inward-payment-by-bill', component: ReportInwardPaymentByBillComponent },
+  { path: 'report-inward-payment-by-bill-item', component: ReportInwardPaymentByBillItemComponent },
+  { path: 'report-inward-service-detail-added', component: ReportInwardServiceDetailAddedComponent },
+  { path: 'report-inward-service-detail-added-lab', component: ReportInwardServiceDetailAddedLabComponent },
+  { path: 'report-inward-service-detail-added-lab-fee-margin', component: ReportInwardServiceDetailAddedLabFeeMarginComponent },
+  { path: 'report-inward-service-detail-discharged', component: ReportInwardServiceDetailDischargedComponent },
+  { path: 'report-inward-service-summery-by-category', component: ReportInwardServiceSummeryByCategoryComponent },
+  { path: 'report-inward-service-summery-by-category-added', component: ReportInwardServiceSummeryByCategoryAddedComponent },
+  { path: 'report-inward-service-summery-by-category-discharged', component: ReportInwardServiceSummeryByCategoryDischargedComponent },
+  { path: 'report-item-vice-purchase-and-good-receive', component: ReportItemVicePurchaseAndGoodReceiveComponent },
+  { path: 'report-lab', component: ReportLabComponent },
+  { path: 'report-lab-bill-list', component: ReportLabBillListComponent },
+  { path: 'report-lab-by-billed-department', component: ReportLabByBilledDepartmentComponent },
+  { path: 'report-lab-by-billed-institution', component: ReportLabByBilledInstitutionComponent },
+  { path: 'report-lab-by-collection-centre-credit-own', component: ReportLabByCollectionCentreCreditOwnComponent },
+  { path: 'report-lab-by-collection-centre-investigation-count', component: ReportLabByCollectionCentreInvestigationCountComponent },
+  { path: 'report-lab-by-collection-centre-investigation-count-summery', component: ReportLabByCollectionCentreInvestigationCountSummeryComponent },
+  { path: 'report-lab-by-collection-centre-investigation-item', component: ReportLabByCollectionCentreInvestigationItemComponent },
+  { path: 'report-lab-by-date-summery', component: ReportLabByDateSummeryComponent },
+  { path: 'report-lab-by-date-summery-cash-credit', component: ReportLabByDateSummeryCashCreditComponent },
+  { path: 'report-lab-by-date-summery-cash-credit-counts', component: ReportLabByDateSummeryCashCreditCountsComponent },
+  { path: 'report-lab-by-date-summery-cash-credit-old', component: ReportLabByDateSummeryCashCreditOldComponent },
+  { path: 'report-lab-by-date-summery-cash-credit-only-total', component: ReportLabByDateSummeryCashCreditOnlyTotalComponent },
+  { path: 'report-lab-by-date-summery-inward', component: ReportLabByDateSummeryInwardComponent },
+  { path: 'report-lab-by-refering-doctor-income', component: ReportLabByReferingDoctorIncomeComponent },
+  { path: 'report-lab-by-refering-doctor-summery', component: ReportLabByReferingDoctorSummeryComponent },
+  { path: 'report-lab-by-reported-department', component: ReportLabByReportedDepartmentComponent },
+  { path: 'report-lab-by-reported-institution', component: ReportLabByReportedInstitutionComponent },
+  { path: 'report-lab-collection-centre', component: ReportLabCollectionCentreComponent },
+  { path: 'report-lab-collection-centre-summery', component: ReportLabCollectionCentreSummeryComponent },
+  { path: 'report-lab-hand-over-by-date-summery', component: ReportLabHandOverByDateSummeryComponent },
+  { path: 'report-lab-investigation-bill-list', component: ReportLabInvestigationBillListComponent },
+  { path: 'report-lab-investigation-month-end-detail', component: ReportLabInvestigationMonthEndDetailComponent },
+  { path: 'report-lab-investigation-month-end-detail-without-credit', component: ReportLabInvestigationMonthEndDetailWithoutCreditComponent },
+  { path: 'report-lab-investigation-month-end-summery-without-credit', component: ReportLabInvestigationMonthEndSummeryWithoutCreditComponent },
+  { path: 'report-lab-report-cashier', component: ReportLabReportCashierComponent },
+  { path: 'report-lab-report-cashier-detailed-by-department', component: ReportLabReportCashierDetailedByDepartmentComponent },
+  { path: 'report-lab-report-investigation-summery-by-feetype', component: ReportLabReportInvestigationSummeryByFeetypeComponent },
+  { path: 'report-lab-report-lab-by-refering-doctor', component: ReportLabReportLabByReferingDoctorComponent },
+  { path: 'report-lab-report-opd-service-summery', component: ReportLabReportOpdServiceSummeryComponent },
+  { path: 'report-list', component: ReportListComponent },
+  { path: 'report-list-lab-tests', component: ReportListLabTestsComponent },
+  { path: 'report-md-inward-bill', component: ReportMdInwardBillComponent },
+  { path: 'report-md-inward-item', component: ReportMdInwardItemComponent },
+  { path: 'report-md-inward-item-1', component: ReportMdInwardItem1Component },
+  { path: 'report-md-inward-item-with-bill', component: ReportMdInwardItemWithBillComponent },
+  { path: 'report-md-opd-bill', component: ReportMdOpdBillComponent },
+  { path: 'report-md-opd-item', component: ReportMdOpdItemComponent },
+  { path: 'report-online-payments', component: ReportOnlinePaymentsComponent },
+  { path: 'report-opd-bill-payment-sheame', component: ReportOpdBillPaymentSheameComponent },
+  { path: 'report-opd-cash-credit-by-institution', component: ReportOpdCashCreditByInstitutionComponent },
+  { path: 'report-opd-credit-bill-by-credit-company-with-letter', component: ReportOpdCreditBillByCreditCompanyWithLetterComponent },
+  { path: 'report-opd-daily-summery-credit-department', component: ReportOpdDailySummeryCreditDepartmentComponent },
+  { path: 'report-opd-daily-summery-credit-department-by-bill', component: ReportOpdDailySummeryCreditDepartmentByBillComponent },
+  { path: 'report-opd-investigation-summery-by-category', component: ReportOpdInvestigationSummeryByCategoryComponent },
+  { path: 'report-opd-member-ship-discount', component: ReportOpdMemberShipDiscountComponent },
+  { path: 'report-opd-package', component: ReportOpdPackageComponent },
+  { path: 'report-opd-package-bill', component: ReportOpdPackageBillComponent },
+  { path: 'report-opd-pharmacy-staff-welfare', component: ReportOpdPharmacyStaffWelfareComponent },
+  { path: 'report-opd-pharmacy-staff-welfare-payments', component: ReportOpdPharmacyStaffWelfarePaymentsComponent },
+  { path: 'report-opd-pharmacy-staff-welfare-payments-summary', component: ReportOpdPharmacyStaffWelfarePaymentsSummaryComponent },
+  { path: 'report-opd-pharmacy-staff-welfare-print', component: ReportOpdPharmacyStaffWelfarePrintComponent },
+  { path: 'report-opd-pharmacy-staff-welfare-summary', component: ReportOpdPharmacyStaffWelfareSummaryComponent },
+  { path: 'report-opd-service-summery-by-bill-types', component: ReportOpdServiceSummeryByBillTypesComponent },
+  { path: 'report-opd-service-summery-by-category', component: ReportOpdServiceSummeryByCategoryComponent },
+  { path: 'report-out-side-inward-bill', component: ReportOutSideInwardBillComponent },
+  { path: 'report-own', component: ReportOwnComponent },
+  { path: 'report-pharmacy-retail-sale-bill-list', component: ReportPharmacyRetailSaleBillListComponent },
+  { path: 'report-pharmacy-sale-bill-summary', component: ReportPharmacySaleBillSummaryComponent },
+  { path: 'report-pharmacy-sale-bill-summary-date', component: ReportPharmacySaleBillSummaryDateComponent },
+  { path: 'report-prescreption', component: ReportPrescreptionComponent },
+  { path: 'report-print', component: ReportPrintComponent },
+  { path: 'report-qb-day-income-with-out-professional', component: ReportQbDayIncomeWithOutProfessionalComponent },
+  { path: 'report-qb-inward-income-by-credit-company', component: ReportQbInwardIncomeByCreditCompanyComponent },
+  { path: 'report-qb-item-list', component: ReportQbItemListComponent },
+  { path: 'report-queue', component: ReportQueueComponent },
+  { path: 'report-referral-doctor-details', component: ReportReferralDoctorDetailsComponent },
+  { path: 'report-referral-institution-detail', component: ReportReferralInstitutionDetailComponent },
+  { path: 'report-referral-institution-detail-by-bill-item', component: ReportReferralInstitutionDetailByBillItemComponent },
+  { path: 'report-referral-summary-channelling-bill', component: ReportReferralSummaryChannellingBillComponent },
+  { path: 'report-referral-summary-inpatient-bill', component: ReportReferralSummaryInpatientBillComponent },
+  { path: 'report-referral-summary-opd-bill', component: ReportReferralSummaryOpdBillComponent },
+  { path: 'report-referrals-index', component: ReportReferralsIndexComponent },
+  { path: 'report-samples', component: ReportSamplesComponent },
+  { path: 'report-search', component: ReportSearchComponent },
+  { path: 'report-staff-details', component: ReportStaffDetailsComponent },
+  { path: 'report-staff-welfare', component: ReportStaffWelfareComponent },
+  { path: 'report-template-availability', component: ReportTemplateAvailabilityComponent },
+  { path: 'report-template-image-upload', component: ReportTemplateImageUploadComponent },
+  { path: 'report-template-list', component: ReportTemplateListComponent },
+  { path: 'report-template-names', component: ReportTemplateNamesComponent },
+  { path: 'report-values', component: ReportValuesComponent },
+  { path: 'report-view', component: ReportViewComponent },
+  { path: 'report1', component: Report1Component },
+  { path: 'reports-customer-view', component: ReportsCustomerViewComponent },
+  { path: 'reports-customer-view-new', component: ReportsCustomerViewNewComponent },
+  { path: 'reports-customer-view-new-1', component: ReportsCustomerViewNew1Component },
+  { path: 'reports-diagnoses', component: ReportsDiagnosesComponent },
+  { path: 'reports-index', component: ReportsIndexComponent },
+  { path: 'reports-inventory-reports-grn', component: ReportsInventoryReportsGrnComponent },
+  { path: 'reports-inventory-reports-purchase-return', component: ReportsInventoryReportsPurchaseReturnComponent },
+  { path: 'reports-inventory-reports-transfer-issue', component: ReportsInventoryReportsTransferIssueComponent },
+  { path: 'reports-inventory-reports-transfer-receive', component: ReportsInventoryReportsTransferReceiveComponent },
+  { path: 'reports-list', component: ReportsListComponent },
+  { path: 'reports-list-new', component: ReportsListNewComponent },
+  { path: 'reports-list-new-1', component: ReportsListNew1Component },
+  { path: 'reports-new', component: ReportsNewComponent },
+  { path: 'reports-new-1', component: ReportsNew1Component },
+  { path: 'reports-opd-index', component: ReportsOpdIndexComponent },
+  { path: 'reports-summary-reports-bills', component: ReportsSummaryReportsBillsComponent },
+  { path: 'reprint-adjustment', component: ReprintAdjustmentComponent },
+  { path: 'reprint-bill-dealor', component: ReprintBillDealorComponent },
+  { path: 'request-status', component: RequestStatusComponent },
+  { path: 'requests-po', component: RequestsPoComponent },
+  { path: 'requests-report', component: RequestsReportComponent },
+  { path: 'reset-password', component: ResetPasswordComponent, title: 'Client Portal — Reset Password' },
+  { path: 'retail-sale', component: RetailSaleComponent },
+  { path: 'retail-sale-for-cashier', component: RetailSaleForCashierComponent },
+  { path: 'retail-sale-for-cashier-1', component: RetailSaleForCashier1Component },
+  { path: 'retail-sale-for-cashier-2', component: RetailSaleForCashier2Component },
+  { path: 'retail-sale-for-cashier-3', component: RetailSaleForCashier3Component },
+  { path: 'retire-all-collecting-centre-item-fees', component: RetireAllCollectingCentreItemFeesComponent },
+  { path: 'retire-payments-for-individual-opd-bills', component: RetirePaymentsForIndividualOpdBillsComponent },
+  { path: 'retired-channel-shedules', component: RetiredChannelShedulesComponent },
+  { path: 'return-bill-dealor', component: ReturnBillDealorComponent },
+  { path: 'return-bills', component: ReturnBillsComponent },
+  { path: 'returns-and-cancellations-index', component: ReturnsAndCancellationsIndexComponent },
+  { path: 'revenue-report', component: RevenueReportComponent },
+  { path: 'revenue-summery', component: RevenueSummeryComponent },
+  { path: 'revert-samples', component: RevertSamplesComponent },
+  { path: 'room-change', component: RoomChangeComponent },
+  { path: 'room-change-print', component: RoomChangePrintComponent },
+  { path: 'room-occupancy', component: RoomOccupancyComponent },
+  { path: 'room-occupancy-print', component: RoomOccupancyPrintComponent },
+  { path: 'room-occupancy-report', component: RoomOccupancyReportComponent },
+  { path: 'roster-tabel-verify-time', component: RosterTabelVerifyTimeComponent },
+  { path: 'route', component: RouteComponent },
+];
+
+const routesPart11: Routes = [
+  { path: 'route-analysis-report', component: RouteAnalysisReportComponent },
+  { path: 'route-analysis-report-view', component: RouteAnalysisReportViewComponent },
+  { path: 'route-upload', component: RouteUploadComponent },
+  { path: 'routes', component: RoutesComponent },
+  { path: 's-500', component: S500Component },
+  { path: 'sample-at-lab-index', component: SampleAtLabIndexComponent },
+  { path: 'sample-barcode-printing', component: SampleBarcodePrintingComponent },
+  { path: 'sample-carrier', component: SampleCarrierComponent },
+  { path: 'sample-carrier-view', component: SampleCarrierViewComponent },
+  { path: 'sample-component', component: SampleComponentComponent },
+  { path: 'sample-index', component: SampleIndexComponent },
+  { path: 'sample-management', component: SampleManagementComponent },
+  { path: 'sample-separate', component: SampleSeparateComponent },
+  { path: 'samplebill', component: SamplebillComponent, title: 'Login' },
+  { path: 'samples-to-collect', component: SamplesToCollectComponent },
+  { path: 'scan-bill-by-barcode-scanner', component: ScanBillByBarcodeScannerComponent },
+  { path: 'schedule', component: ScheduleComponent },
+  { path: 'schedule-calendar', component: ScheduleCalendarComponent },
+  { path: 'scheduled-process-configurations', component: ScheduledProcessConfigurationsComponent },
+  { path: 'search-adjustment-bill', component: SearchAdjustmentBillComponent },
+  { path: 'search-all', component: SearchAllComponent },
+  { path: 'search-bill', component: SearchBillComponent },
+  { path: 'search-cash-in-bill', component: SearchCashInBillComponent },
+  { path: 'search-cash-out-bill', component: SearchCashOutBillComponent },
+  { path: 'search-dealor-payment', component: SearchDealorPaymentComponent },
+  { path: 'search-dealor-payment-old', component: SearchDealorPaymentOldComponent },
+  { path: 'search-dealor-payment-pharmacy', component: SearchDealorPaymentPharmacyComponent },
+  { path: 'search-family', component: SearchFamilyComponent },
+  { path: 'search-for-reporting', component: SearchForReportingComponent },
+  { path: 'search-for-reporting-1', component: SearchForReporting1Component },
+  { path: 'search-for-reporting-ondemand', component: SearchForReportingOndemandComponent },
+  { path: 'search-for-reporting-patient', component: SearchForReportingPatientComponent },
+  { path: 'search-for-reporting-to-approve', component: SearchForReportingToApproveComponent },
+  { path: 'search-for-reporting-to-dataenter', component: SearchForReportingToDataenterComponent },
+  { path: 'search-for-reporting-to-print', component: SearchForReportingToPrintComponent },
+  { path: 'search-opd-billd-of-logged-department', component: SearchOpdBilldOfLoggedDepartmentComponent },
+  { path: 'send', component: SendComponent },
+  { path: 'send-bulk-sms-numbers', component: SendBulkSmsNumbersComponent },
+  { path: 'send-bulk-sms-patients', component: SendBulkSmsPatientsComponent },
+  { path: 'sent-bulk-sms-to-bills', component: SentBulkSmsToBillsComponent },
+  { path: 'sent-payment-to-collecting-centre', component: SentPaymentToCollectingCentreComponent },
+  { path: 'sent-to-lab', component: SentToLabComponent },
+  { path: 'service-category-list-by-user-shift', component: ServiceCategoryListByUserShiftComponent },
+  { path: 'service-category-wise-bill-detail', component: ServiceCategoryWiseBillDetailComponent },
+  { path: 'service-category-wise-bill-detail-opd', component: ServiceCategoryWiseBillDetailOpdComponent },
+  { path: 'service-count', component: ServiceCountComponent },
+  { path: 'service-count-doctor-wise', component: ServiceCountDoctorWiseComponent },
+  { path: 'services', component: ServicesComponent },
+  { path: 'session-data', component: SessionDataComponent },
+  { path: 'session-instance', component: SessionInstanceComponent },
+  { path: 'session-instance-by-month', component: SessionInstanceByMonthComponent },
+  { path: 'session-instance-management', component: SessionInstanceManagementComponent },
+  { path: 'sessions', component: SessionsComponent },
+  { path: 'set-drawer-to-other-user', component: SetDrawerToOtherUserComponent },
+  { path: 'set-drawer-to-user', component: SetDrawerToUserComponent },
+  { path: 'settle-approved-supplier-payment', component: SettleApprovedSupplierPaymentComponent },
+  { path: 'settle-channel-booking', component: SettleChannelBookingComponent },
+  { path: 'settle-handover-proof-missing', component: SettleHandoverProofMissingComponent },
+  { path: 'settle-handover-proof-missing-print', component: SettleHandoverProofMissingPrintComponent },
+  { path: 'settle-iou', component: SettleIouComponent },
+  { path: 'settle-non-cash', component: SettleNonCashComponent },
+  { path: 'settle-retail-sale-for-cashier', component: SettleRetailSaleForCashierComponent },
+  { path: 'settle-shift-shortage-bill', component: SettleShiftShortageBillComponent },
+  { path: 'settle-shift-shortage-print', component: SettleShiftShortagePrintComponent },
+  { path: 'settle-supplier-payment', component: SettleSupplierPaymentComponent },
+  { path: 'settle-supplier-payment-for-approved-payment', component: SettleSupplierPaymentForApprovedPaymentComponent },
+  { path: 'settled-bills', component: SettledBillsComponent },
+  { path: 'setup', component: SetupComponent },
+  { path: 'shift-balance-transfer-receive-bill', component: ShiftBalanceTransferReceiveBillComponent },
+  { path: 'shift-balance-transfer-receive-bill-print', component: ShiftBalanceTransferReceiveBillPrintComponent },
+  { path: 'shift-end-cash-in-hand', component: ShiftEndCashInHandComponent },
+  { path: 'shift-end-cash-list', component: ShiftEndCashListComponent },
+  { path: 'shift-end-for-handover', component: ShiftEndForHandoverComponent },
+  { path: 'shift-end-print', component: ShiftEndPrintComponent },
+  { path: 'shift-end-report-bill-of-selected-user', component: ShiftEndReportBillOfSelectedUserComponent },
+  { path: 'shift-end-report-bill-of-selected-user-opd', component: ShiftEndReportBillOfSelectedUserOpdComponent },
+  { path: 'shift-end-summary-bill-list', component: ShiftEndSummaryBillListComponent },
+  { path: 'shift-end-summery', component: ShiftEndSummeryComponent },
+  { path: 'shift-end-summery-bill', component: ShiftEndSummeryBillComponent },
+  { path: 'shift-end-summery-bill-by-bills', component: ShiftEndSummeryBillByBillsComponent },
+  { path: 'shift-end-summery-bill-of-selected-user', component: ShiftEndSummeryBillOfSelectedUserComponent },
+  { path: 'shift-end-summery-bill-print', component: ShiftEndSummeryBillPrintComponent },
+  { path: 'shift-shortage-bill-cancellation-print', component: ShiftShortageBillCancellationPrintComponent },
+  { path: 'shift-shortage-bill-reprint', component: ShiftShortageBillReprintComponent },
+  { path: 'shift-start-and-ends', component: ShiftStartAndEndsComponent },
+  { path: 'shift-start-and-ends-print', component: ShiftStartAndEndsPrintComponent },
+  { path: 'shift-stats-and-ends', component: ShiftStatsAndEndsComponent },
+  { path: 'short', component: ShortComponent },
+  { path: 'signs', component: SignsComponent },
+  { path: 'single-worksheet', component: SingleWorksheetComponent },
+  { path: 'site-management', component: SiteManagementComponent },
+  { path: 'slow-fast-none-movement', component: SlowFastNoneMovementComponent },
+  { path: 'slow-fast-none-movement-print', component: SlowFastNoneMovementPrintComponent },
+  { path: 'sms-faild', component: SmsFaildComponent },
+  { path: 'sms-list', component: SmsListComponent },
+  { path: 'sms-report', component: SmsReportComponent },
+  { path: 'sms-send', component: SmsSendComponent },
+  { path: 'speciality-create', component: SpecialityCreateComponent },
+  { path: 'speciality-edit', component: SpecialityEditComponent },
+  { path: 'speciality-list', component: SpecialityListComponent },
+  { path: 'speciality-view', component: SpecialityViewComponent },
+  { path: 'speciality-wise-demographic-data', component: SpecialityWiseDemographicDataComponent },
+  { path: 'speciality-wise-demographic-data-print', component: SpecialityWiseDemographicDataPrintComponent },
+  { path: 'specialty-doctor-wise-income-report-print', component: SpecialtyDoctorWiseIncomeReportPrintComponent },
+  { path: 'specility-doctor-wise-income-report', component: SpecilityDoctorWiseIncomeReportComponent },
+  { path: 'speciman', component: SpecimanComponent },
+  { path: 'speciman-list', component: SpecimanListComponent },
+  { path: 'staff-admin-staff-signature', component: StaffAdminStaffSignatureComponent },
+  { path: 'staff-assisted-registration', component: StaffAssistedRegistrationComponent },
+  { path: 'staff-bulk-delete', component: StaffBulkDeleteComponent },
+  { path: 'staff-credit-bill-list', component: StaffCreditBillListComponent },
+  { path: 'staff-credit-settle', component: StaffCreditSettleComponent },
+  { path: 'staff-gratuity', component: StaffGratuityComponent },
+  { path: 'staff-hr-staff-admin', component: StaffHrStaffAdminComponent },
+  { path: 'staff-list', component: StaffListComponent },
+  { path: 'staff-over-time-report', component: StaffOverTimeReportComponent },
+  { path: 'staff-payroll-accountant', component: StaffPayrollAccountantComponent },
+  { path: 'staff-payroll-by-department-by-roster', component: StaffPayrollByDepartmentByRosterComponent },
+  { path: 'staff-payroll-report', component: StaffPayrollReportComponent },
+  { path: 'staff-payroll-selected-staff', component: StaffPayrollSelectedStaffComponent },
+  { path: 'staff-paysheet-component-list', component: StaffPaysheetComponentListComponent },
+  { path: 'staff-salary-bank-wise', component: StaffSalaryBankWiseComponent },
+  { path: 'staff-salary-component-bank-wise-report', component: StaffSalaryComponentBankWiseReportComponent },
+  { path: 'staff-salary-component-between-to-salary-cycles', component: StaffSalaryComponentBetweenToSalaryCyclesComponent },
+  { path: 'staff-salary-component-report', component: StaffSalaryComponentReportComponent },
+  { path: 'staff-salary-generate-or-delete-detail-report', component: StaffSalaryGenerateOrDeleteDetailReportComponent },
+  { path: 'staff-salary-generate-or-not-report', component: StaffSalaryGenerateOrNotReportComponent },
+  { path: 'staff-salary-payment-to-bank', component: StaffSalaryPaymentToBankComponent },
+  { path: 'staff-salary-payment-to-bank-pay-past', component: StaffSalaryPaymentToBankPayPastComponent },
+  { path: 'staff-salary-payment-to-bank-slip', component: StaffSalaryPaymentToBankSlipComponent },
+  { path: 'staff-shift-details-by-staff', component: StaffShiftDetailsByStaffComponent },
+  { path: 'staff-shift-report', component: StaffShiftReportComponent },
+  { path: 'staff-staff', component: StaffStaffComponent },
+  { path: 'staff-welfare-eligibility-adjustment-list', component: StaffWelfareEligibilityAdjustmentListComponent },
+  { path: 'stock-adjustment-issue', component: StockAdjustmentIssueComponent },
+  { path: 'stock-adjustment-issue-print', component: StockAdjustmentIssuePrintComponent },
+  { path: 'stock-adjustment-receive', component: StockAdjustmentReceiveComponent },
+  { path: 'stock-adjustment-receive-print', component: StockAdjustmentReceivePrintComponent },
+  { path: 'stock-by-batch', component: StockByBatchComponent },
+  { path: 'stock-consumption', component: StockConsumptionComponent },
+  { path: 'stock-consumption-dto', component: StockConsumptionDtoComponent },
+  { path: 'stock-consumption-print', component: StockConsumptionPrintComponent },
+  { path: 'stock-correction', component: StockCorrectionComponent },
+  { path: 'stock-history', component: StockHistoryComponent },
+  { path: 'stock-ledger', component: StockLedgerComponent },
+  { path: 'stock-ledger-dto', component: StockLedgerDtoComponent },
+  { path: 'stock-ledger-dto-print', component: StockLedgerDtoPrintComponent },
+  { path: 'stock-management', component: StockManagementComponent },
+  { path: 'stock-transfer-report', component: StockTransferReportComponent },
+  { path: 'stock-transfer-report-print', component: StockTransferReportPrintComponent },
+  { path: 'store-adjustment-department', component: StoreAdjustmentDepartmentComponent },
+  { path: 'store-adjustment-purchase-rate', component: StoreAdjustmentPurchaseRateComponent },
+  { path: 'store-adjustment-retail-sale-rate', component: StoreAdjustmentRetailSaleRateComponent },
+  { path: 'store-adjustment-staff', component: StoreAdjustmentStaffComponent },
+  { path: 'store-admin', component: StoreAdminComponent },
+  { path: 'store-amp', component: StoreAmpComponent },
+  { path: 'store-amp-audit-events', component: StoreAmpAuditEventsComponent },
+  { path: 'store-amp-list', component: StoreAmpListComponent },
+  { path: 'store-ampp', component: StoreAmppComponent },
+  { path: 'store-ampp-audit-events', component: StoreAmppAuditEventsComponent },
+  { path: 'store-ampp-list', component: StoreAmppListComponent },
+  { path: 'store-asset-registry', component: StoreAssetRegistryComponent },
+  { path: 'store-atm', component: StoreAtmComponent },
+  { path: 'store-atm-audit-events', component: StoreAtmAuditEventsComponent },
+  { path: 'store-atm-list', component: StoreAtmListComponent },
+  { path: 'store-bill-return-bht-issue', component: StoreBillReturnBhtIssueComponent },
+  { path: 'store-bill-return-issue', component: StoreBillReturnIssueComponent },
+  { path: 'store-cancel-bill-retail-bht', component: StoreCancelBillRetailBhtComponent },
+  { path: 'store-cancel-bill-return-bht', component: StoreCancelBillReturnBhtComponent },
+  { path: 'store-cancel-bill-unit-issue', component: StoreCancelBillUnitIssueComponent },
+  { path: 'store-cancel-grn', component: StoreCancelGrnComponent },
+  { path: 'store-cancel-grn-return', component: StoreCancelGrnReturnComponent },
+  { path: 'store-cancel-po', component: StoreCancelPoComponent },
+  { path: 'store-cancel-purchase', component: StoreCancelPurchaseComponent },
+  { path: 'store-cancel-transfer-issue', component: StoreCancelTransferIssueComponent },
+  { path: 'store-cancel-transfer-receive', component: StoreCancelTransferReceiveComponent },
+  { path: 'store-dealer', component: StoreDealerComponent },
+  { path: 'store-department-stock-report-by-batch', component: StoreDepartmentStockReportByBatchComponent },
+  { path: 'store-direct-purchase-return', component: StoreDirectPurchaseReturnComponent },
+  { path: 'store-error-checking', component: StoreErrorCheckingComponent },
+  { path: 'store-error-checking-date', component: StoreErrorCheckingDateComponent },
+  { path: 'store-frequency-unit', component: StoreFrequencyUnitComponent },
+  { path: 'store-grn', component: StoreGrnComponent },
+  { path: 'store-grn-list-for-return', component: StoreGrnListForReturnComponent },
+  { path: 'store-inventry-item-master', component: StoreInventryItemMasterComponent },
+  { path: 'store-issue', component: StoreIssueComponent },
+  { path: 'store-issue-2', component: StoreIssue2Component },
+  { path: 'store-item-by-distributor', component: StoreItemByDistributorComponent },
+  { path: 'store-item-category', component: StoreItemCategoryComponent },
+  { path: 'store-item-import', component: StoreItemImportComponent },
+  { path: 'store-item-import-with-category', component: StoreItemImportWithCategoryComponent },
+  { path: 'store-item-import-with-stock', component: StoreItemImportWithStockComponent },
+  { path: 'store-item-list', component: StoreItemListComponent },
+  { path: 'store-items-distributors', component: StoreItemsDistributorsComponent },
+  { path: 'store-measurement-unit', component: StoreMeasurementUnitComponent },
+  { path: 'store-purchase', component: StorePurchaseComponent },
+  { path: 'store-purchase-order-list-for-recieve', component: StorePurchaseOrderListForRecieveComponent },
+  { path: 'store-purhcase-order-approving', component: StorePurhcaseOrderApprovingComponent },
+  { path: 'store-purhcase-order-list-to-approve', component: StorePurhcaseOrderListToApproveComponent },
+  { path: 'store-purhcase-order-request', component: StorePurhcaseOrderRequestComponent },
+  { path: 'store-report-adjustment-bill-for-stock-taking', component: StoreReportAdjustmentBillForStockTakingComponent },
+  { path: 'store-report-after-stock-taking', component: StoreReportAfterStockTakingComponent },
+  { path: 'store-report-all-supplier-stock', component: StoreReportAllSupplierStockComponent },
+  { path: 'store-report-amp-by-code', component: StoreReportAmpByCodeComponent },
+  { path: 'store-report-amp-by-name', component: StoreReportAmpByNameComponent },
+  { path: 'store-report-asset-issue-summery', component: StoreReportAssetIssueSummeryComponent },
+  { path: 'store-report-asset-transfer-list', component: StoreReportAssetTransferListComponent },
+  { path: 'store-report-before-stock-taking', component: StoreReportBeforeStockTakingComponent },
+  { path: 'store-report-bht-issue-by-item', component: StoreReportBhtIssueByItemComponent },
+  { path: 'store-report-cashier-detailed-by-user', component: StoreReportCashierDetailedByUserComponent },
+  { path: 'store-report-cashier-summery-by-user', component: StoreReportCashierSummeryByUserComponent },
+  { path: 'store-report-cashier-summery-by-user-1', component: StoreReportCashierSummeryByUser1Component },
+  { path: 'store-report-category-stock-by-batch', component: StoreReportCategoryStockByBatchComponent },
+  { path: 'store-report-department-fast-moving', component: StoreReportDepartmentFastMovingComponent },
+  { path: 'store-report-department-non-moving', component: StoreReportDepartmentNonMovingComponent },
+  { path: 'store-report-department-slow-moving', component: StoreReportDepartmentSlowMovingComponent },
+  { path: 'store-report-department-stock-by-batch', component: StoreReportDepartmentStockByBatchComponent },
+  { path: 'store-report-department-stock-by-batch-expiary', component: StoreReportDepartmentStockByBatchExpiaryComponent },
+  { path: 'store-report-department-stock-by-batch-minus', component: StoreReportDepartmentStockByBatchMinusComponent },
+  { path: 'store-report-department-stock-by-batch-minus-1', component: StoreReportDepartmentStockByBatchMinus1Component },
+  { path: 'store-report-department-stock-by-item', component: StoreReportDepartmentStockByItemComponent },
+  { path: 'store-report-grn-billitem-store', component: StoreReportGrnBillitemStoreComponent },
+  { path: 'store-report-grn-billitem-store-asset', component: StoreReportGrnBillitemStoreAssetComponent },
+  { path: 'store-report-grn-detail', component: StoreReportGrnDetailComponent },
+  { path: 'store-report-grn-detail-by-supplier', component: StoreReportGrnDetailBySupplierComponent },
+  { path: 'store-report-grn-detail-expencess', component: StoreReportGrnDetailExpencessComponent },
+  { path: 'store-report-grn-payment-detail', component: StoreReportGrnPaymentDetailComponent },
+  { path: 'store-report-grn-payment-detail-by-supplier', component: StoreReportGrnPaymentDetailBySupplierComponent },
+  { path: 'store-report-institution-movement', component: StoreReportInstitutionMovementComponent },
+  { path: 'store-report-issue-by-date-summery', component: StoreReportIssueByDateSummeryComponent },
+  { path: 'store-report-purchase-detail', component: StoreReportPurchaseDetailComponent },
+  { path: 'store-report-purchase-detail-by-supplier', component: StoreReportPurchaseDetailBySupplierComponent },
+  { path: 'store-report-purchase-expenses', component: StoreReportPurchaseExpensesComponent },
+  { path: 'store-report-sale-by-date-detail', component: StoreReportSaleByDateDetailComponent },
+  { path: 'store-report-sale-by-date-detail-payment-method', component: StoreReportSaleByDateDetailPaymentMethodComponent },
+  { path: 'store-report-sale-by-date-summery', component: StoreReportSaleByDateSummeryComponent },
+  { path: 'store-report-sale-by-date-summery-payment-method', component: StoreReportSaleByDateSummeryPaymentMethodComponent },
+  { path: 'store-report-staff-stock-by-batch', component: StoreReportStaffStockByBatchComponent },
+  { path: 'store-report-supplier-stock-by-batch', component: StoreReportSupplierStockByBatchComponent },
+  { path: 'store-report-transfer', component: StoreReportTransferComponent },
+  { path: 'store-report-transfer-issue-bill', component: StoreReportTransferIssueBillComponent },
+  { path: 'store-report-transfer-issue-bill-item', component: StoreReportTransferIssueBillItemComponent },
+  { path: 'store-report-transfer-receive-bill', component: StoreReportTransferReceiveBillComponent },
+  { path: 'store-report-transfer-receive-bill-item', component: StoreReportTransferReceiveBillItemComponent },
+  { path: 'store-report-unit-issue-bill', component: StoreReportUnitIssueBillComponent },
+  { path: 'store-report-unit-issue-bill-1', component: StoreReportUnitIssueBill1Component },
+  { path: 'store-report-unit-issue-bill-item', component: StoreReportUnitIssueBillItemComponent },
+  { path: 'store-report-unit-issue-department', component: StoreReportUnitIssueDepartmentComponent },
+  { path: 'store-report-unit-issue-department-by-departmaent', component: StoreReportUnitIssueDepartmentByDepartmaentComponent },
+  { path: 'store-report-unit-issue-department-by-departmaent-item-vice', component: StoreReportUnitIssueDepartmentByDepartmaentItemViceComponent },
+];
+
+const routesPart12: Routes = [
+  { path: 'store-reports-index', component: StoreReportsIndexComponent },
+  { path: 'store-reprint-adjustment', component: StoreReprintAdjustmentComponent },
+  { path: 'store-reprint-bill', component: StoreReprintBillComponent },
+  { path: 'store-reprint-bill-dealor', component: StoreReprintBillDealorComponent },
+  { path: 'store-reprint-bill-item-unit-issue', component: StoreReprintBillItemUnitIssueComponent },
+  { path: 'store-reprint-bill-sale', component: StoreReprintBillSaleComponent },
+  { path: 'store-reprint-bill-unit-issue', component: StoreReprintBillUnitIssueComponent },
+  { path: 'store-reprint-bill-unit-issue-return', component: StoreReprintBillUnitIssueReturnComponent },
+  { path: 'store-reprint-grn', component: StoreReprintGrnComponent },
+  { path: 'store-reprint-grn-return', component: StoreReprintGrnReturnComponent },
+  { path: 'store-reprint-order-request', component: StoreReprintOrderRequestComponent },
+  { path: 'store-reprint-po', component: StoreReprintPoComponent },
+  { path: 'store-reprint-purchase', component: StoreReprintPurchaseComponent },
+  { path: 'store-reprint-purchase-return', component: StoreReprintPurchaseReturnComponent },
+  { path: 'store-reprint-transfer-isssue', component: StoreReprintTransferIsssueComponent },
+  { path: 'store-reprint-transfer-receive', component: StoreReprintTransferReceiveComponent },
+  { path: 'store-reprint-transfer-request', component: StoreReprintTransferRequestComponent },
+  { path: 'store-retail-sale-bht', component: StoreRetailSaleBhtComponent },
+  { path: 'store-return-good', component: StoreReturnGoodComponent },
+  { path: 'store-return-purchase', component: StoreReturnPurchaseComponent },
+  { path: 'store-search', component: StoreSearchComponent },
+  { path: 'store-search-adjustment-bill-item', component: StoreSearchAdjustmentBillItemComponent },
+  { path: 'store-search-issue-bill', component: StoreSearchIssueBillComponent },
+  { path: 'store-search-issue-bill-item', component: StoreSearchIssueBillItemComponent },
+  { path: 'store-search-issue-bill-item-error', component: StoreSearchIssueBillItemErrorComponent },
+  { path: 'store-search-issue-bill-return', component: StoreSearchIssueBillReturnComponent },
+  { path: 'store-search-sale-bill-bht', component: StoreSearchSaleBillBhtComponent },
+  { path: 'store-search-sale-bill-issue', component: StoreSearchSaleBillIssueComponent },
+  { path: 'store-search-sale-bill-item-bht', component: StoreSearchSaleBillItemBhtComponent },
+  { path: 'store-search-sale-bill-item-issue', component: StoreSearchSaleBillItemIssueComponent },
+  { path: 'store-store-reprint-bill-return-bht', component: StoreStoreReprintBillReturnBhtComponent },
+  { path: 'store-store-reprint-bill-sale-bht', component: StoreStoreReprintBillSaleBhtComponent },
+  { path: 'store-summery-index', component: StoreSummeryIndexComponent },
+  { path: 'store-transfer-issue', component: StoreTransferIssueComponent },
+  { path: 'store-transfer-issued-list', component: StoreTransferIssuedListComponent },
+  { path: 'store-transfer-issued-list-not-approve-report', component: StoreTransferIssuedListNotApproveReportComponent },
+  { path: 'store-transfer-issued-list-report', component: StoreTransferIssuedListReportComponent },
+  { path: 'store-transfer-receive', component: StoreTransferReceiveComponent },
+  { path: 'store-transfer-request', component: StoreTransferRequestComponent },
+  { path: 'store-transfer-request-list', component: StoreTransferRequestListComponent },
+  { path: 'store-unit-report-by-item', component: StoreUnitReportByItemComponent },
+  { path: 'store-unit-report-by-item-1', component: StoreUnitReportByItem1Component },
+  { path: 'store-variant-ajustment-pre-list', component: StoreVariantAjustmentPreListComponent },
+  { path: 'store-variant-category-stock-by-item', component: StoreVariantCategoryStockByItemComponent },
+  { path: 'store-variant-category-stock-by-item-after', component: StoreVariantCategoryStockByItemAfterComponent },
+  { path: 'store-vmp', component: StoreVmpComponent },
+  { path: 'store-vmp-audit-events', component: StoreVmpAuditEventsComponent },
+  { path: 'store-vmp-list', component: StoreVmpListComponent },
+  { path: 'store-vmpp', component: StoreVmppComponent },
+  { path: 'store-vmpp-audit-events', component: StoreVmppAuditEventsComponent },
+  { path: 'store-vmpp-list', component: StoreVmppListComponent },
+  { path: 'store-vtm', component: StoreVtmComponent },
+  { path: 'store-vtm-audit-events', component: StoreVtmAuditEventsComponent },
+  { path: 'store-vtm-list', component: StoreVtmListComponent },
+  { path: 'summary-reports', component: SummaryReportsComponent },
+  { path: 'supplier', component: SupplierComponent },
+  { path: 'supplier-bill-approval-management', component: SupplierBillApprovalManagementComponent },
+  { path: 'supplier-bill-payment-completion-management', component: SupplierBillPaymentCompletionManagementComponent },
+  { path: 'supplier-bill-settle-management', component: SupplierBillSettleManagementComponent },
+  { path: 'supplier-upload', component: SupplierUploadComponent },
+  { path: 'supplier-upload-extended', component: SupplierUploadExtendedComponent },
+  { path: 'surgeries-upload', component: SurgeriesUploadComponent },
+  { path: 'surgery-add', component: SurgeryAddComponent },
+  { path: 'surgery-bill-summary', component: SurgeryBillSummaryComponent },
+  { path: 'surgery-clinical-details', component: SurgeryClinicalDetailsComponent },
+  { path: 'surgery-cost-estimation', component: SurgeryCostEstimationComponent },
+  { path: 'surgery-count-doctor-wise', component: SurgeryCountDoctorWiseComponent },
+  { path: 'surgery-count-doctor-wise-print', component: SurgeryCountDoctorWisePrintComponent },
+  { path: 'surgery-count-type', component: SurgeryCountTypeComponent },
+  { path: 'surgery-edit', component: SurgeryEditComponent },
+  { path: 'surgery-professional-fees', component: SurgeryProfessionalFeesComponent },
+  { path: 'surgery-professional-fees-cancel', component: SurgeryProfessionalFeesCancelComponent },
+  { path: 'surgery-professional-fees-list', component: SurgeryProfessionalFeesListComponent },
+  { path: 'surgery-status', component: SurgeryStatusComponent },
+  { path: 'surgery-survey', component: SurgerySurveyComponent },
+  { path: 'surgery-survey-print', component: SurgerySurveyPrintComponent },
+  { path: 'surgery-wise-count', component: SurgeryWiseCountComponent },
+  { path: 'symptoms', component: SymptomsComponent },
+  { path: 'tem', component: TemComponent, title: 'Facelet Title' },
+  { path: 'temp', component: TempComponent, title: 'Facelet Title' },
+  { path: 'template-component', component: TemplateComponentComponent },
+  { path: 'template-components', component: TemplateComponentsComponent },
+  { path: 'templates', component: TemplatesComponent },
+  { path: 'test-1', component: Test1Component, title: 'Channel Doctors - Ruhunu Hospitals' },
+  { path: 'test-count', component: TestCountComponent },
+  { path: 'test-count-view', component: TestCountViewComponent },
+  { path: 'test-results-single', component: TestResultsSingleComponent },
+  { path: 'test-wise-count', component: TestWiseCountComponent },
+  { path: 'test-wise-count-dto', component: TestWiseCountDtoComponent },
+  { path: 'test-wise-count-print', component: TestWiseCountPrintComponent },
+  { path: 'test-wise-count-report', component: TestWiseCountReportComponent },
+  { path: 'test-wise-count-report-view', component: TestWiseCountReportViewComponent },
+  { path: 'test-wise-regent-cost-report', component: TestWiseRegentCostReportComponent },
+  { path: 'test-wise-regent-cost-report-print', component: TestWiseRegentCostReportPrintComponent },
+  { path: 'theater-inward-timed-service-consume-surgery', component: TheaterInwardTimedServiceConsumeSurgeryComponent },
+  { path: 'theater-transfer-request', component: TheaterTransferRequestComponent },
+  { path: 'theatre', component: TheatreComponent },
+  { path: 'theatre-dashboard', component: TheatreDashboardComponent },
+  { path: 'theatre-patient-accept', component: TheatrePatientAcceptComponent },
+  { path: 'theatre-schedule-calendar', component: TheatreScheduleCalendarComponent },
+  { path: 'theatre-service', component: TheatreServiceComponent },
+  { path: 'themes-html5up-hyperspace-index', component: ThemesHtml5upHyperspaceIndexComponent },
+  { path: 'timeout', component: TimeoutComponent, title: 'Timed Out' },
+  { path: 'tmp', component: TmpComponent },
+  { path: 'tmp-test', component: TmpTestComponent, title: 'Facelet Title' },
+  { path: 'to-delete-membership-scheme', component: ToDeleteMembershipSchemeComponent },
+  { path: 'token-opd-token', component: TokenOpdTokenComponent },
+  { path: 'token-pharmacy-token', component: TokenPharmacyTokenComponent },
+  { path: 'total-cashier-summary', component: TotalCashierSummaryComponent },
+  { path: 'trace-income-expenses', component: TraceIncomeExpensesComponent },
+  { path: 'transfer-issue-print', component: TransferIssuePrintComponent },
+  { path: 'transfer-receive-print', component: TransferReceivePrintComponent },
+  { path: 'tube', component: TubeComponent },
+  { path: 'tube-list', component: TubeListComponent },
+  { path: 'turn-around-time-details', component: TurnAroundTimeDetailsComponent },
+  { path: 'turn-around-time-hourly', component: TurnAroundTimeHourlyComponent },
+  { path: 'turn-over-time', component: TurnOverTimeComponent },
+  { path: 'turn-over-time-bills', component: TurnOverTimeBillsComponent },
+  { path: 'unit', component: UnitComponent },
+  { path: 'unit-report-by-item', component: UnitReportByItemComponent },
+  { path: 'unit-report-by-item-1', component: UnitReportByItem1Component },
+  { path: 'units', component: UnitsComponent },
+  { path: 'update-entered-data', component: UpdateEnteredDataComponent },
+  { path: 'update-staff-zonecode', component: UpdateStaffZonecodeComponent },
+  { path: 'upload-add-professional-fees', component: UploadAddProfessionalFeesComponent },
+  { path: 'upload-amps', component: UploadAmpsComponent },
+  { path: 'upload-amps-minimal', component: UploadAmpsMinimalComponent },
+  { path: 'upload-atms', component: UploadAtmsComponent },
+  { path: 'upload-changed-item-fees', component: UploadChangedItemFeesComponent },
+  { path: 'upload-consultants', component: UploadConsultantsComponent },
+  { path: 'upload-diagnoses', component: UploadDiagnosesComponent },
+  { path: 'upload-doctors', component: UploadDoctorsComponent },
+  { path: 'upload-investigations', component: UploadInvestigationsComponent },
+  { path: 'upload-lab-items', component: UploadLabItemsComponent },
+  { path: 'upload-members', component: UploadMembersComponent },
+  { path: 'upload-patient-report', component: UploadPatientReportComponent },
+  { path: 'upload-patients', component: UploadPatientsComponent },
+  { path: 'upload-staff', component: UploadStaffComponent },
+  { path: 'upload-to-add-cc-fees-by-item-code', component: UploadToAddCcFeesByItemCodeComponent },
+  { path: 'upload-to-add-department-fees-by-item-code', component: UploadToAddDepartmentFeesByItemCodeComponent },
+  { path: 'upload-to-add-site-fees-by-item-code', component: UploadToAddSiteFeesByItemCodeComponent },
+  { path: 'upload-to-replace-site-fees-by-item-code', component: UploadToReplaceSiteFeesByItemCodeComponent },
+  { path: 'upload-view', component: UploadViewComponent },
+  { path: 'upload-visits', component: UploadVisitsComponent },
+  { path: 'upload-vmps', component: UploadVmpsComponent },
+  { path: 'upload-vtms', component: UploadVtmsComponent },
+  { path: 'user', component: UserComponent },
+  { path: 'user-add-new', component: UserAddNewComponent },
+  { path: 'user-api-key', component: UserApiKeyComponent },
+  { path: 'user-authenticator', component: UserAuthenticatorComponent },
+  { path: 'user-change-password', component: UserChangePasswordComponent },
+  { path: 'user-dashboard', component: UserDashboardComponent },
+  { path: 'user-department', component: UserDepartmentComponent },
+  { path: 'user-financial-transaction-summary-by-bill', component: UserFinancialTransactionSummaryByBillComponent },
+  { path: 'user-icons', component: UserIconsComponent },
+  { path: 'user-icons-tree', component: UserIconsTreeComponent },
+  { path: 'user-list', component: UserListComponent },
+  { path: 'user-list-retired', component: UserListRetiredComponent },
+  { path: 'user-list-without-staff', component: UserListWithoutStaffComponent },
+  { path: 'user-logins', component: UserLoginsComponent },
+  { path: 'user-notifications', component: UserNotificationsComponent },
+  { path: 'user-own-preferances', component: UserOwnPreferancesComponent },
+  { path: 'user-password-reset-report', component: UserPasswordResetReportComponent },
+  { path: 'user-payment-schemes', component: UserPaymentSchemesComponent },
+  { path: 'user-preferences', component: UserPreferencesComponent },
+  { path: 'user-privileges', component: UserPrivilegesComponent },
+  { path: 'user-remove-multiple', component: UserRemoveMultipleComponent },
+  { path: 'user-role-bulk-operations', component: UserRoleBulkOperationsComponent },
+  { path: 'user-role-icons', component: UserRoleIconsComponent },
+  { path: 'user-role-privileges', component: UserRolePrivilegesComponent },
+  { path: 'user-role-subscription', component: UserRoleSubscriptionComponent },
+  { path: 'user-role-users', component: UserRoleUsersComponent },
+  { path: 'user-role-users-1', component: UserRoleUsers1Component },
+  { path: 'user-roles', component: UserRolesComponent },
+  { path: 'user-routes', component: UserRoutesComponent },
+  { path: 'user-subscription', component: UserSubscriptionComponent },
+  { path: 'user-theme', component: UserThemeComponent },
+  { path: 'users-change-password', component: UsersChangePasswordComponent },
+  { path: 'users-drawer', component: UsersDrawerComponent },
+  { path: 'value-sets', component: ValueSetsComponent },
+  { path: 'verified-report', component: VerifiedReportComponent },
+  { path: 'view-all-online-bookings', component: ViewAllOnlineBookingsComponent },
+  { path: 'view-all-outside-bills', component: ViewAllOutsideBillsComponent },
+  { path: 'view-appointment', component: ViewAppointmentComponent },
+  { path: 'view-bill-cancel', component: ViewBillCancelComponent },
+  { path: 'view-bill-reports', component: ViewBillReportsComponent },
+  { path: 'view-drawer-users', component: ViewDrawerUsersComponent },
+  { path: 'view-income-bill', component: ViewIncomeBillComponent },
+  { path: 'view-iou-conversion', component: ViewIouConversionComponent },
+  { path: 'view-opd-bill', component: ViewOpdBillComponent },
+  { path: 'view-opd-professional-payment', component: ViewOpdProfessionalPaymentComponent },
+  { path: 'view-payment', component: ViewPaymentComponent },
+  { path: 'view-payment-reports', component: ViewPaymentReportsComponent },
+  { path: 'view-purchase-bill', component: ViewPurchaseBillComponent },
+  { path: 'view-report', component: ViewReportComponent },
+  { path: 'view-reports', component: ViewReportsComponent },
+  { path: 'view-request', component: ViewRequestComponent },
+  { path: 'view-statistics', component: ViewStatisticsComponent },
+  { path: 'view-supplier-payment', component: ViewSupplierPaymentComponent },
+  { path: 'view-supplier-payment-voucher', component: ViewSupplierPaymentVoucherComponent },
+  { path: 'view-user-drawers', component: ViewUserDrawersComponent },
+  { path: 'views-bill-cancel', component: ViewsBillCancelComponent },
+  { path: 'views-bill-reprint', component: ViewsBillReprintComponent },
+  { path: 'visits', component: VisitsComponent },
+  { path: 'vmp', component: VmpComponent },
+  { path: 'vmp-audit-events', component: VmpAuditEventsComponent },
+  { path: 'vmp-list', component: VmpListComponent },
+  { path: 'vmp-multiple', component: VmpMultipleComponent },
+  { path: 'vmpp-audit-events', component: VmppAuditEventsComponent },
+  { path: 'vmpp-dto', component: VmppDtoComponent },
+  { path: 'vmpp-list', component: VmppListComponent },
+  { path: 'vmpp-multiple', component: VmppMultipleComponent },
+  { path: 'vmps', component: VmpsComponent },
+  { path: 'vocabularies', component: VocabulariesComponent },
+  { path: 'vtm', component: VtmComponent },
+  { path: 'vtm-audit-events', component: VtmAuditEventsComponent },
+  { path: 'vtm-dto', component: VtmDtoComponent },
+  { path: 'vtm-list', component: VtmListComponent },
+  { path: 'vtm-multiple', component: VtmMultipleComponent },
+  { path: 'vtms', component: VtmsComponent },
+  { path: 'ward-direct-issue-return-request', component: WardDirectIssueReturnRequestComponent },
+  { path: 'ward-medication-administration-settle', component: WardMedicationAdministrationSettleComponent },
+  { path: 'ward-pharmacy-bht-issue', component: WardPharmacyBhtIssueComponent },
+  { path: 'ward-pharmacy-bht-issue-receive', component: WardPharmacyBhtIssueReceiveComponent },
+  { path: 'ward-pharmacy-bht-issue-receive-list', component: WardPharmacyBhtIssueReceiveListComponent },
+  { path: 'ward-pharmacy-bht-issue-receive-list-for-admission', component: WardPharmacyBhtIssueReceiveListForAdmissionComponent },
+  { path: 'ward-pharmacy-bht-issue-request-bill', component: WardPharmacyBhtIssueRequestBillComponent },
+  { path: 'ward-pharmacy-bht-issue-request-bill-search', component: WardPharmacyBhtIssueRequestBillSearchComponent },
+  { path: 'ward-pharmacy-bht-issue-request-drafts-search', component: WardPharmacyBhtIssueRequestDraftsSearchComponent },
+  { path: 'ward-pharmacy-bht-issue-request-edit', component: WardPharmacyBhtIssueRequestEditComponent },
+  { path: 'ward-pharmacy-bht-issue-request-list-for-issue', component: WardPharmacyBhtIssueRequestListForIssueComponent },
+  { path: 'ward-pharmacy-reprint-bht-issue-bill-reprint', component: WardPharmacyReprintBhtIssueBillReprintComponent },
+  { path: 'ward-pharmacy-reprint-bht-issue-request', component: WardPharmacyReprintBhtIssueRequestComponent },
+  { path: 'ward-pharmacy-requests-list', component: WardPharmacyRequestsListComponent },
+  { path: 'ward-pharmacy-return-to-pharmacy', component: WardPharmacyReturnToPharmacyComponent },
+  { path: 'web-content', component: WebContentComponent },
+  { path: 'web-contents', component: WebContentsComponent },
+  { path: 'web-language', component: WebLanguageComponent },
+  { path: 'web-languages', component: WebLanguagesComponent },
+  { path: 'webapp-agency-management-bill', component: WebappAgencyManagementBillComponent },
+  { path: 'webapp-agency-management-index', component: WebappAgencyManagementIndexComponent },
+  { path: 'webapp-agent-bill', component: WebappAgentBillComponent },
+  { path: 'webapp-analytics-bills', component: WebappAnalyticsBillsComponent },
+  { path: 'webapp-analytics-index', component: WebappAnalyticsIndexComponent },
+  { path: 'webapp-bank', component: WebappBankComponent },
+  { path: 'webapp-bill-print', component: WebappBillPrintComponent },
+  { path: 'webapp-cash-transaction-cash-in', component: WebappCashTransactionCashInComponent },
+  { path: 'webapp-cash-transaction-cash-out', component: WebappCashTransactionCashOutComponent },
+  { path: 'webapp-cashier-index', component: WebappCashierIndexComponent },
+  { path: 'webapp-category', component: WebappCategoryComponent },
+];
+
+const routesPart13: Routes = [
+  { path: 'webapp-channel-booking-display', component: WebappChannelBookingDisplayComponent },
+  { path: 'webapp-collecting-centre-bill', component: WebappCollectingCentreBillComponent },
+  { path: 'webapp-collecting-centre-index', component: WebappCollectingCentreIndexComponent },
+  { path: 'webapp-dealer-payment-index', component: WebappDealerPaymentIndexComponent },
+  { path: 'webapp-dev-index', component: WebappDevIndexComponent, title: 'Facelet Title' },
+  { path: 'webapp-emr-edit-patient', component: WebappEmrEditPatientComponent },
+  { path: 'webapp-emr-patient', component: WebappEmrPatientComponent },
+  { path: 'webapp-forms-index', component: WebappFormsIndexComponent },
+  { path: 'webapp-home', component: WebappHomeComponent },
+  { path: 'webapp-lab-index', component: WebappLabIndexComponent },
+  { path: 'webapp-lab-microbiology-patient-report', component: WebappLabMicrobiologyPatientReportComponent },
+  { path: 'webapp-membership-patient', component: WebappMembershipPatientComponent },
+  { path: 'webapp-notification-index', component: WebappNotificationIndexComponent },
+  { path: 'webapp-nurse-index', component: WebappNurseIndexComponent },
+  { path: 'webapp-online-booking-agent-management-index', component: WebappOnlineBookingAgentManagementIndexComponent },
+  { path: 'webapp-opd-patient', component: WebappOpdPatientComponent },
+  { path: 'webapp-opd-search-professional-payment-done', component: WebappOpdSearchProfessionalPaymentDoneComponent },
+  { path: 'webapp-opd-search-professional-payment-due', component: WebappOpdSearchProfessionalPaymentDueComponent },
+  { path: 'webapp-opd-search-professional-payment-due-1', component: WebappOpdSearchProfessionalPaymentDue1Component },
+  { path: 'webapp-opd-service-list-to-remove', component: WebappOpdServiceListToRemoveComponent },
+  { path: 'webapp-optician-purchase', component: WebappOpticianPurchaseComponent },
+  { path: 'webapp-patient-deposit-index', component: WebappPatientDepositIndexComponent },
+  { path: 'webapp-pay', component: WebappPayComponent },
+  { path: 'webapp-payment-bill-reprint', component: WebappPaymentBillReprintComponent },
+  { path: 'webapp-payment-staff-bill-cancel', component: WebappPaymentStaffBillCancelComponent },
+  { path: 'webapp-pharmacy-sale-report', component: WebappPharmacySaleReportComponent },
+  { path: 'webapp-process-index', component: WebappProcessIndexComponent },
+  { path: 'webapp-report-lab-by-refering-doctor', component: WebappReportLabByReferingDoctorComponent },
+  { path: 'webapp-reports', component: WebappReportsComponent },
+  { path: 'webapp-reports-index', component: WebappReportsIndexComponent },
+  { path: 'webapp-requests-bill', component: WebappRequestsBillComponent },
+  { path: 'webapp-revenue-reports-index', component: WebappRevenueReportsIndexComponent },
+  { path: 'webapp-token-index', component: WebappTokenIndexComponent },
+  { path: 'webapp-webcontent-index', component: WebappWebcontentIndexComponent },
+  { path: 'webcontent-list', component: WebcontentListComponent },
+  { path: 'webcontent-select-data-entry-form', component: WebcontentSelectDataEntryFormComponent },
+  { path: 'webcontent-template', component: WebcontentTemplateComponent },
+  { path: 'webcontent-upload', component: WebcontentUploadComponent },
+  { path: 'webcontent-uploads', component: WebcontentUploadsComponent },
+  { path: 'wht', component: WhtComponent },
+  { path: 'wht-print', component: WhtPrintComponent },
+  { path: 'work-order-report', component: WorkOrderReportComponent },
+  { path: 'work-time', component: WorkTimeComponent },
+  { path: 'work-times', component: WorkTimesComponent },
+  { path: 'worksheet-format', component: WorksheetFormatComponent },
+];
+
+export const routes: Routes = [
+  ...routesPart1,
+  ...routesPart2,
+  ...routesPart3,
+  ...routesPart4,
+  ...routesPart5,
+  ...routesPart6,
+  ...routesPart7,
+  ...routesPart8,
+  ...routesPart9,
+  ...routesPart10,
+  ...routesPart11,
+  ...routesPart12,
+  ...routesPart13,
+];

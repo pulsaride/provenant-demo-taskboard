@@ -1,0 +1,510 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ez="http://xmlns.jcp.org/jsf/composite/ezcomp/bundles"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+
+        <ui:composition template="./../index.xhtml">
+            <ui:define name="subcontent">
+                <h:form>
+                    <p:panel class="m-1">
+                        <f:facet name="header">
+                            <div class="d-flex align-item-center justify-content-between">
+                                <div>
+                                    <h:outputLabel value="Cashier Summary"/>
+                                </div>
+                                <div>
+                                    <p:commandButton class="ui-button-secondary"
+                                                     icon="fas fa-arrow-left"
+                                                     value="Back to All Cashier Summary"
+                                                     action="#{searchController.navigatBackToAllCashierSummary}"
+                                                     rendered="#{configOptionApplicationController.getBooleanValueByKey('Show Back to All Cashier Summary Button on Cashier Summary',false)}"
+                                                     ajax="false"/>
+                                </div>
+                            </div>
+                        </f:facet>
+
+                        <h:panelGrid columns="4" styleClass="w-100" columnClasses="col-md-2,col-md-4,col-md-2,col-md-4" rowClasses="mb-3,mb-3,mb-3">
+                            <h:panelGroup layout="block" styleClass="d-flex align-items-center font-weight-bold" style="padding-bottom:12px;">
+                                <i class="fas fa-calendar-alt mr-2" style="margin-right:10px;"></i>
+                                <h:outputLabel value="From Date" for="fromDate"/>
+                            </h:panelGroup>
+
+                            <h:panelGroup layout="block" style="padding-bottom:12px;">
+                            <p:datePicker
+                                id="fromDate"
+                                styleClass="d-block w-100"
+                                inputStyleClass="form-control"
+                                showTime="true" 
+                                monthNavigator="true"           
+                                yearNavigator="true"                              
+                                timeInput="true" 
+                                title="Filter by from date"
+                                hideOnDateTimeSelect="true"
+                                value="#{searchController.fromDate}"
+                                pattern="#{sessionController.applicationPreference.longDateTimeFormat}" />
+                            </h:panelGroup>
+                            
+                            <h:panelGroup layout="block" styleClass="d-flex align-items-center font-weight-bold" style="padding-left:50px; padding-bottom:12px" >
+                                <i class="fas fa-calendar-alt mr-2" style="margin-right:10px;"></i>
+                                <h:outputLabel value="To Date" for="toDate"/>
+                            </h:panelGroup>
+                            
+                            <h:panelGroup layout="block" style="padding-bottom:12px;">
+                            <p:datePicker
+                                id="toDate"
+                                styleClass="d-block w-100"
+                                inputStyleClass="form-control"
+                                showTime="true" 
+                                monthNavigator="true"           
+                                yearNavigator="true"                              
+                                timeInput="true" 
+                                title="Filter by to date"
+                                hideOnDateTimeSelect="true"
+                                value="#{searchController.toDate}"
+                                pattern="#{sessionController.applicationPreference.longDateTimeFormat}" />
+                            </h:panelGroup>
+
+                            <h:panelGroup layout="block" styleClass="d-flex align-items-center font-weight-bold" style="padding-bottom:12px;" >
+                                <i class="fa fa-university mr-2" style="margin-right:10px;"></i>
+                                <h:outputLabel value="Institution" for="cmbIns"/>
+                            </h:panelGroup>
+                            
+                            <h:panelGroup layout="block" style="padding-bottom:12px;">
+                            <p:selectOneMenu
+                                id="cmbIns"
+                                style="width:100%"
+                                value="#{searchController.institution}"
+                                filter="true">
+                                <f:selectItem itemLabel="All Institutions"/>
+                                <f:selectItems value="#{institutionController.companies}" var="ins" itemLabel="#{ins.name}"
+                                               itemValue="#{ins}"/>
+                                <p:ajax process="cmbIns" update="cmbDept"/>
+                            </p:selectOneMenu>
+                            </h:panelGroup>
+
+                            <h:panelGroup layout="block" styleClass="d-flex align-items-center font-weight-bold" style="padding-left:50px; padding-bottom:12px">
+                                <i class="fa fa-map-marker-alt mr-2" style="margin-right:10px;"></i>
+                                <h:outputLabel value="Site" for="siteMenu"/>
+                            </h:panelGroup>
+                            
+                            <h:panelGroup layout="block" style="padding-bottom:12px;">
+                            <p:selectOneMenu
+                                id="siteMenu"
+                                style="width:100%"
+                                value="#{searchController.site}"
+                                filter="true">
+                                <f:selectItem itemLabel="All Sites"/>
+                                <f:selectItems value="#{institutionController.sites}" var="site" itemLabel="#{site.name}"
+                                               itemValue="#{site}"/>
+                                <p:ajax process="siteMenu" update="cmbDept"/>
+                            </p:selectOneMenu>
+                            </h:panelGroup>
+
+                            <h:panelGroup layout="block" styleClass="d-flex align-items-center font-weight-bold" style="padding-bottom:12px;">
+                                <i class="fa fa-sitemap mr-2" style="margin-right:10px;"></i>
+                                <h:outputLabel value="Department" for="cmbDept"/>
+                            </h:panelGroup>
+                            <h:panelGroup id="cmbDept" layout="block" style="padding-bottom:12px;">
+
+                                <!-- Component 1: Without Institution and Site -->
+                                <p:selectOneMenu
+                                    rendered="#{searchController.institution eq null and searchController.site eq null}"
+                                    styleClass="w-100 form-control"
+                                    value="#{searchController.department}"
+                                    filterMatchMode="contains"
+                                    filter="true">
+                                    <f:selectItem itemLabel="All Departments"/>
+                                    <f:selectItems
+                                        value="#{departmentController.getDepartmentsOfInstitutionAndSite()}"
+                                        var="d"
+                                        itemLabel="#{d.name}"
+                                        itemValue="#{d}"/>
+                                </p:selectOneMenu>
+
+                                <!-- Component 2: With Site Only -->
+                                <p:selectOneMenu
+                                    rendered="#{searchController.institution eq null and searchController.site ne null}"
+                                    styleClass="w-100 form-control"
+                                    value="#{searchController.department}"
+                                    filterMatchMode="contains"
+                                    filter="true">
+                                    <f:selectItem itemLabel="All Departments"/>
+                                    <f:selectItems
+                                        value="#{departmentController.getDepartmentsOfInstitutionAndSite(searchController.site)}"
+                                        var="d"
+                                        itemLabel="#{d.name}"
+                                        itemValue="#{d}"/>
+                                </p:selectOneMenu>
+
+                                <!-- Component 3: With Institution Only -->
+                                <p:selectOneMenu
+                                    rendered="#{searchController.institution ne null and searchController.site eq null}"
+                                    styleClass="w-100 form-control"
+                                    value="#{searchController.department}"
+                                    filterMatchMode="contains"
+                                    filter="true">
+                                    <f:selectItem itemLabel="All Departments"/>
+                                    <f:selectItems
+                                        value="#{departmentController.getDepartmentsOfInstitutionAndSiteForInstitution(searchController.institution)}"
+                                        var="d"
+                                        itemLabel="#{d.name}"
+                                        itemValue="#{d}"/>
+                                </p:selectOneMenu>
+
+                                <!-- Component 4: With Both Institution and Site -->
+                                <p:selectOneMenu
+                                    rendered="#{searchController.institution ne null and searchController.site ne null}"
+                                    styleClass="w-100 form-control"
+                                    value="#{searchController.department}"
+                                    filterMatchMode="contains"
+                                    filter="true">
+                                    <f:selectItem itemLabel="All Departments"/>
+                                    <f:selectItems
+                                        value="#{departmentController.getDepartmentsOfInstitutionAndSite(searchController.institution, searchController.site)}"
+                                        var="d"
+                                        itemLabel="#{d.name}"
+                                        itemValue="#{d}"/>
+                                </p:selectOneMenu>
+
+                                <p:selectOneMenu
+                                    rendered="false"
+                                    styleClass="w-100 form-control"
+                                    value="#{searchController.department}"
+                                    filter="true">
+                                    <f:selectItem itemLabel="All Departments"/>
+                                    <f:selectItems
+                                        value="#{departmentController.getDepartmentsOfInstitutionAndSite(searchController.institution, searchController.site)}"
+                                        var="d"
+                                        itemLabel="#{d.name}"
+                                        itemValue="#{d}"/>
+                                </p:selectOneMenu>
+                            </h:panelGroup>
+
+                            <h:panelGroup layout="block" styleClass="d-flex align-items-center font-weight-bold" style="padding-left:50px; padding-bottom:12px">
+                                <i class="fa fa-user mr-2" style="margin-right:10px;"></i>
+                                <h:outputLabel value="User" for="acStaff"/>
+                            </h:panelGroup>
+                            
+                            <h:panelGroup layout="block" style="padding-bottom:12px;">
+                            <p:autoComplete
+                                completeMethod="#{webUserController.completeUser}"
+                                class="w-100"
+                                id="acStaff"
+                                inputStyleClass="w-100"
+                                value="#{searchController.webUser}"
+                                var="user"
+                                scrollHeight="450"
+                                itemLabel="#{user.webUserPerson.name}"
+                                itemValue="#{user}">
+                                <p:column headerText="Username">
+                                    <h:outputText value="#{user.name}"></h:outputText>
+                                </p:column>
+                                <p:column headerText="Name">
+                                    <h:outputText value="#{user.webUserPerson.name}"></h:outputText>
+                                </p:column>
+                            </p:autoComplete>
+                        </h:panelGroup>
+                    </h:panelGrid>
+                                
+                <div class="row mb-2 mt-4">
+                    <div class="col-md-12 d-flex justify-content-start" style="gap:20px">  
+
+                        <p:commandButton
+                            id="btnProcess"
+                            style="width: 100px"
+                            value="Process"
+                            ajax="false"
+                            action="#{searchController.generateCashierSummary}"
+                            styleClass="ui-button-warning"
+                            icon="fas fa-cogs">
+                        </p:commandButton>
+                        <p:commandButton
+                            id="btnPrint"
+                            icon="fa-solid fa-print"
+                            styleClass="ui-button-info"
+                            style="width: 100px"
+                            ajax="false"
+                            value="Print">
+                            <p:printer target="printPanel"/>
+                        </p:commandButton>
+                        <p:commandButton
+                            id="btnExcel"
+                            ajax="false"
+                            icon="fas fa-file-excel"
+                            style="width: 100px"
+                            styleClass="ui-button-success"
+                            value="Excel">
+                            <p:fileDownload value="#{searchController.bundleAsExcel}"/>
+                        </p:commandButton>
+                        <p:commandButton
+                            id="btnPdf"
+                            styleClass="ui-button-danger"
+                            style="width: 100px"
+                            icon="fas fa-file-pdf"
+                            value="PDF"
+                            ajax="false">
+                            <p:fileDownload value="#{searchController.bundleAsPdf}"/>
+                        </p:commandButton>
+                    </div>
+                </div>
+
+            </p:panel>
+            <p:panel style="margin-top:15px;">
+                        <h:panelGroup id="printPanel">
+                            <div style="border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 16px; overflow: hidden; font-family: Arial, sans-serif;">
+
+                                <!-- Institution name + Report title -->
+                                <div style="text-align: center; padding: 14px 20px 10px; border-bottom: 2px solid #dee2e6;">
+                                    <div style="font-weight: 700; font-size: 20px; color: #1a1a1a; margin-bottom: 3px;">
+                                        <h:outputText value="#{sessionController.institution.name}"/>
+                                    </div>
+                                    <div style="font-weight: 400; font-size: 15px; color: #555; letter-spacing: 0.02em;">
+                                        Cashier Summary Report
+                                    </div>
+                                </div>
+
+                                <!-- Filter details grid -->
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #f8f9fa;">
+
+                                    <!-- From Date -->
+                                    <div style="padding: 8px 16px; border-right: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6;">
+                                        <div style="font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;">From Date</div>
+                                        <div style="font-size: 13px; font-weight: 500; color: #1a1a1a;">
+                                            <h:outputText value="#{searchController.fromDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                            </h:outputText>
+                                        </div>
+                                    </div>
+
+                                    <!-- To Date -->
+                                    <div style="padding: 8px 16px; border-bottom: 1px solid #dee2e6;">
+                                        <div style="font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;">To Date</div>
+                                        <div style="font-size: 13px; font-weight: 500; color: #1a1a1a;">
+                                            <h:outputText value="#{searchController.toDate}">
+                                                <f:convertDateTime pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                                            </h:outputText>
+                                        </div>
+                                    </div>
+
+                                    <!-- Institution -->
+                                    <div style="padding: 8px 16px; border-right: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6;">
+                                        <div style="font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;">Institution</div>
+                                        <div style="font-size: 13px; font-weight: 500; color: #1a1a1a;">
+                                            <h:outputText value="#{searchController.institution.name}" rendered="#{searchController.institution ne null}"/>
+                                            <h:outputText value="All Institutions" rendered="#{searchController.institution eq null}"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Site -->
+                                    <div style="padding: 8px 16px; border-bottom: 1px solid #dee2e6;">
+                                        <div style="font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;">Site</div>
+                                        <div style="font-size: 13px; font-weight: 500; color: #1a1a1a;">
+                                            <h:outputText value="#{searchController.site.name}" rendered="#{searchController.site ne null}"/>
+                                            <h:outputText value="All Sites" rendered="#{searchController.site eq null}"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Department -->
+                                    <div style="padding: 8px 16px; border-right: 1px solid #dee2e6;">
+                                        <div style="font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;">Department</div>
+                                        <div style="font-size: 13px; font-weight: 500; color: #1a1a1a;">
+                                            <h:outputText value="#{searchController.department.name}" rendered="#{searchController.department ne null}"/>
+                                            <h:outputText value="All Departments" rendered="#{searchController.department eq null}"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- User -->
+                                    <div style="padding: 8px 16px;">
+                                        <div style="font-size: 10px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;">Cashier / User</div>
+                                        <div style="font-size: 13px; font-weight: 500; color: #1a1a1a;">
+                                            <h:outputText value="#{searchController.webUser.webUserPerson.name}" rendered="#{searchController.webUser ne null}"/>
+                                            <h:outputText value="All Users" rendered="#{searchController.webUser eq null}"/>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <ui:repeat value="#{searchController.bundle.bundles}" var="myBundle">
+                                <h:panelGroup rendered="#{not empty myBundle.reportTemplateRows}">
+
+
+                                    <ez:cashierSummaryOpd id="cashierSummaryOpd" bundle="#{myBundle}"
+                                                          rendered="#{myBundle.bundleType eq 'cashierSummaryOpd'}"/>
+                                    <ez:opdServiceCancellations id="opdServiceCancellations" bundle="#{myBundle}"
+                                                                rendered="#{myBundle.bundleType eq 'opdServiceCancellations'}"/>
+                                    <ez:opdServiceRefunds id="opdServiceRefunds" bundle="#{myBundle}"
+                                                          rendered="#{myBundle.bundleType eq 'opdServiceRefunds'}"/>
+
+
+                                    <!-- OPD Credit Sections -->
+                                    <ez:opdServiceBilled id="opdServiceBilledCredit" bundle="#{myBundle}"
+                                                         rendered="#{myBundle.bundleType eq 'cashierSummaryOpdCredit'}"/>
+                                    <ez:opdServiceCancellations id="opdServiceCancellationsCredit" bundle="#{myBundle}"
+                                                                rendered="#{myBundle.bundleType eq 'opdServiceCancellationsCredit'}"/>
+                                    <ez:opdServiceRefunds id="opdServiceRefundsCredit" bundle="#{myBundle}"
+                                                          rendered="#{myBundle.bundleType eq 'opdServiceRefundsCredit'}"/>
+
+
+                                    <!-- Pharmacy Collections -->
+                                    <ez:pharmacyCollection 
+                                        id="panelPharmacyCollection"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'pharmacyCollection'}"/>
+                                    <ez:pharmacyServiceCancellations id="pharmacyServiceCancellations" bundle="#{myBundle}"
+                                                                     rendered="#{myBundle.bundleType eq 'pharmacyServiceCancellations'}"/>
+                                    <ez:pharmacyServiceRefunds 
+                                        id="pharmacyServiceRefunds"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'pharmacyServiceRefunds'}"/>
+
+
+                                    <!-- Pharmacy Credit Sections -->
+                                    <!-- DEPRECATED: Replaced by unified Outpatient Credit Settling section
+                                    <ez:pharmacyBilled
+                                        id="pharmacyBilledCredit"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'cashierSummaryPharmacyCredit'}"/>
+                                    <ez:pharmacyCancellations id="pharmacyCancellationsCredit" bundle="#{myBundle}"
+                                                              rendered="#{myBundle.bundleType eq 'pharmacyCancellationsCredit'}"/>
+                                    <ez:pharmacyRefunds
+                                        id="pharmacyRefundsCredit"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'pharmacyRefundsCredit'}"/>
+                                    -->
+
+
+
+                                    <!-- Professional Payments OPD -->
+                                    <ez:professionalPaymentsOpd id="professionalPaymentsOpd" bundle="#{myBundle}"
+                                                                rendered="#{myBundle.bundleType eq 'ProfessionalPaymentsOPD'}"/>
+                                    <ez:professionalPaymentsOpdCancel id="professionalPaymentsOpdCancel" bundle="#{myBundle}"
+                                                                      rendered="#{myBundle.bundleType eq 'ProfessionalPaymentsOPDCancel'}"/>
+
+                                    <!-- Professional Payments Inward -->
+                                    <ez:professionalPaymentsInward id="professionalPaymentsInward" bundle="#{myBundle}"
+                                                                   rendered="#{myBundle.bundleType eq 'ProfessionalPaymentsInward'}"/>
+                                    <ez:professionalPaymentsInwardCancel id="professionalPaymentsInwardCancel" bundle="#{myBundle}"
+                                                                         rendered="#{myBundle.bundleType eq 'ProfessionalPaymentsInwardCancel'}"/>
+
+                                    <!-- Petty Cash Payments -->
+                                    <ez:pettyCashPayment id="pettyCashPayment" bundle="#{myBundle}"
+                                                         rendered="#{myBundle.bundleType eq 'PettyCashPayment'}"/>
+                                    <ez:pettyCashPaymentCancel id="pettyCashPaymentCancel" bundle="#{myBundle}"
+                                                               rendered="#{myBundle.bundleType eq 'PettyCashPaymentCancel'}"/>
+
+                                    <!-- Inward Payments -->
+                                    <ez:inwardPayments id="inwardPayments" bundle="#{myBundle}"
+                                                       rendered="#{myBundle.bundleType eq 'InwardPayments'}"/>
+                                    <ez:inwardPaymentsCancel id="inwardPaymentsCancel" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'InwardPaymentsCancel'}"/>
+                                    <ez:inwardPaymentsRefund id="inwardPaymentsRefund" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'InwardPaymentsRefund'}"/>
+
+                                    <!-- Inward Deposits -->
+                                    <ez:inwardDeposits id="inwardDeposits" bundle="#{myBundle}"
+                                                       rendered="#{myBundle.bundleType eq 'InwardDeposits'}"/>
+                                    <ez:inwardDepositsCancel id="inwardDepositsCancel" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'InwardDepositsCancel'}"/>
+                                    <ez:inwardDepositsRefund id="inwardDepositsRefund" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'InwardDepositsRefund'}"/>
+
+                                    <!-- Credit Company Payments OPD -->
+                                    <!-- DEPRECATED: Replaced by unified Outpatient Credit Settling section
+                                    <ez:creditCompanyPaymentOpReceive id="creditCompanyPaymentOpReceive" bundle="#{myBundle}"
+                                                                      rendered="#{myBundle.bundleType eq 'CreditCompanyPaymentOPReceive'}"/>
+                                    <ez:creditCompanyPaymentOpCancel id="creditCompanyPaymentOpCancel" bundle="#{myBundle}"
+                                                                     rendered="#{myBundle.bundleType eq 'CreditCompanyPaymentOPCancel'}"/>
+                                    -->
+
+                                    <!-- Credit Company Payments Inpatient -->
+                                    <ez:creditCompanyPaymentIpReceive id="creditCompanyPaymentIpReceive" bundle="#{myBundle}"
+                                                                      rendered="#{myBundle.bundleType eq 'CreditCompanyPaymentIPReceive'}"/>
+                                    <ez:creditCompanyPaymentIpCancel id="creditCompanyPaymentIpCancel" bundle="#{myBundle}"
+                                                                     rendered="#{myBundle.bundleType eq 'CreditCompanyPaymentIPReceive'}"/>
+
+                                    <!-- Patient Deposits -->
+                                    <ez:patientDeposit id="patientDeposit" bundle="#{myBundle}"
+                                                       rendered="#{myBundle.bundleType eq 'PatientDeposit'}"/>
+                                    <ez:patientDepositCancel id="patientDepositCancel" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'PatientDepositCancel'}"/>
+                                    <ez:patientDepositRefund id="patientDepositRefund" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'PatientDepositRefund'}"/>
+
+                                    <!-- Collecting Centre Payments -->
+                                    <ez:collectingCentrePaymentReceive id="collectingCentrePaymentReceive" bundle="#{myBundle}"
+                                                                       rendered="#{myBundle.bundleType eq 'CollectingCentrePaymentReceive'}"/>
+                                    <ez:collectingCentrePaymentCancel id="collectingCentrePaymentCancel" bundle="#{myBundle}"
+                                                                      rendered="#{myBundle.bundleType eq 'CollectingCentrePaymentCancel'}"/>
+
+                                    <!-- OPD Credits -->
+                                    <!-- DEPRECATED: Replaced by unified Outpatient Credit Settling section
+                                    <ez:opdCredit id="opdCredit" bundle="#{myBundle}" rendered="#{myBundle.bundleType eq 'OpdCredit'}"/>
+                                    <ez:opdCreditCancelled id="opdCreditCancelled" bundle="#{myBundle}"
+                                                           rendered="#{myBundle.bundleType eq 'OpdCreditCancelled'}"/>
+                                    <ez:opdCreditRefund id="opdCreditRefund" bundle="#{myBundle}"
+                                                        rendered="#{myBundle.bundleType eq 'OpdCreditRefund'}"/>
+                                    -->
+
+                                    <!-- Outpatient Credit Settling (Unified Sections) -->
+                                    <ez:outpatientCreditSettling
+                                        id="outpatientCreditSettling"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'OutpatientCreditSettling'}"/>
+                                    <ez:outpatientCreditSettlingCancel
+                                        id="outpatientCreditSettlingCancel"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'OutpatientCreditSettlingCancel'}"/>
+                                    <ez:outpatientCreditSettlingAdjustments
+                                        id="outpatientCreditSettlingAdjustments"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'OutpatientCreditSettlingAdjustments'}"/>
+
+                                    <!-- Pharmacy Credit Bills -->
+                                    <ez:pharmacyCreditBills
+                                        id="panelPharmacyCreditBills"
+                                        bundle="#{myBundle}"
+                                        rendered="#{myBundle.bundleType eq 'PharmacyCreditBills'}"/>
+                                    <ez:pharmacyCreditCancel id="pharmacyCreditCancel" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'PharmacyCreditCancel'}"/>
+                                    <ez:pharmacyCreditRefund id="pharmacyCreditRefund" bundle="#{myBundle}"
+                                                             rendered="#{myBundle.bundleType eq 'PharmacyCreditRefund'}"/>
+
+                                    <p:splitterPanel></p:splitterPanel>
+                                </h:panelGroup>
+
+                                <h:panelGroup rendered="#{empty myBundle.reportTemplateRows}">
+                                    <table class="table w-100">
+                                        <thead>
+                                            <tr class="text-light bg-secondary">
+                                                <th class="text-light bg-secondary">
+                                                    <h:outputText value="No Data for #{myBundle.name}"></h:outputText>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </h:panelGroup>
+
+                            </ui:repeat>
+
+                            <!-- Net Cash Summary -->
+                            <ez:netCash id="netCash" bundle="#{searchController.bundle}"/>
+
+                        </h:panelGroup>
+
+                    </p:panel>
+
+                </h:form>
+
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

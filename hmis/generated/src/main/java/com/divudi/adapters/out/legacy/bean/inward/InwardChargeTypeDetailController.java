@@ -1,0 +1,607 @@
+package com.divudi.adapters.out.legacy.bean.inward;
+
+import org.springframework.web.context.annotation.SessionScope;
+
+import com.divudi.bean.common.ConfigOptionApplicationController;
+import com.divudi.domain.core.data.BillType;
+import com.divudi.core.data.BillTypeAtomic;
+import com.divudi.domain.core.data.dto.InwardChargeTypeDetailRowDto;
+import com.divudi.domain.core.data.inward.AdmissionStatus;
+import com.divudi.domain.core.data.inward.CalculationMethod;
+import com.divudi.core.data.inward.InwardChargeType;
+import com.divudi.core.entity.BillFee;
+import com.divudi.core.entity.BillItem;
+import com.divudi.core.entity.Department;
+import com.divudi.core.entity.Institution;
+import com.divudi.core.entity.PatientEncounter;
+import com.divudi.core.entity.PatientItem;
+import com.divudi.core.entity.inward.AdmissionType;
+import com.divudi.adapters.out.legacy.core.facade.BillFeeFacade;
+import com.divudi.adapters.out.legacy.core.facade.BillItemFacade;
+import com.divudi.adapters.out.legacy.core.facade.PatientEncounterFacade;
+import com.divudi.adapters.out.legacy.core.facade.PatientItemFacade;
+import com.divudi.adapters.out.legacy.core.util.CommonFunctions;
+import jakarta.inject.Named;
+import jakarta.persistence.TemporalType;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+
+@Named
+@SessionScope
+public class InwardChargeTypeDetailController implements Serializable {
+
+    @Autowired
+    @Lazy
+    private BillItemFacade billItemFacade;
+
+    @Autowired
+    @Lazy
+    private PatientItemFacade patientItemFacade;
+
+    @Autowired
+    @Lazy
+    private BillFeeFacade billFeeFacade;
+
+    @Autowired
+    @Lazy
+    private PatientEncounterFacade patientEncounterFacade;
+
+    private final ConfigOptionApplicationController configOptionApplicationController;
+
+    @Autowired
+    @Lazy
+    private com.divudi.adapters.out.legacy.service.inward.InwardProfessionalFeeClassificationService professionalFeeClassificationService;
+
+    private Date fromDate = startOfCurrentMonth();
+
+    private Date toDate = CommonFunctions.getEndOfDay(new Date());
+
+    private String dateBasis = "dischargeDate";
+
+    private AdmissionStatus admissionStatus = AdmissionStatus.DISCHARGED_AND_FINAL_BILL_COMPLETED;
+
+    private AdmissionType admissionType;
+
+    private Institution institution;
+
+    private Institution site;
+
+    private Department department;
+
+    private InwardChargeType selectedChargeType;
+
+    private List<InwardChargeTypeDetailRowDto> reportRows;
+
+    private double totalGross;
+
+    private double totalDiscount;
+
+    private double totalNet;
+
+    private String errorMessage;
+
+    public InwardChargeTypeDetailController(ConfigOptionApplicationController configOptionApplicationController) {
+        this.configOptionApplicationController = configOptionApplicationController;
+    }
+
+    public void generateReport() {
+        errorMessage = null;
+        reportRows   = null;
+        totalGross   = 0;
+        totalDiscount = 0;
+        totalNet     = 0;
+
+        if (selectedChargeType == null) {
+            errorMessage = "Please select an Inward Charge Type before generating the report.";
+            return;
+        }
+
+        // Only reachable with a selection made before the merge setting was turned
+        // on — the picker does not offer a suppressed charge type (issue #23543).
+        if (professionalFeeClassificationService.isSuppressed(selectedChargeType)) {
+            errorMessage = "This hospital bills professional and assisting fees as one charge type,"
+                    + " so there are no separate assisting charges. Select Professional Charge instead.";
+            return;
+        }
+
+        // Reject impossible filter: discharge date range requires discharged patients
+        if ("dischargeDate".equals(dateBasis)
+                && admissionStatus == AdmissionStatus.ADMITTED_BUT_NOT_DISCHARGED) {
+            errorMessage = "Cannot filter by discharge date for patients not yet discharged.";
+            return;
+        }
+
+        // Reject inverted date range
+        if (fromDate != null && toDate != null && fromDate.after(toDate)) {
+            errorMessage = "From date must not be after To date.";
+            return;
+        }
+
+        List<InwardChargeTypeDetailRowDto> rows = new ArrayList<>();
+
+        // --- BillItems (InwardBill, InwardOutSideBill, pharmacy, store) ---
+        rows.addAll(fetchBillItemRows());
+
+        // --- PatientItems (TimedItems — timed services only) ---
+        rows.addAll(fetchTimedItemRows());
+
+        // --- BillFee rows (InwardProfessional — ProfessionalCharge, DoctorAndNurses, TechnicianAndParamedicalCharge) ---
+        rows.addAll(fetchProfessionalFeeRows());
+
+        // --- Admission Fee rows (derived from PatientEncounter.admissionType.admissionFee) ---
+        rows.addAll(fetchAdmissionFeeRows());
+
+        // --- Sort: BHT No (natural string sort), then sortTime ascending ---
+        rows.sort(Comparator
+                .comparing(InwardChargeTypeDetailRowDto::getBhtNo,
+                        Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparing(InwardChargeTypeDetailRowDto::getSortTime,
+                        Comparator.nullsLast(Comparator.naturalOrder())));
+
+        // --- Accumulate totals ---
+        for (InwardChargeTypeDetailRowDto row : rows) {
+            totalGross    += row.getGrossValue();
+            totalDiscount += row.getDiscount();
+            totalNet      += row.getNetValue();
+        }
+
+        reportRows = rows;
+    }
+
+    private void appendEncounterFilters(StringBuilder jpql, Map<String, Object> params, String encAlias) {
+        jpql.append(" and ").append(encAlias).append(".retired = false");
+
+        if (fromDate != null && toDate != null) {
+            if ("admissionDate".equals(dateBasis)) {
+                jpql.append(" and ").append(encAlias).append(".dateOfAdmission between :fromDate and :toDate");
+            } else {
+                jpql.append(" and ").append(encAlias).append(".dateOfDischarge between :fromDate and :toDate");
+            }
+            params.put("fromDate", fromDate);
+            params.put("toDate",   toDate);
+        }
+
+        if (admissionStatus != null && admissionStatus != AdmissionStatus.ANY_STATUS) {
+            switch (admissionStatus) {
+                case ADMITTED_BUT_NOT_DISCHARGED:
+                    jpql.append(" and ").append(encAlias).append(".discharged = :dis");
+                    params.put("dis", false);
+                    break;
+                case DISCHARGED_AND_FINAL_BILL_COMPLETED:
+                    jpql.append(" and ").append(encAlias).append(".discharged = :dis");
+                    jpql.append(" and ").append(encAlias).append(".paymentFinalized = :pf");
+                    params.put("dis", true);
+                    params.put("pf",  true);
+                    break;
+                case DISCHARGED_BUT_FINAL_BILL_NOT_COMPLETED:
+                    jpql.append(" and ").append(encAlias).append(".discharged = :dis");
+                    jpql.append(" and ").append(encAlias).append(".paymentFinalized = :pf");
+                    params.put("dis", true);
+                    params.put("pf",  false);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        if (admissionType != null) {
+            jpql.append(" and ").append(encAlias).append(".admissionType = :admType");
+            params.put("admType", admissionType);
+        }
+
+        if (institution != null) {
+            jpql.append(" and ").append(encAlias).append(".institution = :ins");
+            params.put("ins", institution);
+        }
+
+        if (site != null) {
+            jpql.append(" and ").append(encAlias).append(".department.site = :site");
+            params.put("site", site);
+        }
+
+        if (department != null) {
+            jpql.append(" and ").append(encAlias).append(".department = :dept");
+            params.put("dept", department);
+        }
+    }
+
+    private List<InwardChargeTypeDetailRowDto> fetchBillItemRows() {
+        CalculationMethod cm = selectedChargeType.getCalculationMethod();
+        switch (cm) {
+            case BILL_FEE:
+            case PATIENT_ROOM:
+            case ADMISSION_FEE:
+                return new ArrayList<>();
+            case PHARMACY_BILL:
+                return fetchPharmacyBillItemRows();
+            case STORE_BILL:
+                return fetchStoreBillItemRows();
+            default: // BILL_ITEM
+                return fetchInwardBillItemRows();
+        }
+    }
+
+    private List<InwardChargeTypeDetailRowDto> fetchInwardBillItemRows() {
+        StringBuilder jpql = new StringBuilder(
+                "select bi from BillItem bi join bi.bill b join b.patientEncounter enc"
+                + " left join bi.item i"
+                + " where bi.retired = false"
+                + " and b.retired = false"
+                + " and b.cancelled = false"
+                + " and b.billType in :btps"
+                + " and (bi.inwardChargeType = :ct or i.inwardChargeType = :ct)");
+        Map<String, Object> params = new HashMap<>();
+        List<BillType> btps = new ArrayList<>();
+        btps.add(BillType.InwardBill);
+        btps.add(BillType.InwardOutSideBill);
+        params.put("btps", btps);
+        params.put("ct", selectedChargeType);
+        appendEncounterFilters(jpql, params, "enc");
+        return mapBillItemsToRows(billItemFacade.findByJpql(jpql.toString(), params, TemporalType.TIMESTAMP));
+    }
+
+    private List<InwardChargeTypeDetailRowDto> fetchPharmacyBillItemRows() {
+        List<BillTypeAtomic> btas = new ArrayList<>();
+        btas.add(BillTypeAtomic.PHARMACY_DIRECT_ISSUE);
+        btas.add(BillTypeAtomic.PHARMACY_DIRECT_ISSUE_CANCELLED);
+        btas.add(BillTypeAtomic.DIRECT_ISSUE_INWARD_MEDICINE);
+        btas.add(BillTypeAtomic.DIRECT_ISSUE_INWARD_MEDICINE_RETURN);
+        btas.add(BillTypeAtomic.DIRECT_ISSUE_INWARD_MEDICINE_CANCELLATION);
+        btas.add(BillTypeAtomic.DIRECT_ISSUE_INWARD_DISCHARGE_MEDICINE);
+        btas.add(BillTypeAtomic.DIRECT_ISSUE_INWARD_DISCHARGE_MEDICINE_RETURN);
+        btas.add(BillTypeAtomic.DIRECT_ISSUE_INWARD_DISCHARGE_MEDICINE_CANCELLATION);
+        btas.add(BillTypeAtomic.ISSUE_MEDICINE_ON_REQUEST_INWARD);
+        btas.add(BillTypeAtomic.ISSUE_MEDICINE_ON_REQUEST_INWARD_RETURN);
+        btas.add(BillTypeAtomic.ISSUE_MEDICINE_ON_REQUEST_INWARD_CANCELLATION);
+
+        StringBuilder jpql = new StringBuilder(
+                "select bi from BillItem bi join bi.bill b join b.patientEncounter enc"
+                + " where bi.retired = false"
+                + " and b.retired = false"
+                + " and b.cancelled = false"
+                + " and b.billTypeAtomic in :btas"
+                + " and bi.inwardChargeType = :ct");
+        Map<String, Object> params = new HashMap<>();
+        params.put("btas", btas);
+        params.put("ct", selectedChargeType);
+        appendEncounterFilters(jpql, params, "enc");
+        return mapBillItemsToRows(billItemFacade.findByJpql(jpql.toString(), params, TemporalType.TIMESTAMP));
+    }
+
+    private List<InwardChargeTypeDetailRowDto> fetchStoreBillItemRows() {
+        StringBuilder jpql = new StringBuilder(
+                "select bi from BillItem bi join bi.bill b join b.patientEncounter enc"
+                + " where bi.retired = false"
+                + " and b.retired = false"
+                + " and b.cancelled = false"
+                + " and b.billType = :btp"
+                + " and bi.inwardChargeType = :ct");
+        Map<String, Object> params = new HashMap<>();
+        params.put("btp", BillType.StoreBhtPre);
+        params.put("ct", selectedChargeType);
+        appendEncounterFilters(jpql, params, "enc");
+        return mapBillItemsToRows(billItemFacade.findByJpql(jpql.toString(), params, TemporalType.TIMESTAMP));
+    }
+
+    private List<InwardChargeTypeDetailRowDto> mapBillItemsToRows(List<BillItem> raw) {
+        List<InwardChargeTypeDetailRowDto> rows = new ArrayList<>();
+        if (raw == null) {
+            return rows;
+        }
+        for (BillItem bi : raw) {
+            InwardChargeTypeDetailRowDto row = new InwardChargeTypeDetailRowDto();
+            PatientEncounter enc = bi.getBill() != null ? bi.getBill().getPatientEncounter() : null;
+            if (enc != null) {
+                row.setBhtNo(enc.getBhtNo());
+                row.setPatientName(enc.getPatient() != null && enc.getPatient().getPerson() != null
+                        ? enc.getPatient().getPerson().getNameWithTitle() : "");
+                row.setDateOfAdmission(enc.getDateOfAdmission());
+                row.setDateOfDischarge(enc.getDateOfDischarge());
+            }
+            if (bi.getItem() != null) {
+                row.setItemName(bi.getItem().getName());
+            } else if (bi.getInwardChargeType() != null) {
+                row.setItemName(getChargeTypeLabel(bi.getInwardChargeType()));
+            }
+            row.setGrossValue(bi.getGrossValue());
+            row.setDiscount(bi.getDiscount());
+            row.setNetValue(bi.getNetValue());
+            // fromTime/toTime left null for regular bill items
+            // sortTime = billItem.billTime, falling back to bill.billTime
+            Date sortTime = bi.getBillTime();
+            if (sortTime == null && bi.getBill() != null) {
+                sortTime = bi.getBill().getBillTime();
+            }
+            row.setSortTime(sortTime);
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    private List<InwardChargeTypeDetailRowDto> fetchProfessionalFeeRows() {
+        if (selectedChargeType.getCalculationMethod() != CalculationMethod.BILL_FEE) {
+            return new ArrayList<>();
+        }
+        Map<String, Object> params = new HashMap<>();
+        StringBuilder jpql = new StringBuilder(
+                "select bf from BillFee bf join bf.bill b join b.patientEncounter enc"
+                + " where bf.retired = false"
+                + " and b.retired = false"
+                + " and b.cancelled = false"
+                + " and b.billType = :btp"
+                // Without this the professional and assisting charge types each returned
+                // every professional fee on the bill, so both drilled down to the same
+                // full list (issue #23543).
+                + professionalFeeClassificationService.staffCondition("bf", selectedChargeType, params));
+        params.put("btp", BillType.InwardProfessional);
+        appendEncounterFilters(jpql, params, "enc");
+
+        List<BillFee> raw = billFeeFacade.findByJpql(jpql.toString(), params, TemporalType.TIMESTAMP);
+        List<InwardChargeTypeDetailRowDto> rows = new ArrayList<>();
+        if (raw == null) {
+            return rows;
+        }
+        for (BillFee bf : raw) {
+            InwardChargeTypeDetailRowDto row = new InwardChargeTypeDetailRowDto();
+            PatientEncounter enc = bf.getBill() != null ? bf.getBill().getPatientEncounter() : null;
+            if (enc != null) {
+                row.setBhtNo(enc.getBhtNo());
+                row.setPatientName(enc.getPatient() != null && enc.getPatient().getPerson() != null
+                        ? enc.getPatient().getPerson().getNameWithTitle() : "");
+                row.setDateOfAdmission(enc.getDateOfAdmission());
+                row.setDateOfDischarge(enc.getDateOfDischarge());
+            }
+            String feeName = "";
+            if (bf.getFee() != null && bf.getFee().getName() != null) {
+                feeName = bf.getFee().getName();
+            } else if (bf.getStaff() != null && bf.getStaff().getPerson() != null) {
+                feeName = bf.getStaff().getPerson().getNameWithTitle();
+            }
+            row.setItemName(feeName);
+            double gross = bf.getFeeGrossValue() != null ? bf.getFeeGrossValue() : bf.getFeeValue();
+            double disc  = bf.getFeeDiscount();
+            row.setGrossValue(gross);
+            row.setDiscount(disc);
+            row.setNetValue(gross - disc);
+            row.setSortTime(bf.getFeeAt());
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    private List<InwardChargeTypeDetailRowDto> fetchAdmissionFeeRows() {
+        if (selectedChargeType.getCalculationMethod() != CalculationMethod.ADMISSION_FEE) {
+            return new ArrayList<>();
+        }
+        StringBuilder jpql = new StringBuilder(
+                "select enc from PatientEncounter enc where enc.retired = false");
+        Map<String, Object> params = new HashMap<>();
+        appendEncounterFilters(jpql, params, "enc");
+
+        List<PatientEncounter> encounters = patientEncounterFacade.findByJpql(
+                jpql.toString(), params, TemporalType.TIMESTAMP);
+
+        List<InwardChargeTypeDetailRowDto> rows = new ArrayList<>();
+        if (encounters == null) {
+            return rows;
+        }
+        for (PatientEncounter enc : encounters) {
+            double fee = (enc.getAdmissionType() != null)
+                    ? enc.getAdmissionType().getAdmissionFee() : 0.0;
+            if (fee == 0.0) {
+                continue;
+            }
+            InwardChargeTypeDetailRowDto row = new InwardChargeTypeDetailRowDto();
+            row.setBhtNo(enc.getBhtNo());
+            row.setPatientName(enc.getPatient() != null && enc.getPatient().getPerson() != null
+                    ? enc.getPatient().getPerson().getNameWithTitle() : "");
+            row.setDateOfAdmission(enc.getDateOfAdmission());
+            row.setDateOfDischarge(enc.getDateOfDischarge());
+            row.setItemName(getChargeTypeLabel(selectedChargeType));
+            row.setGrossValue(fee);
+            row.setDiscount(0.0);
+            row.setNetValue(fee);
+            row.setSortTime(enc.getDateOfAdmission());
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    private List<InwardChargeTypeDetailRowDto> fetchTimedItemRows() {
+        StringBuilder jpql = new StringBuilder(
+                "select pi from PatientItem pi join pi.patientEncounter enc"
+                + " where pi.retired = false"
+                + " and type(pi.item) = TimedItem"
+                + " and pi.item.inwardChargeType = :ct");
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("ct", selectedChargeType);
+        appendEncounterFilters(jpql, params, "enc");
+
+        List<PatientItem> raw = patientItemFacade.findByJpql(jpql.toString(), params, TemporalType.TIMESTAMP);
+
+        List<InwardChargeTypeDetailRowDto> rows = new ArrayList<>();
+        if (raw == null) {
+            return rows;
+        }
+
+        for (PatientItem pi : raw) {
+            InwardChargeTypeDetailRowDto row = new InwardChargeTypeDetailRowDto();
+
+            PatientEncounter enc = pi.getPatientEncounter();
+            if (enc != null) {
+                row.setBhtNo(enc.getBhtNo());
+                row.setPatientName(enc.getPatient() != null && enc.getPatient().getPerson() != null
+                        ? enc.getPatient().getPerson().getNameWithTitle() : "");
+                row.setDateOfAdmission(enc.getDateOfAdmission());
+                row.setDateOfDischarge(enc.getDateOfDischarge());
+            }
+
+            row.setItemName(pi.getItem() != null ? pi.getItem().getName() : "");
+            row.setFromTime(pi.getFromTime());
+            row.setToTime(pi.getToTime());
+
+            double gross = pi.getServiceValue() != null ? pi.getServiceValue() : 0.0;
+            double disc  = pi.getDiscount();
+            row.setGrossValue(gross);
+            row.setDiscount(disc);
+            row.setNetValue(gross - disc);
+
+            // sortTime = fromTime for ordering within the BHT
+            row.setSortTime(pi.getFromTime());
+
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    public List<InwardChargeType> getAllChargeTypes() {
+        return professionalFeeClassificationService.visible(java.util.Arrays.asList(InwardChargeType.values()));
+    }
+
+    public List<InwardChargeType> completeInwardChargeType(String query) {
+        String lower = query == null ? "" : query.toLowerCase();
+        List<InwardChargeType> results = new ArrayList<>();
+        for (InwardChargeType ct : professionalFeeClassificationService.visible(InwardChargeType.values())) {
+            String label = configOptionApplicationController.getInwardChargeTypeLabel(ct);
+            if (label.toLowerCase().contains(lower) || ct.name().toLowerCase().contains(lower)) {
+                results.add(ct);
+            }
+        }
+        return results;
+    }
+
+    public String getChargeTypeLabel(InwardChargeType type) {
+        if (type == null) {
+            return "";
+        }
+        return configOptionApplicationController.getInwardChargeTypeLabel(type);
+    }
+
+    public void makeNull() {
+        fromDate = startOfCurrentMonth();
+        toDate = CommonFunctions.getEndOfDay(new Date());
+        dateBasis = "dischargeDate";
+        admissionStatus = AdmissionStatus.DISCHARGED_AND_FINAL_BILL_COMPLETED;
+        admissionType = null;
+        institution = null;
+        site = null;
+        department = null;
+        selectedChargeType = null;
+        reportRows = null;
+        totalGross = 0;
+        totalDiscount = 0;
+        totalNet = 0;
+        errorMessage = null;
+    }
+
+    private static Date startOfCurrentMonth() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.DAY_OF_MONTH, 1);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+
+    public Date getFromDate() {
+        return fromDate;
+    }
+
+    public void setFromDate(Date fromDate) {
+        this.fromDate = fromDate;
+    }
+
+    public Date getToDate() {
+        return toDate;
+    }
+
+    public void setToDate(Date toDate) {
+        this.toDate = toDate;
+    }
+
+    public String getDateBasis() {
+        return dateBasis;
+    }
+
+    public void setDateBasis(String dateBasis) {
+        this.dateBasis = dateBasis;
+    }
+
+    public AdmissionStatus getAdmissionStatus() {
+        return admissionStatus;
+    }
+
+    public void setAdmissionStatus(AdmissionStatus admissionStatus) {
+        this.admissionStatus = admissionStatus;
+    }
+
+    public AdmissionType getAdmissionType() {
+        return admissionType;
+    }
+
+    public void setAdmissionType(AdmissionType admissionType) {
+        this.admissionType = admissionType;
+    }
+
+    public Institution getInstitution() {
+        return institution;
+    }
+
+    public void setInstitution(Institution institution) {
+        this.institution = institution;
+    }
+
+    public Institution getSite() {
+        return site;
+    }
+
+    public void setSite(Institution site) {
+        this.site = site;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public InwardChargeType getSelectedChargeType() {
+        return selectedChargeType;
+    }
+
+    public void setSelectedChargeType(InwardChargeType selectedChargeType) {
+        this.selectedChargeType = selectedChargeType;
+    }
+
+    public List<InwardChargeTypeDetailRowDto> getReportRows() {
+        return reportRows;
+    }
+
+    public double getTotalGross() {
+        return totalGross;
+    }
+
+    public double getTotalDiscount() {
+        return totalDiscount;
+    }
+
+    public double getTotalNet() {
+        return totalNet;
+    }
+
+    public String getErrorMessage() {
+        return errorMessage;
+    }
+}

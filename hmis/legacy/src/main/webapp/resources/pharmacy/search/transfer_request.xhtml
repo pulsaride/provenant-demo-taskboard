@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:cc="http://xmlns.jcp.org/jsf/composite"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <!-- INTERFACE -->
+    <cc:interface>
+    </cc:interface>
+
+    <!-- IMPLEMENTATION -->
+    <!--
+        DTO-based transfer request search composite (issue #21006 / #20299).
+        Binds to pharmacyBillSearch.transferRequestSearchDtos
+        (List<PharmacyTransferRequestListDTO>) populated by
+        SearchController.createTableByBillType() when
+        billType == PharmacyTransferRequest.
+        COALESCE on creatorPerson.name prevents silent row drops.
+        Canceller details omitted from list view per DTO guidelines;
+        available via the View action.
+    -->
+    <cc:implementation>
+        <p:panel styleClass="pharma-search-results">
+            <f:facet name="header">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                    <span>TRANSFER REQUEST</span>
+                    <p:commandButton ajax="false" value="Download" icon="fa fa-download"
+                                     styleClass="ui-button-success ui-button-sm">
+                        <p:dataExporter target="tblTransferRequest" type="xlsx" fileName="transfer_request_list"/>
+                    </p:commandButton>
+                </div>
+            </f:facet>
+
+            <h:panelGrid columns="3" styleClass="mb-2">
+                <h:outputLabel value="Request No"/>
+                <h:outputLabel value="To Department"/>
+                <h:outputLabel value="Net Total"/>
+                <p:inputText autocomplete="off" value="#{searchController.searchKeyword.billNo}"/>
+                <p:inputText autocomplete="off" value="#{searchController.searchKeyword.department}"/>
+                <p:inputText autocomplete="off" value="#{searchController.searchKeyword.netTotal}"/>
+            </h:panelGrid>
+
+            <div class="pharma-search-wrapper">
+                <p:dataTable rowIndexVar="i"
+                             id="tblTransferRequest"
+                             widgetVar="tblTransferRequest"
+                             value="#{pharmacyBillSearch.transferRequestSearchDtos}"
+                             var="dto"
+                             paginator="true"
+                             rows="25"
+                             paginatorPosition="bottom"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="25,50,100,200"
+                             stickyHeader="true"
+                             styleClass="p-datatable-sm"
+                             emptyMessage="No Transfer Requests Found">
+
+                    <p:column headerText="Request No"
+                              sortBy="#{dto.deptId}"
+                              filterBy="#{dto.deptId}"
+                              filterMatchMode="contains">
+                        <h:outputLabel value="#{dto.deptId}"/>
+                    </p:column>
+
+                    <p:column headerText="To Department"
+                              sortBy="#{dto.fromDepartmentName}"
+                              filterBy="#{dto.fromDepartmentName}"
+                              filterMatchMode="contains">
+                        <h:outputLabel value="#{dto.fromDepartmentName}"/>
+                    </p:column>
+
+                    <p:column headerText="Requested At" sortBy="#{dto.createdAt}">
+                        <h:outputLabel value="#{dto.createdAt}">
+                            <f:convertDateTime timeZone="Asia/Colombo" pattern="#{sessionController.applicationPreference.longDateTimeFormat}"/>
+                        </h:outputLabel>
+                    </p:column>
+
+                    <p:column headerText="Requested By"
+                              sortBy="#{dto.creatorName}"
+                              filterBy="#{dto.creatorName}"
+                              filterMatchMode="contains">
+                        <h:outputLabel value="#{dto.creatorName}"/>
+                    </p:column>
+
+                    <p:column headerText="Status" exportable="false">
+                        <p:badge value="Cancelled" severity="danger" rendered="#{dto.cancelled}"/>
+                    </p:column>
+
+                    <!-- Actions (last column, not exported) -->
+                    <p:column headerText="Actions" exportable="false" style="white-space:nowrap;">
+                        <p:commandButton
+                            ajax="false"
+                            icon="fa fa-eye"
+                            styleClass="ui-button-info ui-button-sm"
+                            title="View Transfer Request"
+                            action="#{pharmacyBillSearch.navigateToViewPharmacyTransferRequestById()}">
+                            <f:setPropertyActionListener value="#{dto.billId}" target="#{pharmacyBillSearch.billId}"/>
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+            </div>
+        </p:panel>
+    </cc:implementation>
+</html>

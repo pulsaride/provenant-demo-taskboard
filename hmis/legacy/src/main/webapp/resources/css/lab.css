@@ -1,0 +1,46 @@
+@media screen{
+    .labReport{
+        width:21cm;
+        height: 28cm; 
+        position: relative;
+        background-color: whitesmoke;
+        border: 1px solid black;
+    }
+    .labReport1{
+        width:21cm;
+        height: 28cm; 
+        position: relative;
+        background-color: whitesmoke;
+        border: 1px solid black;
+    }
+}
+
+@media print {
+    .labReport{
+        width:98%;
+        height: 98%; 
+        position: relative;
+        margin: auto;
+    }
+    .labReport1{
+        width:98%;
+        height: 98%; 
+    }
+}
+
+
+/* Second and later pages of a multi-page lab report */
+.labReportNext{
+    page-break-before: always;
+    break-before: page;
+    box-sizing: border-box;
+}
+
+/* The print pages set .labReport to position: static, which makes the
+   absolutely positioned items of every later page fall onto page 1.
+   Each later page must stay the containing block of its own items. */
+@media print {
+    .labReport.labReportNext{
+        position: relative !important;
+    }
+}

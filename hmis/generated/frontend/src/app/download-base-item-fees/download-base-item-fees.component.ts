@@ -1,0 +1,123 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FacesMessages } from '../messages/faces-messages.service';
+import { ConversationContext } from '../api/conversation';
+import { DataUploadControllerApi } from '../api/data-upload-controller.api';
+import { ItemFeeManagerApi } from '../api/item-fee-manager.api';
+
+@Component({
+  selector: 'app-download-base-item-fees',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule],
+  template: `
+    <form [formGroup]="form" data-legacy-body>
+      <!-- TODO(call): enter_default_command_not_proven: several commands, Enter runs none -->
+      <!-- TODO(ui_text): head_not_carried:meta -->
+      <!-- TODO(ui_text): html_element_not_carried:script -->
+      <!-- TODO(ui_text): html_element_not_carried:script -->
+      <!-- TODO(ui_text): head_not_carried:title -->
+      <!-- TODO(ui_text): script_not_carried -->
+      <!-- TODO(ui_text): conditional_rendering:expression_not_modelled -->
+      <!-- TODO(ui_text): html_element_not_carried:style -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <!-- TODO(ui_text): conditional_rendering:content_not_static -->
+      <div class="d-flex justify-content-center align-items-center"><!-- TODO(ui_text): conditional_rendering:expression_not_modelled --></div>
+      <br>
+      <br>
+      <br>
+      <br>
+      <!-- TODO(ui_text): define_inserted_in_range_not_carried:content -->
+      <div class="ui-growl ui-widget" id="msg">
+        @for (message of facesMessages.list(); track $index) {
+          <div class="ui-growl-item-container ui-state-highlight ui-corner-all ui-shadow" [class]="'ui-growl-' + message.severity.toLowerCase()">
+            <div class="ui-growl-item">
+              <div class="ui-growl-message"><span [class]="'ui-growl' + '-summary'">{{ message.summary }}</span></div>
+            </div>
+          </div>
+        }
+      </div>
+      <button type="button" class="ui-button-primary ui-button-lg w-100" (click)="fillBaseItemFees()" [disabled]="submitting()">Fill Items </button>
+      <button type="button" class="ui-button-success ui-button-lg w-100" (click)="downloadBaseItemFeesAsExcel()" [disabled]="submitting()">Download Excel </button>
+      <!-- TODO(widget): p:fileUpload bound to file not emitted: widget_not_proven -->
+      <button type="button" class="ui-button-warning" (click)="uploadAddReplaceFeesFromId()" [disabled]="submitting()">Upload &amp; Replace </button>
+      <!-- TODO(widget): p:dataTable bound to itemFeeManager.itemFees not emitted: table_attributes_unsupported (ajax, column:headerText, column:sortBy) -->
+      <!-- TODO(p:ajax event=filter oncomplete=handleFilterComplete()) bound to itemFeeManager.itemFees: ajax_owner_not_emitted -->
+      <!-- TODO(p:ajax event=filter oncomplete=handleFilterComplete()) bound to itemFeeManager.itemFees: ajax_script_not_carried:oncomplete -->
+    </form>
+  `,
+})
+export class DownloadBaseItemFeesComponent {
+  protected readonly submitting = signal(false);
+
+  protected readonly form = this.fb.nonNullable.group({
+  });
+
+
+  constructor(
+    private readonly fb: FormBuilder,
+    protected readonly facesMessages: FacesMessages,
+    protected readonly conversation: ConversationContext,
+    private readonly dataUploadControllerApi: DataUploadControllerApi,
+    private readonly itemFeeManagerApi: ItemFeeManagerApi,
+  ) {}
+
+  protected fillBaseItemFees(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    this.itemFeeManagerApi.fillBaseItemFees().subscribe({
+      next: () => {
+        this.facesMessages.clear();
+        this.submitting.set(false);
+      },
+      error: (error: unknown) => {
+        this.facesMessages.clear();
+        console.error('fillBaseItemFees', error);
+        this.submitting.set(false);
+      },
+    });
+  }
+
+  protected downloadBaseItemFeesAsExcel(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    this.itemFeeManagerApi.downloadBaseItemFeesAsExcel().subscribe({
+      next: () => {
+        this.facesMessages.clear();
+        this.submitting.set(false);
+      },
+      error: (error: unknown) => {
+        this.facesMessages.clear();
+        console.error('downloadBaseItemFeesAsExcel', error);
+        this.submitting.set(false);
+      },
+    });
+  }
+
+  protected uploadAddReplaceFeesFromId(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.submitting.set(true);
+    this.dataUploadControllerApi.uploadAddReplaceFeesFromId().subscribe({
+      next: () => {
+        this.facesMessages.clear();
+        this.submitting.set(false);
+      },
+      error: (error: unknown) => {
+        this.facesMessages.clear();
+        console.error('uploadAddReplaceFeesFromId', error);
+        this.submitting.set(false);
+      },
+    });
+  }
+}

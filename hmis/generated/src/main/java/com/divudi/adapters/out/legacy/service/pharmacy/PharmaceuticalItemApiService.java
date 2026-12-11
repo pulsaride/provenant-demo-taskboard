@@ -1,0 +1,1010 @@
+package com.divudi.adapters.out.legacy.service.pharmacy;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.divudi.core.data.DepartmentType;
+import com.divudi.core.data.dto.AmpDto;
+import com.divudi.core.data.dto.AmppDto;
+import com.divudi.core.data.dto.AtmDto;
+import com.divudi.core.data.dto.VmpDto;
+import com.divudi.core.data.dto.VmppDto;
+import com.divudi.core.data.dto.VtmDto;
+import com.divudi.domain.core.data.dto.pharmaceutical.AmpRequestDTO;
+import com.divudi.domain.core.data.dto.pharmaceutical.AmppRequestDTO;
+import com.divudi.domain.core.data.dto.pharmaceutical.AtmRequestDTO;
+import com.divudi.domain.core.data.dto.pharmaceutical.PharmaceuticalItemBaseRequestDTO;
+import com.divudi.domain.core.data.dto.pharmaceutical.VmpRequestDTO;
+import com.divudi.domain.core.data.dto.pharmaceutical.VmppRequestDTO;
+import com.divudi.domain.core.data.dto.pharmaceutical.VtmRequestDTO;
+import com.divudi.core.entity.DosageForm;
+import com.divudi.core.entity.Item;
+import com.divudi.core.entity.WebUser;
+import com.divudi.core.entity.pharmacy.Amp;
+import com.divudi.core.entity.pharmacy.Ampp;
+import com.divudi.core.entity.pharmacy.Atm;
+import com.divudi.core.entity.pharmacy.MeasurementUnit;
+import com.divudi.core.entity.pharmacy.PharmaceuticalItemCategory;
+import com.divudi.core.entity.pharmacy.Vmp;
+import com.divudi.core.entity.pharmacy.Vmpp;
+import com.divudi.core.entity.pharmacy.Vtm;
+import com.divudi.adapters.out.legacy.core.facade.AbstractFacade;
+import com.divudi.adapters.out.legacy.core.facade.AmpFacade;
+import com.divudi.adapters.out.legacy.core.facade.AmppFacade;
+import com.divudi.adapters.out.legacy.core.facade.AtmFacade;
+import com.divudi.adapters.out.legacy.core.facade.DosageFormFacade;
+import com.divudi.adapters.out.legacy.core.facade.MeasurementUnitFacade;
+import com.divudi.adapters.out.legacy.core.facade.PharmaceuticalItemCategoryFacade;
+import com.divudi.adapters.out.legacy.core.facade.VmpFacade;
+import com.divudi.adapters.out.legacy.core.facade.VmppFacade;
+import com.divudi.adapters.out.legacy.core.facade.VtmFacade;
+import com.divudi.adapters.out.legacy.core.util.CommonFunctions;
+import java.io.Serializable;
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import com.divudi.domain.service.pharmacy.DuplicateItemException;
+import com.divudi.domain.service.pharmacy.PharmaceuticalItemApiException;
+
+// TODO(field: ejb_context_escapes: sessionContext)
+@Service
+@Transactional(propagation = Propagation.REQUIRED)
+public class PharmaceuticalItemApiService implements Serializable {
+
+    @Autowired
+    @Lazy
+    private VtmFacade vtmFacade;
+
+    @Autowired
+    @Lazy
+    private AtmFacade atmFacade;
+
+    @Autowired
+    @Lazy
+    private VmpFacade vmpFacade;
+
+    @Autowired
+    @Lazy
+    private AmpFacade ampFacade;
+
+    @Autowired
+    @Lazy
+    private VmppFacade vmppFacade;
+
+    @Autowired
+    @Lazy
+    private AmppFacade amppFacade;
+
+    @Autowired
+    @Lazy
+    private DosageFormFacade dosageFormFacade;
+
+    @Autowired
+    @Lazy
+    private MeasurementUnitFacade measurementUnitFacade;
+
+    @Autowired
+    @Lazy
+    private PharmaceuticalItemCategoryFacade pharmaceuticalItemCategoryFacade;
+
+    // TODO(body: body_reaches_dropped_member:sessionContext)
+    void markRollbackOnly() {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for markRollbackOnly — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_calls_stubbed_member:searchAmpps)
+    public List<?> searchItems(String type, String query, String departmentTypeStr, Integer limit, Integer offset) throws Exception {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for searchItems — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_namespace_token)
+    @SuppressWarnings(value = "unchecked")
+    private List<VtmDto> searchVtms(String query, DepartmentType deptType, int limit, int offset) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for searchVtms — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_namespace_token)
+    @SuppressWarnings(value = "unchecked")
+    private List<AtmDto> searchAtms(String query, DepartmentType deptType, int limit, int offset) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for searchAtms — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_namespace_token)
+    @SuppressWarnings(value = "unchecked")
+    private List<VmpDto> searchVmps(String query, DepartmentType deptType, int limit, int offset) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for searchVmps — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_namespace_token)
+    @SuppressWarnings(value = "unchecked")
+    private List<AmpDto> searchAmps(String query, DepartmentType deptType, int limit, int offset) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for searchAmps — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_namespace_token)
+    @SuppressWarnings(value = "unchecked")
+    private List<VmppDto> searchVmpps(String query, DepartmentType deptType, int limit, int offset) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for searchVmpps — see lower::lir's module docs");
+    }
+
+    // TODO(body: retention_namespace_token)
+    @SuppressWarnings(value = "unchecked")
+    private List<AmppDto> searchAmpps(String query, DepartmentType deptType, int limit, int offset) {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for searchAmpps — see lower::lir's module docs");
+    }
+
+    public Object findItemById(String type, Long id) throws Exception {
+        if (id == null) {
+            throw new Exception("Item ID is required");
+        }
+
+        switch (type) {
+            case "vtm":
+                return findVtmById(id);
+            case "atm":
+                return findAtmById(id);
+            case "vmp":
+                return findVmpById(id);
+            case "amp":
+                return findAmpById(id);
+            case "vmpp":
+                return findVmppById(id);
+            case "ampp":
+                return findAmppById(id);
+            default:
+                throw new Exception("Invalid item type: " + type);
+        }
+    }
+
+    private VtmDto findVtmById(Long id) throws Exception {
+        Vtm item = vtmFacade.find(id);
+        if (item == null) {
+            throw new Exception("VTM not found with ID: " + id);
+        }
+        return new VtmDto(item.getId(), item.getName(), item.getCode(),
+                item.getDescreption(), item.getInstructions(), item.isRetired(), item.isInactive());
+    }
+
+    private AtmDto findAtmById(Long id) throws Exception {
+        Atm item = atmFacade.find(id);
+        if (item == null) {
+            throw new Exception("ATM not found with ID: " + id);
+        }
+        return new AtmDto(item.getId(), item.getName(), item.getCode(),
+                item.getDescreption(), item.isRetired(), item.isInactive());
+    }
+
+    private VmpDto findVmpById(Long id) throws Exception {
+        Vmp item = vmpFacade.find(id);
+        if (item == null) {
+            throw new Exception("VMP not found with ID: " + id);
+        }
+        return buildVmpDto(item);
+    }
+
+    private AmpDto findAmpById(Long id) throws Exception {
+        Amp item = ampFacade.find(id);
+        if (item == null) {
+            throw new Exception("AMP not found with ID: " + id);
+        }
+        return buildAmpDto(item);
+    }
+
+    private VmppDto findVmppById(Long id) throws Exception {
+        Vmpp item = vmppFacade.find(id);
+        if (item == null) {
+            throw new Exception("VMPP not found with ID: " + id);
+        }
+        Long vmpId = item.getVmp() != null ? item.getVmp().getId() : null;
+        String vmpName = item.getVmp() != null ? item.getVmp().getName() : null;
+        return new VmppDto(item.getId(), item.getName(), item.getCode(),
+                item.isRetired(), item.isInactive(), vmpId, vmpName);
+    }
+
+    private AmppDto findAmppById(Long id) throws Exception {
+        Ampp item = amppFacade.find(id);
+        if (item == null) {
+            throw new Exception("AMPP not found with ID: " + id);
+        }
+        return buildAmppDto(item);
+    }
+
+    // TODO(body: retention_calls_stubbed_member:markRollbackOnly)
+    public Object createItem(String type, String requestJson, WebUser user, com.google.gson.Gson gson) throws Exception {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for createItem — see lower::lir's module docs");
+    }
+
+    private VtmDto createVtm(VtmRequestDTO request, WebUser user) throws Exception {
+        validateBaseRequest(request);
+        Vtm item = new Vtm();
+        applyBaseFields(item, request);
+        item.setInstructions(request.getInstructions());
+        Vtm duplicate = findDuplicateByName(vtmFacade, "Vtm", item.getName());
+        if (duplicate != null) {
+            throw new DuplicateItemException(duplicate.getId(), buildVtmDto(duplicate));
+        }
+        setAuditFieldsForCreate(item, user);
+        vtmFacade.createAndFlush(item);
+        return buildVtmDto(item);
+    }
+
+    private AtmDto createAtm(AtmRequestDTO request, WebUser user) throws Exception {
+        validateBaseRequest(request);
+        Atm item = new Atm();
+        applyBaseFields(item, request);
+        if (request.getVtmId() != null) {
+            Vtm vtm = vtmFacade.find(request.getVtmId());
+            if (vtm == null) {
+                throw new Exception("VTM not found with ID: " + request.getVtmId());
+            }
+            item.setVtm(vtm);
+        }
+        Atm duplicate = findDuplicateByName(atmFacade, "Atm", item.getName());
+        if (duplicate != null) {
+            throw new DuplicateItemException(duplicate.getId(), buildAtmDto(duplicate));
+        }
+        setAuditFieldsForCreate(item, user);
+        atmFacade.createAndFlush(item);
+        return buildAtmDto(item);
+    }
+
+    private VmpDto createVmp(VmpRequestDTO request, WebUser user) throws Exception {
+        validateBaseRequest(request);
+        Vmp item = new Vmp();
+        applyBaseFields(item, request);
+        if (request.getVtmId() != null) {
+            Vtm vtm = vtmFacade.find(request.getVtmId());
+            if (vtm == null) {
+                throw new Exception("VTM not found with ID: " + request.getVtmId());
+            }
+            item.setVtm(vtm);
+        }
+        if (request.getDosageFormId() != null) {
+            DosageForm dosageForm = dosageFormFacade.find(request.getDosageFormId());
+            if (dosageForm == null) {
+                throw new Exception("Dosage form not found with ID: " + request.getDosageFormId());
+            }
+            item.setDosageForm(dosageForm);
+        }
+        applyVmpUnitFields(item, request);
+        Vmp duplicate = findDuplicateByName(vmpFacade, "Vmp", item.getName());
+        if (duplicate != null) {
+            throw new DuplicateItemException(duplicate.getId(), buildVmpDto(duplicate));
+        }
+        setAuditFieldsForCreate(item, user);
+        vmpFacade.createAndFlush(item);
+        return buildVmpDto(item);
+    }
+
+    private AmpDto createAmp(AmpRequestDTO request, WebUser user) throws Exception {
+        validateBaseRequest(request);
+        Amp item = new Amp();
+        applyBaseFields(item, request);
+        applyAmpSpecificFields(item, request);
+        Amp duplicate = findDuplicateByName(ampFacade, "Amp", item.getName());
+        if (duplicate != null) {
+            throw new DuplicateItemException(duplicate.getId(), buildAmpDto(duplicate));
+        }
+        setAuditFieldsForCreate(item, user);
+        ampFacade.createAndFlush(item);
+        return buildAmpDto(item);
+    }
+
+    private VmppDto createVmpp(VmppRequestDTO request, WebUser user) throws Exception {
+        validateBaseRequest(request);
+        Vmpp item = new Vmpp();
+        applyBaseFields(item, request);
+        applyPackFields(item, request.getVmpId(), request.getDblValue(), request.getPackUnitId(), "VMP");
+        Vmpp duplicate = findDuplicateByName(vmppFacade, "Vmpp", item.getName());
+        if (duplicate != null) {
+            throw new DuplicateItemException(duplicate.getId(), buildVmppDto(duplicate));
+        }
+        setAuditFieldsForCreate(item, user);
+        vmppFacade.createAndFlush(item);
+        return buildVmppDto(item);
+    }
+
+    private AmppDto createAmpp(AmppRequestDTO request, WebUser user) throws Exception {
+        validateBaseRequest(request);
+
+        Ampp duplicate = findDuplicateByName(amppFacade, "Ampp", request.getName().trim());
+        if (duplicate != null) {
+            throw new DuplicateItemException(duplicate.getId(), buildAmppDto(duplicate));
+        }
+
+        Amp amp = null;
+        if (request.getAmpId() != null) {
+            amp = ampFacade.find(request.getAmpId());
+            if (amp == null) {
+                throw new PharmaceuticalItemApiException("AMP not found with ID: " + request.getAmpId(), 404);
+            }
+        }
+
+        Double dblValue = request.getDblValue();
+
+        MeasurementUnit packUnit = null;
+        if (request.getPackUnitId() != null) {
+            packUnit = measurementUnitFacade.find(request.getPackUnitId());
+            if (packUnit == null) {
+                throw new PharmaceuticalItemApiException("Pack unit not found with ID: " + request.getPackUnitId(), 404);
+            }
+        }
+
+        Vmpp vmpp = null;
+        if (request.getVmppId() != null) {
+            vmpp = validateExplicitVmpp(request.getVmppId(), amp, dblValue, packUnit);
+        } else if (amp != null && amp.getVmp() != null && dblValue != null && dblValue > 0 && packUnit != null) {
+            vmpp = findOrCreateVmpp(amp.getVmp(), dblValue, packUnit, user);
+        }
+
+        Ampp item = new Ampp();
+        applyBaseFields(item, request);
+        item.setAmp(amp);
+        if (dblValue != null) {
+            item.setDblValue(dblValue);
+        }
+        item.setPackUnit(packUnit);
+        item.setVmpp(vmpp);
+
+        setAuditFieldsForCreate(item, user);
+        amppFacade.createAndFlush(item);
+        return buildAmppDto(item);
+    }
+
+    // TODO(body: retention_calls_stubbed_member:markRollbackOnly)
+    public Object updateItem(String type, Long id, String requestJson, WebUser user, com.google.gson.Gson gson) throws Exception {
+        throw new com.divudi.domain.provenant.engine.EngineStubException("body not extracted for updateItem — see lower::lir's module docs");
+    }
+
+    private VtmDto updateVtm(Long id, VtmRequestDTO request, WebUser user) throws Exception {
+        Vtm item = vtmFacade.find(id);
+        if (item == null) {
+            throw new Exception("VTM not found with ID: " + id);
+        }
+        applyBaseFieldsIfProvided(item, request);
+        if (request.getInstructions() != null) {
+            item.setInstructions(request.getInstructions());
+        }
+        setAuditFieldsForEdit(item, user);
+        vtmFacade.edit(item);
+        return new VtmDto(item.getId(), item.getName(), item.getCode(),
+                item.getDescreption(), item.getInstructions(), item.isRetired(), item.isInactive());
+    }
+
+    private AtmDto updateAtm(Long id, AtmRequestDTO request, WebUser user) throws Exception {
+        Atm item = atmFacade.find(id);
+        if (item == null) {
+            throw new Exception("ATM not found with ID: " + id);
+        }
+        applyBaseFieldsIfProvided(item, request);
+        if (request.getVtmId() != null) {
+            Vtm vtm = vtmFacade.find(request.getVtmId());
+            if (vtm == null) {
+                throw new Exception("VTM not found with ID: " + request.getVtmId());
+            }
+            item.setVtm(vtm);
+        }
+        setAuditFieldsForEdit(item, user);
+        atmFacade.edit(item);
+        return new AtmDto(item.getId(), item.getName(), item.getCode(),
+                item.getDescreption(), item.isRetired(), item.isInactive());
+    }
+
+    private VmpDto updateVmp(Long id, VmpRequestDTO request, WebUser user) throws Exception {
+        Vmp item = vmpFacade.find(id);
+        if (item == null) {
+            throw new Exception("VMP not found with ID: " + id);
+        }
+        applyBaseFieldsIfProvided(item, request);
+        if (request.getVtmId() != null) {
+            Vtm vtm = vtmFacade.find(request.getVtmId());
+            if (vtm == null) {
+                throw new Exception("VTM not found with ID: " + request.getVtmId());
+            }
+            item.setVtm(vtm);
+        }
+        if (request.getDosageFormId() != null) {
+            DosageForm dosageForm = dosageFormFacade.find(request.getDosageFormId());
+            if (dosageForm == null) {
+                throw new Exception("Dosage form not found with ID: " + request.getDosageFormId());
+            }
+            item.setDosageForm(dosageForm);
+        }
+        applyVmpUnitFields(item, request);
+        setAuditFieldsForEdit(item, user);
+        vmpFacade.edit(item);
+        return buildVmpDto(item);
+    }
+
+    private AmpDto updateAmp(Long id, AmpRequestDTO request, WebUser user) throws Exception {
+        Amp item = ampFacade.find(id);
+        if (item == null) {
+            throw new Exception("AMP not found with ID: " + id);
+        }
+        applyBaseFieldsIfProvided(item, request);
+        applyAmpSpecificFieldsIfProvided(item, request);
+        setAuditFieldsForEdit(item, user);
+        ampFacade.edit(item);
+        return buildAmpDto(item);
+    }
+
+    private VmppDto updateVmpp(Long id, VmppRequestDTO request, WebUser user) throws Exception {
+        Vmpp item = vmppFacade.find(id);
+        if (item == null) {
+            throw new Exception("VMPP not found with ID: " + id);
+        }
+        applyBaseFieldsIfProvided(item, request);
+        if (request.getVmpId() != null) {
+            Vmp vmp = vmpFacade.find(request.getVmpId());
+            if (vmp == null) {
+                throw new Exception("VMP not found with ID: " + request.getVmpId());
+            }
+            item.setVmp(vmp);
+        }
+        if (request.getDblValue() != null) {
+            item.setDblValue(request.getDblValue());
+        }
+        if (request.getPackUnitId() != null) {
+            MeasurementUnit packUnit = measurementUnitFacade.find(request.getPackUnitId());
+            if (packUnit == null) {
+                throw new Exception("Pack unit not found with ID: " + request.getPackUnitId());
+            }
+            item.setPackUnit(packUnit);
+        }
+        setAuditFieldsForEdit(item, user);
+        vmppFacade.edit(item);
+        Long vmpId = item.getVmp() != null ? item.getVmp().getId() : null;
+        String vmpName = item.getVmp() != null ? item.getVmp().getName() : null;
+        return new VmppDto(item.getId(), item.getName(), item.getCode(),
+                item.isRetired(), item.isInactive(), vmpId, vmpName);
+    }
+
+    private AmppDto updateAmpp(Long id, AmppRequestDTO request, WebUser user) throws Exception {
+        Ampp item = amppFacade.find(id);
+        if (item == null) {
+            throw new PharmaceuticalItemApiException("AMPP not found with ID: " + id, 404);
+        }
+
+        // Before any VMPP is created: DuplicateItemException is checked, so it does not roll back.
+        if (request.getName() != null && !request.getName().trim().isEmpty()
+                && !request.getName().trim().equalsIgnoreCase(item.getName())) {
+            Ampp duplicate = findDuplicateByName(amppFacade, "Ampp", request.getName().trim());
+            if (duplicate != null && !duplicate.getId().equals(item.getId())) {
+                throw new DuplicateItemException(duplicate.getId(), buildAmppDto(duplicate));
+            }
+        }
+
+        Amp targetAmp = item.getAmp();
+        boolean ampChanged = false;
+        if (request.getAmpId() != null) {
+            targetAmp = ampFacade.find(request.getAmpId());
+            if (targetAmp == null) {
+                throw new PharmaceuticalItemApiException("AMP not found with ID: " + request.getAmpId(), 404);
+            }
+            if (item.getAmp() == null || !item.getAmp().equals(targetAmp)) {
+                ampChanged = true;
+            }
+        }
+
+        Double targetDblValue = item.getDblValue();
+        boolean dblValueChanged = false;
+        if (request.getDblValue() != null) {
+            if (Double.compare(item.getDblValue(), request.getDblValue()) != 0) {
+                dblValueChanged = true;
+            }
+            targetDblValue = request.getDblValue();
+        }
+
+        MeasurementUnit targetPackUnit = item.getPackUnit();
+        boolean packUnitChanged = false;
+        if (request.getPackUnitId() != null) {
+            targetPackUnit = measurementUnitFacade.find(request.getPackUnitId());
+            if (targetPackUnit == null) {
+                throw new PharmaceuticalItemApiException("Pack unit not found with ID: " + request.getPackUnitId(), 404);
+            }
+            if (item.getPackUnit() == null || !item.getPackUnit().equals(targetPackUnit)) {
+                packUnitChanged = true;
+            }
+        }
+
+        Vmpp targetVmpp = item.getVmpp();
+        if (request.getVmppId() != null) {
+            targetVmpp = validateExplicitVmpp(request.getVmppId(), targetAmp, targetDblValue, targetPackUnit);
+        } else {
+            boolean packChanged = dblValueChanged || packUnitChanged || ampChanged;
+            if (targetAmp != null && targetAmp.getVmp() != null && targetDblValue != null && targetDblValue > 0 && targetPackUnit != null) {
+                if (packChanged || targetVmpp == null) {
+                    targetVmpp = findOrCreateVmpp(targetAmp.getVmp(), targetDblValue, targetPackUnit, user);
+                }
+            } else if (packChanged) {
+                targetVmpp = null;
+            }
+        }
+
+        applyBaseFieldsIfProvided(item, request);
+        item.setAmp(targetAmp);
+        if (targetDblValue != null) {
+            item.setDblValue(targetDblValue);
+        }
+        item.setPackUnit(targetPackUnit);
+        item.setVmpp(targetVmpp);
+
+        setAuditFieldsForEdit(item, user);
+        amppFacade.edit(item);
+        return buildAmppDto(item);
+    }
+
+    public Object retireItem(String type, Long id, String retireComments, WebUser user) throws Exception {
+        if (id == null) {
+            throw new Exception("Item ID is required");
+        }
+        if (user == null) {
+            throw new Exception("User is required for retiring items");
+        }
+
+        Item item;
+        switch (type) {
+            case "vtm":
+                item = vtmFacade.find(id);
+                break;
+            case "atm":
+                item = atmFacade.find(id);
+                break;
+            case "vmp":
+                item = vmpFacade.find(id);
+                break;
+            case "amp":
+                item = ampFacade.find(id);
+                break;
+            case "vmpp":
+                item = vmppFacade.find(id);
+                break;
+            case "ampp":
+                item = amppFacade.find(id);
+                break;
+            default:
+                throw new Exception("Invalid item type: " + type);
+        }
+
+        if (item == null) {
+            throw new Exception(type.toUpperCase() + " not found with ID: " + id);
+        }
+
+        if (item.isRetired()) {
+            throw new Exception(type.toUpperCase() + " is already retired");
+        }
+
+        item.setRetired(true);
+        item.setRetirer(user);
+        item.setRetiredAt(Calendar.getInstance().getTime());
+        item.setRetireComments(retireComments);
+
+        editByType(type, item);
+
+        return findItemById(type, id);
+    }
+
+    public Object unretireItem(String type, Long id, WebUser user) throws Exception {
+        if (id == null) {
+            throw new Exception("Item ID is required");
+        }
+        if (user == null) {
+            throw new Exception("User is required for restoring items");
+        }
+
+        Item item;
+        switch (type) {
+            case "vtm":
+                item = vtmFacade.find(id);
+                break;
+            case "atm":
+                item = atmFacade.find(id);
+                break;
+            case "vmp":
+                item = vmpFacade.find(id);
+                break;
+            case "amp":
+                item = ampFacade.find(id);
+                break;
+            case "vmpp":
+                item = vmppFacade.find(id);
+                break;
+            case "ampp":
+                item = amppFacade.find(id);
+                break;
+            default:
+                throw new Exception("Invalid item type: " + type);
+        }
+
+        if (item == null) {
+            throw new Exception(type.toUpperCase() + " not found with ID: " + id);
+        }
+
+        if (!item.isRetired()) {
+            throw new Exception(type.toUpperCase() + " is not retired");
+        }
+
+        item.setRetired(false);
+        item.setRetirer(null);
+        item.setRetiredAt(null);
+        item.setRetireComments(null);
+
+        editByType(type, item);
+
+        return findItemById(type, id);
+    }
+
+    public Object setItemActiveStatus(String type, Long id, boolean active, WebUser user) throws Exception {
+        if (id == null) {
+            throw new Exception("Item ID is required");
+        }
+        if (user == null) {
+            throw new Exception("User is required for changing item status");
+        }
+
+        Item item;
+        switch (type) {
+            case "vtm":
+                item = vtmFacade.find(id);
+                break;
+            case "atm":
+                item = atmFacade.find(id);
+                break;
+            case "vmp":
+                item = vmpFacade.find(id);
+                break;
+            case "amp":
+                item = ampFacade.find(id);
+                break;
+            case "vmpp":
+                item = vmppFacade.find(id);
+                break;
+            case "ampp":
+                item = amppFacade.find(id);
+                break;
+            default:
+                throw new Exception("Invalid item type: " + type);
+        }
+
+        if (item == null) {
+            throw new Exception(type.toUpperCase() + " not found with ID: " + id);
+        }
+
+        item.setInactive(!active);
+        setAuditFieldsForEdit(item, user);
+
+        editByType(type, item);
+
+        return findItemById(type, id);
+    }
+
+    private <T extends Item> T findDuplicateByName(AbstractFacade<T> facade, String entityName, String name) {
+        if ((name == null) || name.trim().isEmpty()) {
+            return null;
+        }
+        Map<String, Object> params = new HashMap<>();
+        params.put("n", name.trim().toUpperCase());
+        return facade.findFirstByJpql(("select i from " + entityName) + " i where i.retired=false and upper(i.name)=:n", params);
+    }
+
+    private void validateBaseRequest(PharmaceuticalItemBaseRequestDTO request) throws Exception {
+        if (request == null) {
+            throw new Exception("Request body is required");
+        }
+        if (request.getName() == null || request.getName().trim().isEmpty()) {
+            throw new Exception("Name is required");
+        }
+    }
+
+    private void applyBaseFields(Item item, PharmaceuticalItemBaseRequestDTO request) {
+        item.setName(request.getName().trim());
+        if (request.getCode() != null && !request.getCode().trim().isEmpty()) {
+            item.setCode(request.getCode().trim());
+        } else {
+            item.setCode(CommonFunctions.nameToCode(request.getName()));
+        }
+        if (request.getDescreption() != null) {
+            item.setDescreption(request.getDescreption());
+        }
+        if (request.getDepartmentType() != null && !request.getDepartmentType().trim().isEmpty()) {
+            try {
+                item.setDepartmentType(DepartmentType.valueOf(request.getDepartmentType().trim()));
+            } catch (IllegalArgumentException e) {
+                // Keep default if invalid
+            }
+        }
+    }
+
+    private void applyBaseFieldsIfProvided(Item item, PharmaceuticalItemBaseRequestDTO request) {
+        if (request == null) {
+            return;
+        }
+        if (request.getName() != null && !request.getName().trim().isEmpty()) {
+            item.setName(request.getName().trim());
+        }
+        if (request.getCode() != null && !request.getCode().trim().isEmpty()) {
+            item.setCode(request.getCode().trim());
+        }
+        if (request.getDescreption() != null) {
+            item.setDescreption(request.getDescreption());
+        }
+        if (request.getDepartmentType() != null && !request.getDepartmentType().trim().isEmpty()) {
+            try {
+                item.setDepartmentType(DepartmentType.valueOf(request.getDepartmentType().trim()));
+            } catch (IllegalArgumentException e) {
+                // Keep current value if invalid
+            }
+        }
+    }
+
+    private void applyAmpSpecificFields(Amp item, AmpRequestDTO request) throws Exception {
+        if (request.getVmpId() != null) {
+            Vmp vmp = vmpFacade.find(request.getVmpId());
+            if (vmp == null) {
+                throw new Exception("VMP not found with ID: " + request.getVmpId());
+            }
+            item.setVmp(vmp);
+        }
+        if (request.getAtmId() != null) {
+            Atm atm = atmFacade.find(request.getAtmId());
+            if (atm == null) {
+                throw new Exception("ATM not found with ID: " + request.getAtmId());
+            }
+            item.setAtm(atm);
+        }
+        if (request.getCategoryId() != null) {
+            PharmaceuticalItemCategory category = pharmaceuticalItemCategoryFacade.find(request.getCategoryId());
+            if (category == null) {
+                throw new Exception("Category not found with ID: " + request.getCategoryId());
+            }
+            item.setCategory(category);
+        }
+        if (request.getDosageFormId() != null) {
+            DosageForm dosageForm = dosageFormFacade.find(request.getDosageFormId());
+            if (dosageForm == null) {
+                throw new Exception("Dosage form not found with ID: " + request.getDosageFormId());
+            }
+            item.setDosageForm(dosageForm);
+        }
+        if (request.getBarcode() != null) {
+            item.setBarcode(request.getBarcode());
+        }
+        if (request.getDiscountAllowed() != null) {
+            item.setDiscountAllowed(request.getDiscountAllowed());
+        }
+        if (request.getAllowFractions() != null) {
+            item.setAllowFractions(request.getAllowFractions());
+        }
+        if (request.getConsumptionAllowed() != null) {
+            item.setConsumptionAllowed(request.getConsumptionAllowed());
+        }
+        if (request.getRefundsAllowed() != null) {
+            item.setRefundsAllowed(request.getRefundsAllowed());
+        }
+        if (request.getStrengthOfAnIssueUnit() != null) {
+            item.setStrengthOfAnIssueUnit(request.getStrengthOfAnIssueUnit());
+        }
+        if (request.getStrengthUnitId() != null) {
+            MeasurementUnit strengthUnit = measurementUnitFacade.find(request.getStrengthUnitId());
+            if (strengthUnit == null) {
+                throw new Exception("Measurement unit not found with ID: " + request.getStrengthUnitId());
+            }
+            item.setStrengthUnit(strengthUnit);
+        }
+        if (request.getIssueUnitId() != null) {
+            MeasurementUnit issueUnit = measurementUnitFacade.find(request.getIssueUnitId());
+            if (issueUnit == null) {
+                throw new Exception("Measurement unit not found with ID: " + request.getIssueUnitId());
+            }
+            item.setIssueUnit(issueUnit);
+        }
+    }
+
+    private void applyAmpSpecificFieldsIfProvided(Amp item, AmpRequestDTO request) throws Exception {
+        applyAmpSpecificFields(item, request);
+    }
+
+    private void applyVmpUnitFields(Vmp item, VmpRequestDTO request) throws Exception {
+        if (request.getIssueUnitId() != null) {
+            MeasurementUnit issueUnit = measurementUnitFacade.find(request.getIssueUnitId());
+            if (issueUnit == null) {
+                throw new Exception("Measurement unit not found with ID: " + request.getIssueUnitId());
+            }
+            item.setIssueUnit(issueUnit);
+        }
+        if (request.getStrengthUnitId() != null) {
+            MeasurementUnit strengthUnit = measurementUnitFacade.find(request.getStrengthUnitId());
+            if (strengthUnit == null) {
+                throw new Exception("Measurement unit not found with ID: " + request.getStrengthUnitId());
+            }
+            item.setStrengthUnit(strengthUnit);
+        }
+    }
+
+    private VmpDto buildVmpDto(Vmp item) {
+        Long vtmId = item.getVtm() != null ? item.getVtm().getId() : null;
+        String vtmName = item.getVtm() != null ? item.getVtm().getName() : null;
+        Long dosageFormId = item.getDosageForm() != null ? item.getDosageForm().getId() : null;
+        String dosageFormName = item.getDosageForm() != null ? item.getDosageForm().getName() : null;
+        VmpDto dto = new VmpDto(item.getId(), item.getName(), item.getCode(),
+                item.getDescreption(), item.isRetired(), item.isInactive(),
+                vtmId, vtmName, dosageFormId, dosageFormName);
+        if (item.getIssueUnit() != null) {
+            dto.setIssueUnitId(item.getIssueUnit().getId());
+            dto.setIssueUnitName(item.getIssueUnit().getName());
+        }
+        if (item.getStrengthUnit() != null) {
+            dto.setStrengthUnitId(item.getStrengthUnit().getId());
+            dto.setStrengthUnitName(item.getStrengthUnit().getName());
+        }
+        return dto;
+    }
+
+    private AmpDto buildAmpDto(Amp item) {
+        Long vmpId = item.getVmp() != null ? item.getVmp().getId() : null;
+        String vmpName = item.getVmp() != null ? item.getVmp().getName() : null;
+        Long categoryId = item.getCategory() != null ? item.getCategory().getId() : null;
+        String categoryName = item.getCategory() != null ? item.getCategory().getName() : null;
+        Long dosageFormId = item.getDosageForm() != null ? item.getDosageForm().getId() : null;
+        String dosageFormName = item.getDosageForm() != null ? item.getDosageForm().getName() : null;
+        AmpDto dto = new AmpDto(item.getId(), item.getName(), item.getCode(),
+                item.getBarcode(), item.isInactive(),
+                vmpId, vmpName, categoryId, categoryName,
+                dosageFormId, dosageFormName);
+        dto.setDiscountAllowed(item.getDiscountAllowed());
+        dto.setAllowFractions(item.isAllowFractions());
+        dto.setConsumptionAllowed(item.isConsumptionAllowed());
+        dto.setRefundsAllowed(item.isRefundsAllowed());
+        if (item.getIssueUnit() != null) {
+            dto.setIssueUnitId(item.getIssueUnit().getId());
+            dto.setIssueUnitName(item.getIssueUnit().getName());
+        }
+        if (item.getStrengthUnit() != null) {
+            dto.setStrengthUnitId(item.getStrengthUnit().getId());
+            dto.setStrengthUnitName(item.getStrengthUnit().getName());
+        }
+        return dto;
+    }
+
+    private VtmDto buildVtmDto(Vtm item) {
+        return new VtmDto(item.getId(), item.getName(), item.getCode(), item.getDescreption(), item.getInstructions(), item.isRetired(), item.isInactive());
+    }
+
+    private AtmDto buildAtmDto(Atm item) {
+        return new AtmDto(item.getId(), item.getName(), item.getCode(), item.getDescreption(), item.isRetired(), item.isInactive());
+    }
+
+    private VmppDto buildVmppDto(Vmpp item) {
+        Long vmpId = item.getVmp() != null ? item.getVmp().getId() : null;
+        String vmpName = item.getVmp() != null ? item.getVmp().getName() : null;
+        return new VmppDto(item.getId(), item.getName(), item.getCode(),
+                item.isRetired(), item.isInactive(), vmpId, vmpName);
+    }
+
+    private AmppDto buildAmppDto(Ampp item) {
+        Long ampId = item.getAmp() != null ? item.getAmp().getId() : null;
+        String ampName = item.getAmp() != null ? item.getAmp().getName() : null;
+        Long vmpId = (item.getAmp() != null && item.getAmp().getVmp() != null) ? item.getAmp().getVmp().getId() : null;
+        String vmpName = (item.getAmp() != null && item.getAmp().getVmp() != null) ? item.getAmp().getVmp().getName() : null;
+        String packUnitName = item.getPackUnit() != null ? item.getPackUnit().getName() : null;
+        Long vmppId = item.getVmpp() != null ? item.getVmpp().getId() : null;
+        String vmppName = item.getVmpp() != null ? item.getVmpp().getName() : null;
+        return new AmppDto(item.getId(), item.getName(), item.getCode(),
+                item.isRetired(), item.isInactive(),
+                item.getDblValue(), packUnitName, ampId, ampName,
+                vmpId, vmpName, vmppId, vmppName);
+    }
+
+    private Vmpp findOrCreateVmpp(Vmp vmp, double dblValue, MeasurementUnit packUnit, WebUser user) {
+        if (vmp == null || dblValue <= 0 || packUnit == null) {
+            return null;
+        }
+        String jpql = "select v from Vmpp v where v.retired=false and v.vmp =:vmp and v.dblValue =:d and v.packUnit=:s";
+        Map<String, Object> params = new HashMap<>();
+        params.put("vmp", vmp);
+        params.put("s", packUnit);
+        params.put("d", dblValue);
+        Vmpp v = vmppFacade.findFirstByJpql(jpql, params);
+        if (v == null) {
+            v = new Vmpp();
+            v.setVmp(vmp);
+            v.setDblValue(dblValue);
+            v.setPackUnit(packUnit);
+            v.setDepartmentType(DepartmentType.Pharmacy);
+            if (vmp.getCategory() != null) {
+                v.setCategory(vmp.getCategory());
+            }
+            String unitName = packUnit.getName() != null ? packUnit.getName() : "";
+            v.setName(vmp.getName() + " (" + dblValue + " " + unitName + ")");
+            setAuditFieldsForCreate(v, user);
+            vmppFacade.createAndFlush(v);
+        }
+        return v;
+    }
+
+    private Vmpp validateExplicitVmpp(Long vmppId, Amp amp, Double dblValue, MeasurementUnit packUnit) {
+        if (vmppId == null) {
+            return null;
+        }
+        Vmpp vmpp = vmppFacade.find(vmppId);
+        if (vmpp == null) {
+            throw new PharmaceuticalItemApiException("VMPP not found with ID: " + vmppId, 404);
+        }
+        if (vmpp.isRetired()) {
+            throw new PharmaceuticalItemApiException("VMPP is retired with ID: " + vmppId, 400);
+        }
+        if (amp == null || amp.getVmp() == null) {
+            throw new PharmaceuticalItemApiException("Cannot link VMPP: selected AMP has no associated VMP", 400);
+        }
+        if (vmpp.getVmp() == null || !amp.getVmp().equals(vmpp.getVmp())) {
+            throw new PharmaceuticalItemApiException("VMPP with ID: " + vmppId + " does not belong to the VMP of the selected AMP", 400);
+        }
+        if (dblValue == null || Double.compare(dblValue, vmpp.getDblValue()) != 0) {
+            throw new PharmaceuticalItemApiException("VMPP pack size (" + vmpp.getDblValue()
+                    + ") does not match AMPP pack size (" + (dblValue != null ? dblValue : "null") + ")", 400);
+        }
+        if (packUnit == null || vmpp.getPackUnit() == null || !packUnit.equals(vmpp.getPackUnit())) {
+            throw new PharmaceuticalItemApiException("VMPP pack unit does not match AMPP pack unit", 400);
+        }
+        return vmpp;
+    }
+
+    private void applyPackFields(Item item, Long parentVmpId, Double dblValue, Long packUnitId, String parentType) throws Exception {
+        if (parentVmpId != null) {
+            Vmp vmp = vmpFacade.find(parentVmpId);
+            if (vmp == null) {
+                throw new Exception(parentType + " not found with ID: " + parentVmpId);
+            }
+            item.setVmp(vmp);
+        }
+        if (dblValue != null) {
+            item.setDblValue(dblValue);
+        }
+        if (packUnitId != null) {
+            MeasurementUnit packUnit = measurementUnitFacade.find(packUnitId);
+            if (packUnit == null) {
+                throw new Exception("Pack unit not found with ID: " + packUnitId);
+            }
+            item.setPackUnit(packUnit);
+        }
+    }
+
+    private void setAuditFieldsForCreate(Item item, WebUser user) {
+        item.setCreater(user);
+        item.setCreatedAt(Calendar.getInstance().getTime());
+        item.setRetired(false);
+        item.setInactive(false);
+    }
+
+    private void setAuditFieldsForEdit(Item item, WebUser user) {
+        item.setEditer(user);
+        item.setEditedAt(Calendar.getInstance().getTime());
+    }
+
+    private void editByType(String type, Item item) {
+        switch (type) {
+            case "vtm":
+                vtmFacade.edit((Vtm) item);
+                break;
+            case "atm":
+                atmFacade.edit((Atm) item);
+                break;
+            case "vmp":
+                vmpFacade.edit((Vmp) item);
+                break;
+            case "amp":
+                ampFacade.edit((Amp) item);
+                break;
+            case "vmpp":
+                vmppFacade.edit((Vmpp) item);
+                break;
+            case "ampp":
+                amppFacade.edit((Ampp) item);
+                break;
+        }
+    }
+}

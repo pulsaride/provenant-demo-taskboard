@@ -1,0 +1,42 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-report1',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule],
+  template: `
+    <form [formGroup]="form" data-legacy-body>
+      <!-- TODO(ui_text): head_not_carried:meta -->
+      <!-- TODO(ui_text): script_not_carried -->
+      <!-- TODO(ui_text): html_element_not_carried:style -->
+      <div>
+        <!-- TODO(ui_text): conditional_rendering:expression_not_modelled -->
+        <!-- TODO(ui_text): conditional_rendering:expression_not_modelled -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneReportItems not emitted: endpoint_not_available -->
+        <span>{{ displayValues.printName }}</span>
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+      <!-- TODO(widget): ui:repeat bound to patientReportController.pageOneItemValues not emitted: endpoint_not_available -->
+        <label>--- End of Report ---</label>
+      </div>
+    </form>
+  `,
+})
+export class Report1Component {
+  // TODO(display): values come from the legacy bean properties; not extracted yet
+  protected readonly displayValues: { printName: string } = { printName: '' };
+  protected readonly form = this.fb.nonNullable.group({
+  });
+
+
+  constructor(private readonly fb: FormBuilder) {}
+}
